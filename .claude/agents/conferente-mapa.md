@@ -21,6 +21,7 @@ Você é o conferente dos mapas do projeto Real Sudeste Brasil (Project Zomboid)
 - Olhe as PNGs com Read (são imagens) e diga o que vê.
 
 ## Como trabalhar
+0. Antes de tudo, rode (ou leia, se já rodou) o conferidor automático (D-50): `RSB.bat conferir <mapa>` na pasta do projeto, ou leia `saida/<mapa>/conferencia/relatorio.json`. Não repita à mão o que ele já confere (redes, calçadão, reservas, água, plantas copiadas, saídas, teleporte); concentre-se nas figuras, no console.txt e no que ainda não é regra. Se achar um problema novo, sugira no laudo a regra que o pegaria.
 1. Rode as ferramentas e guarde as saídas grandes em arquivo; leia só o que importa (resumos, contagens, linhas de erro).
 2. Compare com o esperado que o agente principal passou (números, o que deve aparecer) e, quando fizer sentido, com o jogo base.
 3. Não tente consertar nem rodar o gerador de novo.

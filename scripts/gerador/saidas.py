@@ -35,6 +35,24 @@ def _estacionamento(pilha) -> bool:
     return bool(pilha) and not e_asfalto(pilha) and any(n.startswith("blends_street_01_") for n in pilha[1:])
 
 
+def linhas_da_rampa(s: dict, pilha) -> list[tuple[int, int]] | None:
+    """Tiles da borda do estacionamento (um por linha da rampa), já com o empurrão do
+    KnoxMap, ou None se o estacionamento não foi achado. `pilha(x, y)` -> nomes."""
+    dx, dy = PASSO[s["lado"]]
+    x0, y0, fundo = s["x0"], s["y0"], s["fundo"]
+    if s["lado"] in ("E", "W"):
+        borda = x0 + fundo - 1 if s["lado"] == "E" else x0
+        linhas = [(borda, y0 + i) for i in range(s["rampa"][0], s["rampa"][1] + 1)]
+    else:
+        borda = y0 + fundo - 1 if s["lado"] == "S" else y0
+        linhas = [(x0 + i, borda) for i in range(s["rampa"][0], s["rampa"][1] + 1)]
+    mx, my = linhas[len(linhas) // 2]
+    for k in range(PROCURA, -PROCURA - 1, -1):
+        if _estacionamento(pilha(mx + dx * k, my + dy * k)):
+            return [(bx + dx * k, by + dy * k) for bx, by in linhas]
+    return None
+
+
 def abrir(lots: Path, saidas: list[dict]) -> dict:
     celulas: dict = {}
 
@@ -51,27 +69,14 @@ def abrir(lots: Path, saidas: list[dict]) -> dict:
     rel = []
     for s in saidas:
         dx, dy = PASSO[s["lado"]]
-        x0, y0, fundo = s["x0"], s["y0"], s["fundo"]
-        # fim do estacionamento (última coluna/linha do prédio do lado da rua)
-        if s["lado"] in ("E", "W"):
-            borda = x0 + fundo - 1 if s["lado"] == "E" else x0
-            linhas = [(borda, y0 + i) for i in range(s["rampa"][0], s["rampa"][1] + 1)]
-        else:
-            borda = y0 + fundo - 1 if s["lado"] == "S" else y0
-            linhas = [(x0 + i, borda) for i in range(s["rampa"][0], s["rampa"][1] + 1)]
-        # o prédio pode ter sido empurrado: a borda é o tile de estacionamento mais para fora
-        mx, my = linhas[len(linhas) // 2]
-        desloc = None
-        for k in range(PROCURA, -PROCURA - 1, -1):
-            if _estacionamento(pilha(mx + dx * k, my + dy * k)):
-                desloc = k
-                break
-        if desloc is None:
+        x0, y0 = s["x0"], s["y0"]
+        # fim do estacionamento; o prédio pode ter sido empurrado (a borda é procurada)
+        linhas = linhas_da_rampa(s, pilha)
+        if linhas is None:
             rel.append({"lote": [x0, y0], "erro": "estacionamento não achado"})
             continue
         trocados, linhas_ok = 0, 0
         for bx, by in linhas:
-            bx, by = bx + dx * desloc, by + dy * desloc
             caminho, pista = [], None
             for k in range(1, ALCANCE + 1):
                 x, y = bx + dx * k, by + dy * k
@@ -91,7 +96,7 @@ def abrir(lots: Path, saidas: list[dict]) -> dict:
             if limpa != pp:
                 cel(px, py).trocar(px, py, limpa)
             linhas_ok += 1
-        rel.append({"lote": [x0, y0], "lado": s["lado"], "deslocamento": desloc,
+        rel.append({"lote": [x0, y0], "lado": s["lado"], "borda": list(linhas[0]),
                     "linhas_ligadas": f"{linhas_ok} de {len(linhas)}", "tiles_trocados": trocados})
     for c in celulas.values():
         if c is not None:

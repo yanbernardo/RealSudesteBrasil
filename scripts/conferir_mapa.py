@@ -1,0 +1,268 @@
+"""Conferidor automático de um mapa RSB compilado (D-50).
+
+Confere sozinho, depois de compilar e antes de instalar, as regras que antes eram
+conferidas no olho (K22). Cada problema achado em jogo e corrigido vira uma regra
+aqui, para não voltar sem ser pego. Lê só os arquivos compilados (`lots`), o config
+do pipeline e a lista de teleporte; não muda nada.
+
+Regras (todas automáticas, tiradas do config; um arquivo opcional
+`kits/conferencia/<nome>.json` acrescenta mínimos e ajustes):
+  compilacao          todas as células do mapa compiladas
+  redes_volei         rede de vôlei só dentro das quadras (U45)
+  calcadao_quadras    calçadão nunca em cima de quadra (U50)
+  reservas_d49        nenhum prédio nas áreas reservadas para marcos (D-49, U48)
+  agua                nenhum prédio a menos de N tiles da água (U48)
+  plantas_copiadas    toda loja/serviço com cópia usou a planta (U47, U22)
+  saidas              estacionamento das cópias ligado à pista (U41)
+  faixas_pedestre     faixas do KnoxMap desligadas (U46)
+  teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
+  minimos             contagens mínimas do arquivo do mapa
+  variacao            contagens que caíram muito desde a última conferência (aviso)
+
+Saída: `saida/<nome>/conferencia/relatorio.json` (o anterior vira `anterior.json`
+quando o mapa compilado muda) e um resumo na tela. Código de saída 0 = tudo certo
+(avisos não reprovam), 1 = alguma regra falhou.
+
+Uso (Python do .venv do KnoxMap, da pasta do projeto):
+    python -I -X utf8 scripts/conferir_mapa.py <pasta KnoxMap> <config.json>
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import glob
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts" / "gerador"))
+
+AGUA = "blends_natural_02_"
+REDE = re.compile(r"^recreational_sports_01_(8[89]|9[0-3])$")
+BANCO = re.compile(r"^furniture_seating_outdoor_01_(1[89]|2[0-7])$")
+VARIACAO_MAX = 0.20      # queda maior que isto numa contagem, desde a última conferência, vira aviso
+
+
+class Relatorio:
+    def __init__(self):
+        self.regras = []
+
+    def add(self, regra, estado, detalhe, **dados):
+        self.regras.append({"regra": regra, "estado": estado, "detalhe": detalhe, **dados})
+
+    @property
+    def aprovado(self):
+        return not any(r["estado"] == "falha" for r in self.regras)
+
+
+def _dentro(x, y, caixa):
+    return caixa[0] <= x <= caixa[2] and caixa[1] <= y <= caixa[3]
+
+
+def hash_lots(lots: Path) -> str:
+    h = hashlib.md5()
+    for f in sorted(lots.iterdir()):
+        if f.is_file():
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def plantas_usadas(knox: Path, nome: str) -> tuple[dict, dict]:
+    """(quantas zonas pedem cada planta, quantos prédios saíram iguais a ela)."""
+    zonas = json.loads((knox / "output" / nome / f"{nome}_zones.json").read_text(encoding="utf-8")) \
+        if (knox / "output" / nome / f"{nome}_zones.json").exists() else []
+    if isinstance(zonas, dict):
+        zonas = zonas.get("zones", [])
+    pedidas = collections.Counter(p for z in zonas for p in z.get("presets", []))
+    corpo = lambda t: re.sub(r"\s+", "", t[t.find("<room"):])
+    alvo = {}
+    for n in pedidas:
+        f = knox / "presets" / "buildings" / f"{n}.tbx"
+        if f.exists():
+            alvo[n] = corpo(f.read_text(encoding="utf-8"))
+    usadas = collections.Counter()
+    for f in glob.glob(str(knox / "output" / nome / "buildings" / "*.tbx")):
+        c = corpo(Path(f).read_text(encoding="utf-8"))
+        for n, a in alvo.items():
+            if c == a:
+                usadas[n] += 1
+    return dict(pedidas), dict(usadas)
+
+
+def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
+    import zonas_historias as zh
+    from shapely.geometry import Point, Polygon
+    from shapely.strtree import STRtree
+
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    nome = cfg["mapName"]
+    out = knox / "output" / nome
+    lots = out / "lots"
+    regras_mapa = RAIZ / "kits" / "conferencia" / f"{cfg_path.stem}.json"
+    extra = json.loads(regras_mapa.read_text(encoding="utf-8")) if regras_mapa.exists() else {}
+    R = Relatorio()
+    cont = {}
+
+    info = json.loads((out / f"{nome}_info.json").read_text(encoding="utf-8"))
+    pl = json.loads((out / "placement.json").read_text(encoding="utf-8")) if (out / "placement.json").exists() else {}
+    x0, y0 = int(pl.get("cell_x") or 0) * 300, int(pl.get("cell_y") or 0) * 300
+    w, h = int(info["width_tiles"]), int(info["height_tiles"])
+
+    # compilação: uma célula de 256 para cada pedaço do mapa
+    esperadas = {(cx, cy) for cx in range(x0 // 256, (x0 + w - 1) // 256 + 1)
+                 for cy in range(y0 // 256, (y0 + h - 1) // 256 + 1)}
+    achadas = {tuple(int(v) for v in f.stem.split("_")) for f in lots.glob("*.lotheader")}
+    faltam = sorted(esperadas - achadas)
+    R.add("compilacao", "ok" if not faltam else "falha",
+          f"{len(achadas & esperadas)} de {len(esperadas)} células" + (f"; faltam {faltam[:5]}" if faltam else ""))
+
+    chao, _ocup, casas = zh.ler_mapa(lots)
+    agua = {k for k, p in chao.items() if p and p[0].startswith(AGUA)}
+    paredes = {k for k, p in chao.items() if any(n.startswith("walls_") for n in p)}
+    cont["tiles_parede"] = len(paredes)
+    cont["casas_com_comodos"] = casas.get("total", 0)
+    cont["casas_completas"] = casas.get("servem", 0)
+
+    # U45: rede de vôlei só nas quadras
+    quadras = [(q["rx0"] + x0, q["ry0"] + y0, q["rx1"] + x0, q["ry1"] + y0) for q in cfg.get("quadrasPraia", [])]
+    redes = [k for k, p in chao.items() if any(REDE.match(n) for n in p)]
+    fora = [k for k in redes if not any(_dentro(*k, c) for c in quadras)]
+    cont["redes_volei"] = len(redes)
+    cont["bancos"] = sum(1 for p in chao.values() for n in p if BANCO.match(n))
+    R.add("redes_volei", "ok" if not fora else "falha",
+          f"{len(redes)} peças de rede, {len(fora)} fora das {len(quadras)} quadras", exemplos=fora[:5])
+
+    # U50: calçadão nunca em cima de quadra
+    calc = [k for k, p in chao.items() if any(n.startswith("rsb_calcadao_01") for n in p)]
+    sobre = [k for k in calc if any(_dentro(*k, c) for c in quadras)]
+    cont["tiles_calcadao"] = len(calc)
+    if cfg.get("calcadao"):
+        R.add("calcadao_quadras", "ok" if not sobre else "falha",
+              f"{len(calc)} tiles de calçadão, {len(sobre)} dentro de quadra", exemplos=sobre[:5])
+
+    # D-49 / U48: reservas sem prédio
+    reservas = cfg.get("reservasD49", [])
+    if reservas:
+        polis = [(r["nome"], Polygon(r["anel"])) for r in reservas]
+        ruins = {}
+        for x, y in paredes:
+            p = Point(x + 0.5, y + 0.5)
+            for n, g in polis:
+                if g.contains(p):
+                    ruins.setdefault(n, []).append((x, y))
+        R.add("reservas_d49", "ok" if not ruins else "falha",
+              f"{len(polis)} áreas reservadas; " + ("nenhuma parede dentro" if not ruins else
+                                                   "; ".join(f"{n}: {len(v)} tiles de parede" for n, v in ruins.items())),
+              exemplos={n: v[:3] for n, v in ruins.items()})
+
+    # U48: prédio colado na água
+    dist = int(extra.get("distancia_agua", 2))
+    perto = [k for k in paredes if any((k[0] + dx, k[1] + dy) in agua
+                                       for dx in range(-dist, dist + 1) for dy in range(-dist, dist + 1))]
+    R.add("agua", "ok" if not perto else "falha",
+          f"{len(perto)} tiles de parede a menos de {dist + 1} tiles da água", exemplos=perto[:5])
+
+    # U47 / U22: plantas copiadas usadas
+    pedidas, usadas = plantas_usadas(knox, nome)
+    faltando = {n: f"{usadas.get(n, 0)} de {q}" for n, q in pedidas.items() if usadas.get(n, 0) < q}
+    cont["plantas_pedidas"] = sum(pedidas.values())
+    cont["plantas_usadas"] = sum(min(usadas.get(n, 0), q) for n, q in pedidas.items())
+    if pedidas:
+        R.add("plantas_copiadas", "ok" if not faltando else "falha",
+              f"{cont['plantas_usadas']} de {cont['plantas_pedidas']} prédios com a planta pedida"
+              + (f"; faltam: {faltando}" if faltando else ""), por_planta=usadas)
+
+    # U41: estacionamento ligado à pista
+    if cfg.get("saidasEstacionamento"):
+        import saidas as S
+        from calcadao import e_asfalto
+        pilha = lambda x, y: chao.get((x, y), [])
+        ruins = []
+        for s in cfg["saidasEstacionamento"]:
+            dx, dy = S.PASSO[s["lado"]]
+            linhas = S.linhas_da_rampa(s, pilha)
+            if linhas is None:
+                ruins.append(f"lote {s['x0']},{s['y0']}: estacionamento não achado")
+                continue
+            soltas = [(bx, by) for bx, by in linhas if not e_asfalto(pilha(bx + dx, by + dy))]
+            if soltas:
+                ruins.append(f"lote {s['x0']},{s['y0']}: {len(soltas)} de {len(linhas)} linhas sem asfalto logo depois do estacionamento")
+        R.add("saidas", "ok" if not ruins else "falha",
+              f"{len(cfg['saidasEstacionamento'])} estacionamentos" + ("; todos ligados à pista" if not ruins else "; " + "; ".join(ruins)))
+
+    # U46
+    R.add("faixas_pedestre", "ok" if cfg.get("semFaixasPedestre") else "aviso",
+          "faixas de pedestre do KnoxMap desligadas" if cfg.get("semFaixasPedestre")
+          else "config sem \"semFaixasPedestre\": o KnoxMap pinta faixas em todo cruzamento calculado (U46)")
+
+    # pontos do grupo TESTE do teleporte
+    tel = json.loads((RAIZ / "kits" / "marcos" / "teleporte.json").read_text(encoding="utf-8"))
+    teste = [p for g in tel.get("grupos", []) if g["grupo"].startswith("TESTE") for p in g["pontos"] if "tile" in p]
+    ruins = []
+    for p in teste:
+        x, y = p["tile"]
+        if not (x0 <= x < x0 + w and y0 <= y < y0 + h):
+            continue                     # ponto de outro mapa
+        pil = chao.get((x, y), [])
+        if not pil or pil[0].startswith(AGUA):
+            ruins.append(f"{p['nome']} ({x}, {y}): água ou vazio")
+        elif (x, y) in paredes:
+            ruins.append(f"{p['nome']} ({x}, {y}): dentro de uma parede")
+    R.add("teleporte_teste", "ok" if not ruins else "falha",
+          f"{len(teste)} pontos no grupo TESTE" + ("; todos em chão andável" if not ruins else "; " + "; ".join(ruins)))
+
+    # contagens do KnoxMap
+    pc = out / f"{nome}_placements.csv"
+    if pc.exists():
+        linhas = list(csv.DictReader(pc.open(encoding="utf-8")))
+        cont["predios"] = len(linhas)
+        for k, v in collections.Counter(r["kind"] for r in linhas).items():
+            cont[f"predios_{k}"] = v
+
+    minimos = extra.get("minimos", {})
+    baixos = {k: f"{cont.get(k, 0)} < {v}" for k, v in minimos.items() if cont.get(k, 0) < v}
+    if minimos:
+        R.add("minimos", "ok" if not baixos else "falha",
+              f"{len(minimos)} mínimos do mapa" + (f"; abaixo: {baixos}" if baixos else "; todos atingidos"))
+    return R, cont
+
+
+def main() -> int:
+    knox, cfg_path = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    pasta = RAIZ / "saida" / cfg_path.stem / "conferencia"
+    pasta.mkdir(parents=True, exist_ok=True)
+    R, cont = conferir(knox, cfg_path)
+    h = hash_lots(knox / "output" / cfg["mapName"] / "lots")
+    atual, ant = pasta / "relatorio.json", pasta / "anterior.json"
+    if atual.exists():
+        velho = json.loads(atual.read_text(encoding="utf-8"))
+        if velho.get("hash_lots") != h:
+            atual.replace(ant)               # versão nova do mapa: a última vira a anterior
+    if ant.exists():
+        antes = json.loads(ant.read_text(encoding="utf-8")).get("contagens", {})
+        caiu = {k: f"{antes[k]} -> {v}" for k, v in cont.items()
+                if isinstance(antes.get(k), int) and antes[k] >= 20 and v < antes[k] * (1 - VARIACAO_MAX)}
+        R.add("variacao", "aviso" if caiu else "ok",
+              "nenhuma contagem caiu mais de 20% desde a versão anterior" if not caiu
+              else f"caíram mais de 20% desde a versão anterior: {caiu}")
+    rel = {"mapa": cfg["mapName"], "config": str(cfg_path), "hash_lots": h,
+           "aprovado": R.aprovado, "regras": R.regras, "contagens": cont}
+    atual.write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
+    marca = {"ok": "OK   ", "falha": "FALHA", "aviso": "AVISO"}
+    print(f"Conferência de {cfg['mapName']}:")
+    for r in R.regras:
+        print(f"  {marca[r['estado']]} {r['regra']}: {r['detalhe']}")
+    print(f"  contagens: {json.dumps(cont, ensure_ascii=False)}")
+    print("RESULTADO:", "APROVADO" if R.aprovado else "REPROVADO", f"({atual})")
+    return 0 if R.aprovado else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

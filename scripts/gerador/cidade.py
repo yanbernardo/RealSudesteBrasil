@@ -1788,6 +1788,9 @@ def main() -> int:
         "centrarFaixas": True,          # U13 (scripts/gerador/faixas.py)
         "semFaixasPedestre": True,      # U46 (faixas de pedestre do KnoxMap fora do lugar)
         "saidasEstacionamento": resumo.get("saidas", []),   # U41 (scripts/gerador/saidas.py)
+        # D-49: áreas reservadas (tiles do mundo), para o conferidor (scripts/conferir_mapa.py)
+        "reservasD49": [{"nome": n, "anel": [[round(x, 1), round(y, 1)] for x, y in p.exterior.coords]}
+                        for n, _t, g in reservas for p in poligonos(g)],
         "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o
