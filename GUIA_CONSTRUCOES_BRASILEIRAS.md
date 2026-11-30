@@ -16,7 +16,7 @@ O caminho para não fazer tudo do zero:
 
 O KnoxMap (desde a versão 1.7) tem um editor de prédios dele: abra o `KnoxMap.bat`, e na barra de ferramentas da esquerda escolha o editor de prédios ("building editor"). Ele abre uma folha quadriculada em branco.
 
-**Como ele funciona:** você dá o tamanho, diz o que o prédio é (casa, delegacia, padaria…) e desenha só os **cômodos** como retângulos, escolhendo o nome de cada um (a lista já traz primeiro os cômodos daquele tipo de prédio). A borracha recorta o contorno (prédio em L). O botão "Lay it out for me" faz uma planta pronta para você mexer. **Todo o resto ele faz sozinho:** paredes no estilo escolhido, portas, porta da rua, janelas, escada, telhado e móveis de cada cômodo. Ele salva um `.tbx` comum (em `ferramentas\knoxmap-1.8.5.2\presets\buildings\`), que abre no BuildingEd.
+**Como ele funciona:** você dá o tamanho, diz o que o prédio é (casa, delegacia, padaria…) e desenha só os **cômodos** como retângulos, escolhendo o nome de cada um (a lista já traz primeiro os cômodos daquele tipo de prédio). A borracha recorta o contorno (prédio em L). O botão "Lay it out for me" faz uma planta pronta para você mexer. **Todo o resto ele faz sozinho:** paredes no estilo escolhido, portas, porta da rua, janelas, escada, telhado e móveis de cada cômodo. Ele salva um `.tbx` comum (em `ferramentas\knoxmap-1.8.7.2\presets\buildings\`), que abre no BuildingEd.
 
 | | Editor do KnoxMap | BuildingEd |
 |---|---|---|
@@ -31,7 +31,7 @@ O KnoxMap (desde a versão 1.7) tem um editor de prédios dele: abra o `KnoxMap.
 **Conclusão: não é melhor que o BuildingEd, mas é um ótimo rascunho.** É o mesmo motor que eu usei para o "Grande Hotel Atlântida" e para a casa de laje de exemplo. O jeito mais rápido de trabalhar é:
 
 1. No editor do KnoxMap, desenhe a **planta** (cômodos e tamanho) e salve.
-2. Copie o `.tbx` de `ferramentas\knoxmap-1.8.5.2\presets\buildings\` para `kits\lojas\brasil\`, já com o nome certo (seção 5.6).
+2. Copie o `.tbx` de `ferramentas\knoxmap-1.8.7.2\presets\buildings\` para `kits\lojas\brasil\`, já com o nome certo (seção 5.6).
 3. Abra no BuildingEd e faça o que dá a cara brasileira: troque paredes e pisos pelas peças do Kit Brasil, ponha laje, muro, portão, grade, e arrume os móveis.
 
 Assim você pula a parte chata (paredes, portas, escada) e gasta o tempo no que importa. Esse caminho não gasta nenhum token meu.
@@ -141,7 +141,7 @@ Outra fonte boa, sem baixar nada: o **Street View do Google Maps** na rua exata 
 
 ### 5.1 Onde está
 O BuildingEd **já está no seu computador**: veio junto com o KnoxMap, em
-`ferramentas\knoxmap-1.8.5.2\vendor\PZMappingTools\bin\BuildingEd.exe`
+`ferramentas\knoxmap-1.8.7.2\vendor\PZMappingTools\bin\BuildingEd.exe`
 (é a edição "PZTools Unofficial", mantida pela comunidade, com suporte à Build 42 e a prédios de até 32 andares). As imagens das peças do jogo ficam em `...\PZMappingTools\Tiles`.
 
 ### 5.2 Primeira vez
@@ -286,7 +286,7 @@ Peças do CIEP no BuildingEd:
 - **Galeria (térreo vazado):** arco largo de 2 tiles (peças 64 e 65 = metade 1, 66 e 67 = metade 2, como a janela) e arco de 1 tile (60 e 61), com pilar (63). São vãos de porta sem porta: dá para passar. No BuildingEd, ponha com a ferramenta de parede (estilos de parede de fora "arco") na borda da área aberta; a área da galeria fica **sem cômodo**, e o chão você pinta no modo de peças (cimentado do pátio).
 - **Objetos:** carteira universitária (4 lados), bebedouro, quadro verde e letreiro "CIEP 501" (3 peças lado a lado, 2 m de altura, parede norte ou oeste).
 
-**Onde fica o BuildingEd:** `C:\Users\yanbe\Zomboid\RealSudesteBrasil\ferramentas\knoxmap-1.8.5.2\vendor\PZMappingTools\bin\BuildingEd.exe`.
+**Onde fica o BuildingEd:** `C:\Users\yanbe\Zomboid\RealSudesteBrasil\ferramentas\knoxmap-1.8.7.2\vendor\PZMappingTools\bin\BuildingEd.exe`.
 
 ## 6. Peças novas (tiles brasileiras)
 
@@ -297,7 +297,7 @@ Para o que o jogo base não tem: telha colonial, azulejo português, pedra portu
 - O nome da peça é o nome da folha + o número dela (ex.: `rsb_telhas_01_3`). Use o prefixo `rsb_` para nunca bater com o nome de uma peça do jogo.
 
 ### 6.2 Fazer a folha: TileSetZ (já instalado, dentro do TileZed)
-1. Abra `ferramentas\knoxmap-1.8.5.2\vendor\PZMappingTools\bin\TileZed.exe` → **Tools → TileSetZ - Create and Edit Tiles**.
+1. Abra `ferramentas\knoxmap-1.8.7.2\vendor\PZMappingTools\bin\TileZed.exe` → **Tools → TileSetZ - Create and Edit Tiles**.
 2. **File → New Tilesheet**, peça de 128 × 256, 8 colunas.
 3. O jeito mais rápido é **gerar a partir de uma textura** (aba *Tilesheets, textures & masks* → **Open Source Texture**), escolhendo o método:
    - **Roofs**: telhado a partir de uma foto ou textura reta de telha (é o caminho para a telha colonial ou de fibrocimento).

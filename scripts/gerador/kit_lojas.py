@@ -80,12 +80,15 @@ def _porta_no_lado_da_rua() -> None:
         return
     original = L._exterior_door
 
-    def porta(plan, rng, avoid=None, street=None, entrances=None):
+    def porta(plan, rng, avoid=None, street=None, entrances=None, **extra):
         # Só durante a montagem das NOSSAS plantas (_LADO[0] definido); nos outros
         # prédios vale o lado da rua que o KnoxMap achou (K33: antes isto valia para
         # todas as casas, e as com rua ao sul ficavam com a porta nos fundos).
+        # K41 (KnoxMap 1.8.7.2): `layout` virou pacote; esta troca só alcança quem
+        # chama `L._exterior_door` pelo pacote (o designer.py, que monta as nossas
+        # plantas). `**extra` repassa parâmetros novos (ex.: approach_edges).
         lado = _LADO[0] if _LADO[0] is not None else street
-        return original(plan, rng, avoid=avoid, street=lado, entrances=entrances)
+        return original(plan, rng, avoid=avoid, street=lado, entrances=entrances, **extra)
     porta._rsb = True
     L._exterior_door = porta
 
