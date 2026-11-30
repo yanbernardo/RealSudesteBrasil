@@ -1135,12 +1135,15 @@ COPIA_LOJA_ENTRE = {"chemist": 110, "convenience": 110, "weapons": 220}   # tile
 # comprimento (o KnoxMap apara o lote onde encosta em rua, K36).
 COPIAS_ESP = {"police": [("E", 29, 14), ("S", 28, 23), ("N", 28, 21), ("W", 25, 36)],
               "fire": [("S", 26, 20)]}
-# U41: saída do estacionamento das cópias, por (tipo, lado): 1º e último tile da frente
-# que têm de dar direto para a rua (só calçada no meio). A delegacia 9_54 com entorno
-# (13 x 29, rua a leste) tem o estacionamento nas linhas 13 a 28 e o asfalto chega à
-# borda leste nas linhas 14 a 18 (conferido no .tbx). Antes bastava a quina do lote
-# encostar na rua, e saía uma casa entre o estacionamento e a rua.
-SAIDA_COPIA = {("police", "E"): (13, 28)}
+# U41: saída do estacionamento das cópias, por (tipo, lado). "frente": 1º e último tile
+# da frente que têm de dar direto para a rua (antes bastava a quina do lote encostar na
+# rua, e saía uma casa entre o estacionamento e a rua). "rampa": linhas (ou colunas) onde
+# o asfalto do estacionamento chega à borda do prédio, e "fundo": largura do prédio
+# copiado; depois de compilar, `saidas.py` abre ali uma entrada de asfalto até a pista
+# (usuário, 29/11/2026: a saída tem de dar na RUA, não na calçada). A delegacia 9_54 com
+# entorno (13 x 29, rua a leste): estacionamento nas linhas 13 a 28, asfalto até a borda
+# leste nas linhas 14 a 18 (conferido no .tbx).
+SAIDA_COPIA = {("police", "E"): {"frente": (13, 28), "rampa": (14, 18), "fundo": 13}}
 PRACA_MIN = 30              # tiles²: sobra da orla menor que isto fica de grama
 PARQUE_MIN = 250           # tiles²: sobra maior que isto vira parque (menor: praça calçada)
 VAO_COPIA = 3              # tiles livres em volta de uma cópia (a delegacia colada no vizinho virava um prédio só)
@@ -1324,8 +1327,14 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                                 continue
                             ret = B.encaixe(lado, r, c, copia[1], copia[2])
                             saida = SAIDA_COPIA.get((tipo, lado))
-                            if ret and saida and not B.frente_na_rua(lado, *ret, *saida):
+                            if ret and saida and not B.frente_na_rua(lado, *ret, *saida["frente"]):
                                 ret = None      # U41: a saída do estacionamento daria no vizinho
+                            if ret and saida:
+                                # U41: entrada de carro do estacionamento até a pista (saidas.py)
+                                cx0, cy0, _cx1, _cy1 = B.caixa(*ret).bounds
+                                resumo.setdefault("saidas", []).append(
+                                    {"lado": lado, "x0": int(cx0), "y0": int(cy0),
+                                     "rampa": list(saida["rampa"]), "fundo": saida["fundo"]})
                         else:
                             ret = B.encaixe(lado, r, c, w, d)
                         if ret:
@@ -1742,8 +1751,9 @@ def main() -> int:
         # Quadras cortadas (usuário, 29/11/2026): o calcadao.py mede a pista do lado do
         # mar no mapa compilado (avenida em degraus: até ~3 tiles a mais que a meia
         # largura) e pinta até LARGURA além dela, por cima da quadra que estivesse ali.
-        # Antes: meia pista + 1 + calçadão (12 tiles); uma quadra a 14,4 ficou meio coberta.
-        avs = [(LineString(c["coords"]), larg_av.get(c["nome"], 12) / 2 + 4 + c.get("largura", 6))
+        # Antes: meia pista + 1 + calçadão (12 tiles); uma quadra a 14,4 ficou meio coberta
+        # (com + 4 ainda sobrou 1 peça no canto de uma quadra: + 5).
+        avs = [(LineString(c["coords"]), larg_av.get(c["nome"], 12) / 2 + 5 + c.get("largura", 6))
                for c in calcadoes]
         areia = unary_union([p["faixa_mar"] for p in praias_]).buffer(-1.0)
         zonas_r = unary_union([box(z[1], z[2], z[1] + z[3], z[2] + z[4]) for z in zonas_praia])
@@ -1777,6 +1787,7 @@ def main() -> int:
         "calcadao": calcadoes,          # D-45 (scripts/gerador/calcadao.py)
         "centrarFaixas": True,          # U13 (scripts/gerador/faixas.py)
         "semFaixasPedestre": True,      # U46 (faixas de pedestre do KnoxMap fora do lugar)
+        "saidasEstacionamento": resumo.get("saidas", []),   # U41 (scripts/gerador/saidas.py)
         "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o

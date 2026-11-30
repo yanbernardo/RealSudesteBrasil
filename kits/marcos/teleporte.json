@@ -3,7 +3,7 @@
   "grupos": [
     {"grupo": "TESTE (tirar depois do OK do usuario)", "pontos": [
       {"nome": "Delegacia - Catete: saida do estacionamento (U41)", "tile": [69790, 65805]},
-      {"nome": "Delegacia - Leblon: saida do estacionamento (U41)", "tile": [69497, 66259]},
+      {"nome": "Delegacia - Leblon: saida do estacionamento (U41)", "tile": [69499, 66259]},
       {"nome": "Quadra de volei - Copacabana, perto do calcadao", "tile": [69754, 66203]},
       {"nome": "Quadra de volei - Copacabana, perto do Leme", "tile": [69841, 66142]},
       {"nome": "Arpoador: Pedra e Parque Garota de Ipanema (D-49, U48)", "tile": [69694, 66290]},

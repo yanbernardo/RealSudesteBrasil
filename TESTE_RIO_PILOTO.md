@@ -24,7 +24,7 @@ Teleporte: **Quadra de vôlei - Copacabana, perto do calçadão** e **- perto do
 - [ ] Quadra inteira na areia: rede e as 4 linhas brancas, sem calçadão por cima.
 
 Teleporte: **Delegacia - Catete: saída do estacionamento** e **- Leblon** (U41)
-- [ ] O estacionamento dá direto para a rua (só a calçada no meio, nenhuma casa na frente).
+- [ ] O estacionamento tem uma entrada de asfalto que vai direto até a pista (sem casa, grama, meio-fio ou poste no caminho).
 - [ ] Dá para tirar um carro de lá até a rua.
 
 Teleporte: **Mercado copiado do jogo - Catete** e **- Ipanema** (U47)

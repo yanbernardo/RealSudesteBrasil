@@ -334,6 +334,15 @@ def main() -> int:
         raise SystemExit("compilação falhou")
     calcadao()
 
+    # U41: entrada de carro do estacionamento das cópias até a pista (scripts/gerador/saidas.py)
+    if cfg.get("saidasEstacionamento"):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import saidas as _saidas
+        print("saídas de estacionamento:", json.dumps(
+            _saidas.abrir(Path(knox) / "output" / name / "lots", cfg["saidasEstacionamento"]),
+            ensure_ascii=False), flush=True)
+
     # "--sem-instalar": gera e compila, mas não cria o mod (para comparar versões).
     if "--sem-instalar" not in sys.argv[3:]:
         install()
