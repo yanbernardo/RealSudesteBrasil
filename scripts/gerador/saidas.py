@@ -86,7 +86,8 @@ def abrir(lots: Path, saidas: list[dict]) -> dict:
             for x, y in caminho:
                 if cel(x, y).trocar(x, y, [pp[0]]):
                     trocados += 1
-            limpa = [n for n in pp if n not in TIRAR_DA_PISTA]
+            # na borda da pista: sem a linha da borda, a grade e a franja de grama (blends_natural)
+            limpa = [pp[0]] + [n for n in pp[1:] if n not in TIRAR_DA_PISTA and not n.startswith("blends_natural")]
             if limpa != pp:
                 cel(px, py).trocar(px, py, limpa)
             linhas_ok += 1

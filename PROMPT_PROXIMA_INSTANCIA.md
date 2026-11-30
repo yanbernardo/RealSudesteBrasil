@@ -1,6 +1,14 @@
-# Prompt para a próxima instância (atualizado em 29/11/2026, noite)
+# Prompt para a próxima instância (atualizado em 29/11/2026, fim da noite)
 
-## TAREFA DA PRÓXIMA SESSÃO: corrigir o que o 1º teste no PC potente achou
+## ESTADO: correções do 1º teste feitas; falta instalar e o 2º teste
+- Feito e conferido (laudo + script): U41 (entrada de asfalto do estacionamento das delegacias até a pista, `scripts/gerador/saidas.py`, chamado pelo pipeline com `saidasEstacionamento`), U45 (cores das quadras (237,19,x)), U46 (`semFaixasPedestre`), U47 (passada 1b de lojas copiadas no `cidade.py` + zona 3 tiles maior no `kit_lojas.py`: 28 de 28 plantas usadas), U48 + D-49 (`"reservas"` no kit `rio_piloto.json` e `BORDA_AGUA`), U50 (quadras longe do calçadão). Detalhes em `PROBLEMAS_CONHECIDOS.md`.
+- Mapa compilado em `ferramentas/knoxmap-1.8.7.2/output/rsb_rio_piloto` (sem instalar); teleporte já gerado em `saida/teleporte` (grupo TESTE novo). Figuras em `saida/rio_piloto/conferencia_2o_teste/`.
+- **Para instalar** (só com o OK do usuário e o jogo FECHADO, J4): `ferramentas\knoxmap-1.8.7.2\.venv\Scripts\python -I -X utf8 scripts\knoxmap_pipeline.py ferramentas\knoxmap-1.8.7.2 scripts	estesio_piloto.json --so-instalar` (rodar de dentro da pasta do KnoxMap, como nas outras vezes). Depois o usuário joga o `TESTE_RIO_PILOTO.md` (anota horário e tempo de cada travada, U29) e o `conferente-mapa` lê o `console.txt`.
+- Ideias que ficaram para depois: reservar os outros marcos do D-49 no Rio piloto (Forte do Leme, Forte de São João, Aterro do Flamengo, Museu da República etc.; a lista sai dos dados e é mostrada ao usuário antes); faixas de pedestre próprias só nos cruzamentos reais (Kit Brasil, se o usuário quiser).
+
+---
+
+## (FEITO em 29/11/2026, noite) Tarefa anterior: corrigir o que o 1º teste no PC potente achou
 O usuário jogou o Rio piloto (jogo 42.22.2) e aprovou a correção de tudo. Detalhes e causas em `PROBLEMAS_CONHECIDOS.md` (U45 a U49, U41, U29) e a lista em ordem no plano ("Próxima sessão: correções do 1º teste no PC potente"). Decisão nova: **D-49** (fortes, museus e parques ambientais são marcos, com área reservada; o Forte de Copacabana não sai do mapa).
 1. **U45, redes de vôlei nas calçadas:** `scripts/gerador/praia_quadras.py` usa as cores (12,41,200)–(12,41,209); o KnoxMap usa 200–203 para bancos. Escolher cores livres (conferir `ferramentas/knoxmap-1.8.7.2/generator/pz_colors.py` e o `Rules.txt` das ferramentas) e apagar as regras antigas "RSB praia".
 2. **U46, faixas de pedestre fora do lugar:** desligar no `scripts/knoxmap_pipeline.py` trocando `generator.rendering.roads.paint_crossings` (o `roads.py` importa o nome; troque no módulo `roads`, ver K42).
