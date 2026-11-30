@@ -1,4 +1,13 @@
-# Prompt para a próxima instância (atualizado em 09/11/2026)
+# Prompt para a próxima instância (atualizado em 29/11/2026)
+
+## Novo em 29/11/2026 (PC potente, 1ª sessão)
+Siga o "Roteiro do arquiteto" no `AGENTS.md` e use os subagentes de `.claude/agents/`. Leia D-48 e, em `PROBLEMAS_CONHECIDOS.md`, A10 e K41 a K43.
+- **Máquina:** PC potente (Ryzen 7 5700X3D). Projeto em `C:\Users\yanbe\Zomboid\RealSudesteBrasil\`, ramo `claude/knoxmap-1872-pc-potente` (enviado ao GitHub, **não juntado ao `main`**: perguntar ao usuário). GitHub CLI logado na conta `yanbernardo`.
+- **KnoxMap 1.8.7.2** (D-48) em `ferramentas\knoxmap-1.8.7.2\`, `.venv` com Python 3.12.
+- **Dados neste PC:** `dados/ibge/` (áreas urbanizadas, municípios do RJ, localidades 2022, população 2022), `dados/osm_rj/`, `dados/osm_rio_piloto/`, `dados/geofabrik/sudeste-latest.osm.pbf` (825 MB, MD5 conferido; ainda não usado pelo KnoxMap). Internet sem limite.
+- **Rio piloto instalado em 29/11** (jogo fechado) com o teleporte; o usuário vai jogar o checklist `TESTE_RIO_PILOTO.md`. Depois do teste: `conferente-mapa` lê o `console.txt`; tirar do grupo TESTE do teleporte o que ele aprovar.
+- **Repositório público** no GitHub, mas o plano diz privado (D-25): perguntar ao usuário se muda.
+- Próximo grande passo: T6 (tamanho e desempenho, RJ inteiro) agora que o PC potente está pronto.
 
 ## Novo desde 08/11/2026 (sessão "Etapa 2.2 – zonas de estrada nas diagonais")
 Leia também `KIT_BRASIL_LISTA.md` e, em `PROBLEMAS_CONHECIDOS.md`, K37 a K40, U43 e U44; decisão nova D-45.
