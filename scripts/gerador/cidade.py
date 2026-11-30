@@ -1477,6 +1477,7 @@ def figura(caminho, mold, camadas, ruas, lotes_):
 # ---------------------------------------------------------------- principal
 def main() -> int:
     knox, dados, kit_path, saida, png = (pathlib.Path(a) for a in sys.argv[1:6])
+    png.parent.mkdir(parents=True, exist_ok=True)   # K43: `saida/` fica fora do Git
     semente = int(sys.argv[6]) if len(sys.argv) > 6 else 1
     rnd = random.Random(semente)
     kit = json.loads(kit_path.read_text(encoding="utf-8"))
