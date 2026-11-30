@@ -1,11 +1,22 @@
-# Prompt para a próxima instância (atualizado em 29/11/2026)
+# Prompt para a próxima instância (atualizado em 29/11/2026, noite)
+
+## TAREFA DA PRÓXIMA SESSÃO: corrigir o que o 1º teste no PC potente achou
+O usuário jogou o Rio piloto (jogo 42.22.2) e aprovou a correção de tudo. Detalhes e causas em `PROBLEMAS_CONHECIDOS.md` (U45 a U49, U41, U29) e a lista em ordem no plano ("Próxima sessão: correções do 1º teste no PC potente"). Decisão nova: **D-49** (fortes, museus e parques ambientais são marcos, com área reservada; o Forte de Copacabana não sai do mapa).
+1. **U45, redes de vôlei nas calçadas:** `scripts/gerador/praia_quadras.py` usa as cores (12,41,200)–(12,41,209); o KnoxMap usa 200–203 para bancos. Escolher cores livres (conferir `ferramentas/knoxmap-1.8.7.2/generator/pz_colors.py` e o `Rules.txt` das ferramentas) e apagar as regras antigas "RSB praia".
+2. **U46, faixas de pedestre fora do lugar:** desligar no `scripts/knoxmap_pipeline.py` trocando `generator.rendering.roads.paint_crossings` (o `roads.py` importa o nome; troque no módulo `roads`, ver K42).
+3. **U47, lojas copiadas não usadas:** o KnoxMap só usa a planta se ela couber inteira no lote, sem girar (`knoxbuild/presets.py: fitting`). Em `scripts/gerador/cidade.py`, dar às lojas com cópia (`kits/lojas/lojas.json`) um lote do tamanho da planta e virado para a rua, como já se faz com delegacia e quartel (`rsb_copia`). Tamanhos: mercado_52_8 11×14, farmacia_pharmahug 14×19, RSB Farmacia N/S 8×12. Relatório: quantas plantas foram usadas (comparar o `.tbx` do prédio com o do preset).
+4. **U41, delegacias sem saída:** deixar livre a faixa da saída do estacionamento até a rua (nenhum lote na frente) e ligar com rampa/concreto.
+5. **U48 + D-49, Arpoador:** reservar no gerador a Pedra do Arpoador e o Parque Garota de Ipanema (parque/rocha) e a área do Forte de Copacabana (marco futuro), e a regra "nenhum lote encostado na água sem praia, calçada, parque ou marco no meio". Coordenadas do jogo: Pedra (69687, 66299), Forte (69724, 66278), posto Shell (69684, 66272).
+6. **Quadras de vôlei cortadas por calçada:** conferir `afastar_quadras()` em `cidade.py`.
+Depois: gerar (`cidade.py` + `knoxmap_pipeline.py --sem-instalar`), laudo do `conferente-mapa`, mostrar as figuras ao usuário e, com o OK dele e o jogo fechado (J4), instalar com o teleporte (pontos novos no grupo TESTE de `kits/marcos/teleporte.json`, gerar com `teleporte_debug.py` ANTES de instalar). Atualizar `TESTE_RIO_PILOTO.md` com o novo teste (inclui os eventos U43 e D-40 que faltaram; pedir ao usuário o horário de cada teleporte e o tempo de cada travada, U29). Registrar tudo no plano e nos problemas; commit e push no ramo.
 
 ## Novo em 29/11/2026 (PC potente, 1ª sessão)
 Siga o "Roteiro do arquiteto" no `AGENTS.md` e use os subagentes de `.claude/agents/`. Leia D-48 e, em `PROBLEMAS_CONHECIDOS.md`, A10 e K41 a K43.
 - **Máquina:** PC potente (Ryzen 7 5700X3D). Projeto em `C:\Users\yanbe\Zomboid\RealSudesteBrasil\`, ramo `claude/knoxmap-1872-pc-potente` (enviado ao GitHub, **não juntado ao `main`**: perguntar ao usuário). GitHub CLI logado na conta `yanbernardo`.
 - **KnoxMap 1.8.7.2** (D-48) em `ferramentas\knoxmap-1.8.7.2\`, `.venv` com Python 3.12.
 - **Dados neste PC:** `dados/ibge/` (áreas urbanizadas, municípios do RJ, localidades 2022, população 2022), `dados/osm_rj/`, `dados/osm_rio_piloto/`, `dados/geofabrik/sudeste-latest.osm.pbf` (825 MB, MD5 conferido; ainda não usado pelo KnoxMap). Internet sem limite.
-- **Rio piloto instalado em 29/11** (jogo fechado) com o teleporte; o usuário vai jogar o checklist `TESTE_RIO_PILOTO.md`. Depois do teste: `conferente-mapa` lê o `console.txt`; tirar do grupo TESTE do teleporte o que ele aprovar.
+- **Rio piloto instalado em 29/11** (jogo fechado) com o teleporte e **jogado** pelo usuário no mesmo dia (resultado no `TESTE_RIO_PILOTO.md` e no Registro do plano). Aprovados e que podem sair do grupo TESTE do teleporte: quartéis copiados, calçadão (3 pontos), praias de Flamengo, Botafogo e Vermelha, orla sem casas (3 pontos), Leblon emendado, Santa Clara e túnel Zuzu Angel.
+- **Jogo atualizado para a 42.22.2** (D-12): setup do KnoxMap rodado de novo sem erro. O "crash" do teste foi do jogo (U49).
 - **Repositório público** no GitHub, mas o plano diz privado (D-25): perguntar ao usuário se muda.
 - Próximo grande passo: T6 (tamanho e desempenho, RJ inteiro) agora que o PC potente está pronto.
 
