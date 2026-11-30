@@ -180,6 +180,19 @@ def _lado_da_rua(poly: list, ruas: list) -> str | None:
     return "E" if melhor[1] > 0 else "W"
 
 
+FOLGA_ZONA = 3     # tiles (o desenho usa 1 m por tile)
+
+
+def _alargar(anel: list, tiles: float) -> list:
+    """Retângulo do anel (lon, lat "falsos", 1 m por tile) crescido `tiles` para cada lado."""
+    import math
+    xs, ys = [p[0] for p in anel], [p[1] for p in anel]
+    dy = tiles / 110540
+    dx = tiles / (111320 * math.cos(math.radians(sum(ys) / len(ys))))
+    x0, x1, y0, y1 = min(xs) - dx, max(xs) + dx, min(ys) - dy, max(ys) + dy
+    return [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]
+
+
 def zonas(sketch: dict, kit: Path, presets: dict[str, str]) -> list[dict]:
     """Uma zona por loja desenhada com etiqueta conhecida, nomeando a planta do lado da rua."""
     mapa = {k: v for k, v in _ler(kit / "lojas.json").items() if not k.startswith("_")}
@@ -196,6 +209,12 @@ def zonas(sketch: dict, kit: Path, presets: dict[str, str]) -> list[dict]:
             continue
         anel = f["geometry"]["coordinates"][0]
         lado = _lado_da_rua(anel, ruas)
+        # U47: o KnoxMap empurra o prédio para longe do asfalto (`footprint._clear_of`) e
+        # escolhe a planta pela zona no CENTRO do prédio já empurrado; no Rio piloto uma
+        # farmácia andou 4 tiles, o centro saiu da zona e ela virou loja genérica. A zona
+        # cresce FOLGA_ZONA tiles para cada lado (menos que o vão de 3 tiles até o
+        # vizinho, cujo centro fica bem dentro do lote dele).
+        zona = _alargar(anel, FOLGA_ZONA)
         if tags.get("rsb_frente"):
             lado = tags["rsb_frente"]       # o gerador já escolheu a versão pelo lado da rua
         elif tags.get("rsb_copia") and isinstance(mapa[shop].get("vanilla"), dict):
@@ -206,5 +225,5 @@ def zonas(sketch: dict, kit: Path, presets: dict[str, str]) -> list[dict]:
                   or presets.get(f"{mapa[shop].get('planta')}:{lado}")) if lado else None
         print(f"  {tags.get('name', shop)}: rua ao {lado} -> {planta or 'gerador do KnoxMap'}", flush=True)
         if planta:
-            zs.append({"name": tags.get("name", shop), "ring": anel, "settings": {}, "presets": [planta]})
+            zs.append({"name": tags.get("name", shop), "ring": zona, "settings": {}, "presets": [planta]})
     return zs

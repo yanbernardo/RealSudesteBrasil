@@ -456,6 +456,38 @@ def areas_osm(dados, kit, terra):
     return {k: unary_union(v) for k, v in out.items()}
 
 
+BORDA_AGUA = 4             # U48: tiles livres (sem lote) entre a água e qualquer lote
+
+
+def reservas_marcos(dados, kit, terra):
+    """D-49 (usuário, 29/11/2026): fortes, museus e parques ambientais são marcos.
+    Cada entrada de `"reservas"` no kit vira uma área sem lote nenhum (nem rua da
+    grade), desenhada com o `tipo` dela até o marco ser construído: o círculo
+    `centro_tiles` + `raio` (tiles do mundo; a 1:15 a área real é pequena demais) mais
+    as áreas do OSM com nome em `osm_nomes` ou etiquetas em `osm_tags` ali perto."""
+    lista = kit.get("reservas", [])
+    if not lista:
+        return []
+    osm = list(ler_overpass(dados / kit["dados"] / "areas.json"))
+    out = []
+    for r in lista:
+        c = Point(r["centro_tiles"])
+        partes = [c.buffer(r["raio"])]
+        for t, g in osm:
+            if t.get("name") in r.get("osm_nomes", []) or any(t.get(k) == v for k, v in r.get("osm_tags", [])):
+                if g.geom_type == "LineString":
+                    if not g.is_ring or len(g.coords) < 4:
+                        continue
+                    g = Polygon(g.coords)
+                g = tiles(g.buffer(0))
+                if g.distance(c) < r["raio"] * 2:
+                    partes.append(g)
+        area = unary_union(partes).intersection(terra)
+        if not area.is_empty:
+            out.append((r["nome"], r.get("tipo", "park"), area))
+    return out
+
+
 # ---------------------------------------------------------------- ruas
 def direcao(linha, d):
     a = linha.interpolate(max(0.0, d - 1.5))
@@ -1078,8 +1110,18 @@ LADOS = {"N": (0, -1), "S": (0, 1), "W": (-1, 0), "E": (1, 0)}
 # Lojas que viram cópia de uma loja original (D-38; kits/lojas/lojas.json):
 # a cópia não gira, então só entram com a rua do lado da porta, num lote maior
 # que o prédio (frente x fundo, em tiles). As outras lojas cabem em qualquer lado.
-COPIAS = {"chemist": ("W", 21, 16), "pharmacy": ("W", 21, 16), "weapons": ("W", 15, 15),
-          "convenience": ("S", 13, 14), "greengrocer": ("S", 13, 14)}
+# U47 (29/11/2026): o KnoxMap só usa a planta se ela couber inteira no lote, sem girar
+# (`knoxbuild/presets.py: fitting`), e encosta o prédio no canto noroeste. Antes o lote
+# da loja era o comum (8 x 10 a 11 x 12) e só de vez em quando o lote maior: no Rio
+# piloto saiu 0 cópia de loja. Agora as lojas com cópia ganham uma passada própria
+# (como delegacia e quartel), num lote do TAMANHO EXATO da planta, com a frente
+# inteira na rua. shop -> [(lado da rua, frente, fundo)], na ordem de preferência:
+# Pharmahug 14 x 19 (rua a oeste), "RSB Farmacia" 8 x 12 (N/S, kits/lojas/plantas),
+# mercado 52_8 11 x 14 (rua ao sul), loja de armas 13 x 13 (oeste) ou a nossa 8 x 12.
+COPIAS_LOJA = {"chemist": [("W", 19, 14), ("S", 8, 12), ("N", 8, 12)],
+               "convenience": [("S", 11, 14)],
+               "weapons": [("W", 13, 13), ("S", 8, 12), ("N", 8, 12)]}
+COPIA_LOJA_ENTRE = {"chemist": 110, "convenience": 110, "weapons": 220}   # tiles entre duas do mesmo tipo
 # Serviços especiais com cópia do mapa original (U22): tipo -> (lado da rua, frente, fundo).
 # Se a cópia não couber no quarteirão, o serviço sai no tamanho do ESPECIAIS (gerador do KnoxMap).
 # O KnoxMap encosta a cópia no canto noroeste do lote: o lado da rua tem de ter
@@ -1093,6 +1135,12 @@ COPIAS = {"chemist": ("W", 21, 16), "pharmacy": ("W", 21, 16), "weapons": ("W", 
 # comprimento (o KnoxMap apara o lote onde encosta em rua, K36).
 COPIAS_ESP = {"police": [("E", 29, 14), ("S", 28, 23), ("N", 28, 21), ("W", 25, 36)],
               "fire": [("S", 26, 20)]}
+# U41: saída do estacionamento das cópias, por (tipo, lado): 1º e último tile da frente
+# que têm de dar direto para a rua (só calçada no meio). A delegacia 9_54 com entorno
+# (13 x 29, rua a leste) tem o estacionamento nas linhas 13 a 28 e o asfalto chega à
+# borda leste nas linhas 14 a 18 (conferido no .tbx). Antes bastava a quina do lote
+# encostar na rua, e saía uma casa entre o estacionamento e a rua.
+SAIDA_COPIA = {("police", "E"): (13, 28)}
 PRACA_MIN = 30              # tiles²: sobra da orla menor que isto fica de grama
 PARQUE_MIN = 250           # tiles²: sobra maior que isto vira parque (menor: praça calçada)
 VAO_COPIA = 3              # tiles livres em volta de uma cópia (a delegacia colada no vizinho virava um prédio só)
@@ -1152,6 +1200,17 @@ class Quarteirao:
             linha = self.F["E"][r0:r0 + h, c0 + w - 1]
         return bool(linha.any())
 
+    def frente_na_rua(self, lado, r0, c0, h, w, i0=0, i1=None):
+        """Todos os tiles da frente, do i0 ao i1 (contados de norte ou oeste), dão
+        para a rua? (cópias: a porta e a saída do estacionamento não podem dar para
+        o vizinho; U41, U47)."""
+        if lado in ("N", "S"):
+            linha = self.F[lado][r0 if lado == "N" else r0 + h - 1, c0:c0 + w]
+        else:
+            linha = self.F[lado][r0:r0 + h, c0 if lado == "W" else c0 + w - 1]
+        linha = linha[i0:(len(linha) if i1 is None else i1 + 1)]
+        return bool(len(linha)) and bool(linha.all())
+
     def ocupar(self, r0, c0, h, w, vao=1):
         self.occ[max(0, r0 - vao):r0 + h + vao, max(0, c0 - vao):c0 + w + vao] = True
 
@@ -1177,24 +1236,15 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
     de cima, de baixo e dos lados), com 1 tile de vão entre eles; o miolo fica
     de quintal. Serviços especiais primeiro, perto do lugar real."""
     shapely.prepare(corredor)
-    arv_ruas = STRtree(ruas)
-    resumo = {"casas": 0, "predios": 0, "lojas": 0, "especiais": {}, "copias": {}}
+    resumo ={"casas": 0, "predios": 0, "lojas": 0, "especiais": {}, "copias": {}}
     out = []
     usados = set()
     arv_lojas = STRtree([p for p, _ in lojas]) if lojas else None
     quarteiroes = [p for p in poligonos(livre) if p.area >= 60]
     Q = [Quarteirao(q, corredor) for q in quarteiroes]
     centros = STRtree([q.centroid for q in quarteiroes])
-
-    def rua_mais_perto(lote):
-        """Lado da rua mais próxima do centro do lote (é o que o kit de lojas usa)."""
-        c = lote.centroid
-        L = ruas[int(arv_ruas.nearest(c))]
-        p = L.interpolate(L.project(c))
-        dx, dy = p.x - c.x, p.y - c.y
-        if abs(dy) >= abs(dx):
-            return "N" if dy < 0 else "S"
-        return "W" if dx < 0 else "E"
+    # (U47: a "rua mais perto" do K32 saiu; a cópia leva `rsb_frente` e a frente
+    # inteira do lote tem de dar para a rua desse lado)
 
     def registrar(kind, lote, tags, andares, chave):
         t = dict(tags or {})
@@ -1258,19 +1308,24 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
             # quarteirão mais perto fora dela (posto de gasolina também)
             perto = [k for k in centros.query(p.buffer(80))
                      if orla is None or orla.is_empty or not orla.contains(quarteiroes[k].representative_point())]
-            for k in sorted(perto, key=lambda k: quarteiroes[k].distance(p)):
-                B = Q[k]
-                cand = [(math.dist((B.x0 + c, B.y0 + r), (p.x, p.y)), lado, r, c)
-                        for lado in LADOS for r, c in B.frentes(lado)]
-                # 1ª volta: a cópia do mapa original (só com a rua do lado da frente dela);
-                # 2ª volta: o tamanho comum do ESPECIAIS (gerador do KnoxMap)
-                voltas = list(COPIAS_ESP.get(tipo, []))
-                for copia in voltas + [None]:
+            # 1ª volta: a cópia do mapa original (só com a rua do lado da frente dela),
+            # em QUALQUER quarteirão perto; só depois o tamanho comum do ESPECIAIS
+            # (gerador do KnoxMap). Antes a genérica entrava no quarteirão mais perto
+            # antes de a cópia ser tentada no 2º (U41: com a saída livre, 0 cópia).
+            voltas = list(COPIAS_ESP.get(tipo, []))
+            for copia in voltas + [None]:
+                for k in sorted(perto, key=lambda k: quarteiroes[k].distance(p)):
+                    B = Q[k]
+                    cand = [(math.dist((B.x0 + c, B.y0 + r), (p.x, p.y)), lado, r, c)
+                            for lado in LADOS for r, c in B.frentes(lado)]
                     for _d, lado, r, c in sorted(cand):
                         if copia:
                             if copia[0] != lado:
                                 continue
                             ret = B.encaixe(lado, r, c, copia[1], copia[2])
+                            saida = SAIDA_COPIA.get((tipo, lado))
+                            if ret and saida and not B.frente_na_rua(lado, *ret, *saida):
+                                ret = None      # U41: a saída do estacionamento daria no vizinho
                         else:
                             ret = B.encaixe(lado, r, c, w, d)
                         if ret:
@@ -1289,6 +1344,46 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                         break
                 if feito:
                     break
+
+    # 1b) U47: lojas com cópia (farmácia, mercado, armas), perto do ponto real, num lote
+    #     do tamanho exato da planta, com a frente inteira dando para a rua do lado da
+    #     porta dela. Fora da faixa da orla (é do paredão de prédios, U19).
+    resumo["lojas_copia_sem_lugar"] = {}
+    por_loja = {}
+    for i, (p, (kind, tags)) in enumerate(lojas):
+        shop = (tags or {}).get("shop")
+        if shop in COPIAS_LOJA:
+            por_loja.setdefault(shop, []).append((p, i, kind, tags))
+    for shop, pts in por_loja.items():
+        feitos = []
+        for p, i, kind, tags in pts:
+            if any(p.distance(q) < COPIA_LOJA_ENTRE[shop] for q in feitos):
+                continue
+            perto = [k for k in centros.query(p.buffer(60))
+                     if orla is None or orla.is_empty or not orla.contains(quarteiroes[k].representative_point())]
+            achou = None
+            for lado, fr, fu in COPIAS_LOJA[shop]:          # na ordem de preferência das plantas
+                cand = sorted((math.dist((Q[k].x0 + c, Q[k].y0 + r), (p.x, p.y)), k, r, c)
+                              for k in perto for r, c in Q[k].frentes(lado))
+                for d, k, r, c in cand:
+                    if d > 60:
+                        break
+                    ret = Q[k].encaixe(lado, r, c, fr, fu)
+                    if ret and Q[k].frente_na_rua(lado, *ret):
+                        achou = (k, lado, ret)
+                        break
+                if achou:
+                    break
+            if not achou:
+                continue
+            k, lado, ret = achou
+            feitos.append(p)
+            Q[k].ocupar(*ret, vao=VAO_COPIA)
+            usados.add(i)
+            registrar(kind, Q[k].caixa(*ret), {**(tags or {}), "rsb_frente": lado}, 1, "lojas")
+            chave = f"{shop}_{lado}"
+            resumo["copias"][chave] = resumo["copias"].get(chave, 0) + 1
+        resumo["lojas_copia_sem_lugar"][shop] = len(espalhar([p for p, *_r in pts], COPIA_LOJA_ENTRE[shop])) - len(feitos)
 
     # 2) O resto, em duas passadas por quarteirão (U19): primeiro só lojas e
     #    prédios, pela mistura do bairro (o lote grande raramente cabe no primeiro
@@ -1319,13 +1414,8 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                         if idx in usados:
                             continue
                         kind, tags = lojas[idx][1]
-                        shop = (tags or {}).get("shop")
-                        if shop in COPIAS and COPIAS[shop][0] == lado:
-                            _f, fr, fu = COPIAS[shop]
-                            tentativas.append(("copia", int(idx), kind, tags, fr, fu, 1))
-                        # sem a rua do lado da cópia (ou se ela não couber): a nossa planta
-                        # (farmácia, armas) ou a loja do KnoxMap. Antes a loja ficava de fora,
-                        # e o Rio piloto saía sem farmácia nem mercado nenhum.
+                        if (tags or {}).get("shop") in COPIAS_LOJA:
+                            continue      # U47: farmácia, mercado e armas só na passada 1b, como cópia
                         # tamanho flexível: encolhe antes de dar a vez a uma casa
                         for fr, fu in ((rnd.randint(8, 11), 12), (8, 10)):
                             tentativas.append(("loja", int(idx), kind, tags, fr, fu, 1))
@@ -1360,13 +1450,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     if not ret:
                         continue
                     lote = B.caixa(*ret)
-                    shop = (tags or {}).get("shop")
-                    if tipo == "copia" and rua_mais_perto(lote) != lado:
-                        continue      # K32: a cópia só vale se esta rua for a mais perto
-                    B.ocupar(*ret, vao=VAO_COPIA if tipo == "copia" else 1)
-                    if tipo == "copia":
-                        resumo["copias"][shop] = resumo["copias"].get(shop, 0) + 1
-                        tipo = "loja"
+                    B.ocupar(*ret)
                     if tipo in cota:
                         cota[tipo] -= 1
                     if tipo == "loja":
@@ -1509,8 +1593,11 @@ def main() -> int:
     praia = unary_union(areia)
     zonas_praia = [z for p in praias_ for z in zonas_de_praia(p)]
     quadras = [qd for p in praias_ for qd in quadras_de_praia(p, zonas_praia)]
+    # D-49: marcos reservados (a areia da praia continua areia)
+    reservas = [(n, t, g.difference(praia).difference(areas.get("sand", Polygon())))
+                for n, t, g in reservas_marcos(dados, kit, terra)]
     nao_construir = unary_union([areas.get(k, Polygon()) for k in ("sand", "park", "cemetery", "pitch")]
-                                + [praia])
+                                + [praia] + [g for _n, _t, g in reservas])
     mata = terra.difference(urbano).difference(areas.get("sand", Polygon())).difference(praia)
     mata = clareiras(mata, kit, random.Random(semente + 7))
     area_urb = urbano.difference(nao_construir)
@@ -1592,6 +1679,9 @@ def main() -> int:
     corredor = unary_union([l.buffer(FAIXA_AVENIDA if i < n_av else RECUO - 0.5)
                             for i, l in enumerate(ruas)])
     livre = urbano.difference(nao_construir).difference(corredor).difference(lagoas)
+    # U48: nenhum lote encostado na água sem nada no meio (no Arpoador, posto e prédio
+    # saíam na beira do mar); fica uma faixa de chão livre de BORDA_AGUA tiles
+    livre = livre.difference(unary_union([mar, lagoas]).buffer(BORDA_AGUA))
 
     nomes = {}
     for t, g in ler_overpass(dados / "osm_rj/lugares.json"):
@@ -1618,6 +1708,10 @@ def main() -> int:
     for k in ("sand", "park", "cemetery", "pitch", "scrub"):
         for p in poligonos(areas.get(k, Polygon()).simplify(0.5)):
             feats.append(mold.feature(k, p))
+    for nome, tipo, g in reservas:          # D-49: o marco ainda não existe; fica o parque/rocha
+        for p in poligonos(g.simplify(0.5)):
+            if p.area > 20:
+                feats.append(mold.feature(tipo, p, {"name": nome}))
     for p in poligonos(praia.simplify(0.5)):
         if p.area > 20:
             feats.append(mold.feature("sand", p))
@@ -1645,7 +1739,11 @@ def main() -> int:
         larg_av = {t[2]: t[1] for t in tipos if t[2]}
         # meia pista + meio-fio + calçadão (o calcadao.py confere depois de compilar que
         # nenhuma peça da quadra caiu no calçadão; em Copacabana a quadra fica perto, como na real)
-        avs = [(LineString(c["coords"]), larg_av.get(c["nome"], 12) / 2 + 1 + c.get("largura", 6))
+        # Quadras cortadas (usuário, 29/11/2026): o calcadao.py mede a pista do lado do
+        # mar no mapa compilado (avenida em degraus: até ~3 tiles a mais que a meia
+        # largura) e pinta até LARGURA além dela, por cima da quadra que estivesse ali.
+        # Antes: meia pista + 1 + calçadão (12 tiles); uma quadra a 14,4 ficou meio coberta.
+        avs = [(LineString(c["coords"]), larg_av.get(c["nome"], 12) / 2 + 4 + c.get("largura", 6))
                for c in calcadoes]
         areia = unary_union([p["faixa_mar"] for p in praias_]).buffer(-1.0)
         zonas_r = unary_union([box(z[1], z[2], z[1] + z[3], z[2] + z[4]) for z in zonas_praia])
@@ -1678,6 +1776,7 @@ def main() -> int:
                            "historias": [["Forest", 16, 16, 6], ["Lake", 14, 14, 1]]},
         "calcadao": calcadoes,          # D-45 (scripts/gerador/calcadao.py)
         "centrarFaixas": True,          # U13 (scripts/gerador/faixas.py)
+        "semFaixasPedestre": True,      # U46 (faixas de pedestre do KnoxMap fora do lugar)
         "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o
@@ -1698,6 +1797,7 @@ def main() -> int:
                    "praias": [{"nome": p["nome"], "costa_tiles": round(p["costa"].length),
                                "areia_nova_tiles2": round(p["faixa_mar"].area)} for p in praias_],
                    "zonas_praia": len(zonas_praia),
+                   "reservas_d49": {n: round(g.area) for n, _t, g in reservas},
                    "lotes_orla": {k: sum(1 for kind, g, _t in lotes_ if g.geom_type == "Polygon"
                                          and kind == k and any(r.contains(g.centroid) for r, _f in orla_regs))
                                   for k in ("apartments", "house", "shop")}})

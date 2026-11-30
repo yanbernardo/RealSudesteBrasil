@@ -49,6 +49,16 @@ def main() -> int:
             alvo = (int(ass["mundo"][0]) - cx * 300, int(ass["mundo"][1]) - cy * 300)
             _cg.spawn_house = lambda rows: alvo
 
+    # U46: faixa de pedestre + linha de parada da 1.8.6 em todo cruzamento calculado.
+    # No modo de ruas 2 o asfalto é refeito no traçado do jogo e as faixas ficam fora
+    # do lugar do cruzamento (e o jogo base não tem faixa). "semFaixasPedestre": true
+    # desliga. K42: o roads.py importou o nome, então a troca é no módulo roads.
+    if cfg.get("semFaixasPedestre"):
+        from generator.rendering import roads as _roads
+        _roads.paint_crossings = lambda veg, landscape, buckets, proj: {
+            "crosswalk": 0, "stop_line": 0, "kerb_cut": 0}
+        print("faixas de pedestre do KnoxMap: desligadas (U46)", flush=True)
+
     # Decoração das lojas: troca peças de um tipo de loja (ex.: gunstore) só
     # durante esta execução, sem mexer nos arquivos do KnoxMap.
     if cfg.get("storeOverrides"):

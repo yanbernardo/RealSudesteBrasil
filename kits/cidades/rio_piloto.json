@@ -266,5 +266,14 @@
       ]
     }
   },
-  "predios_marco": []
+  "predios_marco": [],
+  "_reservas": "D-49: fortes, museus e parques ambientais são marcos. Área sem lote nem rua da grade (cidade.py: reservas_marcos), desenhada com 'tipo' até o marco ser construído: círculo 'centro_tiles' (tiles do mundo) + 'raio', mais as áreas do OSM com nome em 'osm_nomes' ou etiquetas em 'osm_tags' ali perto. U48: Arpoador (posto e prédio saíam na beira do mar).",
+  "reservas": [
+    {"nome": "Pedra do Arpoador e Parque Garota de Ipanema", "tipo": "park",
+     "centro_tiles": [69692, 66292], "raio": 15,
+     "osm_nomes": ["Parque Garota de Ipanema"]},
+    {"nome": "Forte de Copacabana", "tipo": "park",
+     "centro_tiles": [69726, 66278], "raio": 13,
+     "osm_tags": [["landuse", "military"]]}
+  ]
 }

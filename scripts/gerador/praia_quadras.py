@@ -24,17 +24,22 @@ from PIL import Image
 # placares, peças 97 e 100). Borda oeste (a linha sobe para a direita na tela):
 # 93 = ponta norte, 92 = meio, 91 = ponta sul. Borda norte (desce para a direita):
 # 88 = ponta oeste, 89 = meio, 90 = ponta leste.
-PECAS = {("W", "ini"): ((12, 41, 200), "recreational_sports_01_93"),
-         ("W", "meio"): ((12, 41, 201), "recreational_sports_01_92"),
-         ("W", "fim"): ((12, 41, 202), "recreational_sports_01_91"),
-         ("N", "ini"): ((12, 41, 203), "recreational_sports_01_88"),
-         ("N", "meio"): ((12, 41, 204), "recreational_sports_01_89"),
-         ("N", "fim"): ((12, 41, 205), "recreational_sports_01_90")}
+# U45 (29/11/2026): as cores eram (12,41,200)-(12,41,209); desde a 1.8.6 o KnoxMap usa
+# (12,41,200)-(12,41,203) para BANCOS de calçada, e a nossa regra punha rede de vôlei no
+# lugar de cada banco. Agora ficam numa faixa (237,19,x) que nem o KnoxMap nem o Rules.txt
+# usam, e `garantir_regras` para tudo se outra regra pegar uma delas (D-48: conferir a
+# cada atualização do KnoxMap).
+PECAS = {("W", "ini"): ((237, 19, 50), "recreational_sports_01_93"),
+         ("W", "meio"): ((237, 19, 51), "recreational_sports_01_92"),
+         ("W", "fim"): ((237, 19, 52), "recreational_sports_01_91"),
+         ("N", "ini"): ((237, 19, 53), "recreational_sports_01_88"),
+         ("N", "meio"): ((237, 19, 54), "recreational_sports_01_89"),
+         ("N", "fim"): ((237, 19, 55), "recreational_sports_01_90")}
 MARCA = "RSB praia"
 # Linha branca de tinta nova (a "desbotada" do KnoxMap saía tracejada e fraca na areia):
 # folha street_trafficlines_01, peças 8, 10, 12 e 14 = bordas oeste, norte, leste e sul.
-LINHAS = {"W": ((12, 41, 206), "street_trafficlines_01_8"), "N": ((12, 41, 207), "street_trafficlines_01_10"),
-          "E": ((12, 41, 208), "street_trafficlines_01_12"), "S": ((12, 41, 209), "street_trafficlines_01_14")}
+LINHAS = {"W": ((237, 19, 56), "street_trafficlines_01_8"), "N": ((237, 19, 57), "street_trafficlines_01_10"),
+          "E": ((237, 19, 58), "street_trafficlines_01_12"), "S": ((237, 19, 59), "street_trafficlines_01_14")}
 LINHA_W, LINHA_N, LINHA_E, LINHA_S = (LINHAS[k][0] for k in "WNES")
 
 
@@ -45,6 +50,14 @@ def garantir_regras(knox: Path) -> int:
     caminho = Path(knoxpaths.mapping_tools_dir()) / "config" / "Rules.txt"
     texto = caminho.read_text(encoding="utf-8", errors="replace")
     texto = re.sub(r"\n?rule\s*\{\s*label = " + MARCA + r" [^\n]*\n.*?\}\s*", "\n", texto, flags=re.S)
+    # U45: nenhuma regra que não seja nossa pode usar as nossas cores
+    nossas = {c for c, _p in PECAS.values()} | {c for c, _p in LINHAS.values()}
+    for bloco in re.findall(r"rule\s*\{(.*?)\}", texto, flags=re.S):
+        cor = re.search(r"color\s*=\s*(\d+)\s+(\d+)\s+(\d+)", bloco)
+        if cor and tuple(map(int, cor.groups())) in nossas:
+            rotulo = re.search(r"label\s*=\s*([^\n]*)", bloco)
+            raise SystemExit(f"praia_quadras: a cor {cor.groups()} já é usada pela regra "
+                             f"'{rotulo.group(1).strip() if rotulo else '?'}' do Rules.txt (U45): escolha outra")
     novas = []
     for (lado, parte), (cor, peca) in PECAS.items():
         novas.append(f"\nrule\n{{\n    label = {MARCA} rede {lado} {parte}\n    bitmap = 1\n"
