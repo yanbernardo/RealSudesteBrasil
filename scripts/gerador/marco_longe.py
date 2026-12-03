@@ -24,7 +24,7 @@ COR_PADRAO = (210, 206, 196)  # pedra-sabão clara, como o Cristo visto de longe
 NUCLEO = 3   # quadrados do centro (raio): de longe o marco vira uma coluna de (2 * NUCLEO + 1)² quadrados
 
 
-def linhas(pasta_tiles: Path) -> list[str]:
+def linhas(pasta_tiles: Path, elevar: dict | None = None) -> list[str]:
     """Uma linha por peça. A forma de longe sai das peças do andar 0 (o pé do marco), cada uma
     com a altura da coluna toda: no miolo (raio 1) a altura do marco, no resto do núcleo 82% dela
     (ombros e braços), fora do núcleo o que há empilhado ali sem buraco (pedestal). As peças dos
@@ -32,7 +32,9 @@ def linhas(pasta_tiles: Path) -> list[str]:
 
     K61 (4º teste): o Viewpoint junta, de longe, blocos de 2, 4 e 8 quadrados e só deixa o bloco
     alto se ao menos 1/4 dele for alto (FarMesher.mesh); o corpo de 3 x 3 sumia. Com o núcleo de
-    7 x 7, a coluna resiste até os blocos de 8."""
+    7 x 7, a coluna resiste até os blocos de 8.
+    K61 (5º teste): 'elevar' (de relevo.longe_elevar, por folha) soma andares às colunas, porque as
+    caixas de longe sobem por um relevo grosso, mais baixo que o topo do morro."""
     saida: list[str] = []
     for arq in sorted(pasta_tiles.glob("*.json")):
         d = json.loads(arq.read_text(encoding="utf-8"))
@@ -40,6 +42,7 @@ def linhas(pasta_tiles: Path) -> list[str]:
             continue
         cor = tuple(int(c) for c in (d.get("cor_longe") or COR_PADRAO))
         nucleo = int(d.get("nucleo_longe", NUCLEO))
+        extra = (elevar or {}).get(arq.stem) or {}
         ocupado = {tuple(p["deslocamento"]) for p in d["pecas"] if p.get("deslocamento")}
         altura = max(z for _x, _y, z in ocupado) + 1
         for p in d["pecas"]:
@@ -58,12 +61,14 @@ def linhas(pasta_tiles: Path) -> list[str]:
                     while (x, y, k) in ocupado:
                         k += 1
                     alt = float(k)
+            if alt > 0:
+                alt = round(alt + float(extra.get(f"{x},{y}", 0.0)), 2)
             saida.append(f"{p['peca']} {1 if alt > 0 else 0} {alt if alt > 0 else 1.0} {cor[0]} {cor[1]} {cor[2]}")
     return saida
 
 
-def gravar(pasta_tiles: Path, destino: Path) -> int:
-    ls = linhas(pasta_tiles)
+def gravar(pasta_tiles: Path, destino: Path, elevar: dict | None = None) -> int:
+    ls = linhas(pasta_tiles, elevar)
     if not ls:
         return 0
     destino.parent.mkdir(parents=True, exist_ok=True)

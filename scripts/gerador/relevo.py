@@ -59,6 +59,7 @@ PASSO = 4                     # quadrados entre pontos (RELIEF_SPACING do Viewpo
 QUADRADOS_POR_METRO = 0.82    # Tuning.reliefSquaresPerMetre (Viewpoint 0.1.7)
 HEIGHT_PADRAO = 0.5           # ReliefRules.DEFAULTS.height
 ESCALA = 10 / 1.5            # D-27 (03/12/2026, 2º teste): 1:6,7, o Height 0,75 de antes com o padrão 0,5
+METROS_POR_TILE = 15         # D-01: escala do mapa (1 tile = 15 m)
 BAIXO = 40.0                  # m reais: abaixo disto, prédios do DEM saem (passo 2)
 PATAMAR_MAX = float("inf")   # m reais: prédios encostados sempre num patamar só (usuário, 03/12/2026:
                               # níveis diferentes tudo bem, casa torta não; com limite, o ponto dividido entortava)
@@ -67,6 +68,29 @@ BORDA = 16                    # pontos (64 quadrados): rampa até o mar nas bord
 
 def metros_viewpoint(real_m: np.ndarray) -> np.ndarray:
     return real_m / ESCALA / (HEIGHT_PADRAO * QUADRADOS_POR_METRO)
+
+
+# Teste "cidade na altura real" (pedido do usuário, 03/12/2026, só como teste separado; D-27 continua):
+# a parte baixa (cidade) fica a 1:15, como o resto do mapa; os morros seguem a 1:6,7. A troca é pela
+# altura (não pelo lugar), para não abrir valas: uma curva que só achata as alturas baixas e, para os
+# topos não perderem altura, sobe um pouco mais rápido nas encostas.
+CIDADE_REAL_NOS = (0.0, 60.0, 160.0, 300.0, 400.0)   # m reais
+
+
+def cidade_real(z: np.ndarray) -> np.ndarray:
+    """Achata a cidade (alturas baixas) para 1:15 e mantém os topos (acima de 400 m) iguais. A derivada
+    da curva é k = 6,7/15 até 60 m, sobe até 1 + e entre 160 e 300 m e volta a 1 em 400 m; e é tal que
+    a curva devolve 400 em 400 (então tudo acima de 400 m fica igual). Monotônica: o que era plano
+    continua plano e nenhum ponto troca de lugar com outro na ordem das alturas."""
+    k = ESCALA / METROS_POR_TILE
+    a, b, c, d, f = CIDADE_REAL_NOS
+    # integral da derivada até f = f  ->  e
+    base = k * b + (c - b) * (k + 1) / 2 + (d - c) + (f - d)
+    e = (f - base) / ((c - b) / 2 + (d - c) + (f - d) / 2)
+    zs = np.linspace(0.0, f, 4001)
+    der = np.interp(zs, [a, b, c, d, f], [k, k, 1 + e, 1 + e, 1.0])
+    g = np.concatenate([[0.0], np.cumsum((der[1:] + der[:-1]) / 2 * np.diff(zs))])
+    return np.where(z <= 0, z * k, np.where(z >= f, z, np.interp(z, zs, g))).astype(z.dtype)
 
 
 def limites(lots: Path) -> tuple[int, int, int, int]:
@@ -544,46 +568,233 @@ def picos(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
 ENCOSTA = 1.0   # m de queda por m de distância em volta de um mirante (45° reais)
 
 
-def plataformas(z: np.ndarray, kit: dict, x0: int, y0: int, so_plano: bool = False) -> list[dict]:
-    """Marcos com plataforma (mirante) ficam planos na altura mais alta da plataforma. O plano
-    cobre a plataforma e a grade (meio_lado + 1) mais um ponto da grade de folga (a altura entre
-    dois pontos é interpolada); em volta, o morro desce em cone (ENCOSTA), nunca abaixo do terreno.
-    (03/12/2026: aplainar um quadrado largo na altura do topo fez uma torre de lados retos.)
-    Roda antes da cidade (o cone vira o terreno em que as fundações se apoiam: K58, prédio meio
-    levantado pelo cone) e de novo no fim com so_plano, só para refazer o topo plano."""
+SPLIT_LONGE = 32   # K61: o Viewpoint 0.1.7 apoia as caixas de longe num relevo lido a cada 32 quadrados
+#                    (FarRelief.SPLIT, reliefCoarse em far.vert), alinhado ao quadrado (0, 0) do mundo
+
+
+def longe_elevar(real: np.ndarray, kit: dict, x0: int, y0: int, raio: int = 4) -> dict:
+    """K61 (5º teste: o Cristo não aparece de longe): as caixas do mundo distante sobem pelo relevo
+    grosso (pontos a cada SPLIT_LONGE quadrados). No topo do Corcovado ele fica bem abaixo do relevo
+    de verdade, e a coluna do Cristo ficava enterrada no morro. Devolve, por folha de marco
+    ("modelo") e por quadrado ("dx,dy" a partir do centro), quantos andares somar à coluna para o
+    topo dela passar do relevo de verdade (os 4 cantos do quadrado)."""
+    q = real / ESCALA
+    h, w = q.shape
+
+    def no(xa: int, ya: int) -> float:
+        i, j = (xa - x0) // PASSO, (ya - y0) // PASSO
+        return float(q[min(max(j, 0), h - 1), min(max(i, 0), w - 1)])
+
+    def grosso(x: float, y: float) -> float:
+        gx, gy = x / SPLIT_LONGE, y / SPLIT_LONGE
+        ix, iy = int(np.floor(gx)), int(np.floor(gy))
+        fx, fy = gx - ix, gy - iy
+        a = [no((ix + dx) * SPLIT_LONGE, (iy + dy) * SPLIT_LONGE) for dy in (0, 1) for dx in (0, 1)]
+        return (a[0] * (1 - fx) + a[1] * fx) * (1 - fy) + (a[2] * (1 - fx) + a[3] * fx) * fy
+
+    def fino(x: float, y: float) -> float:
+        gx, gy = (x - x0) / PASSO, (y - y0) / PASSO
+        ix, iy = int(np.floor(gx)), int(np.floor(gy))
+        fx, fy = gx - ix, gy - iy
+        a = [float(q[min(max(iy + dy, 0), h - 1), min(max(ix + dx, 0), w - 1)]) for dy in (0, 1) for dx in (0, 1)]
+        return (a[0] * (1 - fx) + a[1] * fx) * (1 - fy) + (a[2] * (1 - fx) + a[3] * fx) * fy
+
+    saida = {}
+    for m in kit.get("marcos") or []:
+        if not m.get("modelo") or "centro_tiles" not in m:
+            continue
+        cx, cy = m["centro_tiles"]
+        por = {}
+        for dy in range(-raio, raio + 1):
+            for dx in range(-raio, raio + 1):
+                falta = max(fino(cx + dx + a, cy + dy + b) - grosso(cx + dx + a, cy + dy + b)
+                            for a in (0, 1) for b in (0, 1))
+                por[f"{dx},{dy}"] = round(max(falta, 0.0) + 0.5, 2)
+        saida[m["modelo"]] = por
+    return saida
+
+
+TUNEL_LARGURA = 12   # K66: tiles do fundo do corte (a pista do túnel tem 10)
+TUNEL_PAREDE = 2.0   # K66: m reais de subida por m reais andados nas paredes do corte (~63°)
+
+
+def _cadeias(tuneis: list[dict]) -> list[list[tuple[float, float]]]:
+    """Junta os pedaços de um mesmo túnel (mesmo nome) que se tocam numa linha só."""
+    por_nome: dict[str, list[list[tuple[float, float]]]] = {}
+    for t in tuneis:
+        por_nome.setdefault(t["nome"], []).append([tuple(c) for c in t["coords"]])
+    saida = []
+    for pecas in por_nome.values():
+        pecas = [list(p) for p in pecas if len(p) >= 2]
+        while pecas:
+            c = pecas.pop()
+            mudou = True
+            while mudou:
+                mudou = False
+                for p in pecas:
+                    for a, b in ((c[-1], p[0]), (c[-1], p[-1]), (c[0], p[-1]), (c[0], p[0])):
+                        if np.hypot(a[0] - b[0], a[1] - b[1]) <= 3:
+                            pecas.remove(p)
+                            if a is c[-1]:
+                                c = c + (p[1:] if b is p[0] else p[::-1][1:])
+                            else:
+                                c = (p[:-1] if b is p[-1] else p[::-1][:-1]) + c
+                            mudou = True
+                            break
+                    if mudou:
+                        break
+            saida.append(c)
+    return saida
+
+
+def tuneis_corte(z: np.ndarray, rua: np.ndarray, tuneis: list[dict], livre: np.ndarray,
+                 x0: int, y0: int) -> tuple[np.ndarray, int]:
+    """K66 (5º teste: o Túnel Zuzu Angel virou uma parede): no mapa o túnel é uma rua na superfície
+    (o jogo não tem túnel) e o relevo a fazia subir o morro inteiro. O relevo do Viewpoint é uma
+    grade de alturas (sem nada por cima da rua), então o túnel vira um corte no morro: a rua vai em
+    linha reta, na altura, de uma boca do túnel à outra (a altura das ruas logo depois de cada
+    boca), e dos lados o morro desce em paredões (TUNEL_PAREDE) até o fundo do corte. Os picos e os
+    marcos (livre) não são cortados."""
+    h, w = z.shape
+    gy, gx = np.mgrid[0:h, 0:w]
+    px = x0 + gx * PASSO
+    py = y0 + gy * PASSO
+    z = z.copy()
+    feitos = 0
+    for c in _cadeias(tuneis):
+        pts = np.array(c, dtype=np.float64)
+        seg = np.diff(pts, axis=0)
+        comp = np.hypot(seg[:, 0], seg[:, 1])
+        if comp.sum() < 8:
+            continue
+        acum = np.concatenate([[0.0], np.cumsum(comp)])
+        # distância de cada ponto da grade à linha e a posição ao longo dela
+        dist = np.full(z.shape, np.inf)
+        s = np.zeros(z.shape)
+        for k in range(len(seg)):
+            if comp[k] == 0:
+                continue
+            u = np.clip(((px - pts[k, 0]) * seg[k, 0] + (py - pts[k, 1]) * seg[k, 1]) / comp[k] ** 2, 0, 1)
+            d = np.hypot(px - (pts[k, 0] + u * seg[k, 0]), py - (pts[k, 1] + u * seg[k, 1]))
+            melhor = d < dist
+            dist = np.where(melhor, d, dist)
+            s = np.where(melhor, acum[k] + u * comp[k], s)
+        # altura de cada boca: ruas a até 3 pontos da ponta, já fora do túnel
+        # (sem rua depois da ponta, o túnel acaba sem saída no mapa: essa boca fica na altura da
+        # outra, e o corte termina contra o morro, como a entrada de um túnel)
+        bocas = []
+        for ponta in (pts[0], pts[-1]):
+            perto = np.hypot(px - ponta[0], py - ponta[1]) <= 3 * PASSO
+            fora = perto & rua & (dist > TUNEL_LARGURA / 2 + PASSO)
+            bocas.append(float(np.median(z[fora])) if fora.any() else None)
+        if bocas[0] is None and bocas[1] is None:
+            bocas = [0.0, 0.0]
+        bocas = [b if b is not None else next(o for o in bocas if o is not None) for b in bocas]
+        fundo = bocas[0] + (bocas[1] - bocas[0]) * np.clip(s / acum[-1], 0, 1)
+        dentro = (dist <= TUNEL_LARGURA / 2) & ~livre
+        z = np.where(dentro, fundo, z)
+        parede = fundo + TUNEL_PAREDE * np.maximum(dist - TUNEL_LARGURA / 2, 0) * grade.METROS_POR_TILE
+        z = np.where(~livre & ~dentro, np.minimum(z, parede), z)
+        feitos += 1
+    return z.astype(np.float32), feitos
+
+
+def plataformas(z: np.ndarray, kit: dict, x0: int, y0: int, so_plano: bool = False,
+                paredes: np.ndarray | None = None) -> list[dict]:
+    """Marcos com plataforma (mirante) ficam planos na altura mais alta da plataforma; em volta, o
+    morro desce em cone (ENCOSTA), nunca abaixo do terreno, menos no anel logo depois da grade, que
+    é cortado até o cone. (03/12/2026: aplainar um quadrado largo na altura do topo fez uma torre de
+    lados retos.) Roda antes da cidade (o cone vira o terreno em que as fundações se apoiam: K58) e
+    de novo no fim com so_plano, só para refazer o topo plano.
+    K64 (5º teste: "que o mirante seja o limite"): os pontos da grade de alturas ficam a cada 4
+    quadrados e a linha de fora da grade do mirante cai no meio de uma célula. Com 'paredes', as
+    células cortadas por essa linha ganham um degrau do Viewpoint (FarRelief.Field.walls): de um lado
+    da linha vale o ponto de dentro (topo), do outro o de fora (cone), e o morro cai rente à grade.
+    No corredor da entrada (a trilha) não há degrau e a descida é a antiga, suave."""
     feitos = []
     h, w = z.shape
     gy, gx = np.mgrid[0:h, 0:w]
+    px = x0 + gx * PASSO
+    py = y0 + gy * PASSO
     for m in kit.get("marcos") or []:
         if "centro_tiles" not in m or "meio_lado" not in m:
             continue
         cx, cy = m["centro_tiles"]
-        dx = np.abs(x0 + gx * PASSO - cx)
-        dy = np.abs(y0 + gy * PASSO - cy)
-        miolo = np.maximum(dx, dy) <= m["meio_lado"]
+        mm = m["meio_lado"]
+        dx = np.abs(px - cx)
+        dy = np.abs(py - cy)
+        miolo = np.maximum(dx, dy) <= mm
         if not miolo.any():
             continue
         topo = float(z[miolo].max())
-        plano = m["meio_lado"] + 1 + PASSO
-        fora = np.hypot(np.maximum(dx - plano, 0), np.maximum(dy - plano, 0)) * grade.METROS_POR_TILE
-        # 4º teste: o topo ficava plano demais em volta da grade; o morro agora cai a partir da grade
-        # (meio_lado + 1), não do fim do plano. Só no corredor da entrada (a trilha) fica a descida antiga.
-        grade_m = m["meio_lado"] + 1
-        da_grade = np.hypot(np.maximum(dx - grade_m, 0), np.maximum(dy - grade_m, 0)) * grade.METROS_POR_TILE
+        # linhas de fora da grade (a grade ocupa os quadrados cx-(mm+1) e cx+(mm+1))
+        xl, xr, yt, yb = cx - (mm + 1), cx + mm + 2, cy - (mm + 1), cy + mm + 2
+        dentro = (px >= xl) & (px <= xr) & (py >= yt) & (py <= yb)
+        ddx = np.maximum(np.maximum(xl - px, px - xr), 0)
+        ddy = np.maximum(np.maximum(yt - py, py - yb), 0)
+        da_grade = np.hypot(ddx, ddy) * grade.METROS_POR_TILE
         cone = topo - ENCOSTA * da_grade
+        plano = mm + 1 + PASSO
+        fora = np.hypot(np.maximum(dx - plano, 0), np.maximum(dy - plano, 0)) * grade.METROS_POR_TILE
+        corr = np.zeros(z.shape, bool)
         ent = m.get("entrada")
+        larg = m.get("largura_entrada", 4) / 2 + PASSO
         if ent in ("N", "S", "E", "W"):
-            sx = x0 + gx * PASSO - cx
-            sy = y0 + gy * PASSO - cy
-            larg = m.get("largura_entrada", 4) / 2 + PASSO
-            lado = {"W": sx < 0, "E": sx > 0, "N": sy < 0, "S": sy > 0}[ent]
+            lado = {"W": px < cx, "E": px > cx, "N": py < cy, "S": py > cy}[ent]
             corr = lado & ((dy if ent in ("W", "E") else dx) <= larg)
             cone = np.where(corr, topo - ENCOSTA * fora, cone)
+        anel = ~dentro & ~corr & (da_grade <= 3 * PASSO * grade.METROS_POR_TILE)
         if not so_plano:
             np.maximum(z, cone, out=z)
-        z[fora == 0] = topo
-        feitos.append({"marco": m.get("nome"), "altura_real_m": round(topo, 1)})
+        z[anel] = np.minimum(z[anel], cone[anel])
+        z[dentro | (corr & (fora == 0))] = topo
+        if paredes is not None:
+            n = _paredes_retangulo(paredes, x0, y0, xl, xr, yt, yb, ent, cx, cy, larg)
+            feitos.append({"marco": m.get("nome"), "altura_real_m": round(topo, 1), "degraus": n})
+        else:
+            feitos.append({"marco": m.get("nome"), "altura_real_m": round(topo, 1)})
     return feitos
+
+
+def _paredes_retangulo(paredes: np.ndarray, x0: int, y0: int, xl: int, xr: int, yt: int, yb: int,
+                       ent: str | None, cx: int, cy: int, larg: float) -> int:
+    """Código de degrau do Viewpoint (como em lib/far_relief.glsl, reliefBend) nas células cortadas
+    pelas linhas x = xl, x = xr, y = yt, y = yb, só no trecho do retângulo: bits 0-1 = degrau em x
+    (1 = reto), bits 2-3 = posição da linha na célula (1..3 quadrados, guardado - 1); bits 4-7, o
+    mesmo em y. A célula (i, j) vai de x0 + 4i a x0 + 4i + 4. Fora o lado da entrada."""
+    h, w = paredes.shape
+    n = 0
+
+    def faixa(a: int, b: int, lo: int, hi: int) -> bool:   # a célula [a, b] cruza o trecho (lo, hi)
+        return a < hi and b > lo
+
+    for linha, eixo in ((xl, "x"), (xr, "x"), (yt, "y"), (yb, "y")):
+        base = x0 if eixo == "x" else y0
+        k, off = divmod(linha - base, PASSO)
+        if off == 0:
+            continue
+        lado = {"x": "W" if linha == xl else "E", "y": "N" if linha == yt else "S"}[eixo]
+        for c in range(w - 1 if eixo == "y" else h - 1):
+            if eixo == "x":
+                i, j = k, c
+                a, b = y0 + PASSO * j, y0 + PASSO * (j + 1)
+                if not faixa(a, b, yt, yb):
+                    continue
+                if ent == lado and faixa(a, b, cy - larg, cy + larg):
+                    continue
+            else:
+                i, j = c, k
+                a, b = x0 + PASSO * i, x0 + PASSO * (i + 1)
+                if not faixa(a, b, xl, xr):
+                    continue
+                if ent == lado and faixa(a, b, cx - larg, cx + larg):
+                    continue
+            if not (0 <= i < w - 1 and 0 <= j < h - 1):
+                continue
+            cod = 1 | ((off - 1) << 2) if eixo == "x" else (1 << 4) | ((off - 1) << 6)
+            paredes[j, i] |= cod
+            n += 1
+    return n
 
 
 def bordas(z: np.ndarray) -> np.ndarray:
@@ -593,12 +804,19 @@ def bordas(z: np.ndarray) -> np.ndarray:
     return z * np.minimum(fy[:, None], fx[None, :])
 
 
-def gravar(saida: Path, x0: int, y0: int, metros: np.ndarray, mapa: str) -> None:
+def gravar(saida: Path, x0: int, y0: int, metros: np.ndarray, mapa: str,
+           paredes: np.ndarray | None = None) -> None:
+    """Versão 1: cabeçalho + alturas. Versão 2 (K64): + um byte de degrau por ponto (w x h), lido
+    pelo addon 0.3.2 em diante e entregue ao Viewpoint (FarRelief.Field.of com walls)."""
     h, w = metros.shape
     nome = mapa.encode("utf-8")
-    cab = b"RSBR" + struct.pack("<5if", 1, x0, y0, w, h, float(PASSO)) + struct.pack("<i", len(nome)) + nome
+    versao = 1 if paredes is None else 2
+    cab = b"RSBR" + struct.pack("<5if", versao, x0, y0, w, h, float(PASSO)) + struct.pack("<i", len(nome)) + nome
+    corpo = metros.astype("<f4").tobytes()
+    if paredes is not None:
+        corpo += paredes.astype(np.uint8).tobytes()
     saida.parent.mkdir(parents=True, exist_ok=True)
-    saida.write_bytes(cab + metros.astype("<f4").tobytes())
+    saida.write_bytes(cab + corpo)
 
 
 def figura(destino: Path, real: np.ndarray, mascara: np.ndarray) -> None:
@@ -617,7 +835,7 @@ def figura(destino: Path, real: np.ndarray, mascara: np.ndarray) -> None:
 
 
 def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None,
-          fig: Path | None = None) -> dict:
+          fig: Path | None = None, variante: str = "") -> dict:
     x0, y0, x1, y1 = limites(lots)
     w, h = (x1 - x0) // PASSO + 1, (y1 - y0) // PASSO + 1
     real = amostrar_dem(dem, x0, y0, w, h)
@@ -634,6 +852,12 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     if incl:   # K60, desligado: o usuário prefere a cidade nos níveis do terreno (03/12/2026)
         globals()["INCL_CIDADE"] = float(incl)
         real = cidade_plana(real, _dilatar(mascara | rua, 1), livre)
+    n_tuneis = 0
+    if (kit or {}).get("tuneis"):
+        # protege só os marcos (Cristo: Paineiras e mirante); os picos não, porque o Zuzu Angel passa
+        # pelo pé do Dois Irmãos e um pedaço sem corte virava um morro no meio da rua
+        guarda = zona_livre(real.shape, {"marcos": (kit or {}).get("marcos")}, x0, y0)
+        real, n_tuneis = tuneis_corte(real, rua, kit["tuneis"], guarda, x0, y0)
     rr = rua & ~pico
     terreno = real.copy()
     real = ruas_niveladas(terreno, rr, peso_alvo=ancora)
@@ -648,10 +872,14 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     real, n_grupos, n_planos = fundacoes(real, lista, rr)
     real = areia_rampa(real, agua, mascara | rua)
     real = agua_baixa(real, agua)
-    marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
+    paredes = np.zeros(real.shape, np.uint8)
+    marcos = plataformas(real, kit or {}, x0, y0, so_plano=True, paredes=paredes)
     real = bordas(real)
+    if variante == "cidade":   # teste separado: cidade a 1:15, morros a 1:6,7
+        real = cidade_real(real)
+    elevar = longe_elevar(real, kit or {}, x0, y0)
     metros = metros_viewpoint(real)
-    gravar(saida, x0, y0, metros, mapa)
+    gravar(saida, x0, y0, metros, mapa, paredes)
     if fig:
         figura(fig, real, mascara)
     return {"arquivo": str(saida), "x0": x0, "y0": y0, "pontos": [w, h],
@@ -659,7 +887,7 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
             "quadrados_max_no_jogo": round(float(real.max()) / ESCALA, 1),
             "pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()), "pontos_de_agua": int(agua.sum()),
             "predios": len(lista), "grupos_de_predios": n_grupos, "grupos_planos": n_planos,
-            "picos": cumes, "marcos": marcos,
+            "picos": cumes, "marcos": marcos, "longe_elevar": elevar, "tuneis_cortados": n_tuneis,
             "kb": round(saida.stat().st_size / 1024)}
 
 

@@ -30,7 +30,7 @@ import java.nio.file.Files;
  * no nosso mapa) e escreve uma linha "[RSB Relevo]" no console.txt. Não mexe em nada fora do nosso mundo.
  */
 public final class Relevo {
-    static final String VERSAO = "0.3.1";
+    static final String VERSAO = "0.3.2";
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
@@ -123,7 +123,7 @@ public final class Relevo {
         byte[] magia = new byte[4];
         b.get(magia);
         int versao = b.getInt();
-        if (!"RSBR".equals(new String(magia, StandardCharsets.US_ASCII)) || versao != 1) {
+        if (!"RSBR".equals(new String(magia, StandardCharsets.US_ASCII)) || versao < 1 || versao > 2) {
             throw new IOException("arquivo de relevo desconhecido: " + caminho);
         }
         int ax0 = b.getInt(), ay0 = b.getInt(), w = b.getInt(), h = b.getInt();
@@ -135,13 +135,30 @@ public final class Relevo {
         }
         float[] metros = new float[w * h];
         b.asFloatBuffer().get(metros);
+        b.position(b.position() + 4 * w * h);
+        // K64: versão 2 traz um byte de degrau por ponto (FarRelief.Field.walls, como as fundações
+        // do mapa original): o morro cai rente à grade do mirante, no meio de uma célula da grade
+        byte[] degraus = null;
+        if (versao >= 2 && b.remaining() >= (long) w * h) {
+            degraus = new byte[w * h];
+            b.get(degraus);
+            int n = 0;
+            for (byte d : degraus) if (d != 0) n++;
+            log("degraus do relevo: " + n + " células");
+        }
 
         Class<?> cField = Class.forName("viewpoint.render.FarRelief$Field", true, cl);
         Class<?> cData = Class.forName("viewpoint.far.ReliefData", true, cl);
         Class<?> cRules = Class.forName("viewpoint.far.ReliefRules", true, cl);
         Class<?> cCounts = Class.forName("viewpoint.far.ReliefData$Counts", true, cl);
-        Method of = metodoDe(cField, "of", int.class, int.class, float[].class, float[].class);
-        Object f = of.invoke(null, w, h, metros, null);
+        Object f;
+        if (degraus != null) {
+            Method of5 = metodoDe(cField, "of", int.class, int.class, float[].class, float[].class, byte[].class);
+            f = of5.invoke(null, w, h, metros, null, degraus);
+        } else {
+            Method of = metodoDe(cField, "of", int.class, int.class, float[].class, float[].class);
+            f = of.invoke(null, w, h, metros, null);
+        }
         Object regras = campoDe(cRules, "DEFAULTS").get(null);
         Constructor<?> kCounts = cCounts.getDeclaredConstructor(int.class, int.class, int.class, int.class);
         kCounts.setAccessible(true);
@@ -219,6 +236,9 @@ public final class Relevo {
     static final String NO_GRID = "ivec2 reliefOnGrid(ivec2 node)";
     static final String NO_AGUA = "float reliefWaterNode(ivec2 node)";
     static final String CLAMP = "clamp(node,";
+    static final String DEGRAU_LIMITE = "if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, ivec2(uReliefGrid.xy) - 1))) return f;";
+    static final String DEGRAU_INDICE = "int at = cell.y * int(uReliefGrid.x) + cell.x;";
+    static volatile int degrausAjustados;
     static volatile int shadersAjustados;
     static volatile boolean avisouShader;
     static volatile int programasComOrigem;
@@ -247,6 +267,15 @@ public final class Relevo {
                     + texto.substring(g + GRADE.length());
             t = trocarNoCorpo(t, NO_GRID, "clamp(node - ivec2(" + ORIGEM + " / RELIEF_SPACING),");
             if (t == null) throw new IllegalStateException("leitura de alturas fora do formato");
+            // K64: os degraus (reliefBend) leem a célula pela posição absoluta: o índice e o limite
+            // passam a descontar a origem; a linha do degrau continua no mundo, como o lado
+            if (t.indexOf(DEGRAU_LIMITE) >= 0 && t.indexOf(DEGRAU_INDICE) >= 0) {
+                String c = "(cell - ivec2(" + ORIGEM + " / RELIEF_SPACING))";
+                t = t.replace(DEGRAU_LIMITE, "if (any(lessThan(" + c + ", ivec2(0))) || any(greaterThanEqual(" + c
+                        + ", ivec2(uReliefGrid.xy) - 1))) return f;");
+                t = t.replace(DEGRAU_INDICE, "int at = " + c + ".y * int(uReliefGrid.x) + " + c + ".x;");
+                if (degrausAjustados++ == 0) log("degraus do relevo ligados no shader (" + nome + ")");
+            }
             if (t.indexOf(NO_AGUA) >= 0) {
                 t = trocarNoCorpo(t, NO_AGUA, "clamp(node - ivec2(" + ORIGEM + " / RELIEF_WATER_SPACING),");
                 if (t == null) throw new IllegalStateException("leitura da água fora do formato");

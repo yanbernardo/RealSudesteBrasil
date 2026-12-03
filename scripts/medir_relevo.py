@@ -11,8 +11,13 @@ sys.path.insert(0, "scripts/gerador"); sys.path.insert(0, "scripts")
 import relevo as R
 kit = json.loads(Path("kits/cidades/rio_piloto.json").read_text(encoding="utf-8"))
 lots, S, nome = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+variante = sys.argv[4] if len(sys.argv) > 4 else ""   # "cidade": teste da cidade a 1:15
 t0 = time.time()
-res = R.gerar(lots, Path(kit["relevo"]["dem"]), S / f"{nome}.bin", "x", {"relevo": kit["relevo"], "marcos": kit["marcos"]}, S / f"{nome}.png")
+_dbg = Path("saida/rio_piloto/ruas_debug.json")
+_tun = [e for e in (json.loads(_dbg.read_text(encoding="utf-8")).get("esqueleto") or [])
+        if (e.get("nome") or "").startswith(("Túnel", "Tunel"))] if _dbg.exists() else []
+res = R.gerar(lots, Path(kit["relevo"]["dem"]), S / f"{nome}.bin", "x",
+              {"relevo": kit["relevo"], "marcos": kit["marcos"], "tuneis": _tun}, S / f"{nome}.png", variante=variante)
 print(f"gerado em {time.time()-t0:.0f}s; topo {res['quadrados_max_no_jogo']} q;", res["marcos"])
 d = (S/f"{nome}.bin").read_bytes(); _v,x0,y0,w,h = struct.unpack_from("<5i", d, 4); n = struct.unpack_from("<i", d, 28)[0]
 z = np.frombuffer(d, "<f4", w*h, 32+n).reshape(h, w) * 0.41

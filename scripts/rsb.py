@@ -6,6 +6,10 @@
     rsb instalar <mapa>   instala no jogo, só se: o jogo estiver FECHADO (J4), a última
                           conferência deste mapa for APROVADA e o compilado for o mesmo
                           que foi conferido. Depois confere se o instalado é igual.
+    rsb relevo <mapa> [normal|cidade]
+                          troca o relevo do Viewpoint do mapa instalado (jogo FECHADO):
+                          normal = D-27 (1:6,7); cidade = teste com a cidade a 1:15 e os
+                          morros a 1:6,7. Sem a palavra, só diz qual está em uso.
 
 <mapa> = nome do kit da cidade (ex.: rio_piloto, de kits/cidades/rio_piloto.json) ou
 de um config já pronto em scripts/testes/<nome>.json (aí o desenho não é refeito).
@@ -172,10 +176,38 @@ def instalar(knox: Path, nome: str, cfg: Path, forcar: bool) -> int:
     return 0
 
 
+def relevo(nome: str, cfg: Path, versao: str | None) -> int:
+    """Troca o arquivo de alturas que o addon rsb_relevo lê (teste separado de 03/12/2026)."""
+    import shutil
+    c = json.loads(cfg.read_text(encoding="utf-8"))
+    pasta = Path.home() / "Zomboid" / "mods" / c.get("modId", c["mapName"]) / "common" / "media" / "relevo"
+    atual = pasta / "rsb_relevo.bin"
+    if not atual.exists():
+        print(f"Relevo não instalado em {pasta} (rode: RSB.bat instalar {nome}).")
+        return 1
+    conteudo = atual.read_bytes()
+    em_uso = next((v for v in ("normal", "cidade") if (pasta / f"rsb_relevo_{v}.bin").exists()
+                   and (pasta / f"rsb_relevo_{v}.bin").read_bytes() == conteudo), "outra")
+    if not versao:
+        print(f"Relevo em uso: {em_uso}.")
+        return 0
+    origem = pasta / f"rsb_relevo_{versao}.bin"
+    if not origem.exists():
+        print(f"Falta {origem.name} (rode: RSB.bat gerar {nome} e RSB.bat instalar {nome}).")
+        return 1
+    if _jogo_aberto():
+        print("NÃO TROCADO: o Project Zomboid está aberto. Feche o jogo e rode de novo (J4).")
+        return 1
+    shutil.copy2(origem, atual)
+    print(f"Relevo trocado: {em_uso} -> {versao}. Abra o jogo para ver.")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Comando único do Real Sudeste Brasil (D-50).")
-    ap.add_argument("acao", choices=["gerar", "conferir", "instalar"])
+    ap.add_argument("acao", choices=["gerar", "conferir", "instalar", "relevo"])
     ap.add_argument("mapa", help="ex.: rio_piloto")
+    ap.add_argument("versao", nargs="?", choices=["normal", "cidade"], help="só para 'relevo'")
     ap.add_argument("--knoxmap", default=str(KNOX_PADRAO), help="pasta do KnoxMap (padrão: a do D-48)")
     ap.add_argument("--forcar", action="store_true",
                     help="instalar mesmo reprovado (só com o OK do usuário; o jogo fechado continua obrigatório)")
@@ -188,6 +220,8 @@ def main() -> int:
         r = gerar(knox, nome, kit, cfg)
     elif a.acao == "conferir":
         r = conferir(knox, nome, cfg)
+    elif a.acao == "relevo":
+        r = relevo(nome, cfg, a.versao)
     else:
         r = instalar(knox, nome, cfg, a.forcar)
     print(f"Fim em {time.time() - t0:.0f}s.")

@@ -242,13 +242,34 @@ def main() -> int:
             print("relevo: pasta do mapa instalado não achada", flush=True)
             return
         pasta = raiz / "saida" / name / "relevo"
+        # K66: túneis (rua na superfície no mapa) viram corte no morro; traçado em tiles do gerador
+        tuneis = []
+        debug = raiz / "saida" / name.removeprefix("rsb_") / "ruas_debug.json"
+        if debug.exists():
+            esq = json.loads(debug.read_text(encoding="utf-8")).get("esqueleto") or []
+            tuneis = [e for e in esq if (e.get("nome") or "").startswith(("Túnel", "Tunel"))]
         res = _rel.gerar(Path(knox) / "output" / name / "lots", dem, pasta / "rsb_relevo.bin",
-                         mapas[0].parent.name, {"relevo": rcfg, "marcos": cfg.get("marcos") or []},
+                         mapas[0].parent.name, {"relevo": rcfg, "marcos": cfg.get("marcos") or [],
+                                                "tuneis": tuneis},
                          pasta / "relevo.png")
         destino = media / "relevo" / "rsb_relevo.bin"
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pasta / "rsb_relevo.bin", destino)
         print("relevo:", json.dumps(res, ensure_ascii=False), flush=True)
+        # Teste separado (03/12/2026): a mesma grade com a cidade a 1:15 (relevo.cidade_real). As duas
+        # ficam guardadas ao lado; "RSB.bat relevo <mapa> cidade|normal" troca a que o addon lê.
+        shutil.copy2(pasta / "rsb_relevo.bin", media / "relevo" / "rsb_relevo_normal.bin")
+        rc = _rel.gerar(Path(knox) / "output" / name / "lots", dem, pasta / "rsb_relevo_cidade.bin",
+                        mapas[0].parent.name, {"relevo": rcfg, "marcos": cfg.get("marcos") or [],
+                                               "tuneis": tuneis},
+                        pasta / "relevo_cidade.png", variante="cidade")
+        shutil.copy2(pasta / "rsb_relevo_cidade.bin", media / "relevo" / "rsb_relevo_cidade.bin")
+        print("relevo (teste cidade 1:15): altura máx", rc["quadrados_max_no_jogo"], "quadrados", flush=True)
+        if res.get("longe_elevar") and (media / "relevo" / "rsb_longe.txt").exists():
+            # K61: a coluna do marco de longe sobe o que o relevo grosso do Viewpoint fica abaixo do morro
+            import marco_longe as _ml
+            _ml.gravar(raiz / "kits" / "tiles", media / "relevo" / "rsb_longe.txt", res["longe_elevar"])
+            print("viewpoint: colunas de longe elevadas", res["longe_elevar"], flush=True)
         try:
             import addon_relevo  # scripts/addon_relevo.py
             print("relevo: addon instalado em", addon_relevo.instalar(), flush=True)
