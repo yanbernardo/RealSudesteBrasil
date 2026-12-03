@@ -883,7 +883,18 @@ def ligar_tocos(aceitas, outras, terra):
 LIGAR_ILHA = 150           # tiles: ilha de ruas solta (ex.: túnel pela mata, U28) liga à rede até esta distância
 
 
-def ligar_ilhas(linhas, terra, recorte, relatorio):
+def morros_proibidos(kit):
+    """Círculos (tiles) dos picos do relevo (kit "relevo"."picos", raio_m): rua inventada pelo
+    gerador (ligação de ilhas) não passa por eles (usuário, 03/12/2026: uma ligação reta entre a
+    Urca e a Praia Vermelha subia o Morro da Urca, ao lado do Pão de Açúcar; carro ali é irreal)."""
+    cs = []
+    for pk in ((kit.get("relevo") or {}).get("picos") or []):
+        x, y = grade.latlon_para_tile_real(pk["lat"], pk["lon"])
+        cs.append(Point(x, y).buffer(pk["raio_m"] / grade.METROS_POR_TILE))
+    return unary_union(cs) if cs else Polygon()
+
+
+def ligar_ilhas(linhas, terra, recorte, relatorio, proibido=None):
     """Rede de ruas em pedaços soltos (U28: o túnel real passa por baixo do morro e o
     trecho que sobra na mata não encontra as outras ruas): cada pedaço pequeno ganha
     uma rua reta até o ponto mais perto da rede maior, sem cruzar água. Ponta na
@@ -928,7 +939,8 @@ def ligar_ilhas(linhas, terra, recorte, relatorio):
                 d = linhas[j].distance(p)
                 if d < LIGAR_ILHA and (melhor is None or d < melhor[0]):
                     q = linhas[j].interpolate(linhas[j].project(p))
-                    if seca.contains(LineString([p, q])):
+                    seg = LineString([p, q])
+                    if seca.contains(seg) and (proibido is None or not proibido.intersects(seg)):
                         melhor = (d, p, q)
         if melhor is None:
             relatorio.append(("sem ligacao", round(comp_len[r])))
@@ -1719,7 +1731,8 @@ def main() -> int:
     infill += miolo
     aceitas = ligar_tocos(aceitas, infill, terra)
     relatorio_ilhas = []
-    ilhas = ligar_ilhas(aceitas + infill, terra, recorte, relatorio_ilhas)
+    morros = morros_proibidos(kit)
+    ilhas = ligar_ilhas(aceitas + infill, terra, recorte, relatorio_ilhas, morros)
     infill += ilhas
     print("ilhas de ruas:", relatorio_ilhas, flush=True)
     aceitas, info = sem_sobrepor(aceitas, info)
@@ -1751,13 +1764,13 @@ def main() -> int:
         sem_saida["ficaram_no_morro"] = rel.get("ficaram_no_morro", 0)
     print("ruas sem saída:", sem_saida, flush=True)
     resto_ilhas = []
-    pontes = ligar_ilhas(ruas, terra, recorte, resto_ilhas)   # cortar tocos pode isolar um pedaço: liga de novo
+    pontes = ligar_ilhas(ruas, terra, recorte, resto_ilhas, morros)   # cortar tocos pode isolar um pedaço: liga de novo
     if pontes:
         ruas = com_cruzamentos(ruas + pontes)
         tipos = tipos + [("residential", 6, "")] * len(pontes)
     print("ilhas depois de aparar:", resto_ilhas, flush=True)
     sobra = []
-    ligar_ilhas(ruas, terra, recorte, sobra)
+    ligar_ilhas(ruas, terra, recorte, sobra, morros)
     print("ilhas no fim:", sobra, flush=True)
     # conferência (fora do Git): cada rua com tipo, nome e coordenadas em tiles
     (png.parent / "ruas_debug.json").write_text(json.dumps(

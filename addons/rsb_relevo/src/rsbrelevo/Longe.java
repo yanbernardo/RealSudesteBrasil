@@ -130,6 +130,26 @@ public final class Longe {
         }
     }
 
+    static final java.util.Set<Object> nossas =
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()));
+    static final java.util.Set<String> shellVistos = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Diagnóstico (7º teste): peça de marco passando pelo shell distante (ShellMesher.add/thing). Uma linha
+     *  por bloco de 64 quadrados, etapa e resultado (no máximo 60 linhas). */
+    public static void shell(String onde, Object tile, int x, int y, int z, boolean feito) {
+        if (tile == null || !nossas.contains(tile) || shellVistos.size() > 60) return;
+        try {
+            String k = onde + "," + (x >> 6) + "," + (y >> 6) + "," + feito;
+            if (shellVistos.add(k)) {
+                Relevo.log(String.format("marcos de longe: shell %s, bloco %d,%d (peça em %d,%d andar %d, shell=%d north=%d): %s",
+                        onde, x >> 6, y >> 6, x, y, z, fShell == null ? -1 : fShell.getByte(tile),
+                        fNorth == null ? -1 : fNorth.getByte(tile), feito ? "desenhada" : "NÃO desenhada"));
+            }
+        } catch (Throwable e) {
+            shellVistos.add("erro");
+        }
+    }
+
     /** Saída de FarTiles.of(nome): ajusta o tipo das peças de marco da lista. */
     public static void tile(String nome, Object tile) {
         if (quebrado || nome == null || tile == null || !nome.startsWith("rsb_")) return;
@@ -159,6 +179,7 @@ public final class Longe {
                     fNorth.setByte(tile, (byte) 1);
                 }
             }
+            nossas.add(tile);
             if (ajustadas++ == 0) Relevo.log("marcos de longe: cor e forma ajustadas no mundo distante (" + nome + ")");
         } catch (Throwable e) {
             quebrado = true;

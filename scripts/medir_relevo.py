@@ -50,7 +50,7 @@ rf = r.astype(float); p = np.pad(z*rf, 1); q = np.pad(rf, 1)
 s = p[:-2,1:-1]+p[2:,1:-1]+p[1:-1,:-2]+p[1:-1,2:]; c = q[:-2,1:-1]+q[2:,1:-1]+q[1:-1,:-2]+q[1:-1,2:]
 dev = np.abs(z - s/np.maximum(c,1))[r & (c>=2)]
 print("rua: calombo (desvio da média dos vizinhos, p90 p99 max):", np.round(np.percentile(dev, [90,99,100]), 2))
-for nm, x, y in (("Corcovado/Cristo", 69568, 66021), ("Pão de Açúcar", 69944, 66008), ("Urca", 69884, 66020), ("estacionamento Paineiras", 69525, 65986)):
+for nm, x, y in (("Corcovado/Cristo", 69569, 66021), ("Pão de Açúcar", 69944, 66008), ("Urca", 69884, 66020), ("estacionamento Paineiras", 69525, 65986)):
     print(f"  {nm}: {z[(y-y0)//4, (x-x0)//4]:.0f} q")
 # mesma rua: pares cujo terreno do DEM difere menos de 4 quadrados (fora disso são duas ruas em alturas diferentes)
 x1_,y1_ = x0+(w-1)*4, y0+(h-1)*4

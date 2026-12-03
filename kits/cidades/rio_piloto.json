@@ -272,18 +272,19 @@
     "dem": "dados/dem/Copernicus_DSM_COG_10_S23_00_W044_00_DEM.tif",
     "picos": [
       {"nome": "Corcovado", "lat": -22.95192, "lon": -43.21049, "altura_m": 704, "raio_m": 320, "fixo": true},
-      {"nome": "Pão de Açúcar", "lat": -22.94918, "lon": -43.15463, "altura_m": 396, "raio_m": 340},
+      {"nome": "Pão de Açúcar", "lat": -22.94918, "lon": -43.15463, "altura_m": 396, "raio_m": 340, "encosta_max": 0.75},
       {"nome": "Morro da Urca", "lat": -22.95167, "lon": -43.16444, "altura_m": 220, "raio_m": 280},
       {"nome": "Morro Dois Irmãos", "lat": -22.9875, "lon": -43.2405, "altura_m": 533, "raio_m": 600}
     ]
   },
   "_marcos": "Etapa 2.4 (marcos do Rio). Cada marco com plataforma vira reserva D-49 (raio meio_lado + 5) e, depois de compilar, scripts/gerador/marcos.py carimba a plataforma: piso de pedra, grade em volta com abertura de 'largura_entrada' tiles no lado 'entrada', postes nos cantos e o quadrado do pedestal (meio_pedestal) no centro, onde a estátua entra depois (T5c). Cristo: centro = a estátua pela grade (D-02, -22.9519 -43.2105); a Estrada do Corcovado chega pelo oeste (D-28).",
   "marcos": [
-    {"nome": "Cristo Redentor", "tipo": "mirante", "centro_tiles": [69568, 66021], "meio_lado": 9,
+    {"nome": "Cristo Redentor", "tipo": "mirante", "centro_tiles": [69569, 66021], "meio_lado": 9,
+     "_centro": "K64 (6º teste): x = 69569 (1 tile a leste da estátua pela grade D-02) para o piso (69560 a 69578) e a grade caírem nos pontos da grade de alturas do relevo (a cada 4 tiles): o morro cai na grade, sem platô.",
      "entrada": "W", "largura_entrada": 4, "meio_pedestal": 4,
      "_estacionamento": "Como no real: carros e vans param lá embaixo (Paineiras) e o topo se alcança a pé (usuário, 03/12/2026: subir de carro até o topo é irrealista). 'estacionamento' = caixa x0, y0, x1, y1 (tiles do mundo, inclusiva) no fim da Estrada das Paineiras, feita pelo marcos.py: 10 vagas de 3 × 5 em cada fileira, corredor de 6 no meio ligado à rua (marco com destaque, maior que a escala, D-51); 'trilha' = pontos (tiles do mundo, retas e diagonais de 45°) da trilha de terra de 2 tiles que o marcos.py carimba do estacionamento até a entrada do mirante, pela mata.",
      "estacionamento": [69510, 65979, 69540, 65994],
-     "trilha": [[69542, 65991], [69542, 65997], [69550, 66005], [69543, 66012], [69552, 66021], [69558, 66021]],
+     "trilha": [[69542, 65991], [69542, 65997], [69550, 66005], [69543, 66012], [69552, 66021], [69559, 66021]],
      "_modelo": "Folha de peças do marco em 3D (kits/tiles/<modelo>.json, feita por scripts/gerador/marco_folha.py): o marcos.py põe cada peça no tile e no andar do seu deslocamento a partir de centro_tiles; o Viewpoint troca cada peça pelo pedaço do modelo 3D.",
      "modelo": "rsb_cristo_01",
      "reserva_tipo": "forest"}
