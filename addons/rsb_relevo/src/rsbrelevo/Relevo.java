@@ -21,14 +21,16 @@ import java.nio.file.Files;
  *      só quando o mundo carregado é o do arquivo e o Viewpoint não tem relevo próprio;
  *   2. desloca para a origem do arquivo (x0, y0) toda leitura da grade com coordenadas do mundo: no
  *      processador (Field.metresAt/waterAt, ReliefData.node/top/low/blockError, como o addon de relevo
- *      do Real USA) e na placa de vídeo, corrigindo a posição da câmera que o Viewpoint envia aos
- *      shaders (uniforme uReliefCamera, só usado pelo relevo), sem reescrever shader nenhum.
+ *      do Real USA) e na placa de vídeo: o texto do shader de relevo é ajustado na memória quando o
+ *      Viewpoint o lê (PShader, K57), e toda leitura da grade desconta a origem (uniforme uRsbOrigem).
+ *      Assim valem tanto o perto (câmera) quanto o longe (células pela posição absoluta, uCellWorld).
+ *      Os arquivos do Viewpoint não mudam.
  *
  * Tudo por reflexão e dentro de try/catch: qualquer erro desliga o addon (o Viewpoint segue sem relevo
  * no nosso mapa) e escreve uma linha "[RSB Relevo]" no console.txt. Não mexe em nada fora do nosso mundo.
  */
 public final class Relevo {
-    static final String VERSAO = "0.1.0";
+    static final String VERSAO = "0.2.0";
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
@@ -211,13 +213,73 @@ public final class Relevo {
         }
     }
 
-    /** Depois de o Viewpoint enviar o relevo a um programa (FarRelief.apply): câmera na nossa origem. */
+    // ---- K57: shader do relevo com a nossa origem -------------------------------------------------
+    static final String ORIGEM = "uRsbOrigem";
+    static final String GRADE = "uniform vec4 uReliefGrid;";
+    static final String NO_GRID = "ivec2 reliefOnGrid(ivec2 node)";
+    static final String NO_AGUA = "float reliefWaterNode(ivec2 node)";
+    static final String CLAMP = "clamp(node,";
+    static volatile int shadersAjustados;
+    static volatile boolean avisouShader;
+    static volatile int programasComOrigem;
+
+    /** Troca o primeiro "clamp(node," depois de 'funcao' (no corpo dela) por 'novo'; -1 se não achou. */
+    private static String trocarNoCorpo(String t, String funcao, String novo) {
+        int i = t.indexOf(funcao);
+        if (i < 0 || t.indexOf(funcao, i + 1) >= 0) return null;
+        int fim = t.indexOf("\n}", i);
+        int c = t.indexOf(CLAMP, i);
+        if (fim < 0 || c < 0 || c > fim) return null;
+        return t.substring(0, c) + novo + t.substring(c + CLAMP.length());
+    }
+
+    /**
+     * Shaders.read: no texto que define as leituras da grade (lib/far_relief.glsl), desconta a origem
+     * do nosso arquivo de toda leitura de nó (alturas e água). Fora do nosso mapa a origem é zero e o
+     * shader faz o mesmo que antes. Se o texto não for o esperado, não mexe (e a câmera segue deslocada).
+     */
+    public static String shader(String nome, String texto) {
+        if (texto == null || texto.indexOf(NO_GRID) < 0 || texto.indexOf(ORIGEM) >= 0) return texto;
+        try {
+            int g = texto.indexOf(GRADE);
+            if (g < 0 || g > texto.indexOf(NO_GRID)) throw new IllegalStateException("sem \"" + GRADE + "\" antes das leituras");
+            String t = texto.substring(0, g + GRADE.length()) + "\nuniform vec2 " + ORIGEM + ";"
+                    + texto.substring(g + GRADE.length());
+            t = trocarNoCorpo(t, NO_GRID, "clamp(node - ivec2(" + ORIGEM + " / RELIEF_SPACING),");
+            if (t == null) throw new IllegalStateException("leitura de alturas fora do formato");
+            if (t.indexOf(NO_AGUA) >= 0) {
+                t = trocarNoCorpo(t, NO_AGUA, "clamp(node - ivec2(" + ORIGEM + " / RELIEF_WATER_SPACING),");
+                if (t == null) throw new IllegalStateException("leitura da água fora do formato");
+            }
+            shadersAjustados++;
+            if (shadersAjustados == 1) log("shader do relevo ajustado (" + nome + "): leituras da grade com a origem do mapa");
+            return t;
+        } catch (Throwable e) {
+            if (!avisouShader) {
+                avisouShader = true;
+                log("shader do relevo não reconhecido (" + nome + "), mantido como está: " + e.getMessage()
+                        + "; ao longe o relevo pode sair errado");
+            }
+            return texto;
+        }
+    }
+
+    /**
+     * Depois de o Viewpoint enviar o relevo a um programa (FarRelief.apply). Programa com o shader
+     * ajustado: recebe a origem (ou zero, fora do nosso mapa) e a câmera fica como o Viewpoint mandou.
+     * Programa sem o ajuste (ex.: cópia do shader num pacote de shaders): câmera deslocada, como na 0.1.0.
+     */
     public static void camera(Object programa, Object cena) {
-        if (!ativo || programa == null || cena == null) return;
+        if (quebrado || programa == null || cena == null || mHas == null) return;
         try {
             Object lift = fSceneRelief.get(cena);
-            if (lift == null || fLiftGrid.get(lift) != campo) return;
-            if (!(Boolean) mHas.invoke(programa, "uReliefCamera")) return;
+            boolean nosso = ativo && lift != null && fLiftGrid.get(lift) == campo;
+            if ((Boolean) mHas.invoke(programa, ORIGEM)) {
+                mSet.invoke(programa, ORIGEM, nosso ? (float) x0 : 0f, nosso ? (float) y0 : 0f);
+                if (nosso && programasComOrigem++ == 0) log("origem do mapa enviada aos programas do relevo");
+                return;
+            }
+            if (!nosso || !(Boolean) mHas.invoke(programa, "uReliefCamera")) return;
             float cx = (float) (fLiftCamX.getDouble(lift) - x0);
             float cy = (float) (fLiftCamY.getDouble(lift) - y0);
             mSet.invoke(programa, "uReliefCamera", cx, cy);

@@ -20,8 +20,13 @@ Passos:
 2. O DEM é de superfície (prédios e árvores entram na altura). Nas partes baixas da cidade
    (abaixo de `BAIXO` m), fica o menor valor da vizinhança de 3 × 3 pontos do DEM (~90 m):
    tira os prédios sem baixar os morros.
-3. Prédios em patamar: os quadrados com cômodo (no andar 0 das células compiladas) viram
-   grupos ligados; cada grupo com desnível pequeno fica plano na altura média.
+   Picos do kit ganham a altura real (o radar os achata).
+3. Cidade (K58, 1º teste em jogo: ruas tortas e prédios inclinados nas subidas):
+   a. suavização leve do chão onde há rua ou prédio (some aos poucos para dentro da mata);
+   b. ruas (chão pavimentado no andar 0) com a altura média das ruas em volta: sem calombos e
+      sem tombar de lado;
+   c. fundações: cada prédio (cômodos do .lotheader) plano na altura mediana do seu chão;
+      prédios encostados com desnível pequeno viram um patamar só.
 4. Marcos com plataforma (mirante do Cristo) ficam planos na altura do topo.
 5. Bordas da grade descem até o nível do mar (fora do mapa não há nada para ficar de pé).
 
@@ -39,7 +44,6 @@ import argparse
 import json
 import struct
 import sys
-from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -108,21 +112,92 @@ def amostrar_dem(dem: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
 
 
 PREDIO = ("walls_", "floors_interior")
+# chão pavimentado (asfalto, faixas, meio-fio, calçada, calçadão): o que conta como rua (K58)
+RUA = ("blends_street_01", "floors_exterior_street_01", "street_trafficlines_01", "street_curbs_01",
+       "d_streetcracks_1", "rsb_calcadao_01")
+RUA_MIN = 4          # quadrados de rua (de 16) para o ponto contar como rua
+SIGMA_CIDADE = 2.0   # pontos: suavização leve do chão na cidade (passo 2b)
+SIGMA_RUA = 2.5      # pontos: suavização ao longo das ruas (passo 3)
 
 
-def predios(lots: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
-    """Pontos da grade com prédio em volta (quadrado de 4 × 4 do ponto). O campo de cômodo
-    do .lotpack vem sempre -1 no que o KnoxMap compila; então prédio = parede ou piso
-    interno no andar 0, ou qualquer peça no andar 1."""
+def _ler_predios(cab: Path) -> list[list[tuple[int, int, int, int]]]:
+    """Retângulos (x, y, largura, altura; em quadrados da célula) de cada prédio do .lotheader:
+    lista de cômodos com retângulos e, no fim, os prédios como listas de cômodos (formato B42)."""
+    d = cab.read_bytes()
+    pos = 8 if d[:4] == b"LOTH" else 4
+    (n,) = struct.unpack_from("<i", d, pos)
+    pos += 4
+    for _ in range(n):
+        pos = d.index(b"\n", pos) + 1
+    pos += 16                                   # largura e altura do chunk, andar mínimo e máximo
+    (nsalas,) = struct.unpack_from("<i", d, pos)
+    pos += 4
+    salas = []
+    for _ in range(nsalas):
+        pos = d.index(b"\n", pos) + 1
+        _nivel, nret = struct.unpack_from("<2i", d, pos)
+        pos += 8
+        salas.append([struct.unpack_from("<4i", d, pos + 16 * r) for r in range(nret)])
+        pos += 16 * nret
+        (nobj,) = struct.unpack_from("<i", d, pos)
+        pos += 4 + 12 * nobj
+    (np_,) = struct.unpack_from("<i", d, pos)
+    pos += 4
+    saida = []
+    for _ in range(np_):
+        (nr,) = struct.unpack_from("<i", d, pos)
+        ids = struct.unpack_from(f"<{nr}i", d, pos + 4)
+        pos += 4 + 4 * nr
+        saida.append([r for i in ids if 0 <= i < len(salas) for r in salas[i]])
+    return saida
+
+
+def predios(lots: Path, x0: int, y0: int, w: int, h: int) -> tuple[np.ndarray, list[np.ndarray]]:
+    """Pontos de cada prédio: os quadrados dos cômodos (todos os andares) levados ao ponto mais
+    perto e alargados em 1 ponto. Assim todo quadrado do prédio fica entre 4 pontos do mesmo prédio,
+    e a fundação sai plana (a altura entre pontos é interpolada). Devolve a máscara e os prédios."""
     m = np.zeros((h, w), bool)
+    lista = []
+    for cab in lots.glob("*.lotheader"):
+        cx, cy = (int(v) for v in cab.stem.split("_"))
+        for rets in _ler_predios(cab):
+            pts = set()
+            for rx, ry, rw, rh in rets:
+                for sx in range(cx * CELL + rx, cx * CELL + rx + rw):
+                    for sy in range(cy * CELL + ry, cy * CELL + ry + rh):
+                        pts.add(((sy - y0 + PASSO // 2) // PASSO, (sx - x0 + PASSO // 2) // PASSO))
+            if not pts:
+                continue
+            a = np.array(sorted(pts))
+            j0, i0 = a.min(0) - 1
+            j1, i1 = a.max(0) + 2
+            bloco = np.zeros((j1 - j0, i1 - i0), bool)
+            bloco[a[:, 0] - j0, a[:, 1] - i0] = True
+            pad = np.pad(bloco, 1)
+            viz = np.lib.stride_tricks.sliding_window_view(pad, (3, 3)).any(axis=(2, 3))
+            js, is_ = np.nonzero(viz)
+            js, is_ = js + j0, is_ + i0
+            ok = (js >= 0) & (js < h) & (is_ >= 0) & (is_ < w)
+            if ok.any():
+                p = np.stack([js[ok], is_[ok]], 1)
+                lista.append(p)
+                m[p[:, 0], p[:, 1]] = True
+    return m, lista
+
+
+def ruas(lots: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
+    """Pontos da grade com rua: ao menos RUA_MIN dos 16 quadrados do ponto têm chão pavimentado
+    no andar 0."""
+    conta = np.zeros((h, w), np.int16)
     for cab in lots.glob("*.lotheader"):
         cx, cy = (int(v) for v in cab.stem.split("_"))
         c = Celula(lots, cx, cy)
         if not c.cab.lo <= 0 <= c.cab.hi:
             continue
-        eh = [n.startswith(PREDIO) for n in c.cab.nomes]
+        eh = [n.startswith(RUA) for n in c.cab.nomes]
+        if not any(eh):
+            continue
         base = (0 - c.cab.lo) * CHUNK * CHUNK
-        cima = base + CHUNK * CHUNK if c.cab.hi >= 1 else None
         for i in range(c.pac.n):
             q = c.pac.pedaco(i)
             if q is None:
@@ -130,39 +205,89 @@ def predios(lots: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
             gx0, gy0 = cx * CELL + (i // CHUNKS) * CHUNK, cy * CELL + (i % CHUNKS) * CHUNK
             for k in range(CHUNK * CHUNK):
                 s = q[base + k]
-                if (s is not None and any(eh[t] for t in s[1])) or (cima is not None and q[cima + k] is not None):
+                if s is not None and any(eh[t] for t in s[1]):
                     px = (gx0 + k // CHUNK - x0 + PASSO // 2) // PASSO
                     py = (gy0 + k % CHUNK - y0 + PASSO // 2) // PASSO
                     if 0 <= px < w and 0 <= py < h:
-                        m[py, px] = True
+                        conta[py, px] += 1
+    return conta >= RUA_MIN
+
+
+def _gauss(z: np.ndarray, sigma: float) -> np.ndarray:
+    """Desfoque gaussiano separável (bordas repetidas)."""
+    r = int(np.ceil(3 * sigma))
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    k /= k.sum()
+    p = np.pad(z, r, mode="edge")
+    p = np.apply_along_axis(lambda v: np.convolve(v, k, "valid"), 0, p)
+    return np.apply_along_axis(lambda v: np.convolve(v, k, "valid"), 1, p)
+
+
+def _dilatar(m: np.ndarray, n: int) -> np.ndarray:
+    for _ in range(n):
+        p = np.pad(m, 1)
+        m = np.lib.stride_tricks.sliding_window_view(p, (3, 3)).any(axis=(2, 3))
     return m
 
 
-def patamares(z: np.ndarray, mascara: np.ndarray) -> tuple[np.ndarray, int]:
-    """Cada grupo ligado de pontos com prédio fica plano (se o desnível for pequeno)."""
+def cidade_suave(z: np.ndarray, cidade: np.ndarray) -> np.ndarray:
+    """Passo 2b (K58): o DEM de superfície deixa calombos (árvores, telhados) que, a 1:10, entortam
+    ruas e prédios. Na cidade (ruas e prédios, mais 2 pontos), o chão é suavizado de leve; a
+    suavização some aos poucos em 3 pontos para fora, e o morro de mata fica como está."""
+    perto = cidade.astype(np.float32)
+    peso = np.maximum(perto, _gauss(perto, 1.5) * 1.5).clip(0, 1)
+    return z + peso * (_gauss(z, SIGMA_CIDADE) - z)
+
+
+def ruas_niveladas(z: np.ndarray, rua: np.ndarray, vezes: int = 2) -> np.ndarray:
+    """Passo 3 (K58): cada ponto de rua fica com a média (gaussiana) dos pontos de rua em volta:
+    a rua sobe e desce junto com o terreno, mas sem calombos e sem tombar de lado (os 1-3 pontos
+    da largura da rua ficam com quase a mesma altura)."""
+    r = rua.astype(np.float32)
+    for _ in range(vezes):
+        cima = _gauss(z * r, SIGMA_RUA)
+        baixo = _gauss(r, SIGMA_RUA)
+        z = np.where(rua & (baixo > 1e-6), cima / np.maximum(baixo, 1e-6), z)
+    return z
+
+
+def fundacoes(z: np.ndarray, lista: list[np.ndarray]) -> tuple[np.ndarray, int, int]:
+    """Passo 4 (K58, como as "pads" do Viewpoint): cada prédio fica plano na altura mediana do seu
+    chão. Prédios que se tocam formam um grupo: com desnível pequeno (PATAMAR_MAX), o grupo todo
+    fica plano na média; com desnível grande, cada prédio fica no seu nível (degraus, como numa
+    ladeira) e o ponto dividido fica com a média dos dois."""
     z = z.copy()
-    visto = np.zeros_like(mascara)
-    h, w = mascara.shape
-    n = 0
-    for y0, x0 in zip(*np.nonzero(mascara)):
-        if visto[y0, x0]:
-            continue
-        grupo, fila = [], deque([(y0, x0)])
-        visto[y0, x0] = True
-        while fila:
-            y, x = fila.popleft()
-            grupo.append((y, x))
-            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                yy, xx = y + dy, x + dx
-                if 0 <= yy < h and 0 <= xx < w and mascara[yy, xx] and not visto[yy, xx]:
-                    visto[yy, xx] = True
-                    fila.append((yy, xx))
-        ys, xs = np.array(grupo).T
-        v = z[ys, xs]
-        if v.max() - v.min() <= PATAMAR_MAX:
-            z[ys, xs] = v.mean()
-            n += 1
-    return z, n
+    alt = [float(np.median(z[p[:, 0], p[:, 1]])) for p in lista]
+    dono = {}
+    pai = list(range(len(lista)))
+
+    def raiz(a):
+        while pai[a] != a:
+            pai[a] = pai[pai[a]]
+            a = pai[a]
+        return a
+    for n, p in enumerate(lista):
+        for j, i in map(tuple, p):
+            o = dono.setdefault((j, i), n)
+            if o != n:
+                pai[raiz(o)] = raiz(n)
+    grupos: dict[int, list[int]] = {}
+    for n in range(len(lista)):
+        grupos.setdefault(raiz(n), []).append(n)
+    soma = np.zeros_like(z)
+    conta = np.zeros_like(z)
+    planos = 0
+    for membros in grupos.values():
+        v = [alt[n] for n in membros]
+        alvo = {n: (float(np.mean(v)) if max(v) - min(v) <= PATAMAR_MAX else alt[n]) for n in membros}
+        planos += 1 if len(membros) == 1 or max(v) - min(v) <= PATAMAR_MAX else 0
+        for n in membros:
+            p = lista[n]
+            np.add.at(soma, (p[:, 0], p[:, 1]), alvo[n])
+            np.add.at(conta, (p[:, 0], p[:, 1]), 1)
+    tem = conta > 0
+    z[tem] = soma[tem] / conta[tem]
+    return z, len(grupos), planos
 
 
 def picos(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
@@ -199,11 +324,13 @@ def picos(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
 ENCOSTA = 1.0   # m de queda por m de distância em volta de um mirante (45° reais)
 
 
-def plataformas(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
+def plataformas(z: np.ndarray, kit: dict, x0: int, y0: int, so_plano: bool = False) -> list[dict]:
     """Marcos com plataforma (mirante) ficam planos na altura mais alta da plataforma. O plano
     cobre a plataforma e a grade (meio_lado + 1) mais um ponto da grade de folga (a altura entre
     dois pontos é interpolada); em volta, o morro desce em cone (ENCOSTA), nunca abaixo do terreno.
-    (03/12/2026: aplainar um quadrado largo na altura do topo fez uma torre de lados retos.)"""
+    (03/12/2026: aplainar um quadrado largo na altura do topo fez uma torre de lados retos.)
+    Roda antes da cidade (o cone vira o terreno em que as fundações se apoiam: K58, prédio meio
+    levantado pelo cone) e de novo no fim com so_plano, só para refazer o topo plano."""
     feitos = []
     h, w = z.shape
     gy, gx = np.mgrid[0:h, 0:w]
@@ -220,7 +347,8 @@ def plataformas(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
         plano = m["meio_lado"] + 1 + PASSO
         fora = np.hypot(np.maximum(dx - plano, 0), np.maximum(dy - plano, 0)) * grade.METROS_POR_TILE
         cone = topo - ENCOSTA * fora
-        np.maximum(z, cone, out=z)
+        if not so_plano:
+            np.maximum(z, cone, out=z)
         z[fora == 0] = topo
         feitos.append({"marco": m.get("nome"), "altura_real_m": round(topo, 1)})
     return feitos
@@ -262,9 +390,13 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     w, h = (x1 - x0) // PASSO + 1, (y1 - y0) // PASSO + 1
     real = amostrar_dem(dem, x0, y0, w, h)
     cumes = picos(real, kit or {}, x0, y0)
-    mascara = predios(lots, x0, y0, w, h)
-    real, n_pat = patamares(real, mascara)
-    marcos = plataformas(real, kit or {}, x0, y0)
+    mascara, lista = predios(lots, x0, y0, w, h)
+    rua = ruas(lots, x0, y0, w, h)
+    plataformas(real, kit or {}, x0, y0)
+    real = cidade_suave(real, _dilatar(mascara | rua, 2))
+    real = ruas_niveladas(real, rua)
+    real, n_grupos, n_planos = fundacoes(real, lista)
+    marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
     real = bordas(real)
     metros = metros_viewpoint(real)
     gravar(saida, x0, y0, metros, mapa)
@@ -273,7 +405,9 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     return {"arquivo": str(saida), "x0": x0, "y0": y0, "pontos": [w, h],
             "altura_real_max_m": round(float(real.max()), 1),
             "quadrados_max_no_jogo": round(float(real.max()) / ESCALA, 1),
-            "pontos_com_predio": int(mascara.sum()), "patamares": n_pat, "picos": cumes, "marcos": marcos,
+            "pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()),
+            "predios": len(lista), "grupos_de_predios": n_grupos, "grupos_planos": n_planos,
+            "picos": cumes, "marcos": marcos,
             "kb": round(saida.stat().st_size / 1024)}
 
 
