@@ -32,12 +32,12 @@ public final class Relevo {
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
-    static volatile boolean ativo;
+    public static volatile boolean ativo;
     static volatile boolean quebrado;
 
     static Object campo;          // viewpoint.render.FarRelief$Field
     static Object dado;           // viewpoint.far.ReliefData
-    static int x0, y0;
+    public static int x0, y0;
     static String mapa;
     static boolean semArquivo;
     static String ultimoAviso = "";
@@ -174,7 +174,7 @@ public final class Relevo {
     }
 
     /** Começo de cada quadro do relevo do Viewpoint (Relief.frame). */
-    static void quadro(Object frame) {
+    public static void quadro(Object frame) {
         if (quebrado || semArquivo || frame == null) return;
         try {
             ClassLoader cl = frame.getClass().getClassLoader();
@@ -212,7 +212,7 @@ public final class Relevo {
     }
 
     /** Depois de o Viewpoint enviar o relevo a um programa (FarRelief.apply): câmera na nossa origem. */
-    static void camera(Object programa, Object cena) {
+    public static void camera(Object programa, Object cena) {
         if (!ativo || programa == null || cena == null) return;
         try {
             Object lift = fSceneRelief.get(cena);
@@ -226,11 +226,11 @@ public final class Relevo {
         }
     }
 
-    static boolean nossoCampo(Object f) {
+    public static boolean nossoCampo(Object f) {
         return ativo && f == campo;
     }
 
-    static boolean nossoDado(Object d) {
+    public static boolean nossoDado(Object d) {
         return ativo && d == dado;
     }
 }

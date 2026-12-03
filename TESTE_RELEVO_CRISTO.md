@@ -15,7 +15,8 @@ Ao terminar, **feche o jogo** e avise o Claude: ele lê o `console.txt` (linhas 
 - [ ] No menu **Mods**, ativos: `Viewpoint`, `ZombieBuddy`, `RSB Etapa 2 - Rio (Centro e Zona Sul)` e
       `Real Sudeste Brasil - Relevo (Viewpoint)`. Só um mapa RSB ativo (J3).
 - [ ] Ao abrir o jogo, o **ZombieBuddy pergunta se pode carregar o `RSB_Relevo.jar`** (não é assinado):
-      aceite. (Se não perguntar e o relevo não aparecer, me avise.)
+      aceite. (Se não perguntar e o relevo não aparecer, me avise.) O addon foi corrigido às 13h15 de
+      03/12/2026 (K56, o Viewpoint parava no carregamento): como o arquivo mudou, ele pergunta de novo.
 - [ ] **Jogo novo**, em modo debug (teleporte: botão direito no chão → **RSB Teleporte** → **TESTE**).
 - [ ] No Viewpoint (tecla Delete): **Terrain relief ligado** e o **mundo distante (far world) com alcance
       maior que 0**. Já estavam assim nas suas configurações.
