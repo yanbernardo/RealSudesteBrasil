@@ -67,10 +67,30 @@ def linhas(pasta_tiles: Path, elevar: dict | None = None) -> list[str]:
     return saida
 
 
-def gravar(pasta_tiles: Path, destino: Path, elevar: dict | None = None) -> int:
+def area(pasta_tiles: Path, marcos: list[dict] | None) -> list[int] | None:
+    """K61 (7º teste): retângulo (tiles do mundo, fim exclusivo) das colunas de longe do primeiro marco
+    com modelo: o addon deixa o Viewpoint desenhar as caixas dali mesmo onde há "shell" distante."""
+    for m in marcos or []:
+        arq = pasta_tiles / f"{m.get('modelo')}.json"
+        if not m.get("modelo") or "centro_tiles" not in m or not arq.exists():
+            continue
+        d = json.loads(arq.read_text(encoding="utf-8"))
+        pe = [p["deslocamento"] for p in d.get("pecas", []) if p.get("deslocamento") and p["deslocamento"][2] == 0]
+        if not pe:
+            continue
+        cx, cy = m["centro_tiles"]
+        return [cx + min(p[0] for p in pe), cy + min(p[1] for p in pe),
+                cx + max(p[0] for p in pe) + 1, cy + max(p[1] for p in pe) + 1]
+    return None
+
+
+def gravar(pasta_tiles: Path, destino: Path, elevar: dict | None = None, marcos: list[dict] | None = None) -> int:
     ls = linhas(pasta_tiles, elevar)
     if not ls:
         return 0
+    a = area(pasta_tiles, marcos)
+    if a:
+        ls = [f"@area {a[0]} {a[1]} {a[2]} {a[3]}"] + ls
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text("# Real Sudeste Brasil: marcos vistos de longe (scripts/gerador/marco_longe.py)\n"
                        "# nome coluna altura r g b\n" + "\n".join(ls) + "\n", encoding="utf-8")

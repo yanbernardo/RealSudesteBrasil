@@ -30,7 +30,7 @@ import java.nio.file.Files;
  * no nosso mapa) e escreve uma linha "[RSB Relevo]" no console.txt. Não mexe em nada fora do nosso mundo.
  */
 public final class Relevo {
-    static final String VERSAO = "0.3.3";
+    static final String VERSAO = "0.3.4";
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
@@ -46,7 +46,9 @@ public final class Relevo {
 
     // reflexão (Viewpoint)
     static Field fLoaded, fSceneRelief, fLiftGrid, fLiftCamX, fLiftCamY;
-    static Method mLoaded, mWalled, mHas, mSet;
+    static Method mLoaded, mWalled, mHas, mSet, mSet1, mSet4;
+    static Object anelPacotes;    // viewpoint.packs.ModelPacks.RING (LiveSettings$Number)
+    static Method mAnel;
     static Field fIsoInstance;
     static Method mIsoGetMap;
 
@@ -107,6 +109,17 @@ public final class Relevo {
         fLiftCamY = campoDe(lift, "camY");
         mHas = metodoDe(prog, "has", String.class);
         mSet = metodoDe(prog, "set", String.class, float.class, float.class);
+        try {   // K61 (7º teste): marco de longe; sem isto o resto segue igual
+            mSet1 = metodoDe(prog, "set", String.class, float.class);
+            mSet4 = metodoDe(prog, "set", String.class, float.class, float.class, float.class, float.class);
+            Class<?> packs = Class.forName("viewpoint.packs.ModelPacks", true, cl);
+            anelPacotes = campoDe(packs, "RING").get(null);
+            mAnel = anelPacotes.getClass().getMethod("get");
+            mAnel.setAccessible(true);
+        } catch (Throwable e) {
+            mSet4 = null;
+            log("marcos de longe: sem o anel dos pacotes (" + e + "); o Cristo de longe fica como o Viewpoint faz");
+        }
     }
 
     /** Lê o arquivo e monta a grade e o ReliefData do Viewpoint (uma vez). */
@@ -242,6 +255,13 @@ public final class Relevo {
     static volatile int shadersAjustados;
     static volatile boolean avisouShader;
     static volatile int programasComOrigem;
+    static volatile int programasComMarco;
+    // K61 (7º teste): entre os chunks carregados e ~640 quadrados (ou mais nos presets altos) o far.frag
+    // descarta as caixas onde há "shell", e as peças do Cristo não aparecem no shell. Na área do marco
+    // (uRsbMarco, de rsb_longe.txt) a caixa fica, mas só além do anel dos modelos dos pacotes
+    // (uRsbMarcoPerto), para não cobrir o Cristo 3D.
+    static final String MARCO = "uRsbMarco";
+    static final String FAR_DESCARTE = "if (shell > 1.5 || shell > 0.5 && (vFace != 0 || vHeight > 0.01)) discard;";
 
     /** Troca o primeiro "clamp(node," depois de 'funcao' (no corpo dela) por 'novo'; -1 se não achou. */
     private static String trocarNoCorpo(String t, String funcao, String novo) {
@@ -259,11 +279,19 @@ public final class Relevo {
      * shader faz o mesmo que antes. Se o texto não for o esperado, não mexe (e a câmera segue deslocada).
      */
     public static String shader(String nome, String texto) {
+        if (texto != null && texto.indexOf(FAR_DESCARTE) >= 0 && texto.indexOf("rsbMarco(") < 0) {
+            texto = texto.replace(FAR_DESCARTE, "if (!rsbMarco(world, vPos) && (shell > 1.5 || shell > 0.5 && (vFace != 0 || vHeight > 0.01))) discard;");
+            log("marcos de longe: caixas do marco liberadas no shell distante (" + nome + ")");
+        }
         if (texto == null || texto.indexOf(NO_GRID) < 0 || texto.indexOf(ORIGEM) >= 0) return texto;
         try {
             int g = texto.indexOf(GRADE);
             if (g < 0 || g > texto.indexOf(NO_GRID)) throw new IllegalStateException("sem \"" + GRADE + "\" antes das leituras");
             String t = texto.substring(0, g + GRADE.length()) + "\nuniform vec2 " + ORIGEM + ";"
+                    + "\nuniform vec4 " + MARCO + ";\nuniform float " + MARCO + "Perto;"
+                    + "\nbool rsbMarco(vec2 world, vec3 rel) { return " + MARCO + ".z > " + MARCO + ".x"
+                    + " && all(greaterThanEqual(world, " + MARCO + ".xy)) && all(lessThan(world, " + MARCO + ".zw))"
+                    + " && dot(rel.xz, rel.xz) > " + MARCO + "Perto * " + MARCO + "Perto; }"
                     + texto.substring(g + GRADE.length());
             t = trocarNoCorpo(t, NO_GRID, "clamp(node - ivec2(" + ORIGEM + " / RELIEF_SPACING),");
             if (t == null) throw new IllegalStateException("leitura de alturas fora do formato");
@@ -303,6 +331,19 @@ public final class Relevo {
         try {
             Object lift = fSceneRelief.get(cena);
             boolean nosso = ativo && lift != null && fLiftGrid.get(lift) == campo;
+            if (mSet4 != null && (Boolean) mHas.invoke(programa, MARCO)) {
+                float[] a = nosso ? Longe.area : null;
+                if (a != null) {
+                    float anel = ((Number) mAnel.invoke(anelPacotes)).floatValue();
+                    mSet4.invoke(programa, MARCO, a[0], a[1], a[2], a[3]);
+                    mSet1.invoke(programa, MARCO + "Perto", anel * 8f + 8f);
+                    if (programasComMarco++ == 0)
+                        log(String.format("marcos de longe: área %.0f,%.0f a %.0f,%.0f desenhada de longe a partir de %.0f quadrados",
+                                a[0], a[1], a[2], a[3], anel * 8f + 8f));
+                } else {
+                    mSet4.invoke(programa, MARCO, 0f, 0f, 0f, 0f);
+                }
+            }
             if ((Boolean) mHas.invoke(programa, ORIGEM)) {
                 mSet.invoke(programa, ORIGEM, nosso ? (float) x0 : 0f, nosso ? (float) y0 : 0f);
                 if (nosso && programasComOrigem++ == 0) log("origem do mapa enviada aos programas do relevo");

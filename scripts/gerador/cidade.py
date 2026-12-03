@@ -975,9 +975,10 @@ def sem_sobrepor(linhas_, tipos):
 
 COLADA = 13              # tiles: rua sem saída a menos disto de outra rua (ao longo) é a mesma rua em dobro
 PROLONGAR = 55           # tiles: rua sem saída segue reto até achar outra rua (até 1,5 x isto), só por cidade
+RUMO_PICO = 12           # tiles: rua comum sem saída com a ponta a até isto de um pico do relevo sai até o último cruzamento
 
 
-def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio):
+def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio, morros=None):
     """U38 (usuário, 08/11/2026: "em Copacabana não temos muitas ruas sem saída, a
     não ser que tenham morros na frente"). Para cada ponta solta de rua comum:
     (a) se o trecho solto corre colado a outra rua (até COLADA tiles quase todo o
@@ -985,6 +986,9 @@ def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio):
     (b) senão, a rua segue reto até a próxima rua, desde que o caminho não
     atravesse mata (morro); se atravessa, fica como está (rua que acaba no morro,
     a ser mostrada com o Terrain Relief do Viewpoint).
+    (c) (7º teste do relevo, 04/12/2026) se o caminho até a próxima rua atravessa um pico do relevo
+    (morros), o trecho solto sai até o último cruzamento: era a rua que subia o Morro da Urca para
+    ligar à Praia Vermelha e, sem a ligação (K67), não levava a lugar nenhum.
     Avenidas não mudam."""
     from collections import Counter
     borda = recorte.exterior
@@ -993,7 +997,7 @@ def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio):
     morro_ = mata.buffer(-1.0)          # a beirada da mata (1 tile) não conta como morro
     shapely.prepare(morro_)
     novas = [list(l.coords) for l in ruas]
-    cortadas = prolongadas = morro = 0
+    cortadas = prolongadas = morro = no_pico = 0
     for i in range(len(ruas)):
         # avenida, túnel e rodovia (traçado real, D-43) não mudam; rua real moldada sim
         if i < n_av and (tipos[i][0] == "primary" and not tipos[i][2] or TRACADO_REAL.match(tipos[i][2] or "")):
@@ -1025,6 +1029,11 @@ def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio):
             if q is None:
                 continue
             if LineString([p, (q.x, q.y)]).intersection(morro_).length > 2:
+                if morros is not None and not morros.is_empty and k is not None                         and morros.intersects(LineString([p, (q.x, q.y)])):
+                    resto = seq[k:]
+                    novas[i] = resto if idx == 0 else resto[::-1]
+                    no_pico += 1
+                    continue
                 morro += 1                        # havia rua à frente, mas o caminho atravessa o morro
                 continue
             if idx == 0:
@@ -1032,7 +1041,8 @@ def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio):
             else:
                 cs.append((q.x, q.y))
             prolongadas += 1
-    relatorio.update({"cortadas_coladas": cortadas, "prolongadas": prolongadas, "ficaram_no_morro": morro})
+    relatorio.update({"cortadas_coladas": cortadas, "prolongadas": prolongadas, "ficaram_no_morro": morro,
+                      "cortadas_no_pico": no_pico})
     out, tps = [], []
     for k, (cs, t) in enumerate(zip(novas, tipos)):
         if len(cs) >= 2 and (k < n_av or LineString(cs).length >= TRECHO_MIN):
@@ -1042,6 +1052,37 @@ def resolver_sem_saida(ruas, tipos, n_av, recorte, mata, relatorio):
             out.append(ruas[k])
             tps.append(t)
     return out, tps
+
+
+def cortar_perto_dos_picos(ruas, tipos, n_av, recorte, morros):
+    """7º teste do relevo (04/12/2026): rua comum (não avenida) sem saída com a ponta a até RUMO_PICO
+    tiles de um pico do relevo (morros) volta até o último cruzamento; sem cruzamento, some. Era a
+    rua da Urca que subia o morro para ligar à Praia Vermelha e, sem a ligação (K67), não levava a
+    lugar nenhum. Devolve (ruas, tipos, quantas)."""
+    from collections import Counter
+    if morros is None or morros.is_empty:
+        return ruas, tipos, 0
+    borda = recorte.exterior
+    usos = Counter(c for l in ruas for c in l.coords)
+    out, tps, n = [], [], 0
+    for i, (l, tp) in enumerate(zip(ruas, tipos)):
+        cs = list(l.coords)
+        if i >= n_av:
+            for idx in (0, -1):
+                if len(cs) < 2:
+                    break
+                p = cs[idx]
+                if usos[p] != 1 or Point(p).distance(borda) <= TOCO_BORDA or morros.distance(Point(p)) > RUMO_PICO:
+                    continue
+                seq = cs if idx == 0 else cs[::-1]
+                k = next((j for j in range(1, len(seq)) if usos[seq[j]] >= 2), None)
+                resto = seq[k:] if k is not None else []
+                cs = resto if idx == 0 else resto[::-1]
+                n += 1
+        if len(cs) >= 2 and (i < n_av or LineString(cs).length >= TRECHO_MIN):
+            out.append(LineString(cs))
+            tps.append(tp)
+    return out, tps, n
 
 
 def aparar_tocos(ruas, tipos, n_av, recorte):
@@ -1756,7 +1797,7 @@ def main() -> int:
     sem_saida = {}
     for _volta in range(2):     # cortar um toco pode deixar outra rua solta: segunda volta
         rel = {}
-        ruas, tipos = resolver_sem_saida(ruas, tipos, n_av, recorte, mata, rel)
+        ruas, tipos = resolver_sem_saida(ruas, tipos, n_av, recorte, mata, rel, morros)
         ruas = com_cruzamentos(ruas)
         ruas, tipos, n_av, mais = aparar_tocos(ruas, tipos, n_av, recorte)
         for k_, v_ in rel.items():
@@ -1769,6 +1810,8 @@ def main() -> int:
         ruas = com_cruzamentos(ruas + pontes)
         tipos = tipos + [("residential", 6, "")] * len(pontes)
     print("ilhas depois de aparar:", resto_ilhas, flush=True)
+    ruas, tipos, n_pico = cortar_perto_dos_picos(ruas, tipos, n_av, recorte, morros)
+    print("ruas sem saída cortadas perto dos picos do relevo:", n_pico, flush=True)
     sobra = []
     ligar_ilhas(ruas, terra, recorte, sobra, morros)
     print("ilhas no fim:", sobra, flush=True)

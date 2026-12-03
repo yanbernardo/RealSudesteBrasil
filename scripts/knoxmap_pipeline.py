@@ -272,7 +272,8 @@ def main() -> int:
         if res.get("longe_elevar") and (media / "relevo" / "rsb_longe.txt").exists():
             # K61: a coluna do marco de longe sobe o que o relevo grosso do Viewpoint fica abaixo do morro
             import marco_longe as _ml
-            _ml.gravar(raiz / "kits" / "tiles", media / "relevo" / "rsb_longe.txt", res["longe_elevar"])
+            _ml.gravar(raiz / "kits" / "tiles", media / "relevo" / "rsb_longe.txt", res["longe_elevar"],
+                       cfg.get("marcos") or [])
             print("viewpoint: colunas de longe elevadas", res["longe_elevar"], flush=True)
         try:
             import addon_relevo  # scripts/addon_relevo.py

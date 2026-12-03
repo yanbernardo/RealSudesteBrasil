@@ -1,6 +1,10 @@
 # Prompt para a próxima instância (atualizado em 03/12/2026)
 
-## ESTADO (03/12/2026, madrugada): relevo e Cristo na 7ª rodada, falta o TESTE_RELEVO_7
+## ESTADO (04/12/2026): relevo e Cristo na 8ª rodada, falta o TESTE_RELEVO_8
+
+- **8ª rodada:** 7º teste respondido: mirante reto até a grade, morro cai na grade, mãos inteiras, trilha ok; túnel melhor (faltava a ponta da rua sem nome da boca oeste: `TUNEL_BUSCA` 40); Pão de Açúcar encorpado mas com a ponta fina (`topo_raio_m` 120, cúpula); sobrava um trecho solto de rua na Urca (`cidade.cortar_perto_dos_picos`); Cristo invisível de perto e de longe, e o diagnóstico mostrou que as peças nunca chegam ao shell. Feito: exceção no `far.frag` para a área do marco além do anel dos pacotes (addon 0.3.4; `@area` no `rsb_longe.txt`). D-27 mudou: versão "cidade" é a principal. Falta: `TESTE_RELEVO_8.md`.
+
+## ESTADO (03/12/2026, madrugada): relevo e Cristo na 7ª rodada (TESTE_RELEVO_7 jogado)
 
 - **7ª rodada:** 6º teste respondido (versão "cidade" agradou no geral, ruas melhores; FPS 120). Corrigido e instalado: K64 (degraus tirados; plano exato até a grade, que fica nas bordas do piso; Cristo em x 69569; chão plano sob as mãos, que afundavam), K66 (túnel segue a rua compilada; paredes a 45°), K67 (Pão de Açúcar com `encosta_max` 0,75; ligação de ilhas proibida nos picos), curva da versão "cidade" mais gradual, K61 (unidade em andares; até ~640 quadrados o Viewpoint descarta as caixas onde há shell e só desenha a arte das peças: diagnóstico `PShellAdd`/`PShellCoisa` no addon 0.3.3). Falta: `TESTE_RELEVO_7.md` e ler `marcos de longe: shell` no console.txt. D-27 mudou (04/12/2026): a versão "cidade" (cidade a 1:15) é a principal e já está em uso no mod instalado.
 

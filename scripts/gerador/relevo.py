@@ -561,6 +561,13 @@ def picos(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
             z += (alt - antes) * np.exp(-(d / (p["raio_m"] / 2)) ** 2)
             perto = d <= p["raio_m"] * 1.5
             z[perto] = np.minimum(z[perto], alt)
+        topo = p.get("topo_raio_m")
+        if topo:
+            # 7º teste ("a ponta ainda está muito fina"): o topo vira uma cúpula de raio topo_raio_m, que
+            # desce só 35% do raio na borda (o resto da encosta vem do encosta_max abaixo)
+            cupula = alt - 0.35 * topo * (d / topo) ** 2
+            perto = d <= 1.6 * topo
+            z[perto] = np.maximum(z[perto], np.minimum(cupula[perto], alt))
         inc = p.get("encosta_max")
         if inc:
             # 6º teste ("o Pão de Açúcar está bem fino"): com a altura a 1:6,7 e o chão a 1:15, o morro
@@ -636,7 +643,8 @@ def longe_elevar(real: np.ndarray, kit: dict, x0: int, y0: int, raio: int = 4) -
 
 
 TUNEL_LARGURA = 12   # K66: tiles do fundo do corte em volta do traçado (a pista do túnel tem 10)
-TUNEL_BUSCA = 24     # K66 (6º teste): tiles do traçado em que a rua compilada ainda conta como a do túnel
+TUNEL_BUSCA = 40     # K66: tiles do traçado em que a rua compilada ainda conta como a do túnel (6º teste: 24;
+                     # 7º teste: 40, para pegar a rua sem nome que sai da boca do Zuzu Angel e subia o morro)
 TUNEL_PAREDE = 1.0   # K66 (6º teste): m reais de subida por m reais andados nas paredes do corte (45°;
                      # 63° deixava a parede em serrote na grade de 4 tiles)
 

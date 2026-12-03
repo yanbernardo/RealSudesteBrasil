@@ -274,7 +274,7 @@
     "dem": "dados/dem/Copernicus_DSM_COG_10_S23_00_W044_00_DEM.tif",
     "picos": [
       {"nome": "Corcovado", "lat": -22.95192, "lon": -43.21049, "altura_m": 704, "raio_m": 320, "fixo": true},
-      {"nome": "Pão de Açúcar", "lat": -22.94918, "lon": -43.15463, "altura_m": 396, "raio_m": 340, "encosta_max": 0.75},
+      {"nome": "Pão de Açúcar", "lat": -22.94918, "lon": -43.15463, "altura_m": 396, "raio_m": 340, "encosta_max": 0.75, "topo_raio_m": 120},
       {"nome": "Morro da Urca", "lat": -22.95167, "lon": -43.16444, "altura_m": 220, "raio_m": 280},
       {"nome": "Morro Dois Irmãos", "lat": -22.9875, "lon": -43.2405, "altura_m": 533, "raio_m": 600}
     ]
