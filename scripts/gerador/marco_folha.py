@@ -35,11 +35,11 @@ COLS = 8
 SOLIDO = [["solid", ""], ["BlocksPlacement", ""]]
 
 
-def _donos(idimg: np.ndarray, alfa_cor: np.ndarray) -> np.ndarray:
+def _donos(idimg: np.ndarray, alfa_cor: np.ndarray, niveis: int = 8) -> np.ndarray:
     """Número da peça de cada pixel (-1 = vazio). Bordas alisadas sem dono no id.png
     ficam com a peça vizinha."""
-    nivel = np.rint(idimg[..., :3].astype(float) * 7 / 255).astype(int)
-    dono = np.where(idimg[..., 3] > 127, nivel[..., 0] + 8 * nivel[..., 1] + 64 * nivel[..., 2], -1)
+    nivel = np.rint(idimg[..., :3].astype(float) * (niveis - 1) / 255).astype(int)
+    dono = np.where(idimg[..., 3] > 127, nivel[..., 0] + niveis * nivel[..., 1] + niveis ** 2 * nivel[..., 2], -1)
     falta = (alfa_cor > 0) & (dono < 0)
     for _ in range(6):
         if not falta.any():
@@ -63,7 +63,7 @@ def montar(pasta: Path, textura_vp: Path, folha: str, pacote: str = "rsb_marcos"
         idi = idi.transpose(Image.FLIP_LEFT_RIGHT)
     cor = cor.resize((W, H), Image.LANCZOS)
     cor = estilo_pz.filtrar_peca(np.array(cor), "objeto")
-    dono = _donos(np.array(idi), cor[..., 3])
+    dono = _donos(np.array(idi), cor[..., 3], int(info.get("niveis", 8)))
 
     pecas = sorted(info["pecas"], key=lambda p: p["n"])
     linhas = (len(pecas) + COLS - 1) // COLS

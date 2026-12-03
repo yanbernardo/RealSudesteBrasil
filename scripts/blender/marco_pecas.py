@@ -2,7 +2,9 @@
 
 Roda dentro do Blender, sem janela:
     ferramentas\\blender\\blender-4.5.17-windows-x64\\blender.exe -b --factory-startup
-        --python scripts\\blender\\marco_pecas.py -- <modelo.obj> <textura grande> <pasta de saída> <nome> <frente N|E|S|W>
+        --python scripts\\blender\\marco_pecas.py -- <modelo.obj> <textura grande> <pasta de saída> <nome> <frente N|E|S|W> [escala]
+
+escala (padrão 1): aumenta o modelo antes de repartir (Cristo 2x, pedido do usuário em 03/12/2026, D-51).
 
 Por que em peças: o jogo desenha cada objeto no seu tile e no seu andar, e o Viewpoint
 troca cada peça (sprite) por um modelo do tamanho de um tile. Um marco de 11 x 13 tiles
@@ -41,6 +43,8 @@ GIRO = {"N": 0, "E": 90, "S": 180, "W": 270}   # frente do modelo: -Y (norte) gi
 args = sys.argv[sys.argv.index("--") + 1:]
 modelo, textura, saida = (Path(a).resolve() for a in args[:3])
 nome, frente = args[3], args[4].upper()
+escala = float(args[5]) if len(args) > 5 else 1.0
+NIVEIS = 16                     # código de cor do id.png: 16 níveis por canal (até 4096 peças)
 (saida / "modelos").mkdir(parents=True, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -52,6 +56,8 @@ me = obj.data
 # (x, y) -> (x cos a - y sin a, x sin a + y cos a): com a = 90, o norte (0, -1) vai para o leste (1, 0)
 a = math.radians(GIRO[frente])
 me.transform(Matrix.Rotation(a, 4, "Z"))
+if escala != 1.0:
+    me.transform(Matrix.Scale(escala, 4))
 me.update()
 
 # ---------------------------------------------------------------- 2. corta nas bordas dos tiles e dos andares
@@ -88,8 +94,8 @@ for p in me.polygons:
     chaves.setdefault(peca_de(p.center), []).append(p.index)
 ordem = sorted(chaves, key=lambda t: (t[2], t[1], t[0]))      # andar, norte->sul, oeste->leste
 num = {t: n for n, t in enumerate(ordem)}
-if len(ordem) > 512:
-    raise SystemExit(f"peças demais ({len(ordem)}): o código de cor do id.png só vai até 512")
+if len(ordem) > NIVEIS ** 3:
+    raise SystemExit(f"peças demais ({len(ordem)}): o código de cor do id.png só vai até {NIVEIS ** 3}")
 
 # ---------------------------------------------------------------- 4. um .obj por peça, nas coordenadas do tile dela
 uv = me.uv_layers.active.data
@@ -126,13 +132,13 @@ for t in ordem:
     linhas += [f"vn {x:.4f} {y:.4f} {z:.4f}" for x, y, z in vns]
     linhas += fs
     (saida / "modelos" / f"{nome}_{n}.obj").write_text("\n".join(linhas) + "\n", encoding="utf-8")
-    cor = (n % 8, (n // 8) % 8, n // 64)
+    cor = (n % NIVEIS, (n // NIVEIS) % NIVEIS, n // NIVEIS ** 2)
     pecas.append({"n": n, "i": i, "j": j, "k": k, "triangulos": len(chaves[t]), "cor": cor})
 
 # código de cor da peça em cada canto de triângulo (para o id.png)
 attr = me.color_attributes.new("peca", "FLOAT_COLOR", "CORNER")
 for t, lista in chaves.items():
-    r, g, b = (c / 7 for c in pecas[num[t]]["cor"])
+    r, g, b = (c / (NIVEIS - 1) for c in pecas[num[t]]["cor"])
     for pi in lista:
         for li in me.polygons[pi].loop_indices:
             attr.data[li].color = (r, g, b, 1.0)
@@ -209,7 +215,7 @@ cena.render.resolution_x, cena.render.resolution_y = W, H
 cena.render.filepath = str(saida / "id.png")
 bpy.ops.render.render(write_still=True)
 
-info = {"nome": nome, "frente": frente, "andar": ANDAR, "F": F, "W": W, "H": H, "ox": ox, "oy": oy,
+info = {"nome": nome, "frente": frente, "escala": escala, "niveis": NIVEIS, "andar": ANDAR, "F": F, "W": W, "H": H, "ox": ox, "oy": oy,
         "espelhada": True, "pecas": pecas,
         "andares": max(p["k"] for p in pecas) + 1, "triangulos": sum(p["triangulos"] for p in pecas)}
 (saida / "pecas.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")

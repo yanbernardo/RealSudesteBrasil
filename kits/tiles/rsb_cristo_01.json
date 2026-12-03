@@ -4,11 +4,411 @@
  "estilo": "pz_v1",
  "marco": "rsb_cristo",
  "frente": "E",
- "andares": 6,
+ "andares": 11,
  "pecas": [
   {
    "peca": "rsb_cristo_01_0",
    "nome": "rsb_cristo_0",
+   "descricao": "rsb_cristo: tile -4,-4 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_1",
+   "nome": "rsb_cristo_1",
+   "descricao": "rsb_cristo: tile -3,-4 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_2",
+   "nome": "rsb_cristo_2",
+   "descricao": "rsb_cristo: tile -2,-4 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_3",
+   "nome": "rsb_cristo_3",
+   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_4",
+   "nome": "rsb_cristo_4",
+   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_5",
+   "nome": "rsb_cristo_5",
+   "descricao": "rsb_cristo: tile +1,-4 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_6",
+   "nome": "rsb_cristo_6",
+   "descricao": "rsb_cristo: tile +2,-4 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_7",
+   "nome": "rsb_cristo_7",
+   "descricao": "rsb_cristo: tile +3,-4 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_8",
+   "nome": "rsb_cristo_8",
+   "descricao": "rsb_cristo: tile +4,-4 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_9",
+   "nome": "rsb_cristo_9",
+   "descricao": "rsb_cristo: tile -4,-3 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_10",
+   "nome": "rsb_cristo_10",
+   "descricao": "rsb_cristo: tile -3,-3 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_11",
+   "nome": "rsb_cristo_11",
+   "descricao": "rsb_cristo: tile -2,-3 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_12",
+   "nome": "rsb_cristo_12",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_13",
+   "nome": "rsb_cristo_13",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_14",
+   "nome": "rsb_cristo_14",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_15",
+   "nome": "rsb_cristo_15",
+   "descricao": "rsb_cristo: tile +2,-3 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_16",
+   "nome": "rsb_cristo_16",
+   "descricao": "rsb_cristo: tile +3,-3 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_17",
+   "nome": "rsb_cristo_17",
+   "descricao": "rsb_cristo: tile +4,-3 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_18",
+   "nome": "rsb_cristo_18",
+   "descricao": "rsb_cristo: tile -4,-2 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_19",
+   "nome": "rsb_cristo_19",
+   "descricao": "rsb_cristo: tile -3,-2 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_20",
+   "nome": "rsb_cristo_20",
    "descricao": "rsb_cristo: tile -2,-2 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -27,8 +427,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_1",
-   "nome": "rsb_cristo_1",
+   "peca": "rsb_cristo_01_21",
+   "nome": "rsb_cristo_21",
    "descricao": "rsb_cristo: tile -1,-2 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -47,8 +447,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_2",
-   "nome": "rsb_cristo_2",
+   "peca": "rsb_cristo_01_22",
+   "nome": "rsb_cristo_22",
    "descricao": "rsb_cristo: tile +0,-2 do centro, andar 0",
    "deslocamento": [
     0,
@@ -67,8 +467,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_3",
-   "nome": "rsb_cristo_3",
+   "peca": "rsb_cristo_01_23",
+   "nome": "rsb_cristo_23",
    "descricao": "rsb_cristo: tile +1,-2 do centro, andar 0",
    "deslocamento": [
     1,
@@ -87,8 +487,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_4",
-   "nome": "rsb_cristo_4",
+   "peca": "rsb_cristo_01_24",
+   "nome": "rsb_cristo_24",
    "descricao": "rsb_cristo: tile +2,-2 do centro, andar 0",
    "deslocamento": [
     2,
@@ -107,8 +507,88 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_5",
-   "nome": "rsb_cristo_5",
+   "peca": "rsb_cristo_01_25",
+   "nome": "rsb_cristo_25",
+   "descricao": "rsb_cristo: tile +3,-2 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_26",
+   "nome": "rsb_cristo_26",
+   "descricao": "rsb_cristo: tile +4,-2 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_27",
+   "nome": "rsb_cristo_27",
+   "descricao": "rsb_cristo: tile -4,-1 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_28",
+   "nome": "rsb_cristo_28",
+   "descricao": "rsb_cristo: tile -3,-1 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_29",
+   "nome": "rsb_cristo_29",
    "descricao": "rsb_cristo: tile -2,-1 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -127,8 +607,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_6",
-   "nome": "rsb_cristo_6",
+   "peca": "rsb_cristo_01_30",
+   "nome": "rsb_cristo_30",
    "descricao": "rsb_cristo: tile -1,-1 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -147,8 +627,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_7",
-   "nome": "rsb_cristo_7",
+   "peca": "rsb_cristo_01_31",
+   "nome": "rsb_cristo_31",
    "descricao": "rsb_cristo: tile +0,-1 do centro, andar 0",
    "deslocamento": [
     0,
@@ -167,8 +647,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_8",
-   "nome": "rsb_cristo_8",
+   "peca": "rsb_cristo_01_32",
+   "nome": "rsb_cristo_32",
    "descricao": "rsb_cristo: tile +1,-1 do centro, andar 0",
    "deslocamento": [
     1,
@@ -187,8 +667,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_9",
-   "nome": "rsb_cristo_9",
+   "peca": "rsb_cristo_01_33",
+   "nome": "rsb_cristo_33",
    "descricao": "rsb_cristo: tile +2,-1 do centro, andar 0",
    "deslocamento": [
     2,
@@ -207,8 +687,88 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_10",
-   "nome": "rsb_cristo_10",
+   "peca": "rsb_cristo_01_34",
+   "nome": "rsb_cristo_34",
+   "descricao": "rsb_cristo: tile +3,-1 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_35",
+   "nome": "rsb_cristo_35",
+   "descricao": "rsb_cristo: tile +4,-1 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_36",
+   "nome": "rsb_cristo_36",
+   "descricao": "rsb_cristo: tile -4,+0 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_37",
+   "nome": "rsb_cristo_37",
+   "descricao": "rsb_cristo: tile -3,+0 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_38",
+   "nome": "rsb_cristo_38",
    "descricao": "rsb_cristo: tile -2,+0 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -227,8 +787,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_11",
-   "nome": "rsb_cristo_11",
+   "peca": "rsb_cristo_01_39",
+   "nome": "rsb_cristo_39",
    "descricao": "rsb_cristo: tile -1,+0 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -247,8 +807,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_12",
-   "nome": "rsb_cristo_12",
+   "peca": "rsb_cristo_01_40",
+   "nome": "rsb_cristo_40",
    "descricao": "rsb_cristo: tile +0,+0 do centro, andar 0",
    "deslocamento": [
     0,
@@ -267,8 +827,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_13",
-   "nome": "rsb_cristo_13",
+   "peca": "rsb_cristo_01_41",
+   "nome": "rsb_cristo_41",
    "descricao": "rsb_cristo: tile +1,+0 do centro, andar 0",
    "deslocamento": [
     1,
@@ -287,8 +847,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_14",
-   "nome": "rsb_cristo_14",
+   "peca": "rsb_cristo_01_42",
+   "nome": "rsb_cristo_42",
    "descricao": "rsb_cristo: tile +2,+0 do centro, andar 0",
    "deslocamento": [
     2,
@@ -307,8 +867,88 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_15",
-   "nome": "rsb_cristo_15",
+   "peca": "rsb_cristo_01_43",
+   "nome": "rsb_cristo_43",
+   "descricao": "rsb_cristo: tile +3,+0 do centro, andar 0",
+   "deslocamento": [
+    3,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_44",
+   "nome": "rsb_cristo_44",
+   "descricao": "rsb_cristo: tile +4,+0 do centro, andar 0",
+   "deslocamento": [
+    4,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_45",
+   "nome": "rsb_cristo_45",
+   "descricao": "rsb_cristo: tile -4,+1 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_46",
+   "nome": "rsb_cristo_46",
+   "descricao": "rsb_cristo: tile -3,+1 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_47",
+   "nome": "rsb_cristo_47",
    "descricao": "rsb_cristo: tile -2,+1 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -327,8 +967,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_16",
-   "nome": "rsb_cristo_16",
+   "peca": "rsb_cristo_01_48",
+   "nome": "rsb_cristo_48",
    "descricao": "rsb_cristo: tile -1,+1 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -347,8 +987,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_17",
-   "nome": "rsb_cristo_17",
+   "peca": "rsb_cristo_01_49",
+   "nome": "rsb_cristo_49",
    "descricao": "rsb_cristo: tile +0,+1 do centro, andar 0",
    "deslocamento": [
     0,
@@ -367,8 +1007,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_18",
-   "nome": "rsb_cristo_18",
+   "peca": "rsb_cristo_01_50",
+   "nome": "rsb_cristo_50",
    "descricao": "rsb_cristo: tile +1,+1 do centro, andar 0",
    "deslocamento": [
     1,
@@ -387,8 +1027,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_19",
-   "nome": "rsb_cristo_19",
+   "peca": "rsb_cristo_01_51",
+   "nome": "rsb_cristo_51",
    "descricao": "rsb_cristo: tile +2,+1 do centro, andar 0",
    "deslocamento": [
     2,
@@ -407,8 +1047,88 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_20",
-   "nome": "rsb_cristo_20",
+   "peca": "rsb_cristo_01_52",
+   "nome": "rsb_cristo_52",
+   "descricao": "rsb_cristo: tile +3,+1 do centro, andar 0",
+   "deslocamento": [
+    3,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_53",
+   "nome": "rsb_cristo_53",
+   "descricao": "rsb_cristo: tile +4,+1 do centro, andar 0",
+   "deslocamento": [
+    4,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_54",
+   "nome": "rsb_cristo_54",
+   "descricao": "rsb_cristo: tile -4,+2 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_55",
+   "nome": "rsb_cristo_55",
+   "descricao": "rsb_cristo: tile -3,+2 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_56",
+   "nome": "rsb_cristo_56",
    "descricao": "rsb_cristo: tile -2,+2 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -427,8 +1147,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_21",
-   "nome": "rsb_cristo_21",
+   "peca": "rsb_cristo_01_57",
+   "nome": "rsb_cristo_57",
    "descricao": "rsb_cristo: tile -1,+2 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -447,8 +1167,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_22",
-   "nome": "rsb_cristo_22",
+   "peca": "rsb_cristo_01_58",
+   "nome": "rsb_cristo_58",
    "descricao": "rsb_cristo: tile +0,+2 do centro, andar 0",
    "deslocamento": [
     0,
@@ -467,8 +1187,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_23",
-   "nome": "rsb_cristo_23",
+   "peca": "rsb_cristo_01_59",
+   "nome": "rsb_cristo_59",
    "descricao": "rsb_cristo: tile +1,+2 do centro, andar 0",
    "deslocamento": [
     1,
@@ -487,8 +1207,8 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_24",
-   "nome": "rsb_cristo_24",
+   "peca": "rsb_cristo_01_60",
+   "nome": "rsb_cristo_60",
    "descricao": "rsb_cristo: tile +2,+2 do centro, andar 0",
    "deslocamento": [
     2,
@@ -507,8 +1227,738 @@
    ]
   },
   {
-   "peca": "rsb_cristo_01_25",
-   "nome": "rsb_cristo_25",
+   "peca": "rsb_cristo_01_61",
+   "nome": "rsb_cristo_61",
+   "descricao": "rsb_cristo: tile +3,+2 do centro, andar 0",
+   "deslocamento": [
+    3,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_62",
+   "nome": "rsb_cristo_62",
+   "descricao": "rsb_cristo: tile +4,+2 do centro, andar 0",
+   "deslocamento": [
+    4,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_63",
+   "nome": "rsb_cristo_63",
+   "descricao": "rsb_cristo: tile -4,+3 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_64",
+   "nome": "rsb_cristo_64",
+   "descricao": "rsb_cristo: tile -3,+3 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_65",
+   "nome": "rsb_cristo_65",
+   "descricao": "rsb_cristo: tile -2,+3 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_66",
+   "nome": "rsb_cristo_66",
+   "descricao": "rsb_cristo: tile -1,+3 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_67",
+   "nome": "rsb_cristo_67",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 0",
+   "deslocamento": [
+    0,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_68",
+   "nome": "rsb_cristo_68",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 0",
+   "deslocamento": [
+    1,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_69",
+   "nome": "rsb_cristo_69",
+   "descricao": "rsb_cristo: tile +2,+3 do centro, andar 0",
+   "deslocamento": [
+    2,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_70",
+   "nome": "rsb_cristo_70",
+   "descricao": "rsb_cristo: tile +3,+3 do centro, andar 0",
+   "deslocamento": [
+    3,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_71",
+   "nome": "rsb_cristo_71",
+   "descricao": "rsb_cristo: tile +4,+3 do centro, andar 0",
+   "deslocamento": [
+    4,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_72",
+   "nome": "rsb_cristo_72",
+   "descricao": "rsb_cristo: tile -4,+4 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_73",
+   "nome": "rsb_cristo_73",
+   "descricao": "rsb_cristo: tile -3,+4 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_74",
+   "nome": "rsb_cristo_74",
+   "descricao": "rsb_cristo: tile -2,+4 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_75",
+   "nome": "rsb_cristo_75",
+   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_76",
+   "nome": "rsb_cristo_76",
+   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 0",
+   "deslocamento": [
+    0,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_77",
+   "nome": "rsb_cristo_77",
+   "descricao": "rsb_cristo: tile +1,+4 do centro, andar 0",
+   "deslocamento": [
+    1,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_78",
+   "nome": "rsb_cristo_78",
+   "descricao": "rsb_cristo: tile +2,+4 do centro, andar 0",
+   "deslocamento": [
+    2,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_79",
+   "nome": "rsb_cristo_79",
+   "descricao": "rsb_cristo: tile +3,+4 do centro, andar 0",
+   "deslocamento": [
+    3,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_80",
+   "nome": "rsb_cristo_80",
+   "descricao": "rsb_cristo: tile +4,+4 do centro, andar 0",
+   "deslocamento": [
+    4,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cristo_01_81",
+   "nome": "rsb_cristo_81",
+   "descricao": "rsb_cristo: tile -4,-4 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_82",
+   "nome": "rsb_cristo_82",
+   "descricao": "rsb_cristo: tile -3,-4 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_83",
+   "nome": "rsb_cristo_83",
+   "descricao": "rsb_cristo: tile -2,-4 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_84",
+   "nome": "rsb_cristo_84",
+   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_85",
+   "nome": "rsb_cristo_85",
+   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_86",
+   "nome": "rsb_cristo_86",
+   "descricao": "rsb_cristo: tile +1,-4 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_87",
+   "nome": "rsb_cristo_87",
+   "descricao": "rsb_cristo: tile +2,-4 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_88",
+   "nome": "rsb_cristo_88",
+   "descricao": "rsb_cristo: tile +3,-4 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_89",
+   "nome": "rsb_cristo_89",
+   "descricao": "rsb_cristo: tile +4,-4 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_90",
+   "nome": "rsb_cristo_90",
+   "descricao": "rsb_cristo: tile -4,-3 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_91",
+   "nome": "rsb_cristo_91",
+   "descricao": "rsb_cristo: tile -3,-3 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_92",
+   "nome": "rsb_cristo_92",
+   "descricao": "rsb_cristo: tile -2,-3 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_93",
+   "nome": "rsb_cristo_93",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_94",
+   "nome": "rsb_cristo_94",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_95",
+   "nome": "rsb_cristo_95",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_96",
+   "nome": "rsb_cristo_96",
+   "descricao": "rsb_cristo: tile +2,-3 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_97",
+   "nome": "rsb_cristo_97",
+   "descricao": "rsb_cristo: tile +3,-3 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_98",
+   "nome": "rsb_cristo_98",
+   "descricao": "rsb_cristo: tile +4,-3 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_99",
+   "nome": "rsb_cristo_99",
+   "descricao": "rsb_cristo: tile -4,-2 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_100",
+   "nome": "rsb_cristo_100",
+   "descricao": "rsb_cristo: tile -3,-2 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_101",
+   "nome": "rsb_cristo_101",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_102",
+   "nome": "rsb_cristo_102",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_103",
+   "nome": "rsb_cristo_103",
+   "descricao": "rsb_cristo: tile +0,-2 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_104",
+   "nome": "rsb_cristo_104",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_105",
+   "nome": "rsb_cristo_105",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_106",
+   "nome": "rsb_cristo_106",
+   "descricao": "rsb_cristo: tile +3,-2 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_107",
+   "nome": "rsb_cristo_107",
+   "descricao": "rsb_cristo: tile +4,-2 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_108",
+   "nome": "rsb_cristo_108",
+   "descricao": "rsb_cristo: tile -4,-1 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_109",
+   "nome": "rsb_cristo_109",
+   "descricao": "rsb_cristo: tile -3,-1 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_110",
+   "nome": "rsb_cristo_110",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_111",
+   "nome": "rsb_cristo_111",
    "descricao": "rsb_cristo: tile -1,-1 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -518,8 +1968,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_26",
-   "nome": "rsb_cristo_26",
+   "peca": "rsb_cristo_01_112",
+   "nome": "rsb_cristo_112",
    "descricao": "rsb_cristo: tile +0,-1 do centro, andar 1",
    "deslocamento": [
     0,
@@ -529,8 +1979,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_27",
-   "nome": "rsb_cristo_27",
+   "peca": "rsb_cristo_01_113",
+   "nome": "rsb_cristo_113",
    "descricao": "rsb_cristo: tile +1,-1 do centro, andar 1",
    "deslocamento": [
     1,
@@ -540,8 +1990,74 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_28",
-   "nome": "rsb_cristo_28",
+   "peca": "rsb_cristo_01_114",
+   "nome": "rsb_cristo_114",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_115",
+   "nome": "rsb_cristo_115",
+   "descricao": "rsb_cristo: tile +3,-1 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_116",
+   "nome": "rsb_cristo_116",
+   "descricao": "rsb_cristo: tile +4,-1 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_117",
+   "nome": "rsb_cristo_117",
+   "descricao": "rsb_cristo: tile -4,+0 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_118",
+   "nome": "rsb_cristo_118",
+   "descricao": "rsb_cristo: tile -3,+0 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_119",
+   "nome": "rsb_cristo_119",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_120",
+   "nome": "rsb_cristo_120",
    "descricao": "rsb_cristo: tile -1,+0 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -551,8 +2067,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_29",
-   "nome": "rsb_cristo_29",
+   "peca": "rsb_cristo_01_121",
+   "nome": "rsb_cristo_121",
+   "descricao": "rsb_cristo: tile +0,+0 do centro, andar 1",
+   "deslocamento": [
+    0,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_122",
+   "nome": "rsb_cristo_122",
    "descricao": "rsb_cristo: tile +1,+0 do centro, andar 1",
    "deslocamento": [
     1,
@@ -562,8 +2089,74 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_30",
-   "nome": "rsb_cristo_30",
+   "peca": "rsb_cristo_01_123",
+   "nome": "rsb_cristo_123",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 1",
+   "deslocamento": [
+    2,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_124",
+   "nome": "rsb_cristo_124",
+   "descricao": "rsb_cristo: tile +3,+0 do centro, andar 1",
+   "deslocamento": [
+    3,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_125",
+   "nome": "rsb_cristo_125",
+   "descricao": "rsb_cristo: tile +4,+0 do centro, andar 1",
+   "deslocamento": [
+    4,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_126",
+   "nome": "rsb_cristo_126",
+   "descricao": "rsb_cristo: tile -4,+1 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_127",
+   "nome": "rsb_cristo_127",
+   "descricao": "rsb_cristo: tile -3,+1 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_128",
+   "nome": "rsb_cristo_128",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_129",
+   "nome": "rsb_cristo_129",
    "descricao": "rsb_cristo: tile -1,+1 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -573,8 +2166,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_31",
-   "nome": "rsb_cristo_31",
+   "peca": "rsb_cristo_01_130",
+   "nome": "rsb_cristo_130",
    "descricao": "rsb_cristo: tile +0,+1 do centro, andar 1",
    "deslocamento": [
     0,
@@ -584,8 +2177,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_32",
-   "nome": "rsb_cristo_32",
+   "peca": "rsb_cristo_01_131",
+   "nome": "rsb_cristo_131",
    "descricao": "rsb_cristo: tile +1,+1 do centro, andar 1",
    "deslocamento": [
     1,
@@ -595,30 +2188,437 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_33",
-   "nome": "rsb_cristo_33",
-   "descricao": "rsb_cristo: tile -1,-1 do centro, andar 2",
+   "peca": "rsb_cristo_01_132",
+   "nome": "rsb_cristo_132",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 1",
    "deslocamento": [
-    -1,
-    -1,
-    2
+    2,
+    1,
+    1
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_34",
-   "nome": "rsb_cristo_34",
-   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 2",
+   "peca": "rsb_cristo_01_133",
+   "nome": "rsb_cristo_133",
+   "descricao": "rsb_cristo: tile +3,+1 do centro, andar 1",
+   "deslocamento": [
+    3,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_134",
+   "nome": "rsb_cristo_134",
+   "descricao": "rsb_cristo: tile +4,+1 do centro, andar 1",
+   "deslocamento": [
+    4,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_135",
+   "nome": "rsb_cristo_135",
+   "descricao": "rsb_cristo: tile -4,+2 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_136",
+   "nome": "rsb_cristo_136",
+   "descricao": "rsb_cristo: tile -3,+2 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_137",
+   "nome": "rsb_cristo_137",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_138",
+   "nome": "rsb_cristo_138",
+   "descricao": "rsb_cristo: tile -1,+2 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_139",
+   "nome": "rsb_cristo_139",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 1",
    "deslocamento": [
     0,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_140",
+   "nome": "rsb_cristo_140",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 1",
+   "deslocamento": [
+    1,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_141",
+   "nome": "rsb_cristo_141",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 1",
+   "deslocamento": [
+    2,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_142",
+   "nome": "rsb_cristo_142",
+   "descricao": "rsb_cristo: tile +3,+2 do centro, andar 1",
+   "deslocamento": [
+    3,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_143",
+   "nome": "rsb_cristo_143",
+   "descricao": "rsb_cristo: tile +4,+2 do centro, andar 1",
+   "deslocamento": [
+    4,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_144",
+   "nome": "rsb_cristo_144",
+   "descricao": "rsb_cristo: tile -4,+3 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_145",
+   "nome": "rsb_cristo_145",
+   "descricao": "rsb_cristo: tile -3,+3 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_146",
+   "nome": "rsb_cristo_146",
+   "descricao": "rsb_cristo: tile -2,+3 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_147",
+   "nome": "rsb_cristo_147",
+   "descricao": "rsb_cristo: tile -1,+3 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_148",
+   "nome": "rsb_cristo_148",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 1",
+   "deslocamento": [
+    0,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_149",
+   "nome": "rsb_cristo_149",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 1",
+   "deslocamento": [
+    1,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_150",
+   "nome": "rsb_cristo_150",
+   "descricao": "rsb_cristo: tile +2,+3 do centro, andar 1",
+   "deslocamento": [
+    2,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_151",
+   "nome": "rsb_cristo_151",
+   "descricao": "rsb_cristo: tile +3,+3 do centro, andar 1",
+   "deslocamento": [
+    3,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_152",
+   "nome": "rsb_cristo_152",
+   "descricao": "rsb_cristo: tile +4,+3 do centro, andar 1",
+   "deslocamento": [
+    4,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_153",
+   "nome": "rsb_cristo_153",
+   "descricao": "rsb_cristo: tile -4,+4 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_154",
+   "nome": "rsb_cristo_154",
+   "descricao": "rsb_cristo: tile -3,+4 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_155",
+   "nome": "rsb_cristo_155",
+   "descricao": "rsb_cristo: tile -2,+4 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_156",
+   "nome": "rsb_cristo_156",
+   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_157",
+   "nome": "rsb_cristo_157",
+   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 1",
+   "deslocamento": [
+    0,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_158",
+   "nome": "rsb_cristo_158",
+   "descricao": "rsb_cristo: tile +1,+4 do centro, andar 1",
+   "deslocamento": [
+    1,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_159",
+   "nome": "rsb_cristo_159",
+   "descricao": "rsb_cristo: tile +2,+4 do centro, andar 1",
+   "deslocamento": [
+    2,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_160",
+   "nome": "rsb_cristo_160",
+   "descricao": "rsb_cristo: tile +3,+4 do centro, andar 1",
+   "deslocamento": [
+    3,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_161",
+   "nome": "rsb_cristo_161",
+   "descricao": "rsb_cristo: tile +4,+4 do centro, andar 1",
+   "deslocamento": [
+    4,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_162",
+   "nome": "rsb_cristo_162",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 2",
+   "deslocamento": [
+    -1,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_163",
+   "nome": "rsb_cristo_163",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 2",
+   "deslocamento": [
+    0,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_164",
+   "nome": "rsb_cristo_164",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 2",
+   "deslocamento": [
+    1,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_165",
+   "nome": "rsb_cristo_165",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_166",
+   "nome": "rsb_cristo_166",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 2",
+   "deslocamento": [
+    -1,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_167",
+   "nome": "rsb_cristo_167",
+   "descricao": "rsb_cristo: tile +0,-2 do centro, andar 2",
+   "deslocamento": [
+    0,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_168",
+   "nome": "rsb_cristo_168",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 2",
+   "deslocamento": [
+    1,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_169",
+   "nome": "rsb_cristo_169",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 2",
+   "deslocamento": [
+    2,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_170",
+   "nome": "rsb_cristo_170",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 2",
+   "deslocamento": [
+    -2,
     -1,
     2
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_35",
-   "nome": "rsb_cristo_35",
+   "peca": "rsb_cristo_01_171",
+   "nome": "rsb_cristo_171",
    "descricao": "rsb_cristo: tile +1,-1 do centro, andar 2",
    "deslocamento": [
     1,
@@ -628,19 +2628,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_36",
-   "nome": "rsb_cristo_36",
-   "descricao": "rsb_cristo: tile -1,+0 do centro, andar 2",
+   "peca": "rsb_cristo_01_172",
+   "nome": "rsb_cristo_172",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 2",
    "deslocamento": [
-    -1,
+    -2,
     0,
     2
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_37",
-   "nome": "rsb_cristo_37",
+   "peca": "rsb_cristo_01_173",
+   "nome": "rsb_cristo_173",
    "descricao": "rsb_cristo: tile +1,+0 do centro, andar 2",
    "deslocamento": [
     1,
@@ -650,8 +2650,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_38",
-   "nome": "rsb_cristo_38",
+   "peca": "rsb_cristo_01_174",
+   "nome": "rsb_cristo_174",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_175",
+   "nome": "rsb_cristo_175",
    "descricao": "rsb_cristo: tile -1,+1 do centro, andar 2",
    "deslocamento": [
     -1,
@@ -661,19 +2672,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_39",
-   "nome": "rsb_cristo_39",
-   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 2",
-   "deslocamento": [
-    0,
-    1,
-    2
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_40",
-   "nome": "rsb_cristo_40",
+   "peca": "rsb_cristo_01_176",
+   "nome": "rsb_cristo_176",
    "descricao": "rsb_cristo: tile +1,+1 do centro, andar 2",
    "deslocamento": [
     1,
@@ -683,52 +2683,85 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_41",
-   "nome": "rsb_cristo_41",
-   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 3",
+   "peca": "rsb_cristo_01_177",
+   "nome": "rsb_cristo_177",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 2",
+   "deslocamento": [
+    2,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_178",
+   "nome": "rsb_cristo_178",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_179",
+   "nome": "rsb_cristo_179",
+   "descricao": "rsb_cristo: tile -1,+2 do centro, andar 2",
    "deslocamento": [
     -1,
-    -4,
-    3
+    2,
+    2
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_42",
-   "nome": "rsb_cristo_42",
-   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 3",
+   "peca": "rsb_cristo_01_180",
+   "nome": "rsb_cristo_180",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 2",
    "deslocamento": [
     0,
-    -4,
-    3
+    2,
+    2
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_43",
-   "nome": "rsb_cristo_43",
-   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 3",
+   "peca": "rsb_cristo_01_181",
+   "nome": "rsb_cristo_181",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 2",
    "deslocamento": [
-    -1,
-    -3,
-    3
+    1,
+    2,
+    2
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_44",
-   "nome": "rsb_cristo_44",
-   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 3",
+   "peca": "rsb_cristo_01_182",
+   "nome": "rsb_cristo_182",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 2",
    "deslocamento": [
-    0,
-    -3,
+    2,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_183",
+   "nome": "rsb_cristo_183",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    -2,
     3
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_45",
-   "nome": "rsb_cristo_45",
+   "peca": "rsb_cristo_01_184",
+   "nome": "rsb_cristo_184",
    "descricao": "rsb_cristo: tile -1,-2 do centro, andar 3",
    "deslocamento": [
     -1,
@@ -738,8 +2771,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_46",
-   "nome": "rsb_cristo_46",
+   "peca": "rsb_cristo_01_185",
+   "nome": "rsb_cristo_185",
    "descricao": "rsb_cristo: tile +0,-2 do centro, andar 3",
    "deslocamento": [
     0,
@@ -749,8 +2782,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_47",
-   "nome": "rsb_cristo_47",
+   "peca": "rsb_cristo_01_186",
+   "nome": "rsb_cristo_186",
    "descricao": "rsb_cristo: tile +1,-2 do centro, andar 3",
    "deslocamento": [
     1,
@@ -760,30 +2793,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_48",
-   "nome": "rsb_cristo_48",
-   "descricao": "rsb_cristo: tile -1,-1 do centro, andar 3",
+   "peca": "rsb_cristo_01_187",
+   "nome": "rsb_cristo_187",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 3",
    "deslocamento": [
-    -1,
+    -2,
     -1,
     3
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_49",
-   "nome": "rsb_cristo_49",
-   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 3",
-   "deslocamento": [
-    0,
-    -1,
-    3
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_50",
-   "nome": "rsb_cristo_50",
+   "peca": "rsb_cristo_01_188",
+   "nome": "rsb_cristo_188",
    "descricao": "rsb_cristo: tile +1,-1 do centro, andar 3",
    "deslocamento": [
     1,
@@ -793,19 +2815,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_51",
-   "nome": "rsb_cristo_51",
-   "descricao": "rsb_cristo: tile -1,+0 do centro, andar 3",
+   "peca": "rsb_cristo_01_189",
+   "nome": "rsb_cristo_189",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 3",
    "deslocamento": [
-    -1,
+    -2,
     0,
     3
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_52",
-   "nome": "rsb_cristo_52",
+   "peca": "rsb_cristo_01_190",
+   "nome": "rsb_cristo_190",
    "descricao": "rsb_cristo: tile +1,+0 do centro, andar 3",
    "deslocamento": [
     1,
@@ -815,8 +2837,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_53",
-   "nome": "rsb_cristo_53",
+   "peca": "rsb_cristo_01_191",
+   "nome": "rsb_cristo_191",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_192",
+   "nome": "rsb_cristo_192",
    "descricao": "rsb_cristo: tile -1,+1 do centro, andar 3",
    "deslocamento": [
     -1,
@@ -826,19 +2859,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_54",
-   "nome": "rsb_cristo_54",
-   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 3",
-   "deslocamento": [
-    0,
-    1,
-    3
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_55",
-   "nome": "rsb_cristo_55",
+   "peca": "rsb_cristo_01_193",
+   "nome": "rsb_cristo_193",
    "descricao": "rsb_cristo: tile +1,+1 do centro, andar 3",
    "deslocamento": [
     1,
@@ -848,8 +2870,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_56",
-   "nome": "rsb_cristo_56",
+   "peca": "rsb_cristo_01_194",
+   "nome": "rsb_cristo_194",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_195",
+   "nome": "rsb_cristo_195",
    "descricao": "rsb_cristo: tile -1,+2 do centro, andar 3",
    "deslocamento": [
     -1,
@@ -859,8 +2892,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_57",
-   "nome": "rsb_cristo_57",
+   "peca": "rsb_cristo_01_196",
+   "nome": "rsb_cristo_196",
    "descricao": "rsb_cristo: tile +0,+2 do centro, andar 3",
    "deslocamento": [
     0,
@@ -870,8 +2903,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_58",
-   "nome": "rsb_cristo_58",
+   "peca": "rsb_cristo_01_197",
+   "nome": "rsb_cristo_197",
    "descricao": "rsb_cristo: tile +1,+2 do centro, andar 3",
    "deslocamento": [
     1,
@@ -881,85 +2914,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_59",
-   "nome": "rsb_cristo_59",
-   "descricao": "rsb_cristo: tile -1,+3 do centro, andar 3",
-   "deslocamento": [
-    -1,
-    3,
-    3
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_60",
-   "nome": "rsb_cristo_60",
-   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 3",
-   "deslocamento": [
-    0,
-    3,
-    3
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_61",
-   "nome": "rsb_cristo_61",
-   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 3",
-   "deslocamento": [
-    -1,
-    4,
-    3
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_62",
-   "nome": "rsb_cristo_62",
-   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 3",
-   "deslocamento": [
-    0,
-    4,
-    3
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_63",
-   "nome": "rsb_cristo_63",
-   "descricao": "rsb_cristo: tile +0,-5 do centro, andar 4",
-   "deslocamento": [
-    0,
-    -5,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_64",
-   "nome": "rsb_cristo_64",
-   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 4",
-   "deslocamento": [
-    -1,
-    -4,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_65",
-   "nome": "rsb_cristo_65",
-   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 4",
-   "deslocamento": [
-    0,
-    -4,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_66",
-   "nome": "rsb_cristo_66",
+   "peca": "rsb_cristo_01_198",
+   "nome": "rsb_cristo_198",
    "descricao": "rsb_cristo: tile -1,-3 do centro, andar 4",
    "deslocamento": [
     -1,
@@ -969,8 +2925,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_67",
-   "nome": "rsb_cristo_67",
+   "peca": "rsb_cristo_01_199",
+   "nome": "rsb_cristo_199",
    "descricao": "rsb_cristo: tile +0,-3 do centro, andar 4",
    "deslocamento": [
     0,
@@ -980,8 +2936,19 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_68",
-   "nome": "rsb_cristo_68",
+   "peca": "rsb_cristo_01_200",
+   "nome": "rsb_cristo_200",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 4",
+   "deslocamento": [
+    -2,
+    -2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_201",
+   "nome": "rsb_cristo_201",
    "descricao": "rsb_cristo: tile -1,-2 do centro, andar 4",
    "deslocamento": [
     -1,
@@ -991,8 +2958,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_69",
-   "nome": "rsb_cristo_69",
+   "peca": "rsb_cristo_01_202",
+   "nome": "rsb_cristo_202",
    "descricao": "rsb_cristo: tile +0,-2 do centro, andar 4",
    "deslocamento": [
     0,
@@ -1002,8 +2969,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_70",
-   "nome": "rsb_cristo_70",
+   "peca": "rsb_cristo_01_203",
+   "nome": "rsb_cristo_203",
    "descricao": "rsb_cristo: tile +1,-2 do centro, andar 4",
    "deslocamento": [
     1,
@@ -1013,30 +2980,30 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_71",
-   "nome": "rsb_cristo_71",
-   "descricao": "rsb_cristo: tile -1,-1 do centro, andar 4",
+   "peca": "rsb_cristo_01_204",
+   "nome": "rsb_cristo_204",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 4",
    "deslocamento": [
-    -1,
+    2,
+    -2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_205",
+   "nome": "rsb_cristo_205",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 4",
+   "deslocamento": [
+    -2,
     -1,
     4
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_72",
-   "nome": "rsb_cristo_72",
-   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 4",
-   "deslocamento": [
-    0,
-    -1,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_73",
-   "nome": "rsb_cristo_73",
+   "peca": "rsb_cristo_01_206",
+   "nome": "rsb_cristo_206",
    "descricao": "rsb_cristo: tile +1,-1 do centro, andar 4",
    "deslocamento": [
     1,
@@ -1046,30 +3013,30 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_74",
-   "nome": "rsb_cristo_74",
-   "descricao": "rsb_cristo: tile -1,+0 do centro, andar 4",
+   "peca": "rsb_cristo_01_207",
+   "nome": "rsb_cristo_207",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 4",
    "deslocamento": [
+    2,
     -1,
-    0,
     4
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_75",
-   "nome": "rsb_cristo_75",
-   "descricao": "rsb_cristo: tile +0,+0 do centro, andar 4",
+   "peca": "rsb_cristo_01_208",
+   "nome": "rsb_cristo_208",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 4",
    "deslocamento": [
-    0,
+    -2,
     0,
     4
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_76",
-   "nome": "rsb_cristo_76",
+   "peca": "rsb_cristo_01_209",
+   "nome": "rsb_cristo_209",
    "descricao": "rsb_cristo: tile +1,+0 do centro, andar 4",
    "deslocamento": [
     1,
@@ -1079,30 +3046,30 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_77",
-   "nome": "rsb_cristo_77",
-   "descricao": "rsb_cristo: tile -1,+1 do centro, andar 4",
+   "peca": "rsb_cristo_01_210",
+   "nome": "rsb_cristo_210",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 4",
    "deslocamento": [
-    -1,
-    1,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_cristo_01_78",
-   "nome": "rsb_cristo_78",
-   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 4",
-   "deslocamento": [
+    2,
     0,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_211",
+   "nome": "rsb_cristo_211",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 4",
+   "deslocamento": [
+    -2,
     1,
     4
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_79",
-   "nome": "rsb_cristo_79",
+   "peca": "rsb_cristo_01_212",
+   "nome": "rsb_cristo_212",
    "descricao": "rsb_cristo: tile +1,+1 do centro, andar 4",
    "deslocamento": [
     1,
@@ -1112,8 +3079,30 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_80",
-   "nome": "rsb_cristo_80",
+   "peca": "rsb_cristo_01_213",
+   "nome": "rsb_cristo_213",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 4",
+   "deslocamento": [
+    2,
+    1,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_214",
+   "nome": "rsb_cristo_214",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 4",
+   "deslocamento": [
+    -2,
+    2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_215",
+   "nome": "rsb_cristo_215",
    "descricao": "rsb_cristo: tile -1,+2 do centro, andar 4",
    "deslocamento": [
     -1,
@@ -1123,8 +3112,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_81",
-   "nome": "rsb_cristo_81",
+   "peca": "rsb_cristo_01_216",
+   "nome": "rsb_cristo_216",
    "descricao": "rsb_cristo: tile +0,+2 do centro, andar 4",
    "deslocamento": [
     0,
@@ -1134,8 +3123,30 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_82",
-   "nome": "rsb_cristo_82",
+   "peca": "rsb_cristo_01_217",
+   "nome": "rsb_cristo_217",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 4",
+   "deslocamento": [
+    1,
+    2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_218",
+   "nome": "rsb_cristo_218",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 4",
+   "deslocamento": [
+    2,
+    2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_219",
+   "nome": "rsb_cristo_219",
    "descricao": "rsb_cristo: tile -1,+3 do centro, andar 4",
    "deslocamento": [
     -1,
@@ -1145,8 +3156,8 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_83",
-   "nome": "rsb_cristo_83",
+   "peca": "rsb_cristo_01_220",
+   "nome": "rsb_cristo_220",
    "descricao": "rsb_cristo: tile +0,+3 do centro, andar 4",
    "deslocamento": [
     0,
@@ -1156,52 +3167,118 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_84",
-   "nome": "rsb_cristo_84",
-   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 4",
+   "peca": "rsb_cristo_01_221",
+   "nome": "rsb_cristo_221",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 4",
+   "deslocamento": [
+    1,
+    3,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_222",
+   "nome": "rsb_cristo_222",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 5",
    "deslocamento": [
     -1,
-    4,
-    4
+    -3,
+    5
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_85",
-   "nome": "rsb_cristo_85",
-   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 4",
+   "peca": "rsb_cristo_01_223",
+   "nome": "rsb_cristo_223",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 5",
    "deslocamento": [
     0,
-    4,
-    4
+    -3,
+    5
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_86",
-   "nome": "rsb_cristo_86",
-   "descricao": "rsb_cristo: tile +0,+5 do centro, andar 4",
+   "peca": "rsb_cristo_01_224",
+   "nome": "rsb_cristo_224",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 5",
    "deslocamento": [
-    0,
-    5,
-    4
+    1,
+    -3,
+    5
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_87",
-   "nome": "rsb_cristo_87",
-   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 5",
+   "peca": "rsb_cristo_01_225",
+   "nome": "rsb_cristo_225",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 5",
+   "deslocamento": [
+    -2,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_226",
+   "nome": "rsb_cristo_226",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 5",
+   "deslocamento": [
+    -1,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_227",
+   "nome": "rsb_cristo_227",
+   "descricao": "rsb_cristo: tile +0,-2 do centro, andar 5",
    "deslocamento": [
     0,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_228",
+   "nome": "rsb_cristo_228",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 5",
+   "deslocamento": [
+    1,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_229",
+   "nome": "rsb_cristo_229",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 5",
+   "deslocamento": [
+    2,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_230",
+   "nome": "rsb_cristo_230",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 5",
+   "deslocamento": [
+    -2,
     -1,
     5
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_88",
-   "nome": "rsb_cristo_88",
+   "peca": "rsb_cristo_01_231",
+   "nome": "rsb_cristo_231",
    "descricao": "rsb_cristo: tile +1,-1 do centro, andar 5",
    "deslocamento": [
     1,
@@ -1211,19 +3288,30 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_89",
-   "nome": "rsb_cristo_89",
-   "descricao": "rsb_cristo: tile +0,+0 do centro, andar 5",
+   "peca": "rsb_cristo_01_232",
+   "nome": "rsb_cristo_232",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 5",
    "deslocamento": [
-    0,
+    2,
+    -1,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_233",
+   "nome": "rsb_cristo_233",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 5",
+   "deslocamento": [
+    -2,
     0,
     5
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_90",
-   "nome": "rsb_cristo_90",
+   "peca": "rsb_cristo_01_234",
+   "nome": "rsb_cristo_234",
    "descricao": "rsb_cristo: tile +1,+0 do centro, andar 5",
    "deslocamento": [
     1,
@@ -1233,24 +3321,2136 @@
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_91",
-   "nome": "rsb_cristo_91",
-   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 5",
+   "peca": "rsb_cristo_01_235",
+   "nome": "rsb_cristo_235",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 5",
    "deslocamento": [
+    2,
     0,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_236",
+   "nome": "rsb_cristo_236",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 5",
+   "deslocamento": [
+    -2,
     1,
     5
    ],
    "props": []
   },
   {
-   "peca": "rsb_cristo_01_92",
-   "nome": "rsb_cristo_92",
-   "descricao": "rsb_cristo: tile +1,+1 do centro, andar 5",
+   "peca": "rsb_cristo_01_237",
+   "nome": "rsb_cristo_237",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 5",
+   "deslocamento": [
+    2,
+    1,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_238",
+   "nome": "rsb_cristo_238",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 5",
+   "deslocamento": [
+    -2,
+    2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_239",
+   "nome": "rsb_cristo_239",
+   "descricao": "rsb_cristo: tile -1,+2 do centro, andar 5",
+   "deslocamento": [
+    -1,
+    2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_240",
+   "nome": "rsb_cristo_240",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 5",
+   "deslocamento": [
+    0,
+    2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_241",
+   "nome": "rsb_cristo_241",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 5",
+   "deslocamento": [
+    1,
+    2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_242",
+   "nome": "rsb_cristo_242",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 5",
+   "deslocamento": [
+    2,
+    2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_243",
+   "nome": "rsb_cristo_243",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 5",
+   "deslocamento": [
+    0,
+    3,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_244",
+   "nome": "rsb_cristo_244",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 5",
+   "deslocamento": [
+    1,
+    3,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_245",
+   "nome": "rsb_cristo_245",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 6",
+   "deslocamento": [
+    -1,
+    -3,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_246",
+   "nome": "rsb_cristo_246",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 6",
+   "deslocamento": [
+    0,
+    -3,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_247",
+   "nome": "rsb_cristo_247",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 6",
+   "deslocamento": [
+    1,
+    -3,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_248",
+   "nome": "rsb_cristo_248",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 6",
+   "deslocamento": [
+    -2,
+    -2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_249",
+   "nome": "rsb_cristo_249",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 6",
+   "deslocamento": [
+    -1,
+    -2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_250",
+   "nome": "rsb_cristo_250",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 6",
+   "deslocamento": [
+    1,
+    -2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_251",
+   "nome": "rsb_cristo_251",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 6",
+   "deslocamento": [
+    2,
+    -2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_252",
+   "nome": "rsb_cristo_252",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 6",
+   "deslocamento": [
+    -2,
+    -1,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_253",
+   "nome": "rsb_cristo_253",
+   "descricao": "rsb_cristo: tile +1,-1 do centro, andar 6",
+   "deslocamento": [
+    1,
+    -1,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_254",
+   "nome": "rsb_cristo_254",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 6",
+   "deslocamento": [
+    2,
+    -1,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_255",
+   "nome": "rsb_cristo_255",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 6",
+   "deslocamento": [
+    -2,
+    0,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_256",
+   "nome": "rsb_cristo_256",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 6",
+   "deslocamento": [
+    2,
+    0,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_257",
+   "nome": "rsb_cristo_257",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 6",
+   "deslocamento": [
+    -2,
+    1,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_258",
+   "nome": "rsb_cristo_258",
+   "descricao": "rsb_cristo: tile +1,+1 do centro, andar 6",
    "deslocamento": [
     1,
     1,
-    5
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_259",
+   "nome": "rsb_cristo_259",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 6",
+   "deslocamento": [
+    2,
+    1,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_260",
+   "nome": "rsb_cristo_260",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 6",
+   "deslocamento": [
+    -2,
+    2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_261",
+   "nome": "rsb_cristo_261",
+   "descricao": "rsb_cristo: tile -1,+2 do centro, andar 6",
+   "deslocamento": [
+    -1,
+    2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_262",
+   "nome": "rsb_cristo_262",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 6",
+   "deslocamento": [
+    0,
+    2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_263",
+   "nome": "rsb_cristo_263",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 6",
+   "deslocamento": [
+    1,
+    2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_264",
+   "nome": "rsb_cristo_264",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 6",
+   "deslocamento": [
+    2,
+    2,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_265",
+   "nome": "rsb_cristo_265",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 6",
+   "deslocamento": [
+    0,
+    3,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_266",
+   "nome": "rsb_cristo_266",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 6",
+   "deslocamento": [
+    1,
+    3,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_267",
+   "nome": "rsb_cristo_267",
+   "descricao": "rsb_cristo: tile -1,-7 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    -7,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_268",
+   "nome": "rsb_cristo_268",
+   "descricao": "rsb_cristo: tile +0,-7 do centro, andar 7",
+   "deslocamento": [
+    0,
+    -7,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_269",
+   "nome": "rsb_cristo_269",
+   "descricao": "rsb_cristo: tile -1,-6 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    -6,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_270",
+   "nome": "rsb_cristo_270",
+   "descricao": "rsb_cristo: tile +0,-6 do centro, andar 7",
+   "deslocamento": [
+    0,
+    -6,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_271",
+   "nome": "rsb_cristo_271",
+   "descricao": "rsb_cristo: tile -2,-5 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    -5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_272",
+   "nome": "rsb_cristo_272",
+   "descricao": "rsb_cristo: tile -1,-5 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    -5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_273",
+   "nome": "rsb_cristo_273",
+   "descricao": "rsb_cristo: tile +0,-5 do centro, andar 7",
+   "deslocamento": [
+    0,
+    -5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_274",
+   "nome": "rsb_cristo_274",
+   "descricao": "rsb_cristo: tile +1,-5 do centro, andar 7",
+   "deslocamento": [
+    1,
+    -5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_275",
+   "nome": "rsb_cristo_275",
+   "descricao": "rsb_cristo: tile -2,-4 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    -4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_276",
+   "nome": "rsb_cristo_276",
+   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    -4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_277",
+   "nome": "rsb_cristo_277",
+   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 7",
+   "deslocamento": [
+    0,
+    -4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_278",
+   "nome": "rsb_cristo_278",
+   "descricao": "rsb_cristo: tile +1,-4 do centro, andar 7",
+   "deslocamento": [
+    1,
+    -4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_279",
+   "nome": "rsb_cristo_279",
+   "descricao": "rsb_cristo: tile -2,-3 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    -3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_280",
+   "nome": "rsb_cristo_280",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    -3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_281",
+   "nome": "rsb_cristo_281",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 7",
+   "deslocamento": [
+    0,
+    -3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_282",
+   "nome": "rsb_cristo_282",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 7",
+   "deslocamento": [
+    1,
+    -3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_283",
+   "nome": "rsb_cristo_283",
+   "descricao": "rsb_cristo: tile +2,-3 do centro, andar 7",
+   "deslocamento": [
+    2,
+    -3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_284",
+   "nome": "rsb_cristo_284",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    -2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_285",
+   "nome": "rsb_cristo_285",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    -2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_286",
+   "nome": "rsb_cristo_286",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 7",
+   "deslocamento": [
+    1,
+    -2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_287",
+   "nome": "rsb_cristo_287",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 7",
+   "deslocamento": [
+    2,
+    -2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_288",
+   "nome": "rsb_cristo_288",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    -1,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_289",
+   "nome": "rsb_cristo_289",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 7",
+   "deslocamento": [
+    2,
+    -1,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_290",
+   "nome": "rsb_cristo_290",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    0,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_291",
+   "nome": "rsb_cristo_291",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 7",
+   "deslocamento": [
+    2,
+    0,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_292",
+   "nome": "rsb_cristo_292",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    1,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_293",
+   "nome": "rsb_cristo_293",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 7",
+   "deslocamento": [
+    2,
+    1,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_294",
+   "nome": "rsb_cristo_294",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_295",
+   "nome": "rsb_cristo_295",
+   "descricao": "rsb_cristo: tile -1,+2 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_296",
+   "nome": "rsb_cristo_296",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 7",
+   "deslocamento": [
+    0,
+    2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_297",
+   "nome": "rsb_cristo_297",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 7",
+   "deslocamento": [
+    1,
+    2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_298",
+   "nome": "rsb_cristo_298",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 7",
+   "deslocamento": [
+    2,
+    2,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_299",
+   "nome": "rsb_cristo_299",
+   "descricao": "rsb_cristo: tile -2,+3 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_300",
+   "nome": "rsb_cristo_300",
+   "descricao": "rsb_cristo: tile -1,+3 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_301",
+   "nome": "rsb_cristo_301",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 7",
+   "deslocamento": [
+    0,
+    3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_302",
+   "nome": "rsb_cristo_302",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 7",
+   "deslocamento": [
+    1,
+    3,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_303",
+   "nome": "rsb_cristo_303",
+   "descricao": "rsb_cristo: tile -2,+4 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_304",
+   "nome": "rsb_cristo_304",
+   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_305",
+   "nome": "rsb_cristo_305",
+   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 7",
+   "deslocamento": [
+    0,
+    4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_306",
+   "nome": "rsb_cristo_306",
+   "descricao": "rsb_cristo: tile +1,+4 do centro, andar 7",
+   "deslocamento": [
+    1,
+    4,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_307",
+   "nome": "rsb_cristo_307",
+   "descricao": "rsb_cristo: tile -2,+5 do centro, andar 7",
+   "deslocamento": [
+    -2,
+    5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_308",
+   "nome": "rsb_cristo_308",
+   "descricao": "rsb_cristo: tile -1,+5 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_309",
+   "nome": "rsb_cristo_309",
+   "descricao": "rsb_cristo: tile +0,+5 do centro, andar 7",
+   "deslocamento": [
+    0,
+    5,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_310",
+   "nome": "rsb_cristo_310",
+   "descricao": "rsb_cristo: tile -1,+6 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    6,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_311",
+   "nome": "rsb_cristo_311",
+   "descricao": "rsb_cristo: tile +0,+6 do centro, andar 7",
+   "deslocamento": [
+    0,
+    6,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_312",
+   "nome": "rsb_cristo_312",
+   "descricao": "rsb_cristo: tile -1,+7 do centro, andar 7",
+   "deslocamento": [
+    -1,
+    7,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_313",
+   "nome": "rsb_cristo_313",
+   "descricao": "rsb_cristo: tile +0,+7 do centro, andar 7",
+   "deslocamento": [
+    0,
+    7,
+    7
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_314",
+   "nome": "rsb_cristo_314",
+   "descricao": "rsb_cristo: tile +0,-11 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -11,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_315",
+   "nome": "rsb_cristo_315",
+   "descricao": "rsb_cristo: tile -1,-10 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -10,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_316",
+   "nome": "rsb_cristo_316",
+   "descricao": "rsb_cristo: tile +0,-10 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -10,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_317",
+   "nome": "rsb_cristo_317",
+   "descricao": "rsb_cristo: tile +1,-10 do centro, andar 8",
+   "deslocamento": [
+    1,
+    -10,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_318",
+   "nome": "rsb_cristo_318",
+   "descricao": "rsb_cristo: tile -1,-9 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -9,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_319",
+   "nome": "rsb_cristo_319",
+   "descricao": "rsb_cristo: tile +0,-9 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -9,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_320",
+   "nome": "rsb_cristo_320",
+   "descricao": "rsb_cristo: tile -1,-8 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -8,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_321",
+   "nome": "rsb_cristo_321",
+   "descricao": "rsb_cristo: tile +0,-8 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -8,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_322",
+   "nome": "rsb_cristo_322",
+   "descricao": "rsb_cristo: tile -1,-7 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -7,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_323",
+   "nome": "rsb_cristo_323",
+   "descricao": "rsb_cristo: tile +0,-7 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -7,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_324",
+   "nome": "rsb_cristo_324",
+   "descricao": "rsb_cristo: tile -1,-6 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -6,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_325",
+   "nome": "rsb_cristo_325",
+   "descricao": "rsb_cristo: tile +0,-6 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -6,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_326",
+   "nome": "rsb_cristo_326",
+   "descricao": "rsb_cristo: tile -2,-5 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    -5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_327",
+   "nome": "rsb_cristo_327",
+   "descricao": "rsb_cristo: tile -1,-5 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_328",
+   "nome": "rsb_cristo_328",
+   "descricao": "rsb_cristo: tile +0,-5 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_329",
+   "nome": "rsb_cristo_329",
+   "descricao": "rsb_cristo: tile +1,-5 do centro, andar 8",
+   "deslocamento": [
+    1,
+    -5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_330",
+   "nome": "rsb_cristo_330",
+   "descricao": "rsb_cristo: tile -2,-4 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    -4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_331",
+   "nome": "rsb_cristo_331",
+   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_332",
+   "nome": "rsb_cristo_332",
+   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_333",
+   "nome": "rsb_cristo_333",
+   "descricao": "rsb_cristo: tile +1,-4 do centro, andar 8",
+   "deslocamento": [
+    1,
+    -4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_334",
+   "nome": "rsb_cristo_334",
+   "descricao": "rsb_cristo: tile -2,-3 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    -3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_335",
+   "nome": "rsb_cristo_335",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_336",
+   "nome": "rsb_cristo_336",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_337",
+   "nome": "rsb_cristo_337",
+   "descricao": "rsb_cristo: tile +1,-3 do centro, andar 8",
+   "deslocamento": [
+    1,
+    -3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_338",
+   "nome": "rsb_cristo_338",
+   "descricao": "rsb_cristo: tile +2,-3 do centro, andar 8",
+   "deslocamento": [
+    2,
+    -3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_339",
+   "nome": "rsb_cristo_339",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    -2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_340",
+   "nome": "rsb_cristo_340",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    -2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_341",
+   "nome": "rsb_cristo_341",
+   "descricao": "rsb_cristo: tile +0,-2 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_342",
+   "nome": "rsb_cristo_342",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 8",
+   "deslocamento": [
+    1,
+    -2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_343",
+   "nome": "rsb_cristo_343",
+   "descricao": "rsb_cristo: tile +2,-2 do centro, andar 8",
+   "deslocamento": [
+    2,
+    -2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_344",
+   "nome": "rsb_cristo_344",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    -1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_345",
+   "nome": "rsb_cristo_345",
+   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 8",
+   "deslocamento": [
+    0,
+    -1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_346",
+   "nome": "rsb_cristo_346",
+   "descricao": "rsb_cristo: tile +1,-1 do centro, andar 8",
+   "deslocamento": [
+    1,
+    -1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_347",
+   "nome": "rsb_cristo_347",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 8",
+   "deslocamento": [
+    2,
+    -1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_348",
+   "nome": "rsb_cristo_348",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    0,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_349",
+   "nome": "rsb_cristo_349",
+   "descricao": "rsb_cristo: tile +0,+0 do centro, andar 8",
+   "deslocamento": [
+    0,
+    0,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_350",
+   "nome": "rsb_cristo_350",
+   "descricao": "rsb_cristo: tile +1,+0 do centro, andar 8",
+   "deslocamento": [
+    1,
+    0,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_351",
+   "nome": "rsb_cristo_351",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 8",
+   "deslocamento": [
+    2,
+    0,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_352",
+   "nome": "rsb_cristo_352",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_353",
+   "nome": "rsb_cristo_353",
+   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 8",
+   "deslocamento": [
+    0,
+    1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_354",
+   "nome": "rsb_cristo_354",
+   "descricao": "rsb_cristo: tile +1,+1 do centro, andar 8",
+   "deslocamento": [
+    1,
+    1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_355",
+   "nome": "rsb_cristo_355",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 8",
+   "deslocamento": [
+    2,
+    1,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_356",
+   "nome": "rsb_cristo_356",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_357",
+   "nome": "rsb_cristo_357",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 8",
+   "deslocamento": [
+    0,
+    2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_358",
+   "nome": "rsb_cristo_358",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 8",
+   "deslocamento": [
+    1,
+    2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_359",
+   "nome": "rsb_cristo_359",
+   "descricao": "rsb_cristo: tile +2,+2 do centro, andar 8",
+   "deslocamento": [
+    2,
+    2,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_360",
+   "nome": "rsb_cristo_360",
+   "descricao": "rsb_cristo: tile -2,+3 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_361",
+   "nome": "rsb_cristo_361",
+   "descricao": "rsb_cristo: tile -1,+3 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_362",
+   "nome": "rsb_cristo_362",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 8",
+   "deslocamento": [
+    0,
+    3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_363",
+   "nome": "rsb_cristo_363",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 8",
+   "deslocamento": [
+    1,
+    3,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_364",
+   "nome": "rsb_cristo_364",
+   "descricao": "rsb_cristo: tile -2,+4 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_365",
+   "nome": "rsb_cristo_365",
+   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_366",
+   "nome": "rsb_cristo_366",
+   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 8",
+   "deslocamento": [
+    0,
+    4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_367",
+   "nome": "rsb_cristo_367",
+   "descricao": "rsb_cristo: tile +1,+4 do centro, andar 8",
+   "deslocamento": [
+    1,
+    4,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_368",
+   "nome": "rsb_cristo_368",
+   "descricao": "rsb_cristo: tile -2,+5 do centro, andar 8",
+   "deslocamento": [
+    -2,
+    5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_369",
+   "nome": "rsb_cristo_369",
+   "descricao": "rsb_cristo: tile -1,+5 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_370",
+   "nome": "rsb_cristo_370",
+   "descricao": "rsb_cristo: tile +0,+5 do centro, andar 8",
+   "deslocamento": [
+    0,
+    5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_371",
+   "nome": "rsb_cristo_371",
+   "descricao": "rsb_cristo: tile +1,+5 do centro, andar 8",
+   "deslocamento": [
+    1,
+    5,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_372",
+   "nome": "rsb_cristo_372",
+   "descricao": "rsb_cristo: tile -1,+6 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    6,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_373",
+   "nome": "rsb_cristo_373",
+   "descricao": "rsb_cristo: tile +0,+6 do centro, andar 8",
+   "deslocamento": [
+    0,
+    6,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_374",
+   "nome": "rsb_cristo_374",
+   "descricao": "rsb_cristo: tile -1,+7 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    7,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_375",
+   "nome": "rsb_cristo_375",
+   "descricao": "rsb_cristo: tile +0,+7 do centro, andar 8",
+   "deslocamento": [
+    0,
+    7,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_376",
+   "nome": "rsb_cristo_376",
+   "descricao": "rsb_cristo: tile -1,+8 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    8,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_377",
+   "nome": "rsb_cristo_377",
+   "descricao": "rsb_cristo: tile +0,+8 do centro, andar 8",
+   "deslocamento": [
+    0,
+    8,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_378",
+   "nome": "rsb_cristo_378",
+   "descricao": "rsb_cristo: tile -1,+9 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    9,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_379",
+   "nome": "rsb_cristo_379",
+   "descricao": "rsb_cristo: tile +0,+9 do centro, andar 8",
+   "deslocamento": [
+    0,
+    9,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_380",
+   "nome": "rsb_cristo_380",
+   "descricao": "rsb_cristo: tile -1,+10 do centro, andar 8",
+   "deslocamento": [
+    -1,
+    10,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_381",
+   "nome": "rsb_cristo_381",
+   "descricao": "rsb_cristo: tile +0,+10 do centro, andar 8",
+   "deslocamento": [
+    0,
+    10,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_382",
+   "nome": "rsb_cristo_382",
+   "descricao": "rsb_cristo: tile +1,+10 do centro, andar 8",
+   "deslocamento": [
+    1,
+    10,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_383",
+   "nome": "rsb_cristo_383",
+   "descricao": "rsb_cristo: tile +0,+11 do centro, andar 8",
+   "deslocamento": [
+    0,
+    11,
+    8
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_384",
+   "nome": "rsb_cristo_384",
+   "descricao": "rsb_cristo: tile -1,-4 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    -4,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_385",
+   "nome": "rsb_cristo_385",
+   "descricao": "rsb_cristo: tile +0,-4 do centro, andar 9",
+   "deslocamento": [
+    0,
+    -4,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_386",
+   "nome": "rsb_cristo_386",
+   "descricao": "rsb_cristo: tile -1,-3 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    -3,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_387",
+   "nome": "rsb_cristo_387",
+   "descricao": "rsb_cristo: tile +0,-3 do centro, andar 9",
+   "deslocamento": [
+    0,
+    -3,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_388",
+   "nome": "rsb_cristo_388",
+   "descricao": "rsb_cristo: tile -2,-2 do centro, andar 9",
+   "deslocamento": [
+    -2,
+    -2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_389",
+   "nome": "rsb_cristo_389",
+   "descricao": "rsb_cristo: tile -1,-2 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    -2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_390",
+   "nome": "rsb_cristo_390",
+   "descricao": "rsb_cristo: tile +0,-2 do centro, andar 9",
+   "deslocamento": [
+    0,
+    -2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_391",
+   "nome": "rsb_cristo_391",
+   "descricao": "rsb_cristo: tile +1,-2 do centro, andar 9",
+   "deslocamento": [
+    1,
+    -2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_392",
+   "nome": "rsb_cristo_392",
+   "descricao": "rsb_cristo: tile -2,-1 do centro, andar 9",
+   "deslocamento": [
+    -2,
+    -1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_393",
+   "nome": "rsb_cristo_393",
+   "descricao": "rsb_cristo: tile -1,-1 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    -1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_394",
+   "nome": "rsb_cristo_394",
+   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 9",
+   "deslocamento": [
+    0,
+    -1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_395",
+   "nome": "rsb_cristo_395",
+   "descricao": "rsb_cristo: tile +1,-1 do centro, andar 9",
+   "deslocamento": [
+    1,
+    -1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_396",
+   "nome": "rsb_cristo_396",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 9",
+   "deslocamento": [
+    2,
+    -1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_397",
+   "nome": "rsb_cristo_397",
+   "descricao": "rsb_cristo: tile -2,+0 do centro, andar 9",
+   "deslocamento": [
+    -2,
+    0,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_398",
+   "nome": "rsb_cristo_398",
+   "descricao": "rsb_cristo: tile -1,+0 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    0,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_399",
+   "nome": "rsb_cristo_399",
+   "descricao": "rsb_cristo: tile +0,+0 do centro, andar 9",
+   "deslocamento": [
+    0,
+    0,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_400",
+   "nome": "rsb_cristo_400",
+   "descricao": "rsb_cristo: tile +1,+0 do centro, andar 9",
+   "deslocamento": [
+    1,
+    0,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_401",
+   "nome": "rsb_cristo_401",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 9",
+   "deslocamento": [
+    2,
+    0,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_402",
+   "nome": "rsb_cristo_402",
+   "descricao": "rsb_cristo: tile -2,+1 do centro, andar 9",
+   "deslocamento": [
+    -2,
+    1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_403",
+   "nome": "rsb_cristo_403",
+   "descricao": "rsb_cristo: tile -1,+1 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_404",
+   "nome": "rsb_cristo_404",
+   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 9",
+   "deslocamento": [
+    0,
+    1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_405",
+   "nome": "rsb_cristo_405",
+   "descricao": "rsb_cristo: tile +1,+1 do centro, andar 9",
+   "deslocamento": [
+    1,
+    1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_406",
+   "nome": "rsb_cristo_406",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 9",
+   "deslocamento": [
+    2,
+    1,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_407",
+   "nome": "rsb_cristo_407",
+   "descricao": "rsb_cristo: tile -2,+2 do centro, andar 9",
+   "deslocamento": [
+    -2,
+    2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_408",
+   "nome": "rsb_cristo_408",
+   "descricao": "rsb_cristo: tile -1,+2 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_409",
+   "nome": "rsb_cristo_409",
+   "descricao": "rsb_cristo: tile +0,+2 do centro, andar 9",
+   "deslocamento": [
+    0,
+    2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_410",
+   "nome": "rsb_cristo_410",
+   "descricao": "rsb_cristo: tile +1,+2 do centro, andar 9",
+   "deslocamento": [
+    1,
+    2,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_411",
+   "nome": "rsb_cristo_411",
+   "descricao": "rsb_cristo: tile -2,+3 do centro, andar 9",
+   "deslocamento": [
+    -2,
+    3,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_412",
+   "nome": "rsb_cristo_412",
+   "descricao": "rsb_cristo: tile -1,+3 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    3,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_413",
+   "nome": "rsb_cristo_413",
+   "descricao": "rsb_cristo: tile +0,+3 do centro, andar 9",
+   "deslocamento": [
+    0,
+    3,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_414",
+   "nome": "rsb_cristo_414",
+   "descricao": "rsb_cristo: tile +1,+3 do centro, andar 9",
+   "deslocamento": [
+    1,
+    3,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_415",
+   "nome": "rsb_cristo_415",
+   "descricao": "rsb_cristo: tile -1,+4 do centro, andar 9",
+   "deslocamento": [
+    -1,
+    4,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_416",
+   "nome": "rsb_cristo_416",
+   "descricao": "rsb_cristo: tile +0,+4 do centro, andar 9",
+   "deslocamento": [
+    0,
+    4,
+    9
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_417",
+   "nome": "rsb_cristo_417",
+   "descricao": "rsb_cristo: tile -1,-1 do centro, andar 10",
+   "deslocamento": [
+    -1,
+    -1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_418",
+   "nome": "rsb_cristo_418",
+   "descricao": "rsb_cristo: tile +0,-1 do centro, andar 10",
+   "deslocamento": [
+    0,
+    -1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_419",
+   "nome": "rsb_cristo_419",
+   "descricao": "rsb_cristo: tile +1,-1 do centro, andar 10",
+   "deslocamento": [
+    1,
+    -1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_420",
+   "nome": "rsb_cristo_420",
+   "descricao": "rsb_cristo: tile +2,-1 do centro, andar 10",
+   "deslocamento": [
+    2,
+    -1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_421",
+   "nome": "rsb_cristo_421",
+   "descricao": "rsb_cristo: tile -1,+0 do centro, andar 10",
+   "deslocamento": [
+    -1,
+    0,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_422",
+   "nome": "rsb_cristo_422",
+   "descricao": "rsb_cristo: tile +0,+0 do centro, andar 10",
+   "deslocamento": [
+    0,
+    0,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_423",
+   "nome": "rsb_cristo_423",
+   "descricao": "rsb_cristo: tile +1,+0 do centro, andar 10",
+   "deslocamento": [
+    1,
+    0,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_424",
+   "nome": "rsb_cristo_424",
+   "descricao": "rsb_cristo: tile +2,+0 do centro, andar 10",
+   "deslocamento": [
+    2,
+    0,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_425",
+   "nome": "rsb_cristo_425",
+   "descricao": "rsb_cristo: tile -1,+1 do centro, andar 10",
+   "deslocamento": [
+    -1,
+    1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_426",
+   "nome": "rsb_cristo_426",
+   "descricao": "rsb_cristo: tile +0,+1 do centro, andar 10",
+   "deslocamento": [
+    0,
+    1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_427",
+   "nome": "rsb_cristo_427",
+   "descricao": "rsb_cristo: tile +1,+1 do centro, andar 10",
+   "deslocamento": [
+    1,
+    1,
+    10
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cristo_01_428",
+   "nome": "rsb_cristo_428",
+   "descricao": "rsb_cristo: tile +2,+1 do centro, andar 10",
+   "deslocamento": [
+    2,
+    1,
+    10
    ],
    "props": []
   }

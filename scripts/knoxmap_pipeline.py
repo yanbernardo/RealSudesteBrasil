@@ -212,6 +212,11 @@ def main() -> int:
             "Events.OnGameStart.Add(registrar)\n", encoding="utf-8")
         n = sum(1 for l in (pac / "pack.properties").read_text(encoding="utf-8").splitlines() if l.startswith("bind."))
         print(f"viewpoint: {n} peças ligadas a modelos 3D -> {destino}", flush=True)
+        # K61: cor e forma dos marcos no mundo distante do Viewpoint (lido pelo addon rsb_relevo)
+        sys.path.insert(0, str(raiz / "scripts" / "gerador"))
+        import marco_longe as _ml
+        n = _ml.gravar(raiz / "kits" / "tiles", media / "relevo" / "rsb_longe.txt")
+        print(f"viewpoint: {n} peças de marco com cor de longe -> {media / 'relevo' / 'rsb_longe.txt'}", flush=True)
 
     def relevo() -> None:
         """Etapa 2.7 (D-26/D-27): arquivo de alturas do relevo visual do Viewpoint

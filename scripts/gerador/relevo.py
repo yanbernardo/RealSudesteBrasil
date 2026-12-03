@@ -281,10 +281,14 @@ def _dilatar(m: np.ndarray, n: int) -> np.ndarray:
 def cidade_suave(z: np.ndarray, cidade: np.ndarray) -> np.ndarray:
     """Passo 2b (K58): o DEM de superfície deixa calombos (árvores, telhados) que, a 1:10, entortam
     ruas e prédios. Na cidade (ruas e prédios, mais 2 pontos), o chão é suavizado de leve; a
-    suavização some aos poucos em 3 pontos para fora, e o morro de mata fica como está."""
+    suavização some aos poucos em 3 pontos para fora, e o morro de mata fica como está.
+    K62: a média usa só pontos da cidade (antes, o morro ao lado entrava na média e levantava a
+    rua da orla uns 40 m reais acima do mar, um paredão na praia)."""
     perto = cidade.astype(np.float32)
     peso = np.maximum(perto, _gauss(perto, 1.5) * 1.5).clip(0, 1)
-    return z + peso * (_gauss(z, SIGMA_CIDADE) - z)
+    den = _gauss(perto, SIGMA_CIDADE)
+    media = np.where(den > 1e-3, _gauss(z * perto, SIGMA_CIDADE) / np.maximum(den, 1e-3), z)
+    return z + peso * (media - z)
 
 
 INCL_CIDADE = 0.05    # K60: subida máxima do chão da cidade no jogo (quadrados por quadrado andado)
@@ -351,25 +355,57 @@ def cidade_plana(z: np.ndarray, cidade: np.ndarray, livre: np.ndarray, vezes: in
     return np.where(t, base, z + peso * espalhado).astype(np.float32)
 
 
-def ruas_niveladas(z: np.ndarray, rua: np.ndarray, vezes: int = 2) -> np.ndarray:
-    """Passo 3 (K58): cada ponto de rua fica com a média (gaussiana) dos pontos de rua em volta:
-    a rua sobe e desce junto com o terreno, mas sem calombos e sem tombar de lado (os 1-3 pontos
-    da largura da rua ficam com quase a mesma altura)."""
-    r = rua.astype(np.float32)
+RUA_ANCORA = 0.03   # K62: quanto a rua segue o terreno (menor = rua mais lisa, mais longe do terreno)
+RUA_VEZES = 600
+TAU_RUA = 5 * ESCALA   # K62: m reais (5 quadrados no jogo) de diferença que já separa duas ruas
+FUNDACAO_VOLTAS = 4  # K62: voltas rua <-> fundação
+FRENTE_PESO = 20.0    # K62: força com que a rua em frente fica na altura da fundação
+
+
+def ruas_niveladas(z: np.ndarray, rua: np.ndarray, ancora: float = RUA_ANCORA, vezes: int = RUA_VEZES,
+                   alvo: np.ndarray | None = None, peso_alvo: np.ndarray | None = None) -> np.ndarray:
+    """Passo 3 (K58, K62): as ruas viram uma superfície lisa que segue o terreno de longe. Cada ponto
+    de rua fica, aos poucos, com a média dos pontos de rua vizinhos (8 em volta), presa de leve à
+    altura do terreno (peso 'ancora'). Como a média só corre pela rua, a rua sobe e desce o morro,
+    mas os 1-3 pontos da largura ficam quase na mesma altura (sem tombar de lado) e sem calombos.
+    Comprimento de alisamento ~ 1/raiz(ancora) pontos (0,03: ~6 pontos = 23 quadrados).
+    Com 'alvo' e 'peso_alvo' (K62): a âncora de cada ponto passa a ser 'alvo' com esse peso (a rua
+    em frente a um prédio presa à altura da fundação dele)."""
+    r = rua.astype(np.float64)
+    z0 = z.astype(np.float64)
+    zz = z0.copy()
+    ta = z0 if alvo is None else alvo.astype(np.float64)
+    wa = np.full(z.shape, ancora) if peso_alvo is None else peso_alvo.astype(np.float64)
+    viz = [(-1, -1, .5), (-1, 0, 1.), (-1, 1, .5), (0, -1, 1.), (0, 1, 1.), (1, -1, .5), (1, 0, 1.), (1, 1, .5)]
+    H, W = z.shape
+
+    def vizinho(a, dj, di, fora=0.0):
+        p = np.pad(a, 1, constant_values=fora)
+        return p[1 + dj:H + 1 + dj, 1 + di:W + 1 + di]
+    # K62: dois pontos de rua com muita diferença no terreno (rua no alto do penhasco ao lado da
+    # rua da praia) não se misturam: a ligação enfraquece com a diferença (TAU_RUA)
+    lig = [w * vizinho(r, dj, di) * np.exp(-((vizinho(z0, dj, di, np.nan) - z0) / TAU_RUA) ** 2)
+           for dj, di, w in viz]
+    lig = [np.nan_to_num(l) for l in lig]
+    peso = sum(lig)
     for _ in range(vezes):
-        cima = _gauss(z * r, SIGMA_RUA)
-        baixo = _gauss(r, SIGMA_RUA)
-        z = np.where(rua & (baixo > 1e-6), cima / np.maximum(baixo, 1e-6), z)
-    return z
+        soma = sum(l * vizinho(zz, dj, di) for l, (dj, di, _w) in zip(lig, viz))
+        zz = np.where(rua, (wa * ta + soma) / (wa + peso), z0)
+    return zz.astype(z.dtype)
 
 
-def fundacoes(z: np.ndarray, lista: list[np.ndarray]) -> tuple[np.ndarray, int, int]:
-    """Passo 4 (K58, como as "pads" do Viewpoint): cada prédio fica plano na altura mediana do seu
-    chão. Prédios que se tocam formam um grupo: com desnível pequeno (PATAMAR_MAX), o grupo todo
-    fica plano na média; com desnível grande, cada prédio fica no seu nível (degraus, como numa
-    ladeira) e o ponto dividido fica com a média dos dois."""
+def fundacoes(z: np.ndarray, lista: list[np.ndarray], rua: np.ndarray | None = None,
+              frente: np.ndarray | None = None) -> tuple[np.ndarray, int, int]:
+    """Passo 4 (K58, K60, K62; como as "pads" do Viewpoint): cada prédio fica plano. Prédios que se
+    tocam formam um grupo, sempre num patamar só (usuário, 03/12/2026: níveis diferentes pode, casa
+    torta não). K62: os pontos de rua nunca entram na fundação (a casa puxava metade da rua para a
+    altura dela e a rua tombava ou quebrava); o grupo que dá para uma rua fica na altura média da rua
+    em frente (os pontos de rua que ele toca), e o grupo sem rua, na mediana do seu chão."""
     z = z.copy()
-    alt = [float(np.median(z[p[:, 0], p[:, 1]])) for p in lista]
+    if rua is None:
+        rua = np.zeros(z.shape, bool)
+    pads = [p[~rua[p[:, 0], p[:, 1]]] for p in lista]
+    frentes = [p[rua[p[:, 0], p[:, 1]]] for p in lista]
     dono = {}
     pai = list(range(len(lista)))
 
@@ -378,7 +414,7 @@ def fundacoes(z: np.ndarray, lista: list[np.ndarray]) -> tuple[np.ndarray, int, 
             pai[a] = pai[pai[a]]
             a = pai[a]
         return a
-    for n, p in enumerate(lista):
+    for n, p in enumerate(pads):
         for j, i in map(tuple, p):
             o = dono.setdefault((j, i), n)
             if o != n:
@@ -386,19 +422,26 @@ def fundacoes(z: np.ndarray, lista: list[np.ndarray]) -> tuple[np.ndarray, int, 
     grupos: dict[int, list[int]] = {}
     for n in range(len(lista)):
         grupos.setdefault(raiz(n), []).append(n)
-    soma = np.zeros_like(z)
-    conta = np.zeros_like(z)
     planos = 0
+    frente_soma = np.zeros(z.shape)
+    frente_conta = np.zeros(z.shape)
     for membros in grupos.values():
-        v = [alt[n] for n in membros]
-        alvo = {n: (float(np.mean(v)) if max(v) - min(v) <= PATAMAR_MAX else alt[n]) for n in membros}
-        planos += 1 if len(membros) == 1 or max(v) - min(v) <= PATAMAR_MAX else 0
-        for n in membros:
-            p = lista[n]
-            np.add.at(soma, (p[:, 0], p[:, 1]), alvo[n])
-            np.add.at(conta, (p[:, 0], p[:, 1]), 1)
-    tem = conta > 0
-    z[tem] = soma[tem] / conta[tem]
+        fr = {tuple(q) for n in membros for q in frentes[n]}
+        chao = np.concatenate([pads[n] for n in membros])
+        if not len(chao):
+            continue
+        if fr:
+            f = np.array(sorted(fr))
+            alvo = float(np.mean(z[f[:, 0], f[:, 1]]))
+        else:
+            alvo = float(np.median(z[chao[:, 0], chao[:, 1]]))
+        z[chao[:, 0], chao[:, 1]] = alvo
+        planos += 1
+        if fr:
+            frente_soma[f[:, 0], f[:, 1]] += alvo
+            frente_conta[f[:, 0], f[:, 1]] += 1
+    if frente is not None:
+        frente[:] = np.where(frente_conta > 0, frente_soma / np.maximum(frente_conta, 1), np.nan)
     return z, len(grupos), planos
 
 
@@ -507,13 +550,23 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     plataformas(real, kit or {}, x0, y0)
     livre = zona_livre(real.shape, kit or {}, x0, y0)
     pico = zona_livre(real.shape, {"relevo": (kit or {}).get("relevo")}, x0, y0)   # só os picos
-    real = cidade_suave(real, _dilatar(mascara | rua, 2) & ~pico)
+    real = cidade_suave(real, (mascara | rua) & ~pico & ~agua)
     incl = ((kit or {}).get("relevo") or {}).get("incl_cidade")
     if incl:   # K60, desligado: o usuário prefere a cidade nos níveis do terreno (03/12/2026)
         globals()["INCL_CIDADE"] = float(incl)
         real = cidade_plana(real, _dilatar(mascara | rua, 1), livre)
-    real = ruas_niveladas(real, rua & ~pico)
-    real, n_grupos, n_planos = fundacoes(real, lista)
+    rr = rua & ~pico
+    terreno = real.copy()
+    real = ruas_niveladas(terreno, rr)
+    # K62: rua e prédios se acertam: a rua em frente a cada grupo de prédios fica presa à altura da
+    # fundação dele (que é a média da rua em frente), algumas vezes, até as duas coisas baterem
+    frente = np.full(real.shape, np.nan)
+    for _ in range(FUNDACAO_VOLTAS):
+        _z, _g, _p = fundacoes(real, lista, rr, frente)
+        tem = np.isfinite(frente)
+        real = ruas_niveladas(terreno, rr, alvo=np.where(tem, frente, terreno),
+                              peso_alvo=np.where(tem, FRENTE_PESO, RUA_ANCORA))
+    real, n_grupos, n_planos = fundacoes(real, lista, rr)
     real = agua_baixa(real, agua)
     marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
     real = bordas(real)

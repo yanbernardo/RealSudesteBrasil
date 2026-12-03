@@ -304,9 +304,11 @@ def conferir(lots: Path, marcos: list[dict]) -> list[str]:
             falta = [(x, y, z) for x, y, z, s in pm if s not in M.pilha(x, y, z)]
             if falta:
                 ruins.append(f"{m['nome']}: {len(falta)} de {len(pm)} peças da estátua fora do lugar (ex.: {falta[0]})")
-            fora = [(x, y) for x, y, _z, _s in pm if not (x0 <= x <= x1 and y0 <= y <= y1)]
+            # o pé da estátua fica na plataforma; os braços (andares de cima) podem passar por cima
+            # da mata, como no Cristo real (2x, 03/12/2026)
+            fora = [(x, y) for x, y, z, _s in pm if z == 0 and not (x0 <= x <= x1 and y0 <= y <= y1)]
             if fora:
-                ruins.append(f"{m['nome']}: a estátua passa da plataforma (ex.: {fora[0]})")
+                ruins.append(f"{m['nome']}: o pé da estátua passa da plataforma (ex.: {fora[0]})")
         desenho, est = vagas(m)
         if desenho:
             falta = [q for q, extra in desenho.items()

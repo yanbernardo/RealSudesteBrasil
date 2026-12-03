@@ -1,0 +1,19 @@
+# rsb_cristo_204 - Z up, tile units (1 tile = 1.0), origin at tile centre/floor
+# peça do marco rsb_cristo: tile +2,-2 do centro, andar 4
+mtllib rsb_cristo.mtl
+o rsb_cristo_204
+usemtl rsb_cristo
+v -0.50000 0.50000 1.35337
+v -0.50000 0.45500 1.22576
+v -0.48466 0.50000 1.20042
+v -0.50000 0.50000 1.17720
+vt 0.40190 0.27288
+vt 0.39984 0.27362
+vt 0.39937 0.27205
+vt 0.39893 0.27230
+vn 0.9455 -0.3006 0.1252
+vn 0.8626 -0.4477 -0.2355
+vn 0.9014 -0.3742 -0.2176
+vn 0.6635 -0.5894 -0.4609
+f 1/1/1 2/2/2 3/3/3
+f 3/3/3 2/2/2 4/4/4

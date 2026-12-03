@@ -132,6 +132,22 @@ class Celula:
         self.cab = Cabecalho(lots / f"{cx}_{cy}.lotheader")
         self.pac = Pacote(lots / f"world_{cx}_{cy}.lotpack", self.cab.hi - self.cab.lo + 1)
 
+    def andares_ate(self, hi: int) -> None:
+        """Acrescenta andares vazios no alto da célula, até `hi`: cada pedaço ganha os quadrados
+        dos andares novos (vazios) e o .lotheader passa a dizer `hi`."""
+        if hi <= self.cab.hi:
+            return
+        extra = (hi - self.cab.hi) * CHUNK * CHUNK
+        for i in range(self.pac.n):
+            q = self.pac.pedaco(i)
+            if q is not None:
+                q.extend([None] * extra)
+        self.pac.niveis = hi - self.cab.lo + 1
+        self.cab.hi = hi
+        r = bytearray(self.cab.resto)
+        struct.pack_into("<i", r, 12, hi)
+        self.cab.resto = bytes(r)
+
     def quadrado(self, x: int, y: int, z: int = 0):
         """[cômodo, [índices]] do quadrado (x, y) do mundo, ou None."""
         if not self.cab.lo <= z <= self.cab.hi:
@@ -144,7 +160,10 @@ class Celula:
 
     def trocar(self, x: int, y: int, nomes: list[str], z: int = 0) -> bool:
         """Põe a pilha de peças `nomes` no quadrado (mantém o cômodo). Falso se o andar
-        não existe na célula (o .lotheader diz de `lo` a `hi`)."""
+        não existe na célula (o .lotheader diz de `lo` a `hi`). Andar acima de `hi` (até 31, o
+        limite da B42) é criado na célula inteira (Cristo 2x, 11 andares)."""
+        if self.cab.hi < z <= 31 and nomes:
+            self.andares_ate(z)
         if not self.cab.lo <= z <= self.cab.hi:
             return False
         lx, ly = x - self.cx * CELL, y - self.cy * CELL
