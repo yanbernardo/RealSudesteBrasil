@@ -14,6 +14,10 @@ Para cada marco do config (`"marcos"`, vindo do kit da cidade pelo `cidade.py`):
 - com `trilha` (pontos em tiles do mundo, retas e diagonais de 45°): trilha de terra
   de 2 tiles pela mata, do estacionamento até a entrada da plataforma, com 1 tile sem
   árvore de cada lado. O topo se alcança a pé, como no real (usuário, 03/12/2026).
+- com `modelo` (folha em kits/tiles, feita por scripts/gerador/marco_folha.py a partir
+  do modelo 3D repartido por scripts/blender/marco_pecas.py): cada peça da estátua no
+  seu tile e no seu andar, em volta de centro_tiles. O Viewpoint troca cada peça pelo
+  pedaço do modelo 3D (pacote kits/viewpoint/rsb_marcos, instalado pelo pipeline).
 
 Só peças do jogo original (escolhidas pela folha `saida/marcos/folha_*.png`). As
 grades do jogo ficam na borda oeste (W) ou norte (N) de um tile: a borda leste da
@@ -64,13 +68,13 @@ class Mapa:
                 self.cel[k] = _lots.Celula(self.lots, *k)
         return self.cel[k]
 
-    def pilha(self, x, y):
+    def pilha(self, x, y, z=0):
         c = self._c(x, y)
-        return c.nomes_em(x, y) if c else []
+        return c.nomes_em(x, y, z) if c else []
 
-    def por(self, x, y, nomes):
+    def por(self, x, y, nomes, z=0):
         c = self._c(x, y)
-        return bool(c and c.trocar(x, y, nomes))
+        return bool(c and c.trocar(x, y, nomes, z))
 
     def gravar(self):
         for c in self.cel.values():
@@ -237,6 +241,34 @@ def mirante(M: Mapa, m: dict) -> dict:
     return n
 
 
+KIT_TILES = Path(__file__).resolve().parents[2] / "kits" / "tiles"
+
+
+def pecas_modelo(m):
+    """[(x, y, andar, sprite)] das peças do marco em 3D (`"modelo"` = folha em kits/tiles,
+    feita pelo marco_folha.py), em volta de centro_tiles."""
+    if not m.get("modelo"):
+        return []
+    import json
+    man = json.loads((KIT_TILES / f"{m['modelo']}.json").read_text(encoding="utf-8"))
+    cx, cy = m["centro_tiles"]
+    return [(cx + p["deslocamento"][0], cy + p["deslocamento"][1], p["deslocamento"][2], p["peca"])
+            for p in man["pecas"]]
+
+
+def modelo(M: Mapa, m: dict) -> dict:
+    """Põe as peças da estátua: no andar 0, por cima do piso; nos andares de cima, sozinhas
+    (sem piso: ninguém sobe lá, e o jogo desenha a peça no ar, como os telhados)."""
+    n = {"pecas": 0, "sem_andar": 0}
+    for x, y, z, sprite in pecas_modelo(m):
+        base = _so_chao(M.pilha(x, y, z)) if z == 0 else []
+        if M.por(x, y, base + [sprite], z):
+            n["pecas"] += 1
+        else:
+            n["sem_andar"] += 1
+    return n
+
+
 def aplicar(lots: Path, marcos: list[dict]) -> dict:
     M = Mapa(Path(lots))
     res = {}
@@ -244,6 +276,7 @@ def aplicar(lots: Path, marcos: list[dict]) -> dict:
         if m.get("tipo") == "mirante":
             res[m["nome"]] = mirante(M, m)
             res[m["nome"]]["estacionamento"] = estacionamento(M, m)
+            res[m["nome"]]["modelo"] = modelo(M, m)
     M.gravar()
     return res
 
@@ -266,6 +299,14 @@ def conferir(lots: Path, marcos: list[dict]) -> list[str]:
         if any(n.startswith(("walls_", "e_", "vegetation_")) for x in range(x0, x1 + 1)
                for y in range(y0, y1 + 1) for n in M.pilha(x, y)):
             ruins.append(f"{m['nome']}: parede ou árvore em cima da plataforma")
+        pm = pecas_modelo(m)
+        if pm:
+            falta = [(x, y, z) for x, y, z, s in pm if s not in M.pilha(x, y, z)]
+            if falta:
+                ruins.append(f"{m['nome']}: {len(falta)} de {len(pm)} peças da estátua fora do lugar (ex.: {falta[0]})")
+            fora = [(x, y) for x, y, _z, _s in pm if not (x0 <= x <= x1 and y0 <= y <= y1)]
+            if fora:
+                ruins.append(f"{m['nome']}: a estátua passa da plataforma (ex.: {fora[0]})")
         desenho, est = vagas(m)
         if desenho:
             falta = [q for q, extra in desenho.items()

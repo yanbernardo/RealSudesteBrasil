@@ -167,9 +167,50 @@ def main() -> int:
         post("/api/install", {"mapName": name, "title": cfg.get("title", name),
                               "modId": cfg.get("modId", name)})
         kit_tiles()
+        viewpoint_marcos()
         zonas_historias()
         teleporte_debug()
         satelite()
+
+    def viewpoint_marcos() -> None:
+        """D-07, Etapa 2.4: modelos 3D dos marcos para o Viewpoint (opcional). Copia
+        kits/viewpoint/rsb_marcos (scripts/gerador/marco_folha.py) para
+        <mod>/common/media/modelpacks/rsb_marcos e grava o Lua que registra o pacote, como o
+        Viewpoint Living Props (Viewpoint.ModelPacks.register com dois textos fixos, que o
+        Viewpoint também lê do arquivo). Sem o Viewpoint, o Lua não faz nada e o jogo
+        mostra as peças isométricas."""
+        import shutil
+        from pathlib import Path
+        if not any(m.get("modelo") for m in cfg.get("marcos") or []):
+            return
+        raiz = Path(__file__).resolve().parent.parent
+        pac = raiz / "kits" / "viewpoint" / "rsb_marcos"
+        if not (pac / "pack.properties").exists():
+            print("viewpoint: pacote ainda não montado (rode scripts/gerador/marco_folha.py)", flush=True)
+            return
+        mod_id = cfg.get("modId", name)
+        media = Path.home() / "Zomboid" / "mods" / mod_id / "common" / "media"
+        destino = media / "modelpacks" / "rsb_marcos"
+        if destino.exists():
+            shutil.rmtree(destino)
+        shutil.copytree(pac, destino)
+        lua = media / "lua" / "client" / "RSB" / "RSB_Viewpoint.lua"
+        lua.parent.mkdir(parents=True, exist_ok=True)
+        lua.write_text(
+            "-- Real Sudeste Brasil: modelos 3D dos marcos para o Viewpoint (opcional).\n"
+            "-- Sem o Viewpoint nada acontece e o jogo mostra as pecas isometricas.\n"
+            "local feito = false\n"
+            "local function registrar()\n"
+            "    if feito or not Viewpoint or not Viewpoint.ModelPacks then return end\n"
+            f"    local ok, res = pcall(Viewpoint.ModelPacks.register, \"{mod_id}\", "
+            "\"media/modelpacks/rsb_marcos/pack.properties\")\n"
+            "    if ok and res then feito = true elseif not ok then print(\"[RSB] Viewpoint: \" .. tostring(res)) end\n"
+            "end\n"
+            "registrar()\n"
+            "Events.OnGameBoot.Add(registrar)\n"
+            "Events.OnGameStart.Add(registrar)\n", encoding="utf-8")
+        n = sum(1 for l in (pac / "pack.properties").read_text(encoding="utf-8").splitlines() if l.startswith("bind."))
+        print(f"viewpoint: {n} peças ligadas a modelos 3D -> {destino}", flush=True)
 
     def kit_tiles() -> None:
         """Kit Brasil (D-09, D-45): peças novas (kits/tiles/) empacotadas no formato do

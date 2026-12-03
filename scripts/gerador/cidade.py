@@ -1877,7 +1877,7 @@ def main() -> int:
                         for n, _t, g in reservas for p in poligonos(g)],
         # Etapa 2.4: plataformas dos marcos, carimbadas depois de compilar (scripts/gerador/marcos.py)
         "marcos": [{k: m[k] for k in ("nome", "tipo", "centro_tiles", "meio_lado", "entrada", "largura_entrada",
-                                     "meio_pedestal", "estacionamento", "trilha") if k in m} for m in kit.get("marcos", [])],
+                                     "meio_pedestal", "estacionamento", "trilha", "modelo") if k in m} for m in kit.get("marcos", [])],
         "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o

@@ -134,6 +134,8 @@ class Celula:
 
     def quadrado(self, x: int, y: int, z: int = 0):
         """[cômodo, [índices]] do quadrado (x, y) do mundo, ou None."""
+        if not self.cab.lo <= z <= self.cab.hi:
+            return None
         lx, ly = x - self.cx * CELL, y - self.cy * CELL
         q = self.pac.pedaco((lx // CHUNK) * CHUNKS + ly // CHUNK)
         if q is None:
@@ -141,7 +143,10 @@ class Celula:
         return q[(z - self.cab.lo) * CHUNK * CHUNK + (lx % CHUNK) * CHUNK + ly % CHUNK]
 
     def trocar(self, x: int, y: int, nomes: list[str], z: int = 0) -> bool:
-        """Põe a pilha de peças `nomes` no quadrado (mantém o cômodo)."""
+        """Põe a pilha de peças `nomes` no quadrado (mantém o cômodo). Falso se o andar
+        não existe na célula (o .lotheader diz de `lo` a `hi`)."""
+        if not self.cab.lo <= z <= self.cab.hi:
+            return False
         lx, ly = x - self.cx * CELL, y - self.cy * CELL
         q = self.pac.pedaco((lx // CHUNK) * CHUNKS + ly // CHUNK)
         if q is None:

@@ -274,6 +274,8 @@
      "_estacionamento": "Como no real: carros e vans param lá embaixo (Paineiras) e o topo se alcança a pé (usuário, 03/12/2026: subir de carro até o topo é irrealista). 'estacionamento' = caixa x0, y0, x1, y1 (tiles do mundo, inclusiva) no fim da Estrada das Paineiras, feita pelo marcos.py: 10 vagas de 3 × 5 em cada fileira, corredor de 6 no meio ligado à rua (marco com destaque, maior que a escala, D-51); 'trilha' = pontos (tiles do mundo, retas e diagonais de 45°) da trilha de terra de 2 tiles que o marcos.py carimba do estacionamento até a entrada do mirante, pela mata.",
      "estacionamento": [69510, 65979, 69540, 65994],
      "trilha": [[69542, 65991], [69542, 65997], [69550, 66005], [69543, 66012], [69552, 66021], [69560, 66021]],
+     "_modelo": "Folha de peças do marco em 3D (kits/tiles/<modelo>.json, feita por scripts/gerador/marco_folha.py): o marcos.py põe cada peça no tile e no andar do seu deslocamento a partir de centro_tiles; o Viewpoint troca cada peça pelo pedaço do modelo 3D.",
+     "modelo": "rsb_cristo_01",
      "reserva_tipo": "forest"}
   ],
   "_vias_extras": "Vias que não entram pela classe (vias.json só tem primary/secondary/tertiary), mas levam a um marco. Arquivo tirado do extrato local com scripts/dados/extrair_pbf.py. 'ate_marco' = a via para na entrada da plataforma desse marco e a ponta fica sem saída de propósito. Com 'pontos' (tiles do mundo), o traçado é desenhado à mão em retas e curvas de 45° (usuário, 03/12/2026: o traçado real da subida, a 1:15, virava uma bolha de asfalto); com 'ate_marco', a ponta final fica sem saída. Tipo 'service' (4 tiles de asfalto, sem calçada): no modo de ruas 2 do KnoxMap, 'residential' sai com 6 de pista e calçadas, 12 tiles ao todo.",
