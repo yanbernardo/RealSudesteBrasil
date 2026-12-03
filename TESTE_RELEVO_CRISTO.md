@@ -18,8 +18,8 @@ Ao terminar, **feche o jogo** e avise o Claude: ele lê o `console.txt` (linhas 
       aceite. (Se não perguntar e o relevo não aparecer, me avise.) O addon foi corrigido às 13h15 de
       03/12/2026 (K56, o Viewpoint parava no carregamento): como o arquivo mudou, ele pergunta de novo.
 - [ ] **Jogo novo**, em modo debug (teleporte: botão direito no chão → **RSB Teleporte** → **TESTE**).
-- [ ] No Viewpoint (tecla Delete): **Terrain relief ligado** e o **mundo distante (far world) com alcance
-      maior que 0**. Já estavam assim nas suas configurações.
+- [ ] No Viewpoint (tecla Delete) → **World** → aba **Detail**: **Terrain relief** marcado e
+      **Far world up to (blocks)** maior que 0 (o seu está em 32). Já estavam assim nas suas configurações.
 
 ## 1. Cristo (T5c, 2ª parte)
 Teleporte: **Cristo Redentor - mirante no topo do Corcovado**
@@ -42,8 +42,9 @@ Teleporte: **um lugar plano da cidade** (ex.: Copacabana ou Botafogo)
 - [ ] O mar continua normal (sem buracos ou paredes de água).
 
 ## 3. Altura (1:10 ou 1:15, D-27)
-- [ ] Com o controle **Height** do relevo do Viewpoint no padrão (**0,5**), o morro está em **1:10**
-      (Corcovado ≈ 70 quadrados de altura). Para ver **1:15**, ponha o Height em **0,33**.
+- [ ] Com o **Height (times its own)** no padrão (**0,5**), o morro está em **1:10**
+      (Corcovado ≈ 70 quadrados de altura). Para ver **1:15**, ponha em **0,33**. Fica em Delete →
+      **Debug** → aba **Relief**. Nessa aba, não clique em **Rebake** nem em **Back to shipped**.
       Qual ficou melhor? ______
 - [ ] FPS com o relevo ligado: ______ (e desligado: ______)
 
