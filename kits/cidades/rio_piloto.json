@@ -267,6 +267,17 @@
     }
   },
   "predios_marco": [],
+  "_marcos": "Etapa 2.4 (marcos do Rio). Cada marco com plataforma vira reserva D-49 (raio meio_lado + 5) e, depois de compilar, scripts/gerador/marcos.py carimba a plataforma: piso de pedra, grade em volta com abertura de 'largura_entrada' tiles no lado 'entrada', postes nos cantos e o quadrado do pedestal (meio_pedestal) no centro, onde a estátua entra depois (T5c). Cristo: centro = a estátua pela grade (D-02, -22.9519 -43.2105); a Estrada do Corcovado chega pelo oeste (D-28).",
+  "marcos": [
+    {"nome": "Cristo Redentor", "tipo": "mirante", "centro_tiles": [69568, 66021], "meio_lado": 7,
+     "entrada": "W", "largura_entrada": 4, "meio_pedestal": 1}
+  ],
+  "_vias_extras": "Vias que não entram pela classe (vias.json só tem primary/secondary/tertiary), mas levam a um marco. Arquivo tirado do extrato local com scripts/dados/extrair_pbf.py. 'ate_marco' = a via para na entrada da plataforma desse marco e a ponta fica sem saída de propósito.",
+  "vias_extras": [
+    {"arquivo": "corcovado.json", "nomes": ["Estrada das Paineiras"], "nome": "Estrada das Paineiras", "kind": "residential", "largura": 6},
+    {"arquivo": "corcovado.json", "nomes": ["Estrada do Corcovado"], "nome": "Estrada do Corcovado", "kind": "residential", "largura": 6,
+     "ate_marco": "Cristo Redentor"}
+  ],
   "_reservas": "D-49: fortes, museus e parques ambientais são marcos. Área sem lote nem rua da grade (cidade.py: reservas_marcos), desenhada com 'tipo' até o marco ser construído: círculo 'centro_tiles' (tiles do mundo) + 'raio', mais as áreas do OSM com nome em 'osm_nomes' ou etiquetas em 'osm_tags' ali perto. U48: Arpoador (posto e prédio saíam na beira do mar).",
   "reservas": [
     {"nome": "Pedra do Arpoador e Parque Garota de Ipanema", "tipo": "park",

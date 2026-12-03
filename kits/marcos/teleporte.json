@@ -16,7 +16,9 @@
       {"nome": "Farmacia do kit (RSB Farmacia S) - Botafogo (U47)", "tile": [69801, 66040]},
       {"nome": "Casas e calcadas sem redes de volei (U45)", "tile": [69630, 65840]},
       {"nome": "Avenida diagonal com zona de historias de estrada (U43)", "tile": [69828, 65957]},
-      {"nome": "Zona de historia de praia - Copacabana (D-40)", "tile": [69815, 66148]}
+      {"nome": "Zona de historia de praia - Copacabana (D-40)", "tile": [69815, 66148]},
+      {"nome": "Cristo Redentor - mirante no topo do Corcovado (Etapa 2.4)", "tile": [69563, 66021]},
+      {"nome": "Estrada do Corcovado - meio da subida ate o Cristo (Etapa 2.4)", "tile": [69531, 65995]}
     ]},
     {"grupo": "Rio de Janeiro - Marcos", "pontos": [
       {"nome": "Cristo Redentor (Corcovado)", "lat": -22.9519, "lon": -43.2105},

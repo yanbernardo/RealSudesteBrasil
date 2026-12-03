@@ -32,6 +32,7 @@ NOMES = {
     "plantas_copiadas": "Lojas e serviços com a planta copiada (U47, U22)",
     "saidas": "Estacionamentos ligados à pista (U41)",
     "faixas_pedestre": "Faixas de pedestre do KnoxMap desligadas (U46)",
+    "marcos": "Plataformas dos marcos no lugar, com rua na entrada (Etapa 2.4)",
     "teleporte_teste": "Pontos de teste em chão andável",
     "minimos": "Contagens mínimas do mapa",
     "variacao": "Nada caiu muito desde a versão anterior",

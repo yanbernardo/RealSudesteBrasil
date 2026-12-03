@@ -59,6 +59,37 @@ def main() -> int:
             "crosswalk": 0, "stop_line": 0, "kerb_cut": 0}
         print("faixas de pedestre do KnoxMap: desligadas (U46)", flush=True)
 
+    # K48: no modo de ruas 2 o KnoxMap redesenha as ruas e arrasta o resto junto
+    # (octilinear._carry), canto por canto, num campo de 4 em 4 tiles: cantos de um
+    # mesmo prédio andam diferente e o retângulo entorta (a farmácia 14 x 19 chegava
+    # 15,6 x 18,5, perdia a planta copiada). Aqui o prédio anda inteiro, pelo
+    # deslocamento do centro: continua seguindo a rua, sem mudar de forma.
+    # "prediosRigidos": false volta ao original. O _carry é chamado pelo próprio
+    # módulo octilinear (nome global), então a troca no módulo vale (K42).
+    if cfg.get("prediosRigidos", True):
+        from generator import octilinear as _oc
+        _carry_orig = _oc._carry
+
+        def _carry_rigido(features, roads, move):
+            road_ids = {id(f) for f in roads}
+            predios, outros = [], []
+            for f in features:
+                g = f.geometry
+                if (id(f) not in road_ids and f.kind == "way" and "building" in (f.tags or {})
+                        and g and len(g) >= 4 and not isinstance(g[0][0], (list, tuple))):
+                    predios.append(f)
+                else:
+                    outros.append(f)
+            for f in predios:
+                anel = f.geometry[:-1] if f.geometry[0] == f.geometry[-1] else f.geometry
+                lat = sum(p[0] for p in anel) / len(anel)
+                lon = sum(p[1] for p in anel) / len(anel)
+                nlat, nlon = move(lat, lon)
+                f.geometry = [(a + nlat - lat, b + nlon - lon) for a, b in f.geometry]
+            _carry_orig(outros, roads, move)
+        _oc._carry = _carry_rigido
+        print("prédios arrastados inteiros pelas ruas redesenhadas (K48)", flush=True)
+
     # Decoração das lojas: troca peças de um tipo de loja (ex.: gunstore) só
     # durante esta execução, sem mexer nos arquivos do KnoxMap.
     if cfg.get("storeOverrides"):
@@ -333,6 +364,14 @@ def main() -> int:
     if st.get("state") != "done" or st.get("error"):
         raise SystemExit("compilação falhou")
     calcadao()
+
+    # Etapa 2.4: plataformas dos marcos (scripts/gerador/marcos.py)
+    if cfg.get("marcos"):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import marcos as _marcos
+        print("marcos:", json.dumps(_marcos.aplicar(Path(knox) / "output" / name / "lots", cfg["marcos"]),
+                                    ensure_ascii=False), flush=True)
 
     # U41: entrada de carro do estacionamento das cópias até a pista (scripts/gerador/saidas.py)
     if cfg.get("saidasEstacionamento"):

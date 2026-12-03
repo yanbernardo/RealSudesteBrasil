@@ -459,6 +459,32 @@ def areas_osm(dados, kit, terra):
 BORDA_AGUA = 4             # U48: tiles livres (sem lote) entre a água e qualquer lote
 
 
+# Pontas de rua que acabam num marco (ex.: a Estrada do Corcovado no mirante do
+# Cristo): são sem saída de propósito; nenhum passo de limpeza corta ou desvia.
+PONTAS_FIXAS: list = []
+PONTA_FIXA_RAIO = 6        # tiles
+
+
+def fixa(c) -> bool:
+    p = Point(c)
+    return any(p.distance(q) <= PONTA_FIXA_RAIO for q in PONTAS_FIXAS)
+
+
+def caixa_marco(m):
+    """Retângulo (x0, y0, x1, y1), tiles do mundo, inclusivo, da plataforma do marco."""
+    cx, cy = m["centro_tiles"]
+    r = int(m.get("meio_lado", 7))
+    return cx - r, cy - r, cx + r, cy + r
+
+
+def entrada_marco(m):
+    """Ponto (no meio da rua) logo fora da entrada da plataforma."""
+    x0, y0, x1, y1 = caixa_marco(m)
+    cx, cy = m["centro_tiles"]
+    return {"W": (x0 - 2, cy + 0.5), "E": (x1 + 3, cy + 0.5),
+            "N": (cx + 0.5, y0 - 2), "S": (cx + 0.5, y1 + 3)}[m.get("entrada", "W")]
+
+
 def reservas_marcos(dados, kit, terra):
     """D-49 (usuário, 29/11/2026): fortes, museus e parques ambientais são marcos.
     Cada entrada de `"reservas"` no kit vira uma área sem lote nenhum (nem rua da
@@ -690,6 +716,37 @@ def esqueleto(dados, kit, recorte, terra_urbana_ou_mata):
             continue
         nome = t.get("name") or t.get("ref") or ""
         vias.setdefault((CLASSES[h][0], h, nome), []).append(tiles(g))
+    # Vias que não entram pela classe, mas levam a um marco (kit "vias_extras"; ex.: a
+    # subida do Corcovado, D-28). O arquivo sai do extrato local (dados/extrair_pbf.py).
+    # Com "ate_marco", a via para na entrada da plataforma do marco.
+    marcos = {m["nome"]: m for m in kit.get("marcos", [])}
+    extras = []
+    for ve in kit.get("vias_extras", []):
+        nomes = set(ve["nomes"])
+        ls = [tiles(g) for t, g in ler_overpass(dados / kit["dados"] / ve["arquivo"])
+              if g.geom_type == "LineString" and t.get("name") in nomes]
+        if not ls:
+            continue
+        m = marcos.get(ve.get("ate_marco", ""))
+        if m:
+            x0, y0, x1, y1 = caixa_marco(m)
+            corte = box(x0 - 1, y0 - 1, x1 + 2, y1 + 2)
+            ls = [p for l in ls for p in linhas(l.difference(corte))]
+        junta = linemerge(ls)
+        for l in linhas(junta):
+            l = l.simplify(1.0)
+            if m:
+                ent = Point(entrada_marco(m))
+                cs = list(l.coords)
+                if Point(cs[0]).distance(ent) < Point(cs[-1]).distance(ent):
+                    cs = cs[::-1]
+                if Point(cs[-1]).distance(ent) < 25:      # a ponta perto do topo vai até a entrada
+                    cs.append((ent.x, ent.y))
+                    PONTAS_FIXAS.append(ent)
+                l = LineString(cs)
+            if l.length >= TRECHO_MIN:
+                extras.append((l, (ve.get("kind", "residential"), int(ve.get("largura", 6)),
+                                   ve.get("nome", ""))))
     cands = []
     lim = recorte.buffer(4)
     for (ordem, h, nome), ls in vias.items():
@@ -703,6 +760,9 @@ def esqueleto(dados, kit, recorte, terra_urbana_ou_mata):
                     cands.append((ordem, -p.length, h, nome, p, real))
     cands.sort(key=lambda c: (c[0], c[1]))
     aceitas, info, moldadas = [], [], set()
+    for l, inf in extras:                   # entram primeiro: nada as descarta por paralelismo
+        aceitas.append(l)
+        info.append(inf)
     for ordem, _, h, nome, p, real in cands:
         arvore = STRtree(aceitas) if aceitas else None
         for q in trechos_novos(p, aceitas, arvore):
@@ -797,6 +857,8 @@ def ligar_tocos(aceitas, outras, terra):
         cs = list(l.coords)
         for idx in (0, -1):
             p = Point(cs[idx])
+            if fixa(cs[idx]):
+                continue
             cand = [int(j) for j in arvore.query(p.buffer(LIGAR_TOCO * 1.5)) if j != i]
             q = ligacao(cs, idx, todas, cand, LIGAR_TOCO, seca)
             if q is None:
@@ -973,7 +1035,7 @@ def aparar_tocos(ruas, tipos, n_av, recorte):
             usos[c] = usos.get(c, 0) + 1
 
     def solta(c):
-        return usos[c] == 1 and Point(c).distance(borda) > TOCO_BORDA
+        return usos[c] == 1 and Point(c).distance(borda) > TOCO_BORDA and not fixa(c)
 
     def toco_curto(cs, ponta):
         """Índice do último cruzamento antes da ponta solta, se o pedaço solto for
@@ -1574,6 +1636,12 @@ def main() -> int:
     semente = int(sys.argv[6]) if len(sys.argv) > 6 else 1
     rnd = random.Random(semente)
     kit = json.loads(kit_path.read_text(encoding="utf-8"))
+    # Marcos com plataforma (Etapa 2.4; ex.: mirante do Cristo): a área vira reserva
+    # D-49 (sem lote nem rua da grade) e a plataforma é carimbada depois de compilar
+    # (scripts/gerador/marcos.py).
+    for m in kit.get("marcos", []):
+        kit.setdefault("reservas", []).append({"nome": m["nome"], "tipo": "park", "centro_tiles": m["centro_tiles"],
+                                               "raio": int(m.get("meio_lado", 7)) + 5})
     recorte_ll = Polygon(kit["recorte"])
     recorte = tiles(recorte_ll)
     mold = Moldura(knox, *recorte.bounds)
@@ -1791,6 +1859,9 @@ def main() -> int:
         # D-49: áreas reservadas (tiles do mundo), para o conferidor (scripts/conferir_mapa.py)
         "reservasD49": [{"nome": n, "anel": [[round(x, 1), round(y, 1)] for x, y in p.exterior.coords]}
                         for n, _t, g in reservas for p in poligonos(g)],
+        # Etapa 2.4: plataformas dos marcos, carimbadas depois de compilar (scripts/gerador/marcos.py)
+        "marcos": [{k: m[k] for k in ("nome", "tipo", "centro_tiles", "meio_lado", "entrada", "largura_entrada",
+                                     "meio_pedestal") if k in m} for m in kit.get("marcos", [])],
         "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o

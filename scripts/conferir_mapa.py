@@ -14,6 +14,7 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   agua                nenhum prédio a menos de N tiles da água (U48)
   plantas_copiadas    toda loja/serviço com cópia usou a planta (U47, U22)
   saidas              estacionamento das cópias ligado à pista (U41)
+  marcos              plataforma de cada marco no lugar, sem árvore, com rua na entrada (Etapa 2.4)
   faixas_pedestre     faixas do KnoxMap desligadas (U46)
   teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
   minimos             contagens mínimas do arquivo do mapa
@@ -195,6 +196,13 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
                 ruins.append(f"lote {s['x0']},{s['y0']}: {len(soltas)} de {len(linhas)} linhas sem asfalto logo depois do estacionamento")
         R.add("saidas", "ok" if not ruins else "falha",
               f"{len(cfg['saidasEstacionamento'])} estacionamentos" + ("; todos ligados à pista" if not ruins else "; " + "; ".join(ruins)))
+
+    # Etapa 2.4: plataforma de cada marco carimbada, sem árvore/parede, com rua na entrada
+    if cfg.get("marcos"):
+        import marcos as MK
+        ruins = MK.conferir(lots, cfg["marcos"])
+        R.add("marcos", "ok" if not ruins else "falha",
+              f"{len(cfg['marcos'])} marcos" + ("; plataformas e entradas certas" if not ruins else "; " + "; ".join(ruins)))
 
     # U46
     R.add("faixas_pedestre", "ok" if cfg.get("semFaixasPedestre") else "aviso",
