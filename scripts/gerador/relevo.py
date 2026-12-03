@@ -26,7 +26,8 @@ Passos:
    b. ruas (chão pavimentado no andar 0) com a altura média das ruas em volta: sem calombos e
       sem tombar de lado;
    c. fundações: cada prédio (cômodos do .lotheader) plano na altura mediana do seu chão;
-      prédios encostados com desnível pequeno viram um patamar só.
+      prédios encostados com desnível pequeno viram um patamar só;
+   d. água do mapa baixa (K59): na altura da margem mais baixa, ou zero no mar aberto.
 4. Marcos com plataforma (mirante do Cristo) ficam planos na altura do topo.
 5. Bordas da grade descem até o nível do mar (fora do mapa não há nada para ficar de pé).
 
@@ -116,6 +117,7 @@ PREDIO = ("walls_", "floors_interior")
 RUA = ("blends_street_01", "floors_exterior_street_01", "street_trafficlines_01", "street_curbs_01",
        "d_streetcracks_1", "rsb_calcadao_01")
 RUA_MIN = 4          # quadrados de rua (de 16) para o ponto contar como rua
+AGUA = "blends_natural_02"   # chão de água (o primeiro nome do quadrado)
 SIGMA_CIDADE = 2.0   # pontos: suavização leve do chão na cidade (passo 2b)
 SIGMA_RUA = 2.5      # pontos: suavização ao longo das ruas (passo 3)
 
@@ -185,18 +187,18 @@ def predios(lots: Path, x0: int, y0: int, w: int, h: int) -> tuple[np.ndarray, l
     return m, lista
 
 
-def ruas(lots: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
-    """Pontos da grade com rua: ao menos RUA_MIN dos 16 quadrados do ponto têm chão pavimentado
-    no andar 0."""
+def ruas(lots: Path, x0: int, y0: int, w: int, h: int) -> tuple[np.ndarray, np.ndarray]:
+    """Pontos da grade com rua (ao menos RUA_MIN dos 16 quadrados do ponto com chão pavimentado
+    no andar 0) e com água (metade ou mais dos quadrados com chão de água, como no calcadao.py)."""
     conta = np.zeros((h, w), np.int16)
+    molhado = np.zeros((h, w), np.int16)
     for cab in lots.glob("*.lotheader"):
         cx, cy = (int(v) for v in cab.stem.split("_"))
         c = Celula(lots, cx, cy)
         if not c.cab.lo <= 0 <= c.cab.hi:
             continue
         eh = [n.startswith(RUA) for n in c.cab.nomes]
-        if not any(eh):
-            continue
+        ag = [n.startswith(AGUA) for n in c.cab.nomes]
         base = (0 - c.cab.lo) * CHUNK * CHUNK
         for i in range(c.pac.n):
             q = c.pac.pedaco(i)
@@ -205,12 +207,57 @@ def ruas(lots: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
             gx0, gy0 = cx * CELL + (i // CHUNKS) * CHUNK, cy * CELL + (i % CHUNKS) * CHUNK
             for k in range(CHUNK * CHUNK):
                 s = q[base + k]
-                if s is not None and any(eh[t] for t in s[1]):
+                if s is None:
+                    continue
+                e_rua = any(eh[t] for t in s[1])
+                e_agua = bool(s[1]) and ag[s[1][0]]
+                if e_rua or e_agua:
                     px = (gx0 + k // CHUNK - x0 + PASSO // 2) // PASSO
                     py = (gy0 + k % CHUNK - y0 + PASSO // 2) // PASSO
                     if 0 <= px < w and 0 <= py < h:
-                        conta[py, px] += 1
-    return conta >= RUA_MIN
+                        conta[py, px] += e_rua
+                        molhado[py, px] += e_agua
+    return conta >= RUA_MIN, molhado >= PASSO * PASSO // 2
+
+
+def _grupos(m: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Grupos ligados (4 vizinhos) de uma máscara: rótulo por ponto (0 = fora) e tamanho de cada um."""
+    h, w = m.shape
+    rot = np.zeros((h, w), np.int32)
+    tam = [0]
+    for j0, i0 in zip(*np.nonzero(m)):
+        if rot[j0, i0]:
+            continue
+        n = len(tam)
+        rot[j0, i0] = n
+        pilha, c = [(j0, i0)], 0
+        while pilha:
+            j, i = pilha.pop()
+            c += 1
+            for jj, ii in ((j + 1, i), (j - 1, i), (j, i + 1), (j, i - 1)):
+                if 0 <= jj < h and 0 <= ii < w and m[jj, ii] and not rot[jj, ii]:
+                    rot[jj, ii] = n
+                    pilha.append((jj, ii))
+        tam.append(c)
+    return rot, np.array(tam)
+
+
+AGUA_GRANDE = 200   # pontos: grupo de água maior que isto é mar, baía ou lagoa (fica em zero)
+
+
+def agua_baixa(z: np.ndarray, agua: np.ndarray, raio: int = 3) -> np.ndarray:
+    """K59: o DEM tem ilhas e pedras que o mapa não tem (ex.: a ilha ao sul da Praia Vermelha) e,
+    na beira, o morro "vaza" para o mar; o Viewpoint levanta a água junto com o chão. Onde o mapa
+    tem água: mar, baía e lagoas grandes ficam em zero (mesmo encostados num paredão); água pequena
+    (lago, rio no alto, no futuro) fica na altura da margem mais baixa a até 'raio' pontos."""
+    rot, tam = _grupos(agua)
+    grande = agua & (tam[rot] >= AGUA_GRANDE)
+    terra = np.where(agua, np.inf, z)
+    p = np.pad(terra, raio, mode="constant", constant_values=np.inf)
+    margem = np.lib.stride_tricks.sliding_window_view(p, (2 * raio + 1,) * 2).min(axis=(2, 3))
+    margem = np.where(np.isfinite(margem), margem, 0.0)
+    z = np.where(agua, np.minimum(z, margem), z)
+    return np.where(grande, 0.0, z)
 
 
 def _gauss(z: np.ndarray, sigma: float) -> np.ndarray:
@@ -391,11 +438,12 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     real = amostrar_dem(dem, x0, y0, w, h)
     cumes = picos(real, kit or {}, x0, y0)
     mascara, lista = predios(lots, x0, y0, w, h)
-    rua = ruas(lots, x0, y0, w, h)
+    rua, agua = ruas(lots, x0, y0, w, h)
     plataformas(real, kit or {}, x0, y0)
     real = cidade_suave(real, _dilatar(mascara | rua, 2))
     real = ruas_niveladas(real, rua)
     real, n_grupos, n_planos = fundacoes(real, lista)
+    real = agua_baixa(real, agua)
     marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
     real = bordas(real)
     metros = metros_viewpoint(real)
@@ -405,7 +453,7 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     return {"arquivo": str(saida), "x0": x0, "y0": y0, "pontos": [w, h],
             "altura_real_max_m": round(float(real.max()), 1),
             "quadrados_max_no_jogo": round(float(real.max()) / ESCALA, 1),
-            "pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()),
+            "pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()), "pontos_de_agua": int(agua.sum()),
             "predios": len(lista), "grupos_de_predios": n_grupos, "grupos_planos": n_planos,
             "picos": cumes, "marcos": marcos,
             "kb": round(saida.stat().st_size / 1024)}
