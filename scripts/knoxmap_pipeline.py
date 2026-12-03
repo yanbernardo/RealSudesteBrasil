@@ -168,6 +168,7 @@ def main() -> int:
                               "modId": cfg.get("modId", name)})
         kit_tiles()
         viewpoint_marcos()
+        relevo()
         zonas_historias()
         teleporte_debug()
         satelite()
@@ -211,6 +212,43 @@ def main() -> int:
             "Events.OnGameStart.Add(registrar)\n", encoding="utf-8")
         n = sum(1 for l in (pac / "pack.properties").read_text(encoding="utf-8").splitlines() if l.startswith("bind."))
         print(f"viewpoint: {n} peças ligadas a modelos 3D -> {destino}", flush=True)
+
+    def relevo() -> None:
+        """Etapa 2.7 (D-26/D-27): arquivo de alturas do relevo visual do Viewpoint
+        (scripts/gerador/relevo.py) em <mod>/common/media/relevo/rsb_relevo.bin, lido pelo
+        addon opcional rsb_relevo (Java/ZombieBuddy, scripts/addon_relevo.py, que também é
+        reinstalado aqui). Sem o addon, o arquivo fica parado e nada muda."""
+        import shutil
+        from pathlib import Path
+        rcfg = cfg.get("relevo")
+        if not rcfg:
+            return
+        raiz = Path(__file__).resolve().parent.parent
+        dem = raiz / rcfg["dem"]
+        if not dem.exists():
+            print(f"relevo: falta o DEM {dem} (Copernicus GLO-30, ver relevo.py)", flush=True)
+            return
+        sys.path.insert(0, str(raiz / "scripts" / "gerador"))
+        sys.path.insert(0, str(raiz / "scripts"))
+        import relevo as _rel
+        media = Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common" / "media"
+        mapas = list((media / "maps").glob("*/map.info"))
+        if not mapas:
+            print("relevo: pasta do mapa instalado não achada", flush=True)
+            return
+        pasta = raiz / "saida" / name / "relevo"
+        res = _rel.gerar(Path(knox) / "output" / name / "lots", dem, pasta / "rsb_relevo.bin",
+                         mapas[0].parent.name, {"relevo": rcfg, "marcos": cfg.get("marcos") or []},
+                         pasta / "relevo.png")
+        destino = media / "relevo" / "rsb_relevo.bin"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pasta / "rsb_relevo.bin", destino)
+        print("relevo:", json.dumps(res, ensure_ascii=False), flush=True)
+        try:
+            import addon_relevo  # scripts/addon_relevo.py
+            print("relevo: addon instalado em", addon_relevo.instalar(), flush=True)
+        except BaseException as e:  # o mapa não depende do addon
+            print(f"relevo: addon não instalado ({e})", flush=True)
 
     def kit_tiles() -> None:
         """Kit Brasil (D-09, D-45): peças novas (kits/tiles/) empacotadas no formato do

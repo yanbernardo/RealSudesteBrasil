@@ -267,6 +267,16 @@
     }
   },
   "predios_marco": [],
+  "_relevo": "Etapa 2.7 (D-26, D-27): relevo visual do Viewpoint (scripts/gerador/relevo.py, addon addons/rsb_relevo). O DEM Copernicus (radar, 30 m) achata os morros íngremes; cada pico ganha uma lombada suave até a altura real (altura_m, cume em lat/lon; raio_m = largura da correção).",
+  "relevo": {
+    "dem": "dados/dem/Copernicus_DSM_COG_10_S23_00_W044_00_DEM.tif",
+    "picos": [
+      {"nome": "Corcovado", "lat": -22.95192, "lon": -43.21049, "altura_m": 704, "raio_m": 320, "fixo": true},
+      {"nome": "Pão de Açúcar", "lat": -22.94918, "lon": -43.15463, "altura_m": 396, "raio_m": 340},
+      {"nome": "Morro da Urca", "lat": -22.95167, "lon": -43.16444, "altura_m": 220, "raio_m": 280},
+      {"nome": "Morro Dois Irmãos", "lat": -22.9875, "lon": -43.2405, "altura_m": 533, "raio_m": 600}
+    ]
+  },
   "_marcos": "Etapa 2.4 (marcos do Rio). Cada marco com plataforma vira reserva D-49 (raio meio_lado + 5) e, depois de compilar, scripts/gerador/marcos.py carimba a plataforma: piso de pedra, grade em volta com abertura de 'largura_entrada' tiles no lado 'entrada', postes nos cantos e o quadrado do pedestal (meio_pedestal) no centro, onde a estátua entra depois (T5c). Cristo: centro = a estátua pela grade (D-02, -22.9519 -43.2105); a Estrada do Corcovado chega pelo oeste (D-28).",
   "marcos": [
     {"nome": "Cristo Redentor", "tipo": "mirante", "centro_tiles": [69568, 66021], "meio_lado": 7,

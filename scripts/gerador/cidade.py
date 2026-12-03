@@ -1878,7 +1878,9 @@ def main() -> int:
         # Etapa 2.4: plataformas dos marcos, carimbadas depois de compilar (scripts/gerador/marcos.py)
         "marcos": [{k: m[k] for k in ("nome", "tipo", "centro_tiles", "meio_lado", "entrada", "largura_entrada",
                                      "meio_pedestal", "estacionamento", "trilha", "modelo") if k in m} for m in kit.get("marcos", [])],
-        "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
+        # Etapa 2.7 (D-26/D-27): relevo visual do Viewpoint, gravado na instalação (scripts/gerador/relevo.py)
+        "relevo": kit.get("relevo"),
+        "limparOrla": True,            # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o
         # Kit Brasil. As ruas internas são retas (D-43). Script guardado em diagonais.py.
