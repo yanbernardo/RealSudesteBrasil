@@ -1803,10 +1803,8 @@ def main() -> int:
         for p in poligonos(g.simplify(0.5)):
             if p.area > 20:
                 feats.append(mold.feature(tipo, p, {"name": nome}))
-    for m in kit.get("marcos", []):         # Etapa 2.4: estacionamento das vans ao lado do marco
-        if m.get("estacionamento"):
-            x0, y0, x1, y1 = m["estacionamento"]
-            feats.append(mold.feature("parking", box(x0, y0, x1 + 1, y1 + 1), {"name": f"Estacionamento {m['nome']}"}))
+    # (Etapa 2.4: o estacionamento do marco é desenhado pelo marcos.py depois de compilar; o do
+    # KnoxMap saía pequeno e com os batentes na boca da vaga)
     for p in poligonos(praia.simplify(0.5)):
         if p.area > 20:
             feats.append(mold.feature("sand", p))

@@ -60,16 +60,24 @@ Dicas:
 
 ## 5. Exemplos prontos
 
-**Cristo Redentor (foto ou texto)**
+**Cristo Redentor (foto ou texto; revisado em 03/12/2026)**
 ```
-Christ the Redeemer statue, Art Deco style, light grey-green soapstone,
-arms fully outstretched horizontally forming a cross, long robe, calm face looking forward,
-symmetrical, standing on a square stone pedestal,
-single object, centered, full object visible,
-realistic low-poly game asset, matte materials, even neutral lighting, plain white background,
-no ground, no shadow, no text, no people
+Christ the Redeemer statue of Rio de Janeiro, Art Deco style, carved from pale grey-white soapstone,
+standing upright with both arms stretched perfectly straight out to the sides at shoulder height, forming a cross,
+arm span almost as wide as the statue is tall, open hands,
+long straight robe with simple vertical folds falling to the feet, cord sash at the waist,
+calm face, head slightly bowed forward, short hair,
+symmetrical front and back,
+standing on a tall square pedestal of light grey stone, pedestal about one quarter of the statue's height,
+single object, centered, full object visible from head to the bottom of the pedestal,
+realistic low-poly game asset, clean simple shapes, matte stone material, even neutral lighting,
+plain white background, no ground, no mountain, no clouds, no shadow, no text, no people
 ```
-Foto ideal: de frente e um pouco de baixo, com céu limpo ao fundo. Se a base aparecer, tudo bem: o Claude corta no Blender. O tamanho dele no jogo sai do teste T5c.
+- Proporções reais (para o Claude ajustar a escala): estátua 30 m, pedestal 8 m (38 m no total), braços abertos 28 m.
+- Se os braços saírem caídos ou tortos: gere de novo trocando só `arms stretched perfectly straight out to the sides at shoulder height` por `arms raised exactly horizontal, like the letter T`.
+- Se o pedestal sumir ou sair baixo: troque a linha do pedestal por `on a tall plain square stone block base, clearly visible`.
+- Foto ideal (Foto → 3D): de frente e um pouco de baixo, com céu limpo ao fundo, estátua inteira com o pedestal. Se a base aparecer, tudo bem: o Claude corta no Blender. O tamanho no jogo sai do teste T5c.
+- Ajustes: limite de ~10.000 faces, textura padrão, quad mesh desligado; baixar em **GLB**.
 
 **Arcos da Lapa (foto/multi-vista, ou texto)**
 ```

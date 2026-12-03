@@ -6,10 +6,14 @@ Para cada marco do config (`"marcos"`, vindo do kit da cidade pelo `cidade.py`):
   onde a estátua entra depois, T5c), grade de metal em volta com uma abertura de
   `largura_entrada` tiles no lado `entrada` (por onde chega a estrada), postes nos
   quatro cantos e um anel de 2 tiles sem árvore em volta.
+- com `estacionamento` (caixa x0, y0, x1, y1 no fim da rua): estacionamento feito aqui,
+  como os do jogo: duas fileiras de vagas de 3 × 5 tiles (frente norte e sul) e um
+  corredor no meio, ligado à rua pelo lado leste; linha de vaga na borda oeste de cada
+  vaga, batente de pneu no FUNDO da vaga (o do KnoxMap ficava na boca, do lado do
+  corredor; usuário, 03/12/2026) e postes. A largura da caixa é 3 × vagas.
 - com `trilha` (pontos em tiles do mundo, retas e diagonais de 45°): trilha de terra
-  de 2 tiles pela mata, do `estacionamento` (desenhado pelo KnoxMap no fim da rua,
-  cidade.py) até a entrada da plataforma, com 1 tile sem árvore de cada lado. O topo
-  se alcança a pé, como no real (usuário, 03/12/2026).
+  de 2 tiles pela mata, do estacionamento até a entrada da plataforma, com 1 tile sem
+  árvore de cada lado. O topo se alcança a pé, como no real (usuário, 03/12/2026).
 
 Só peças do jogo original (escolhidas pela folha `saida/marcos/folha_*.png`). As
 grades do jogo ficam na borda oeste (W) ou norte (N) de um tile: a borda leste da
@@ -32,6 +36,13 @@ GRADE_N = "fixtures_railings_01_37"                # grade de metal na borda nor
 GRADE_NW = "fixtures_railings_01_38"               # canto (oeste + norte)
 POSTE_GRADE = "fixtures_railings_01_39"            # poste da quina sudeste
 POSTE_LUZ = "lighting_outdoor_01_3"                # poste de luz clássico
+ASFALTO = ["blends_street_01_80", "blends_street_01_85", "blends_street_01_86",
+           "blends_street_01_87"]              # o asfalto dos estacionamentos do KnoxMap
+LINHA_VAGA_W = "street_trafficlines_01_0"          # linha branca na borda oeste do tile
+BATENTE_X = ["street_decoration_01_32", "street_decoration_01_33",
+             "street_decoration_01_34"]            # batente de pneu deitado no eixo x (3 tiles)
+POSTE_ESTAC = "lighting_outdoor_01_2"              # poste de luz moderno
+VAGA_FUNDO = 5                                     # tiles de comprimento de cada vaga
 TERRA = ["blends_natural_01_64", "blends_natural_01_69", "blends_natural_01_70",
          "blends_natural_01_71"]                   # "dirt" do Rules.txt do WorldEd
 ANEL_SEM_ARVORE = 2
@@ -98,6 +109,48 @@ def abertura(m):
     if lado == "N":
         return {(cx + d, y0) for d in meio}
     return {(cx + d, y1) for d in meio}
+
+
+def vagas(m):
+    """Desenho do estacionamento: {(x, y): [peças por cima do asfalto]} e a caixa."""
+    est = m.get("estacionamento")
+    if not est:
+        return {}, None
+    x0, y0, x1, y1 = est
+    n = (x1 - x0) // 3
+    L = VAGA_FUNDO
+    desenho = {(x, y): [] for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+    for fil, (ya, yb, fundo) in enumerate(((y0, y0 + L - 1, y0 + 1), (y1 - L + 1, y1, y1 - 1))):
+        for k in range(n + 1):
+            for y in range(ya, yb + 1):
+                desenho[(x0 + 3 * k, y)].append(LINHA_VAGA_W)
+        for k in range(n):
+            for i in range(3):
+                desenho[(x0 + 3 * k + i, fundo)].append(BATENTE_X[i])
+        # postes na borda do fundo, a cada 3 vagas (fora da vaga: no tile da linha)
+        yb_borda = y0 if fil == 0 else y1
+        for k in range(0, n + 1, 3):
+            desenho[(x0 + 3 * k, yb_borda)].append(POSTE_ESTAC)
+    return desenho, est
+
+
+def estacionamento(M: Mapa, m: dict) -> int:
+    desenho, est = vagas(m)
+    if not desenho:
+        return 0
+    for (x, y), extra in desenho.items():
+        M.por(x, y, [ASFALTO[(x * 5 + y * 3) % len(ASFALTO)]] + extra)
+    x0, y0, x1, y1 = est
+    for x in range(x0 - 1, x1 + 2):               # 1 tile sem árvore em volta
+        for y in (y0 - 1, y1 + 1):
+            p = M.pilha(x, y)
+            if not _e_rua(p) and _so_chao(p) != p:
+                M.por(x, y, _so_chao(p))
+    for y in range(y0, y1 + 1):
+        p = M.pilha(x0 - 1, y)
+        if not _e_rua(p) and _so_chao(p) != p:
+            M.por(x0 - 1, y, _so_chao(p))
+    return len(desenho)
 
 
 def trilha(m):
@@ -190,6 +243,7 @@ def aplicar(lots: Path, marcos: list[dict]) -> dict:
     for m in marcos:
         if m.get("tipo") == "mirante":
             res[m["nome"]] = mirante(M, m)
+            res[m["nome"]]["estacionamento"] = estacionamento(M, m)
     M.gravar()
     return res
 
@@ -212,6 +266,17 @@ def conferir(lots: Path, marcos: list[dict]) -> list[str]:
         if any(n.startswith(("walls_", "e_", "vegetation_")) for x in range(x0, x1 + 1)
                for y in range(y0, y1 + 1) for n in M.pilha(x, y)):
             ruins.append(f"{m['nome']}: parede ou árvore em cima da plataforma")
+        desenho, est = vagas(m)
+        if desenho:
+            falta = [q for q, extra in desenho.items()
+                     if not set(ASFALTO) & set(M.pilha(*q)) or any(e not in M.pilha(*q) for e in extra)]
+            if falta:
+                ruins.append(f"{m['nome']}: {len(falta)} tiles do estacionamento fora do desenho (ex.: {falta[0]})")
+            ex0, ey0, ex1, ey1 = est
+            meio = range(ey0 + VAGA_FUNDO, ey1 - VAGA_FUNDO + 1)        # o corredor
+            if not any(_e_rua(M.pilha(ex1 + dx, y)) and not set(ASFALTO) & set(M.pilha(ex1 + dx, y))
+                       for dx in (1, 2) for y in meio):
+                ruins.append(f"{m['nome']}: o corredor do estacionamento não dá na rua (leste)")
         tr = trilha(m)
         if tr:
             # trilha inteira de terra, começando no estacionamento e terminando na entrada
