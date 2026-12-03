@@ -81,6 +81,55 @@ public final class Longe {
                 campo(tiles, "PLACEHOLDER_SPOT").get(null)};
     }
 
+    static final java.util.Set<String> celulasVistas = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    static volatile int coresMarco[];
+    static volatile int celulasContadas;
+    static volatile boolean diagDesligado;
+
+    /**
+     * Diagnóstico (K61): depois de o Viewpoint montar (ou ler do cache) uma célula do mundo distante,
+     * escreve no console.txt, uma vez por célula, quantos quadrados têm a cor de um marco e a altura
+     * (em andares) do mais alto deles. Se o Cristo não aparece de longe, isto diz se ele chegou à célula.
+     */
+    public static void celula(Object c, String como) {
+        if (quebrado || diagDesligado || c == null || tabela == null) return;
+        try {
+            Class<?> k = c.getClass();
+            java.lang.reflect.Field fx = k.getDeclaredField("cellX"), fy = k.getDeclaredField("cellY");
+            fx.setAccessible(true);
+            fy.setAccessible(true);
+            int cx = fx.getInt(c), cy = fy.getInt(c);
+            int[] cores = coresMarco;
+            if (cores == null) {
+                java.util.Set<Integer> s = new java.util.HashSet<>();
+                for (float[] v : tabela.values()) s.add((int) v[2]);
+                cores = s.stream().mapToInt(Integer::intValue).toArray();
+                coresMarco = cores;
+            }
+            int[] top = (int[]) campo(k, "top").get(c);
+            short[] alt = (short[]) campo(k, "height").get(c);
+            int n = 0, max = 0, onde = -1;
+            for (int i = 0; i < top.length; i++) {
+                int cor = top[i] & 0xFFFFFF;
+                for (int m : cores) {
+                    if (cor == m) {
+                        n++;
+                        if (alt[i] > max) { max = alt[i]; onde = i; }
+                        break;
+                    }
+                }
+            }
+            if (celulasContadas++ == 0) Relevo.log("marcos de longe: diagnóstico das células do mundo distante ligado");
+            if (n > 0 && celulasVistas.add(cx + "," + cy + "," + como)) {
+                Relevo.log(String.format("marcos de longe: célula %d,%d %s: %d quadrados com a cor do marco, o mais alto com %.1f andares em %d,%d",
+                        cx, cy, como, n, max / 8f, cx * 256 + onde % 256, cy * 256 + onde / 256));
+            }
+        } catch (Throwable e) {
+            Relevo.log("marcos de longe: diagnóstico desligado (" + e + ")");
+            diagDesligado = true;   // segue sem diagnóstico
+        }
+    }
+
     /** Saída de FarTiles.of(nome): ajusta o tipo das peças de marco da lista. */
     public static void tile(String nome, Object tile) {
         if (quebrado || nome == null || tile == null || !nome.startsWith("rsb_")) return;

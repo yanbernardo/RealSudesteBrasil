@@ -75,6 +75,51 @@ def limites(lots: Path) -> tuple[int, int, int, int]:
     return min(xs) * CELL, min(ys) * CELL, (max(xs) + 1) * CELL, (max(ys) + 1) * CELL
 
 
+BAIXADA = 70.0   # K63: m reais; abaixo disto o chão é achatado (o DEM mede o topo dos prédios)
+
+
+def baixada(z: np.ndarray) -> np.ndarray:
+    """K63 (4º teste: a Av. Atlântica ficava ~23 m reais acima da areia, uma rampa grande): o DEM é de
+    superfície e, na orla e nas baixadas, mede o alto dos prédios (Copacabana ~25 m em vez de ~3 m).
+    Abaixo de BAIXADA o chão é achatado com uma curva suave (3t³ - 2t⁴, t = altura / BAIXADA): 25 m
+    viram ~7 m, 10 m viram ~1 m; em BAIXADA a curva encosta na reta (mesma altura e inclinação) e os
+    morros acima ficam como estão."""
+    t = np.clip(z / BAIXADA, 0, 1)
+    return np.where(z < BAIXADA, BAIXADA * (3 * t ** 3 - 2 * t ** 4), z).astype(z.dtype)
+
+
+ORLA_BASE = 1.5      # K63: m reais do chão na beira da água grande (mar, baía, lagoa)
+ORLA_INCL = 0.03     # K63: subida máxima da planície a partir da água (m por m andado)
+ORLA_ANCORA = 0.2    # K63: na planície da orla a rua fica presa ao chão (já liso)
+
+
+def orla_baixa(z: np.ndarray, agua: np.ndarray, livre: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """K63: na planície da beira-mar (Copacabana, Botafogo, Flamengo, Lagoa) o chão não passa de
+    ORLA_BASE + ORLA_INCL x distância até a água grande ou o chão no nível do mar (areia). A regra vale inteira até metade de BAIXADA
+    e some aos poucos até BAIXADA, então o pé dos morros e os morros ficam como estão; os picos do
+    kit (livre) também. Devolve também os pontos baixados (a rua ali segue o chão, já liso)."""
+    rot, tam = _grupos(agua)
+    grande = agua & (tam[rot] >= AGUA_GRANDE)
+    # a praia em escala de jogo (D-40) fica onde o DEM ainda é mar (0 m): conta como beira
+    beira = grande | (z <= 0.5)
+    dist = np.full(z.shape, np.inf)
+    dist[beira] = 0.0
+    frente = beira.copy()
+    passo = PASSO * grade.METROS_POR_TILE
+    for k in range(1, 60):
+        novo = _dilatar(frente, 1) & ~np.isfinite(dist)
+        if not novo.any():
+            break
+        dist[novo] = k * passo
+        frente = frente | novo
+    teto = ORLA_BASE + ORLA_INCL * dist
+    s = np.clip((BAIXADA - z) / (BAIXADA / 2), 0, 1)
+    peso = s * s * (3 - 2 * s)
+    novo_z = z - np.maximum(z - teto, 0) * peso
+    orla = ~(grande | livre) & (peso > 0.5) & (z > teto)
+    return np.where(grande | livre, z, novo_z).astype(z.dtype), orla
+
+
 def amostrar_dem(dem: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
     """Altura real (m) em cada ponto da grade; 0 fora do bloco (mar ao sul de -23°)."""
     import rasterio
@@ -102,6 +147,7 @@ def amostrar_dem(dem: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
     pad = np.pad(z, 1, mode="edge")
     viz = np.lib.stride_tricks.sliding_window_view(pad, (3, 3)).min(axis=(2, 3))
     z = np.where(viz < BAIXO, viz, z)
+    z = baixada(z)
     # bilinear (centro do pixel em +0,5)
     cx, cy = col - c0 - 0.5, lin - l0 - 0.5
     dentro = (cx >= 0) & (cy >= 0) & (cx <= z.shape[1] - 1) & (cy <= z.shape[0] - 1)
@@ -241,6 +287,25 @@ def _grupos(m: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
                     pilha.append((jj, ii))
         tam.append(c)
     return rot, np.array(tam)
+
+
+def areia_rampa(z: np.ndarray, agua: np.ndarray, fixo: np.ndarray, voltas: int = 400) -> np.ndarray:
+    """K63 (4º teste: "da areia pro asfalto o relevo sobe bastante"): a praia em escala de jogo (D-40)
+    fica onde o DEM ainda é mar (0 m) e a orla logo atrás fica 1 a 2 andares acima; o Viewpoint fazia
+    a subida inteira num ponto só. A areia (chão em até 0,5 m que não é água, rua nem prédio) vira uma
+    rampa lisa da água (0) até a orla: cada ponto de areia fica na média dos vizinhos, com a água e o
+    resto presos (uma membrana esticada entre os dois)."""
+    rot, tam = _grupos(agua)
+    grande = agua & (tam[rot] >= AGUA_GRANDE)
+    areia = ~agua & ~fixo & (z <= 0.5)
+    if not areia.any():
+        return z
+    zz = np.where(grande, 0.0, z).astype(np.float64)
+    for _ in range(voltas):
+        p = np.pad(zz, 1, mode="edge")
+        media = (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 4
+        zz = np.where(areia, media, zz)
+    return np.where(areia, zz, z).astype(z.dtype)
 
 
 AGUA_GRANDE = 200   # pontos: grupo de água maior que isto é mar, baía ou lagoa (fica em zero)
@@ -501,7 +566,19 @@ def plataformas(z: np.ndarray, kit: dict, x0: int, y0: int, so_plano: bool = Fal
         topo = float(z[miolo].max())
         plano = m["meio_lado"] + 1 + PASSO
         fora = np.hypot(np.maximum(dx - plano, 0), np.maximum(dy - plano, 0)) * grade.METROS_POR_TILE
-        cone = topo - ENCOSTA * fora
+        # 4º teste: o topo ficava plano demais em volta da grade; o morro agora cai a partir da grade
+        # (meio_lado + 1), não do fim do plano. Só no corredor da entrada (a trilha) fica a descida antiga.
+        grade_m = m["meio_lado"] + 1
+        da_grade = np.hypot(np.maximum(dx - grade_m, 0), np.maximum(dy - grade_m, 0)) * grade.METROS_POR_TILE
+        cone = topo - ENCOSTA * da_grade
+        ent = m.get("entrada")
+        if ent in ("N", "S", "E", "W"):
+            sx = x0 + gx * PASSO - cx
+            sy = y0 + gy * PASSO - cy
+            larg = m.get("largura_entrada", 4) / 2 + PASSO
+            lado = {"W": sx < 0, "E": sx > 0, "N": sy < 0, "S": sy > 0}[ent]
+            corr = lado & ((dy if ent in ("W", "E") else dx) <= larg)
+            cone = np.where(corr, topo - ENCOSTA * fora, cone)
         if not so_plano:
             np.maximum(z, cone, out=z)
         z[fora == 0] = topo
@@ -550,6 +627,8 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     plataformas(real, kit or {}, x0, y0)
     livre = zona_livre(real.shape, kit or {}, x0, y0)
     pico = zona_livre(real.shape, {"relevo": (kit or {}).get("relevo")}, x0, y0)   # só os picos
+    real, orla = orla_baixa(real, agua, pico)
+    ancora = np.where(_dilatar(orla, 1), ORLA_ANCORA, RUA_ANCORA)
     real = cidade_suave(real, (mascara | rua) & ~pico & ~agua)
     incl = ((kit or {}).get("relevo") or {}).get("incl_cidade")
     if incl:   # K60, desligado: o usuário prefere a cidade nos níveis do terreno (03/12/2026)
@@ -557,7 +636,7 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
         real = cidade_plana(real, _dilatar(mascara | rua, 1), livre)
     rr = rua & ~pico
     terreno = real.copy()
-    real = ruas_niveladas(terreno, rr)
+    real = ruas_niveladas(terreno, rr, peso_alvo=ancora)
     # K62: rua e prédios se acertam: a rua em frente a cada grupo de prédios fica presa à altura da
     # fundação dele (que é a média da rua em frente), algumas vezes, até as duas coisas baterem
     frente = np.full(real.shape, np.nan)
@@ -565,8 +644,9 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
         _z, _g, _p = fundacoes(real, lista, rr, frente)
         tem = np.isfinite(frente)
         real = ruas_niveladas(terreno, rr, alvo=np.where(tem, frente, terreno),
-                              peso_alvo=np.where(tem, FRENTE_PESO, RUA_ANCORA))
+                              peso_alvo=np.where(tem, FRENTE_PESO, ancora))
     real, n_grupos, n_planos = fundacoes(real, lista, rr)
+    real = areia_rampa(real, agua, mascara | rua)
     real = agua_baixa(real, agua)
     marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
     real = bordas(real)

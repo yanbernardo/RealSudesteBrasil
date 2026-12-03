@@ -8,10 +8,8 @@ da caixa vem de uma tabela que só tem as peças do jogo original; peça nova fi
 Este script grava media/relevo/rsb_longe.txt no mod do mapa, lido pelo addon rsb_relevo (Longe.java):
 uma linha por peça de marco (folhas kits/tiles/*.json com "marco"), com:
   nome  coluna  altura  r g b
-- coluna 1: a peça vira caixa (a coluna do mundo distante vai do chão até ela), só se há peças do
-  marco em todos os andares abaixo (pedestal e corpo); braços e outras partes no ar ficam 0, para
-  não virarem uma parede até o chão;
-- altura: quanto do andar a caixa ocupa (1 = o andar inteiro);
+- coluna 1: a peça vira caixa no mundo distante (só as peças do andar 0, ver linhas());
+- altura: altura da caixa em andares, a partir do andar da peça;
 - r g b: cor de longe ("cor_longe" no json da folha; padrão pedra clara).
 O addon também faz toda peça listada ser desenhada em relevo em todas as distâncias do mundo distante.
 """
@@ -23,20 +21,44 @@ from pathlib import Path
 COR_PADRAO = (210, 206, 196)  # pedra-sabão clara, como o Cristo visto de longe
 
 
+NUCLEO = 3   # quadrados do centro (raio): de longe o marco vira uma coluna de (2 * NUCLEO + 1)² quadrados
+
+
 def linhas(pasta_tiles: Path) -> list[str]:
+    """Uma linha por peça. A forma de longe sai das peças do andar 0 (o pé do marco), cada uma
+    com a altura da coluna toda: no miolo (raio 1) a altura do marco, no resto do núcleo 82% dela
+    (ombros e braços), fora do núcleo o que há empilhado ali sem buraco (pedestal). As peças dos
+    andares de cima não fazem caixa (só a figura em relevo).
+
+    K61 (4º teste): o Viewpoint junta, de longe, blocos de 2, 4 e 8 quadrados e só deixa o bloco
+    alto se ao menos 1/4 dele for alto (FarMesher.mesh); o corpo de 3 x 3 sumia. Com o núcleo de
+    7 x 7, a coluna resiste até os blocos de 8."""
     saida: list[str] = []
     for arq in sorted(pasta_tiles.glob("*.json")):
         d = json.loads(arq.read_text(encoding="utf-8"))
         if not d.get("marco") or not d.get("pecas"):
             continue
         cor = tuple(int(c) for c in (d.get("cor_longe") or COR_PADRAO))
+        nucleo = int(d.get("nucleo_longe", NUCLEO))
         ocupado = {tuple(p["deslocamento"]) for p in d["pecas"] if p.get("deslocamento")}
+        altura = max(z for _x, _y, z in ocupado) + 1
         for p in d["pecas"]:
             if not p.get("deslocamento"):
                 continue
             x, y, z = p["deslocamento"]
-            coluna = all((x, y, k) in ocupado for k in range(z))
-            saida.append(f"{p['peca']} {1 if coluna else 0} 1.0 {cor[0]} {cor[1]} {cor[2]}")
+            alt = 0.0
+            if z == 0:
+                r = max(abs(x), abs(y))
+                if r <= 1:
+                    alt = float(altura)
+                elif r <= nucleo:
+                    alt = round(altura * 0.82, 2)
+                else:
+                    k = 0
+                    while (x, y, k) in ocupado:
+                        k += 1
+                    alt = float(k)
+            saida.append(f"{p['peca']} {1 if alt > 0 else 0} {alt if alt > 0 else 1.0} {cor[0]} {cor[1]} {cor[2]}")
     return saida
 
 
