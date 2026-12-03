@@ -10,9 +10,9 @@ Como o Viewpoint guarda o relevo (Viewpoint 0.1.7, lido do Viewpoint.jar):
 - altura na tela, em quadrados = metros × "Height" (opção do Viewpoint, padrão 0,5) × 0,82;
 - o chão sob a câmera é sempre a referência (altura 0): do mirante, a cidade fica lá embaixo.
 
-Escala (D-27): 1:10. Um quadrado do jogo vale 1 m na vertical (como na horizontal), então o
-Corcovado (~705 m) fica com ~70 quadrados. Com o "Height" no padrão (0,5), gravamos
-metros = altura real / 10 / (0,5 × 0,82). Para ver 1:15, basta baixar o "Height" para 0,33.
+Escala (D-27): 1:6,7 (decisão do usuário no 2º teste em jogo, 03/12/2026: o Height 0,75 com
+a grade de 1:10). Um quadrado do jogo vale 1 m na vertical, então o Corcovado (~705 m) fica com
+~106 quadrados. Com o "Height" no padrão (0,5), gravamos metros = altura real / 6,67 / (0,5 × 0,82).
 
 Passos:
 1. Lê o bloco do Copernicus DEM (GLO-30, 30 m por ponto) e amostra cada ponto da grade
@@ -58,9 +58,10 @@ from lots import CELL, CHUNK, CHUNKS, Celula  # noqa: E402
 PASSO = 4                     # quadrados entre pontos (RELIEF_SPACING do Viewpoint)
 QUADRADOS_POR_METRO = 0.82    # Tuning.reliefSquaresPerMetre (Viewpoint 0.1.7)
 HEIGHT_PADRAO = 0.5           # ReliefRules.DEFAULTS.height
-ESCALA = 10                   # D-27: 1:10
+ESCALA = 10 / 1.5            # D-27 (03/12/2026, 2º teste): 1:6,7, o Height 0,75 de antes com o padrão 0,5
 BAIXO = 40.0                  # m reais: abaixo disto, prédios do DEM saem (passo 2)
-PATAMAR_MAX = 30.0            # m reais: grupo de prédios com desnível maior não fica plano
+PATAMAR_MAX = float("inf")   # m reais: prédios encostados sempre num patamar só (usuário, 03/12/2026:
+                              # níveis diferentes tudo bem, casa torta não; com limite, o ponto dividido entortava)
 BORDA = 16                    # pontos (64 quadrados): rampa até o mar nas bordas da grade
 
 
@@ -286,6 +287,70 @@ def cidade_suave(z: np.ndarray, cidade: np.ndarray) -> np.ndarray:
     return z + peso * (_gauss(z, SIGMA_CIDADE) - z)
 
 
+INCL_CIDADE = 0.05    # K60: subida máxima do chão da cidade no jogo (quadrados por quadrado andado)
+SIGMA_BASE = 8.0      # pontos: forma larga do terreno que a cidade acompanha
+FAIXA = 4             # pontos: transição da cidade para a mata
+LIVRE_RAIO = 100      # quadrados em volta de um marco com estacionamento: fora do limite (subida)
+
+
+def zona_livre(shape: tuple[int, int], kit: dict, x0: int, y0: int) -> np.ndarray:
+    """Pontos perto de um marco com estacionamento (Cristo: a Estrada das Paineiras e o
+    estacionamento ficam no alto do morro de propósito) e dos picos do kit (raio_m: o mapa tem
+    ruas no alto do Morro da Urca): a cidade ali não é aplainada e o morro fica inteiro."""
+    h, w = shape
+    gy, gx = np.mgrid[0:h, 0:w]
+    livre = np.zeros(shape, bool)
+    for m in kit.get("marcos") or []:
+        if "centro_tiles" in m and m.get("estacionamento"):
+            cx, cy = m["centro_tiles"]
+            livre |= np.hypot(x0 + gx * PASSO - cx, y0 + gy * PASSO - cy) <= LIVRE_RAIO
+    for p in (kit.get("relevo") or {}).get("picos") or []:
+        tx, ty = grade.latlon_para_tile_real(p["lat"], p["lon"])
+        livre |= np.hypot(x0 + gx * PASSO - tx, y0 + gy * PASSO - ty) * grade.METROS_POR_TILE <= p["raio_m"]
+    return livre
+
+
+def cidade_plana(z: np.ndarray, cidade: np.ndarray, livre: np.ndarray, vezes: int = 4000) -> np.ndarray:
+    """K60 (2º teste em jogo: ainda há ruas e casas tortas): a 1:15 a cidade se espalha pelas
+    faixas de morro do terreno real. Como o próprio Viewpoint faz no mapa original (inclinação da
+    cidade de no máximo 3%), o chão da cidade (ruas e prédios, fora da zona livre) vira uma
+    superfície que acompanha só a forma larga do terreno (média gaussiana dos pontos da cidade) e
+    nunca sobe mais que INCL_CIDADE no jogo (pares vizinhos que passam do limite se aproximam).
+    A mata fica como está, com uma faixa de FAIXA pontos em que a diferença some aos poucos."""
+    t = cidade & ~livre
+    if not t.any():
+        return z
+    tf = t.astype(np.float32)
+    base = _gauss(z * tf, SIGMA_BASE) / np.maximum(_gauss(tf, SIGMA_BASE), 1e-6)
+    base = np.where(t, base, z).astype(np.float64)
+    lim = INCL_CIDADE * PASSO * ESCALA          # metros reais por ponto
+    for _ in range(vezes):
+        mudou = False
+        for eixo in (0, 1):
+            a = [slice(None)] * 2
+            b = [slice(None)] * 2
+            a[eixo], b[eixo] = slice(1, None), slice(None, -1)
+            a, b = tuple(a), tuple(b)
+            d = base[a] - base[b]
+            ex = np.where(t[a] & t[b], np.maximum(np.abs(d) - lim, 0), 0) * np.sign(d) / 2
+            if np.abs(ex).max(initial=0) > 0.01:
+                mudou = True
+                base[a] -= ex
+                base[b] += ex
+        if not mudou:
+            break
+    delta = np.where(t, base - z, 0.0)
+    num, den = _gauss(delta, 1.5), _gauss(tf, 1.5)
+    espalhado = np.where(den > 1e-4, num / np.maximum(den, 1e-4), 0.0)
+    peso = np.zeros(z.shape)
+    anel = t.copy()
+    for k in range(1, FAIXA + 1):
+        novo = _dilatar(anel, 1)
+        peso[novo & ~anel] = 1 - k / (FAIXA + 1)
+        anel = novo
+    return np.where(t, base, z + peso * espalhado).astype(np.float32)
+
+
 def ruas_niveladas(z: np.ndarray, rua: np.ndarray, vezes: int = 2) -> np.ndarray:
     """Passo 3 (K58): cada ponto de rua fica com a média (gaussiana) dos pontos de rua em volta:
     a rua sobe e desce junto com o terreno, mas sem calombos e sem tombar de lado (os 1-3 pontos
@@ -440,8 +505,14 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     mascara, lista = predios(lots, x0, y0, w, h)
     rua, agua = ruas(lots, x0, y0, w, h)
     plataformas(real, kit or {}, x0, y0)
-    real = cidade_suave(real, _dilatar(mascara | rua, 2))
-    real = ruas_niveladas(real, rua)
+    livre = zona_livre(real.shape, kit or {}, x0, y0)
+    pico = zona_livre(real.shape, {"relevo": (kit or {}).get("relevo")}, x0, y0)   # só os picos
+    real = cidade_suave(real, _dilatar(mascara | rua, 2) & ~pico)
+    incl = ((kit or {}).get("relevo") or {}).get("incl_cidade")
+    if incl:   # K60, desligado: o usuário prefere a cidade nos níveis do terreno (03/12/2026)
+        globals()["INCL_CIDADE"] = float(incl)
+        real = cidade_plana(real, _dilatar(mascara | rua, 1), livre)
+    real = ruas_niveladas(real, rua & ~pico)
     real, n_grupos, n_planos = fundacoes(real, lista)
     real = agua_baixa(real, agua)
     marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
