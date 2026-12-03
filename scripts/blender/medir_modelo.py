@@ -33,7 +33,8 @@ if ext in (".glb", ".gltf"):
 elif ext == ".fbx":
     bpy.ops.import_scene.fbx(filepath=str(modelo))
 elif ext == ".obj":
-    bpy.ops.wm.obj_import(filepath=str(modelo))
+    # os .obj do Viewpoint são Z para cima (o padrão do Blender seria Y para cima)
+    bpy.ops.wm.obj_import(filepath=str(modelo), forward_axis="Y", up_axis="Z")
 else:
     raise SystemExit(f"formato não suportado: {ext}")
 

@@ -270,7 +270,7 @@
   "_marcos": "Etapa 2.4 (marcos do Rio). Cada marco com plataforma vira reserva D-49 (raio meio_lado + 5) e, depois de compilar, scripts/gerador/marcos.py carimba a plataforma: piso de pedra, grade em volta com abertura de 'largura_entrada' tiles no lado 'entrada', postes nos cantos e o quadrado do pedestal (meio_pedestal) no centro, onde a estátua entra depois (T5c). Cristo: centro = a estátua pela grade (D-02, -22.9519 -43.2105); a Estrada do Corcovado chega pelo oeste (D-28).",
   "marcos": [
     {"nome": "Cristo Redentor", "tipo": "mirante", "centro_tiles": [69568, 66021], "meio_lado": 7,
-     "entrada": "W", "largura_entrada": 4, "meio_pedestal": 1,
+     "entrada": "W", "largura_entrada": 4, "meio_pedestal": 2,
      "_estacionamento": "Como no real: carros e vans param lá embaixo (Paineiras) e o topo se alcança a pé (usuário, 03/12/2026: subir de carro até o topo é irrealista). 'estacionamento' = caixa x0, y0, x1, y1 (tiles do mundo, inclusiva) no fim da Estrada das Paineiras, feita pelo marcos.py: 10 vagas de 3 × 5 em cada fileira, corredor de 6 no meio ligado à rua (marco com destaque, maior que a escala, D-51); 'trilha' = pontos (tiles do mundo, retas e diagonais de 45°) da trilha de terra de 2 tiles que o marcos.py carimba do estacionamento até a entrada do mirante, pela mata.",
      "estacionamento": [69510, 65979, 69540, 65994],
      "trilha": [[69542, 65991], [69542, 65997], [69550, 66005], [69543, 66012], [69552, 66021], [69560, 66021]],
