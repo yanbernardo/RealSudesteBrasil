@@ -30,7 +30,7 @@ import java.nio.file.Files;
  * no nosso mapa) e escreve uma linha "[RSB Relevo]" no console.txt. Não mexe em nada fora do nosso mundo.
  */
 public final class Relevo {
-    static final String VERSAO = "0.3.4";
+    static final String VERSAO = "0.3.5";
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
@@ -47,8 +47,6 @@ public final class Relevo {
     // reflexão (Viewpoint)
     static Field fLoaded, fSceneRelief, fLiftGrid, fLiftCamX, fLiftCamY;
     static Method mLoaded, mWalled, mHas, mSet, mSet1, mSet4;
-    static Object anelPacotes;    // viewpoint.packs.ModelPacks.RING (LiveSettings$Number)
-    static Method mAnel;
     static Field fIsoInstance;
     static Method mIsoGetMap;
 
@@ -112,13 +110,9 @@ public final class Relevo {
         try {   // K61 (7º teste): marco de longe; sem isto o resto segue igual
             mSet1 = metodoDe(prog, "set", String.class, float.class);
             mSet4 = metodoDe(prog, "set", String.class, float.class, float.class, float.class, float.class);
-            Class<?> packs = Class.forName("viewpoint.packs.ModelPacks", true, cl);
-            anelPacotes = campoDe(packs, "RING").get(null);
-            mAnel = anelPacotes.getClass().getMethod("get");
-            mAnel.setAccessible(true);
         } catch (Throwable e) {
             mSet4 = null;
-            log("marcos de longe: sem o anel dos pacotes (" + e + "); o Cristo de longe fica como o Viewpoint faz");
+            log("marcos de longe: sem os uniformes (" + e + "); o Cristo de longe fica como o Viewpoint faz");
         }
     }
 
@@ -258,8 +252,10 @@ public final class Relevo {
     static volatile int programasComMarco;
     // K61 (7º teste): entre os chunks carregados e ~640 quadrados (ou mais nos presets altos) o far.frag
     // descarta as caixas onde há "shell", e as peças do Cristo não aparecem no shell. Na área do marco
-    // (uRsbMarco, de rsb_longe.txt) a caixa fica, mas só além do anel dos modelos dos pacotes
-    // (uRsbMarcoPerto), para não cobrir o Cristo 3D.
+    // (uRsbMarco, de rsb_longe.txt) a caixa fica. Perto, o próprio far.frag já descarta as caixas nos
+    // chunks carregados (onde o Cristo 3D é desenhado). 8º teste: com uRsbMarcoPerto = anel dos
+    // pacotes × 8 (até 136 quadrados), entre o fim dos chunks carregados (72) e ele nada aparecia;
+    // agora uRsbMarcoPerto = 0.
     static final String MARCO = "uRsbMarco";
     static final String FAR_DESCARTE = "if (shell > 1.5 || shell > 0.5 && (vFace != 0 || vHeight > 0.01)) discard;";
 
@@ -334,12 +330,11 @@ public final class Relevo {
             if (mSet4 != null && (Boolean) mHas.invoke(programa, MARCO)) {
                 float[] a = nosso ? Longe.area : null;
                 if (a != null) {
-                    float anel = ((Number) mAnel.invoke(anelPacotes)).floatValue();
                     mSet4.invoke(programa, MARCO, a[0], a[1], a[2], a[3]);
-                    mSet1.invoke(programa, MARCO + "Perto", anel * 8f + 8f);
+                    mSet1.invoke(programa, MARCO + "Perto", 0f);
                     if (programasComMarco++ == 0)
-                        log(String.format("marcos de longe: área %.0f,%.0f a %.0f,%.0f desenhada de longe a partir de %.0f quadrados",
-                                a[0], a[1], a[2], a[3], anel * 8f + 8f));
+                        log(String.format("marcos de longe: área %.0f,%.0f a %.0f,%.0f desenhada de longe (fora dos chunks carregados)",
+                                a[0], a[1], a[2], a[3]));
                 } else {
                     mSet4.invoke(programa, MARCO, 0f, 0f, 0f, 0f);
                 }

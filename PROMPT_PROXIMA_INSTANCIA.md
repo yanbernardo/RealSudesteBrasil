@@ -1,6 +1,10 @@
 # Prompt para a próxima instância (atualizado em 03/12/2026)
 
-## ESTADO (04/12/2026): relevo e Cristo na 8ª rodada, falta o TESTE_RELEVO_8
+## ESTADO (04/12/2026, tarde): relevo e Cristo na 9ª rodada, falta o TESTE_RELEVO_9
+
+- **9ª rodada:** 8º teste respondido: quase tudo aprovado (coluna clara de longe, Pão de Açúcar redondo, Urca sem a rua, túnel, mirante, cidade). Falta: trecho invisível entre o Cristo 3D (chunks carregados, 72 quadrados) e a coluna (começava em 136). Addon 0.3.5 (`uRsbMarcoPerto` = 0; sem `PShellAdd`/`PShellCoisa`); instalar só o addon com o jogo fechado: `py -3.12 -I -X utf8 scripts/addon_relevo.py instalar`. FPS caiu para 102: conferir se volta com o diagnóstico fora.
+
+## ESTADO (04/12/2026): relevo e Cristo na 8ª rodada (TESTE_RELEVO_8 jogado)
 
 - **8ª rodada:** 7º teste respondido: mirante reto até a grade, morro cai na grade, mãos inteiras, trilha ok; túnel melhor (faltava a ponta da rua sem nome da boca oeste: `TUNEL_BUSCA` 40); Pão de Açúcar encorpado mas com a ponta fina (`topo_raio_m` 120, cúpula); sobrava um trecho solto de rua na Urca (`cidade.cortar_perto_dos_picos`); Cristo invisível de perto e de longe, e o diagnóstico mostrou que as peças nunca chegam ao shell. Feito: exceção no `far.frag` para a área do marco além do anel dos pacotes (addon 0.3.4; `@area` no `rsb_longe.txt`). D-27 mudou: versão "cidade" é a principal. Falta: `TESTE_RELEVO_8.md`.
 
