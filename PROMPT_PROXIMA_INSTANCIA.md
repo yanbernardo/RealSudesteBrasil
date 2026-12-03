@@ -1,4 +1,11 @@
-# Prompt para a próxima instância (atualizado em 29/11/2026, fim da noite)
+# Prompt para a próxima instância (atualizado em 02/12/2026)
+
+## ESTADO (02/12/2026): 2º teste em jogo ainda não jogado; relatório em página e tamanho do T6 feitos
+- O usuário ainda não jogou o `TESTE_RIO_PILOTO.md` (o `console.txt` era de antes da instalação de 29/11). O mapa instalado continua o mesmo.
+- **D-50, 2ª parte (feita):** `RSB.bat gerar|conferir <mapa>` agora também roda `scripts/figuras_teste.py` (figura de cada ponto do grupo TESTE, do compilado) e `scripts/pagina_conferencia.py` (página `saida/<mapa>/conferencia/relatorio.html` com laudo e figuras). Mostre essa página ao usuário antes de pedir teste em jogo. Publicar como link do claude.ai foi bloqueado pelo app: mande o arquivo.
+- **T6, tamanho (feito):** `scripts/t6_tamanho.py` → `saida/t6/t6_tamanho.json`. Célula cheia de chão ~0,88 MB, toda urbana ~1,7 MB, comprimida 9%. RJ 0,3–1,5 GB; Sudeste 1,7–12,5 GB; jogo base 4,0 GB. Falta: **T6b** (célula só em parte preenchida: o jogo aceita?), desempenho em jogo junto com o 2º teste (U29), refazer com o Kit Brasil.
+- Próximo: o usuário jogar o 2º teste (com a página aberta); `conferente-mapa` ler o `console.txt`; juntar o ramo ao `main` com o OK dele; depois T6b e o teste automático dentro do jogo (D-50, 3ª parte).
+- No PowerShell, `.\RSB.bat ...` (K46).
 
 ## ESTADO: correções do 1º teste feitas e instaladas; falta o 2º teste em jogo
 - **D-50 (novo):** `RSB.bat gerar|conferir|instalar <mapa>` (na pasta do projeto) faz tudo e roda o conferidor automático `scripts/conferir_mapa.py`; o `instalar` recusa com o jogo aberto, conferência reprovada ou compilado diferente do conferido. Ponto do Forte corrigido (U51) e reinstalado com `RSB.bat instalar rio_piloto` (29/11/2026). Próximas partes da automação (combinadas, ainda não feitas): relatório em página com as figuras dos pontos TESTE e teste automático dentro do jogo (mod de debug que percorre os pontos e mede a travada, U29).

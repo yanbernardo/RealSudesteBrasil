@@ -12,7 +12,10 @@ de um config já pronto em scripts/testes/<nome>.json (aí o desenho não é ref
 
 Na pasta do projeto: `RSB.bat gerar rio_piloto` (usa o Python do KnoxMap, D-48).
 Registros em saida/<nome>/ (cidade_log.txt, pipeline_log.txt, instalar_log.txt) e
-a conferência em saida/<nome>/conferencia/relatorio.json.
+a conferência em saida/<nome>/conferencia/relatorio.json. Toda conferência também
+desenha os pontos do grupo TESTE (figuras_teste.py) e monta a página
+saida/<nome>/conferencia/relatorio.html (pagina_conferencia.py), para o usuário ver
+antes do teste em jogo.
 """
 from __future__ import annotations
 
@@ -73,7 +76,17 @@ def _jogo_aberto() -> bool:
 
 def conferir(knox: Path, nome: str, cfg: Path) -> int:
     print("- conferidor automático:", flush=True)
-    r = subprocess.run([_py(knox), "-I", "-X", "utf8", RAIZ / "scripts" / "conferir_mapa.py", knox, cfg])
+    py = _py(knox)
+    r = subprocess.run([py, "-I", "-X", "utf8", RAIZ / "scripts" / "conferir_mapa.py", knox, cfg])
+    # figuras dos pontos TESTE e a página do laudo; não mudam o resultado da conferência
+    saida = RAIZ / "saida" / nome
+    if not _rodar("figuras dos pontos TESTE (figuras_teste.py)",
+                  [py, "-I", "-X", "utf8", RAIZ / "scripts" / "figuras_teste.py", knox, cfg],
+                  saida / "figuras_log.txt"):
+        if not _rodar("página do laudo (pagina_conferencia.py)",
+                      [py, "-I", "-X", "utf8", RAIZ / "scripts" / "pagina_conferencia.py", cfg.stem],
+                      saida / "pagina_log.txt"):
+            print(f"  abra: saida\\{cfg.stem}\\conferencia\\relatorio.html")
     return r.returncode
 
 
