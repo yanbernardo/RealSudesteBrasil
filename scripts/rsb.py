@@ -8,8 +8,8 @@
                           que foi conferido. Depois confere se o instalado é igual.
     rsb relevo <mapa> [normal|cidade]
                           troca o relevo do Viewpoint do mapa instalado (jogo FECHADO):
-                          normal = D-27 (1:6,7); cidade = teste com a cidade a 1:15 e os
-                          morros a 1:6,7. Sem a palavra, só diz qual está em uso.
+                          cidade = a principal (D-27: cidade a 1:15, morros a 1:6,7);
+                          normal = 1:6,7 em tudo. Sem a palavra, só diz qual está em uso.
 
 <mapa> = nome do kit da cidade (ex.: rio_piloto, de kits/cidades/rio_piloto.json) ou
 de um config já pronto em scripts/testes/<nome>.json (aí o desenho não é refeito).

@@ -269,6 +269,8 @@
   "predios_marco": [],
   "_relevo": "Etapa 2.7 (D-26, D-27): relevo visual do Viewpoint (scripts/gerador/relevo.py, addon addons/rsb_relevo). O DEM Copernicus (radar, 30 m) achata os morros íngremes; cada pico ganha uma lombada suave até a altura real (altura_m, cume em lat/lon; raio_m = largura da correção).",
   "relevo": {
+    "_cidade_real": "D-27 (04/12/2026, usuário: a versão 'cidade' vira a principal): cidade a 1:15 e morros a 1:6,7 (relevo.cidade_real). false volta a 1:6,7 em tudo.",
+    "cidade_real": true,
     "dem": "dados/dem/Copernicus_DSM_COG_10_S23_00_W044_00_DEM.tif",
     "picos": [
       {"nome": "Corcovado", "lat": -22.95192, "lon": -43.21049, "altura_m": 704, "raio_m": 320, "fixo": true},

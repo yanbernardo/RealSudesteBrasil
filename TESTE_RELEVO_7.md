@@ -21,8 +21,8 @@ O que mudou desde o 6º teste:
 
 Antes:
 - O **ZombieBuddy pergunta de novo** sobre o `RSB_Relevo.jar` (o arquivo mudou): aceite.
-- O jogo começa na versão **normal** do relevo. Para o teste da cidade, com o jogo fechado:
-  `.\RSB.bat relevo rio_piloto cidade` (e `normal` para voltar).
+- O relevo agora está na versão **cidade** (a principal, sua escolha). A antiga (1:6,7 em tudo) fica
+  guardada: `.\RSB.bat relevo rio_piloto normal` (e `cidade` para voltar), com o jogo fechado.
 - O Cristo andou 1 tile: use o teleporte "Cristo Redentor" de novo.
 
 Ao terminar, clique em **Copiar resultado** e cole na conversa.
@@ -46,9 +46,9 @@ Ao terminar, clique em **Copiar resultado** e cole na conversa.
 - [ ] Da praia de Copacabana ou de Botafogo, aparece alguma coisa do Cristo no alto do Corcovado? ______
 - [ ] Andando para bem longe (mais de 640 quadrados), aparece uma coluna clara no lugar do Cristo? ______
 
-## 5. Teste "cidade" (opcional, com `.\RSB.bat relevo rio_piloto cidade`)
+## 5. Versão "cidade" (agora a principal)
 - [ ] A passagem da cidade para o morro ficou mais suave (inclusive perto do Zuzu Angel).
-- [ ] Qual você prefere agora: normal ou cidade? ______
+- [ ] Ruas e casas da cidade continuam boas.
 
 ## 6. Desempenho
 - [ ] FPS com o relevo ligado: ______

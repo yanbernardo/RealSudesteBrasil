@@ -900,7 +900,9 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     real = agua_baixa(real, agua)
     marcos = plataformas(real, kit or {}, x0, y0, so_plano=True)
     real = bordas(real)
-    if variante == "cidade":   # teste separado: cidade a 1:15, morros a 1:6,7
+    # D-27 (04/12/2026): cidade a 1:15 e morros a 1:6,7 é a versão principal ("cidade_real" no kit);
+    # variante "normal" = 1:6,7 em tudo, "cidade" = a principal mesmo sem a chave no kit
+    if variante == "cidade" or (variante != "normal" and ((kit or {}).get("relevo") or {}).get("cidade_real")):
         real = cidade_real(real)
     elevar = longe_elevar(real, kit or {}, x0, y0)
     metros = metros_viewpoint(real)

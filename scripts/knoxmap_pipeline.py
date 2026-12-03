@@ -256,15 +256,19 @@ def main() -> int:
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pasta / "rsb_relevo.bin", destino)
         print("relevo:", json.dumps(res, ensure_ascii=False), flush=True)
-        # Teste separado (03/12/2026): a mesma grade com a cidade a 1:15 (relevo.cidade_real). As duas
-        # ficam guardadas ao lado; "RSB.bat relevo <mapa> cidade|normal" troca a que o addon lê.
-        shutil.copy2(pasta / "rsb_relevo.bin", media / "relevo" / "rsb_relevo_normal.bin")
-        rc = _rel.gerar(Path(knox) / "output" / name / "lots", dem, pasta / "rsb_relevo_cidade.bin",
+        # D-27 (04/12/2026): a principal tem a cidade a 1:15 ("cidade_real" no kit). A outra versão
+        # (a principal sem essa chave, ou 1:6,7 em tudo com ela) fica guardada ao lado;
+        # "RSB.bat relevo <mapa> cidade|normal" troca a que o addon lê.
+        principal = "cidade" if rcfg.get("cidade_real") else "normal"
+        outra = "normal" if principal == "cidade" else "cidade"
+        shutil.copy2(pasta / "rsb_relevo.bin", media / "relevo" / f"rsb_relevo_{principal}.bin")
+        rc = _rel.gerar(Path(knox) / "output" / name / "lots", dem, pasta / f"rsb_relevo_{outra}.bin",
                         mapas[0].parent.name, {"relevo": rcfg, "marcos": cfg.get("marcos") or [],
                                                "tuneis": tuneis},
-                        pasta / "relevo_cidade.png", variante="cidade")
-        shutil.copy2(pasta / "rsb_relevo_cidade.bin", media / "relevo" / "rsb_relevo_cidade.bin")
-        print("relevo (teste cidade 1:15): altura máx", rc["quadrados_max_no_jogo"], "quadrados", flush=True)
+                        pasta / f"relevo_{outra}.png", variante=outra)
+        shutil.copy2(pasta / f"rsb_relevo_{outra}.bin", media / "relevo" / f"rsb_relevo_{outra}.bin")
+        print(f"relevo: principal = {principal}; guardada também a versão {outra} (altura máx "
+              f"{rc['quadrados_max_no_jogo']} quadrados)", flush=True)
         if res.get("longe_elevar") and (media / "relevo" / "rsb_longe.txt").exists():
             # K61: a coluna do marco de longe sobe o que o relevo grosso do Viewpoint fica abaixo do morro
             import marco_longe as _ml
