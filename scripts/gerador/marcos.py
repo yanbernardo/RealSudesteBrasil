@@ -6,6 +6,10 @@ Para cada marco do config (`"marcos"`, vindo do kit da cidade pelo `cidade.py`):
   onde a estátua entra depois, T5c), grade de metal em volta com uma abertura de
   `largura_entrada` tiles no lado `entrada` (por onde chega a estrada), postes nos
   quatro cantos e um anel de 2 tiles sem árvore em volta.
+- com `trilha` (pontos em tiles do mundo, retas e diagonais de 45°): trilha de terra
+  de 2 tiles pela mata, do `estacionamento` (desenhado pelo KnoxMap no fim da rua,
+  cidade.py) até a entrada da plataforma, com 1 tile sem árvore de cada lado. O topo
+  se alcança a pé, como no real (usuário, 03/12/2026).
 
 Só peças do jogo original (escolhidas pela folha `saida/marcos/folha_*.png`). As
 grades do jogo ficam na borda oeste (W) ou norte (N) de um tile: a borda leste da
@@ -28,6 +32,8 @@ GRADE_N = "fixtures_railings_01_37"                # grade de metal na borda nor
 GRADE_NW = "fixtures_railings_01_38"               # canto (oeste + norte)
 POSTE_GRADE = "fixtures_railings_01_39"            # poste da quina sudeste
 POSTE_LUZ = "lighting_outdoor_01_3"                # poste de luz clássico
+TERRA = ["blends_natural_01_64", "blends_natural_01_69", "blends_natural_01_70",
+         "blends_natural_01_71"]                   # "dirt" do Rules.txt do WorldEd
 ANEL_SEM_ARVORE = 2
 
 
@@ -94,6 +100,23 @@ def abertura(m):
     return {(cx + d, y1) for d in meio}
 
 
+def trilha(m):
+    """Tiles (x, y) da trilha, em ordem, 2 tiles de largura (vazio sem `trilha`)."""
+    pts = m.get("trilha") or []
+    out, visto = [], set()
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        sx, sy = (bx > ax) - (bx < ax), (by > ay) - (by < ay)
+        n = max(abs(bx - ax), abs(by - ay))
+        for k in range(n + 1):
+            x, y = ax + sx * k, ay + sy * k
+            # a 2ª faixa fica ao lado: embaixo nas retas leste-oeste, à direita nas outras
+            for q in ((x, y), (x, y + 1) if sy == 0 else (x + 1, y)):
+                if q not in visto:
+                    visto.add(q)
+                    out.append(q)
+    return out
+
+
 def mirante(M: Mapa, m: dict) -> dict:
     x0, y0, x1, y1 = caixa(m)
     cx, cy = m["centro_tiles"]
@@ -141,6 +164,23 @@ def mirante(M: Mapa, m: dict) -> dict:
             M.por(x, y1 + 1, _so_chao(M.pilha(x, y1 + 1)) + [GRADE_N])
             n["grade"] += 1
     M.por(x1 + 1, y1 + 1, _so_chao(M.pilha(x1 + 1, y1 + 1)) + [POSTE_GRADE])
+    # trilha de terra até a entrada, com 1 tile sem árvore de cada lado
+    tr = trilha(m)
+    for x, y in tr:
+        if x0 <= x <= x1 and y0 <= y <= y1:
+            continue
+        M.por(x, y, [TERRA[(x * 7 + y * 13) % len(TERRA)]])
+    no = set(tr)
+    for x, y in tr:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                q = (x + dx, y + dy)
+                if q in no or (x0 <= q[0] <= x1 and y0 <= q[1] <= y1):
+                    continue
+                p = M.pilha(*q)
+                if not _e_rua(p) and _so_chao(p) != p:
+                    M.por(*q, _so_chao(p))
+    n["trilha"] = len(tr)
     return n
 
 
@@ -172,6 +212,20 @@ def conferir(lots: Path, marcos: list[dict]) -> list[str]:
         if any(n.startswith(("walls_", "e_", "vegetation_")) for x in range(x0, x1 + 1)
                for y in range(y0, y1 + 1) for n in M.pilha(x, y)):
             ruins.append(f"{m['nome']}: parede ou árvore em cima da plataforma")
+        tr = trilha(m)
+        if tr:
+            # trilha inteira de terra, começando no estacionamento e terminando na entrada
+            falta = [(x, y) for x, y in tr if not (x0 <= x <= x1 and y0 <= y <= y1)
+                     and not set(TERRA) & set(M.pilha(x, y))]
+            if falta:
+                ruins.append(f"{m['nome']}: {len(falta)} tiles da trilha sem terra (ex.: {falta[0]})")
+            ini = tr[0]
+            if not any(_e_rua(M.pilha(ini[0] + dx, ini[1] + dy)) for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)):
+                ruins.append(f"{m['nome']}: a trilha não começa no estacionamento/rua ({ini})")
+            ab = abertura(m)
+            if not any(abs(x - ax) + abs(y - ay) <= 1 for x, y in tr for ax, ay in ab):
+                ruins.append(f"{m['nome']}: a trilha não chega à entrada do mirante")
+            continue
         # a entrada precisa dar numa rua logo do lado de fora
         ab = abertura(m)
         lado = m.get("entrada", "W")

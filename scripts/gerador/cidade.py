@@ -498,7 +498,7 @@ def reservas_marcos(dados, kit, terra):
     out = []
     for r in lista:
         c = Point(r["centro_tiles"])
-        partes = [c.buffer(r["raio"])]
+        partes = [c.buffer(r["raio"])] + [box(*b) for b in r.get("caixas", [])]
         for t, g in osm:
             if t.get("name") in r.get("osm_nomes", []) or any(t.get(k) == v for k, v in r.get("osm_tags", [])):
                 if g.geom_type == "LineString":
@@ -722,6 +722,15 @@ def esqueleto(dados, kit, recorte, terra_urbana_ou_mata):
     marcos = {m["nome"]: m for m in kit.get("marcos", [])}
     extras = []
     for ve in kit.get("vias_extras", []):
+        if ve.get("pontos"):
+            # Traçado feito à mão (tiles do mundo), já em retas e curvas de 45° (usuário,
+            # 03/12/2026: o traçado real da subida do Corcovado, a 1:15, virava uma
+            # "bolha" de asfalto com ilha no meio). A ponta final fica sem saída.
+            l = LineString(ve["pontos"])
+            if ve.get("ate_marco"):
+                PONTAS_FIXAS.append(Point(l.coords[-1]))
+            extras.append((l, (ve.get("kind", "residential"), int(ve.get("largura", 4)), ve.get("nome", ""))))
+            continue
         nomes = set(ve["nomes"])
         ls = [tiles(g) for t, g in ler_overpass(dados / kit["dados"] / ve["arquivo"])
               if g.geom_type == "LineString" and t.get("name") in nomes]
@@ -1640,8 +1649,13 @@ def main() -> int:
     # D-49 (sem lote nem rua da grade) e a plataforma é carimbada depois de compilar
     # (scripts/gerador/marcos.py).
     for m in kit.get("marcos", []):
-        kit.setdefault("reservas", []).append({"nome": m["nome"], "tipo": "park", "centro_tiles": m["centro_tiles"],
-                                               "raio": int(m.get("meio_lado", 7)) + 5})
+        est = m.get("estacionamento")
+        # "reserva_tipo": no Corcovado é "forest" (um parque ganha trilhas do KnoxMap, e uma passava por baixo do mirante)
+        kit.setdefault("reservas", []).append({"nome": m["nome"], "tipo": m.get("reserva_tipo", "park"),
+                                               "centro_tiles": m["centro_tiles"],
+                                               "raio": int(m.get("meio_lado", 7)) + 5,
+                                               "caixas": ([[est[0] - 3, est[1] - 3, est[2] + 4, est[3] + 4]] if est else [])
+                                               + ([list(LineString(m["trilha"]).buffer(4).bounds)] if m.get("trilha") else [])})
     recorte_ll = Polygon(kit["recorte"])
     recorte = tiles(recorte_ll)
     mold = Moldura(knox, *recorte.bounds)
@@ -1789,6 +1803,10 @@ def main() -> int:
         for p in poligonos(g.simplify(0.5)):
             if p.area > 20:
                 feats.append(mold.feature(tipo, p, {"name": nome}))
+    for m in kit.get("marcos", []):         # Etapa 2.4: estacionamento das vans ao lado do marco
+        if m.get("estacionamento"):
+            x0, y0, x1, y1 = m["estacionamento"]
+            feats.append(mold.feature("parking", box(x0, y0, x1 + 1, y1 + 1), {"name": f"Estacionamento {m['nome']}"}))
     for p in poligonos(praia.simplify(0.5)):
         if p.area > 20:
             feats.append(mold.feature("sand", p))
@@ -1861,7 +1879,7 @@ def main() -> int:
                         for n, _t, g in reservas for p in poligonos(g)],
         # Etapa 2.4: plataformas dos marcos, carimbadas depois de compilar (scripts/gerador/marcos.py)
         "marcos": [{k: m[k] for k in ("nome", "tipo", "centro_tiles", "meio_lado", "entrada", "largura_entrada",
-                                     "meio_pedestal") if k in m} for m in kit.get("marcos", [])],
+                                     "meio_pedestal", "estacionamento", "trilha") if k in m} for m in kit.get("marcos", [])],
         "limparOrla": True,             # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o

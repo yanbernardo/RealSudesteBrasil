@@ -270,13 +270,16 @@
   "_marcos": "Etapa 2.4 (marcos do Rio). Cada marco com plataforma vira reserva D-49 (raio meio_lado + 5) e, depois de compilar, scripts/gerador/marcos.py carimba a plataforma: piso de pedra, grade em volta com abertura de 'largura_entrada' tiles no lado 'entrada', postes nos cantos e o quadrado do pedestal (meio_pedestal) no centro, onde a estátua entra depois (T5c). Cristo: centro = a estátua pela grade (D-02, -22.9519 -43.2105); a Estrada do Corcovado chega pelo oeste (D-28).",
   "marcos": [
     {"nome": "Cristo Redentor", "tipo": "mirante", "centro_tiles": [69568, 66021], "meio_lado": 7,
-     "entrada": "W", "largura_entrada": 4, "meio_pedestal": 1}
+     "entrada": "W", "largura_entrada": 4, "meio_pedestal": 1,
+     "_estacionamento": "Como no real: carros e vans param lá embaixo (Paineiras) e o topo se alcança a pé (usuário, 03/12/2026: subir de carro até o topo é irrealista). 'estacionamento' = caixa x0, y0, x1, y1 (tiles do mundo, inclusiva) no fim da Estrada das Paineiras; 'trilha' = pontos (tiles do mundo, retas e diagonais de 45°) da trilha de terra de 2 tiles que o marcos.py carimba do estacionamento até a entrada do mirante, pela mata.",
+     "estacionamento": [69532, 65982, 69541, 65990],
+     "trilha": [[69536, 65991], [69536, 65995], [69548, 66007], [69542, 66013], [69550, 66021], [69560, 66021]],
+     "reserva_tipo": "forest"}
   ],
-  "_vias_extras": "Vias que não entram pela classe (vias.json só tem primary/secondary/tertiary), mas levam a um marco. Arquivo tirado do extrato local com scripts/dados/extrair_pbf.py. 'ate_marco' = a via para na entrada da plataforma desse marco e a ponta fica sem saída de propósito.",
+  "_vias_extras": "Vias que não entram pela classe (vias.json só tem primary/secondary/tertiary), mas levam a um marco. Arquivo tirado do extrato local com scripts/dados/extrair_pbf.py. 'ate_marco' = a via para na entrada da plataforma desse marco e a ponta fica sem saída de propósito. Com 'pontos' (tiles do mundo), o traçado é desenhado à mão em retas e curvas de 45° (usuário, 03/12/2026: o traçado real da subida, a 1:15, virava uma bolha de asfalto); com 'ate_marco', a ponta final fica sem saída. Tipo 'service' (4 tiles de asfalto, sem calçada): no modo de ruas 2 do KnoxMap, 'residential' sai com 6 de pista e calçadas, 12 tiles ao todo.",
   "vias_extras": [
-    {"arquivo": "corcovado.json", "nomes": ["Estrada das Paineiras"], "nome": "Estrada das Paineiras", "kind": "residential", "largura": 6},
-    {"arquivo": "corcovado.json", "nomes": ["Estrada do Corcovado"], "nome": "Estrada do Corcovado", "kind": "residential", "largura": 6,
-     "ate_marco": "Cristo Redentor"}
+    {"nome": "Estrada das Paineiras", "kind": "service", "largura": 4, "ate_marco": "Cristo Redentor",
+     "pontos": [[69621, 65986], [69541, 65986]]}
   ],
   "_reservas": "D-49: fortes, museus e parques ambientais são marcos. Área sem lote nem rua da grade (cidade.py: reservas_marcos), desenhada com 'tipo' até o marco ser construído: círculo 'centro_tiles' (tiles do mundo) + 'raio', mais as áreas do OSM com nome em 'osm_nomes' ou etiquetas em 'osm_tags' ali perto. U48: Arpoador (posto e prédio saíam na beira do mar).",
   "reservas": [
