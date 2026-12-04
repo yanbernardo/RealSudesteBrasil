@@ -2092,7 +2092,11 @@ def main() -> int:
         # centro de Louisville no jogo original; medido em 08/11/2026 = 7)
         # max_levels: o KnoxMap corta qualquer prédio em 6 andares se não disser (U19)
         # mata mais rala (U9: usuário achou densa de novo no Rio piloto; antes 0.5 / 0.7)
-        "settings": {"align_streets": 0, "straight_roads": 2, "forest_density": 0.3, "tree_density": 0.45,
+        # basement_share: porão em casas e prédios de apartamento (U14). O KnoxMap
+        # põe 40% e enche o porão de apartamento de lavanderia de moedas; no
+        # Brasil quase não existe. Escola, hospital, delegacia etc. seguem com porão.
+        "settings": {"basement_share": float(kit.get("porao_casas", 0.0)),
+                     "align_streets": 0, "straight_roads": 2, "forest_density": 0.3, "tree_density": 0.45,
                      "spawn_density": int(kit.get("teto_zumbis", 7)),
                      "max_levels": int(kit.get("andares_max", 6))},
         "extraTags": ["shop", "amenity", "lanes", "width", "name", "rsb_copia", "rsb_frente"],

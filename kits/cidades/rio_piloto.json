@@ -116,6 +116,8 @@
   ],
   "_andares_max": "teto de andares de qualquer prédio (o KnoxMap corta em 6 se não disser; a B42 aguenta 31, mas andar demais pesa na memória)",
   "andares_max": 14,
+  "_porao_casas": "U14: parte das casas e prédios de apartamento com porão (0 a 1). O KnoxMap usa 0,4 e o porão de apartamento vira lavanderia de moedas com fileiras de máquinas; no Brasil quase não existe. Prédios grandes (escola, hospital, delegacia) mantêm o porão.",
+  "porao_casas": 0.0,
   "_clareiras": "U23: mata do KnoxMap já está no grau mais ralo e ainda é densa. 'fracao' da mata vira campo aberto em manchas de 'raio' tiles; 'fixas_tiles' = [x, y, raio] no mundo (Corcovado = onde fica o Cristo, D-28)",
   "clareiras": {
     "fracao": 0.5,

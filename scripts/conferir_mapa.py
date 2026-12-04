@@ -65,6 +65,16 @@ def _dentro(x, y, caixa):
     return caixa[0] <= x <= caixa[2] and caixa[1] <= y <= caixa[3]
 
 
+def _lavadoras_moeda(tbx: Path) -> int:
+    """Lavadoras e secadoras de moedas (appliances_laundry_01_004 a 015) colocadas num .tbx (U14)."""
+    import xml.etree.ElementTree as ET
+    r = ET.parse(tbx).getroot()
+    moeda = [any(re.match(r"appliances_laundry_01_0(0[4-7]|1[2-5])$", t.get("name") or "")
+                 for e in fu for t in e) for fu in r.findall("furniture")]
+    return sum(1 for fl in r.findall("floor") for o in fl.findall("object")
+               if o.get("type") == "furniture" and moeda[int(o.get("FurnitureTiles"))])
+
+
 def hash_lots(lots: Path) -> str:
     h = hashlib.md5()
     for f in sorted(lots.iterdir()):
@@ -220,6 +230,19 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
           f"{len(agulhas)} agulhas de igreja do KnoxMap; " + ("nenhuma colada em prédio desenhado" if not coladas
                                                                else f"{len(coladas)} coladas em prédio desenhado"),
           exemplos=coladas[:5])
+
+    # U14: porão de casa/apartamento com lavanderia de moedas (fileiras de máquinas)
+    poroes, moedas = 0, {}
+    for f in (out / "buildings").glob("*_bsmt.tbx"):
+        poroes += 1
+        n = _lavadoras_moeda(f)
+        if n:
+            moedas[f.stem] = n
+    cont["poroes"] = poroes
+    R.add("poroes_lavanderia", "ok" if not moedas else "falha",
+          f"{poroes} porões; " + ("nenhum com lavanderia de moedas" if not moedas else
+                                  f"{len(moedas)} com lavanderia de moedas ({sum(moedas.values())} máquinas)"),
+          exemplos=dict(list(moedas.items())[:5]))
 
     # U46
     R.add("faixas_pedestre", "ok" if cfg.get("semFaixasPedestre") else "aviso",
