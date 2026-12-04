@@ -61,6 +61,17 @@ Teleporte: **Predio brasileiro (portaria e apartamento de 1 quarto)**. Há uns 4
 - [ ] O chuveiro, as pias e o tanque dão água; a luz acende pelos interruptores.
 - [ ] Parece um prédio brasileiro (anote o que falta: interfone, caixas de correio, varal, grade na frente...).
 
+## 5. Casa brasileira com muro e portão (D-16, novo em 04/12/2026)
+Teleporte: grupo `TESTE Rio piloto 2`, ponto "5. Casa brasileira (muro e portao)". Há 4 cores de casa e muro.
+- [ ] A casa tem muro em volta do quintal, portão de garagem e portãozinho de grade; os dois abrem e fecham.
+- [ ] No muro, do lado da rua, aparecem o interfone com número e o relógio de luz (só nas casas com a frente para o sul ou o leste).
+- [ ] Por dentro: sala, cozinha com botijão do lado do fogão, área de serviço com tanque e máquina, banheiro com chuveiro, quarto de casal e quarto com duas camas de solteiro.
+- [ ] O tanque, a pia e o chuveiro dão água; a luz acende pelos interruptores.
+- [ ] Na frente: garagem de bloquete onde cabe um carro, quintal com cadeiras de fio e espadas-de-são-jorge; grade nas janelas da frente.
+- [ ] Na laje: caixa d'água, antena e varal.
+- [ ] Parece casa brasileira de subúrbio (anote o que falta).
+- [ ] (Viewpoint) Tanque, botijão, cadeiras, caixa d'água, antena e varal aparecem em 3D.
+
 ## Resultado do 1º teste (29/11/2026, resumo)
 Aprovados e fora do grupo TESTE: quartéis copiados, calçadão de Copacabana, praias de Flamengo, Botafogo e Vermelha, orla sem casas, Leblon emendado no Jardim de Alah, Rua Santa Clara e Túnel Zuzu Angel, prédios de Copacabana, mata do Corcovado. Problemas achados e corrigidos neste 2º teste: redes de vôlei nas calçadas (U45), faixas de pedestre fora do lugar (U46), lojas copiadas que não apareciam (U47), delegacias sem saída (U41), posto e prédio na beira do mar no Arpoador (U48), quadras cortadas pelo calçadão (U50). Opinião registrada: as casas do KnoxMap 1.8.7.2 parecem americanas e coladas; o estilo brasileiro vem do Kit Brasil e do BuildingEd.
 

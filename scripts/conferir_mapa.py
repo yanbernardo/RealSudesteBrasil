@@ -12,7 +12,8 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   calcadao_quadras    calçadão nunca em cima de quadra (U50)
   reservas_d49        nenhum prédio nas áreas reservadas para marcos (D-49, U48)
   agua                nenhum prédio a menos de N tiles da água (U48)
-  plantas_copiadas    toda loja/serviço com cópia usou a planta (U47, U22)
+  plantas_copiadas    toda loja/serviço com cópia usou a planta (U47, U22); casas e prédios
+                      desenhados (casa_br/predio_br): até 5% de falta é aviso (K73)
   saidas              estacionamento das cópias ligado à pista (U41)
   marcos              plataforma de cada marco no lugar, sem árvore, com rua na entrada (Etapa 2.4)
   faixas_pedestre     faixas do KnoxMap desligadas (U46)
@@ -184,8 +185,17 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     faltando = {n: f"{usadas.get(n, 0)} de {q}" for n, q in pedidas.items() if usadas.get(n, 0) < q}
     cont["plantas_pedidas"] = sum(pedidas.values())
     cont["plantas_usadas"] = sum(min(usadas.get(n, 0), q) for n, q in pedidas.items())
+    # K73: casas e prédios de apartamento desenhados (casa_br, predio_br) às vezes perdem o lote para
+    # um vizinho que o KnoxMap empurrou para fora da calçada (_clear_of); ali sai uma casa ou prédio
+    # comum do KnoxMap. Até 5% deles é aviso; lojas, serviços e marcos continuam sem tolerância.
+    resid = re.compile(r"RSB Vanilla (casa|predio)_br_")
+    falta_resid = sum(q - usadas.get(n, 0) for n, q in pedidas.items() if resid.match(n) and usadas.get(n, 0) < q)
+    pedidas_resid = sum(q for n, q in pedidas.items() if resid.match(n))
+    so_resid = all(resid.match(n) for n in faltando)
+    estado = "ok" if not faltando else (
+        "aviso" if so_resid and falta_resid <= max(1, 0.05 * pedidas_resid) else "falha")
     if pedidas:
-        R.add("plantas_copiadas", "ok" if not faltando else "falha",
+        R.add("plantas_copiadas", estado,
               f"{cont['plantas_usadas']} de {cont['plantas_pedidas']} prédios com a planta pedida"
               + (f"; faltam: {faltando}" if faltando else ""), por_planta=usadas)
 

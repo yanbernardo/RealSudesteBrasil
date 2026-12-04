@@ -181,5 +181,89 @@
       }
     ],
     "origem": "Desenhado à mão (scripts/gerador/predio_br_tbx.py): prédio brasileiro de 1 quarto por andar, U4"
+  },
+  "casa_br_a": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_a_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_a_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_a_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_a_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py): casa térrea brasileira com muro, portão, garagem descoberta e laje, D-16"
+  },
+  "casa_br_b": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_b_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_b_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_b_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_b_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py): casa térrea brasileira com muro, portão, garagem descoberta e laje, D-16"
+  },
+  "casa_br_c": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_c_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_c_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_c_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_c_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py): casa térrea brasileira com muro, portão, garagem descoberta e laje, D-16"
+  },
+  "casa_br_d": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_d_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_d_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_d_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_d_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py): casa térrea brasileira com muro, portão, garagem descoberta e laje, D-16"
   }
 }

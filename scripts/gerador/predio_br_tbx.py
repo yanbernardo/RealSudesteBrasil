@@ -100,17 +100,17 @@ class Girado:
     (sul -> leste -> norte -> oeste). Um quarto de volta com largura atual L: tile (x, y) -> (y, L-1-x);
     borda N de (x, y) -> borda W de (y, L-1-x); borda W de (x, y) -> borda N de (y, L-x)."""
 
-    def __init__(self, base: Predio, k: int):
-        self.p, self.k = base, k % 4
+    def __init__(self, base: Predio, k: int, w: int = W, h: int = H):
+        self.p, self.k, self.w0, self.h0 = base, k % 4, w, h
 
     def __getattr__(self, nome):
         return getattr(self.p, nome)
 
     def _passos(self):
-        larg = W
+        larg = self.w0
         for i in range(self.k):
             yield larg
-            larg = H if larg == W else W
+            larg = self.h0 if i % 2 == 0 else self.w0
 
     def t(self, x, y):
         for L in self._passos():
@@ -180,7 +180,11 @@ def montar(andares: int, frente: str = "S") -> Predio:
     porta = E("doors", {"West": "fixtures_doors_01_000", "North": "fixtures_doors_01_001",
                         "WestOpen": "fixtures_doors_01_002", "NorthOpen": "fixtures_doors_01_003"})
     moldura = E("door_frames", {"West": "fixtures_doors_frames_01_000", "North": "fixtures_doors_frames_01_001"})
-    janela = E("windows", {"West": "fixtures_windows_01_000", "North": "fixtures_windows_01_001"})
+    # janelas de correr brasileiras do Kit Brasil (kit_janelas_br.py): alumínio na sala, cozinha e
+    # área; veneziana branca de correr no quarto
+    JAN = "rsb_janelas_casa_01"
+    janela = E("windows", {"West": f"{JAN}_0", "North": f"{JAN}_1"})
+    janela_quarto = E("windows", {"West": f"{JAN}_16", "North": f"{JAN}_17"})
     escada = E("stairs", {"West1": "fixtures_stairs_01_000", "West2": "fixtures_stairs_01_001", "West3": "fixtures_stairs_01_002",
                           "North1": "fixtures_stairs_01_008", "North2": "fixtures_stairs_01_009", "North3": "fixtures_stairs_01_010"})
     tacos = E("floors", {"Floor": "floors_interior_tilesandwood_01_040"})
@@ -281,7 +285,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
         sala(nv, "bedroom", 3, 0, 4, 3, tacos, branco)
         p.porta(nv, 5, 3, "N", porta, moldura)
         for x in (4, 5):                                        # janela larga do quarto (fundo)
-            p.janela(nv, x, 0, "N", janela)
+            p.janela(nv, x, 0, "N", janela_quarto)
         m(nv, "cama_casal", 3, 0, "N")
         m(nv, "comoda", 5, 0, "N")
         m(nv, "guarda_roupa", 6, 0, "E")

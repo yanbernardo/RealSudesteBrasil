@@ -1731,6 +1731,15 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     tentativas.append(("loja", None, "restaurant", None, 7, 8, 1))
                 elif passada == 2:
                     andares_casa = rnd.choice((1, 1, 2))
+                    # D-16 (04/12/2026): parte das casas sai como a casa brasileira desenhada à
+                    # mão (casa_br_tbx.py: muro, portão, garagem descoberta, laje), no lugar da
+                    # casa americana do KnoxMap. Sorteio à parte, como o do prédio.
+                    cb = kit.get("casa_br")
+                    sorte = random.Random(f"{base}:cb:{k}:{lado}:{r}:{c}")
+                    if cb and sorte.random() < cb.get("chance", 0.5):
+                        tentativas.append(("casa", None, "house",
+                                           {"rsb_copia": f"casa_br_{sorte.choice(cb['variantes'])}",
+                                            "rsb_frente": lado}, 8, 10, 1))
                     tentativas.append(("casa", None, "house", None, rnd.randint(7, 9), rnd.randint(8, 10), andares_casa))
                     tentativas.append(("casa", None, "house", None, 7, 8, andares_casa))
                 for tipo, idx, kind, tags, fr, fu, andares in tentativas:

@@ -28,13 +28,16 @@ PALETA = {"cimento": (168, 166, 160), "cimento_escuro": (120, 118, 112), "agua":
           "azul": (40, 90, 170), "azul_escuro": (28, 62, 120), "cano": (235, 235, 230),
           "fio_vermelho": (200, 40, 40), "fio_azul": (40, 80, 200), "fio_verde": (40, 160, 70),
           "metal": (140, 140, 145), "tijolo": (176, 86, 52), "preto": (30, 30, 30), "folha": (50, 120, 40),
-          "terracota": (160, 90, 60), "botijao": (110, 130, 150), "amianto": (150, 150, 138)}
+          "terracota": (160, 90, 60), "botijao": (110, 130, 150), "amianto": (150, 150, 138),
+          "vidro": (130, 170, 192), "aluminio": (176, 180, 186), "branco": (236, 236, 232),
+          "madeira": (125, 80, 45), "branco_sombra": (190, 190, 186), "madeira_sombra": (92, 58, 32)}
 CORES = list(PALETA)
+G = 8                                    # textura: grade de G x G cores
 
 
 def _uv(cor):
     i = CORES.index(cor)
-    return ((i % 4) + 0.5) / 4, 1 - ((i // 4) + 0.5) / 4
+    return ((i % G) + 0.5) / G, 1 - ((i // G) + 0.5) / G
 
 
 class Modelo:
@@ -245,6 +248,81 @@ def tijolos() -> Modelo:
     return m
 
 
+# ---- janelas de correr (kit_janelas_br.py): vão da janela comum das paredes, u 0,214-0,770 do tile e
+# 1,08-2,10 m de altura (kit_ciep._vao_padrao); 2,8 m = um andar
+JA, JB = 0.214 - 0.5, 0.770 - 0.5
+JZ0, JZ1 = 1.08 / 2.8 * ANDAR, 2.10 / 2.8 * ANDAR
+JANELA_TIPOS = {0: ("aluminio", None), 8: ("branco", None), 16: ("branco", "branco"), 24: ("madeira", "madeira")}
+
+
+def janela_n(base: int, estado: str) -> Modelo:
+    """Janela de correr na parede N (y = -0.5); a câmera vê o lado de +y (o de fora, na fachada)."""
+    caix, ven = JANELA_TIPOS[base]
+    m = Modelo()
+    y0 = -0.5
+    meio = (JA + JB) / 2
+
+    def folha(x0, x1, d, vidro=True, quebrado=False):
+        if vidro:
+            z1 = JZ0 + (JZ1 - JZ0) * (0.35 if quebrado else 1.0)     # caco embaixo
+            m.quad([(x0, y0 + d, JZ0), (x1, y0 + d, JZ0), (x1, y0 + d, z1), (x0, y0 + d, z1)], "vidro")
+        m.caixa(x0, x1, y0 + d - 0.008, y0 + d + 0.008, JZ0, JZ0 + 0.04, caix)
+        m.caixa(x0, x1, y0 + d - 0.008, y0 + d + 0.008, JZ1 - 0.04, JZ1, caix)
+        m.caixa(x0, x0 + 0.03, y0 + d - 0.008, y0 + d + 0.008, JZ0, JZ1, caix)
+        m.caixa(x1 - 0.03, x1, y0 + d - 0.008, y0 + d + 0.008, JZ0, JZ1, caix)
+
+    def veneziana(x0, x1, d):
+        m.caixa(x0, x1, y0 + d - 0.01, y0 + d + 0.01, JZ0, JZ1, ven)
+        z = JZ0 + 0.08
+        while z < JZ1 - 0.06:
+            m.caixa(x0 + 0.03, x1 - 0.03, y0 + d + 0.01, y0 + d + 0.014, z, z + 0.025, f"{ven}_sombra")
+            z += 0.09
+
+    m.caixa(JA - 0.02, JB + 0.02, y0, y0 + 0.05, JZ0 - 0.03, JZ0, caix)          # marco
+    m.caixa(JA - 0.02, JB + 0.02, y0, y0 + 0.05, JZ1, JZ1 + 0.03, caix)
+    m.caixa(JA - 0.02, JA, y0, y0 + 0.05, JZ0, JZ1, caix)
+    m.caixa(JB, JB + 0.02, y0, y0 + 0.05, JZ0, JZ1, caix)
+    sv, qb = estado == "sem_vidro", estado == "quebrada"
+    if ven is None:
+        if estado == "aberta":
+            folha(JA, meio + 0.03, 0.01)
+            folha(JA + 0.01, meio + 0.04, 0.03)
+        else:
+            folha(JA, meio + 0.03, 0.01, not sv, qb)
+            folha(meio - 0.03, JB, 0.03, not sv, qb)
+    elif estado == "fechada":
+        folha(JA, meio + 0.03, 0.005)
+        folha(meio - 0.03, JB, 0.017)
+        veneziana(JA, meio + 0.03, 0.035)
+        veneziana(meio - 0.03, JB, 0.055)
+    else:
+        folha(JA, meio + 0.03, 0.005, not sv)
+        if qb:
+            folha(meio - 0.03, JB, 0.017, True, True)
+        veneziana(JA, meio + 0.03, 0.035)
+        veneziana(JA + 0.01, meio + 0.04, 0.055)
+    return m
+
+
+def para_oeste(n: Modelo) -> Modelo:
+    """A peça da parede N espelhada para a parede O (x <-> y): o lado aberto fica no mesmo u do desenho
+    (u cresce de oeste para leste na parede N e de norte para sul na O)."""
+    m = Modelo()
+    m.f = list(n.f)
+    m.v = [(y, x, z) for x, y, z in n.v]
+    return m
+
+
+def janelas() -> dict[str, Modelo]:
+    out = {}
+    for base in JANELA_TIPOS:
+        for desloc, estado in ((0, "fechada"), (2, "aberta"), (4, "quebrada"), (6, "sem_vidro")):
+            n = janela_n(base, estado)
+            out[f"rsb_janelas_casa_01_{base + desloc}"] = para_oeste(n)
+            out[f"rsb_janelas_casa_01_{base + desloc + 1}"] = n
+    return out
+
+
 def pecas() -> dict[str, Modelo]:
     t = tanque_s()
     cad = {c: cadeira_fio_s(c) for c in ("fio_vermelho", "fio_azul", "fio_verde")}
@@ -265,6 +343,7 @@ def pecas() -> dict[str, Modelo]:
                 "rsb_objetos_laje_01_9": ant.girado(2), "rsb_objetos_laje_01_10": ant.girado(3),
                 "rsb_objetos_laje_01_11": varal_x(), "rsb_objetos_laje_01_12": varal_x().girado(1),
                 "rsb_objetos_laje_01_13": tijolos()})
+    out.update(janelas())
     return {   # nome da peça do jogo -> modelo
         **out,
         "rsb_objetos_casa_01_0": t,                # frente S
@@ -280,9 +359,9 @@ def main() -> int:
     PASTA.mkdir(parents=True, exist_ok=True)
     for f in PASTA.glob("*.obj"):
         f.unlink()
-    img = Image.new("RGB", (4, 4), (255, 0, 255))
+    img = Image.new("RGB", (G, G), (255, 0, 255))
     for i, c in enumerate(CORES):
-        img.putpixel((i % 4, i // 4), PALETA[c])
+        img.putpixel((i % G, i // G), PALETA[c])
     img.resize((64, 64), Image.NEAREST).save(PASTA / f"{NOME}.png")
     (PASTA / f"{NOME}.mtl").write_text(f"newmtl {NOME}\nKd 1 1 1\nKa .25 .25 .25\nKs 0 0 0\nd 1\nillum 1\nmap_Kd {NOME}.png\n",
                                        encoding="utf-8")

@@ -225,5 +225,28 @@ def zonas(sketch: dict, kit: Path, presets: dict[str, str]) -> list[dict]:
                   or presets.get(f"{mapa[shop].get('planta')}:{lado}")) if lado else None
         print(f"  {tags.get('name', shop)}: rua ao {lado} -> {planta or 'gerador do KnoxMap'}", flush=True)
         if planta:
-            zs.append({"name": tags.get("name", shop), "ring": zona, "settings": {}, "presets": [planta]})
+            zs.append({"name": tags.get("name", shop), "ring": zona, "settings": {}, "presets": [planta],
+                       "_lote": anel})
+    return _separar(zs)
+
+
+def _separar(zs: list[dict]) -> list[dict]:
+    """K73: a zona alargada (FOLGA_ZONA) de uma cópia não pode cobrir o lote vizinho. Com casas e
+    prédios copiados lado a lado (vão de 2 tiles), as zonas alargadas se cruzavam e o KnoxMap dava
+    ao prédio a planta da casa do lado. Cada zona perde o que fica a 1 tile ou menos de outro lote
+    copiado (metade do vão: o vão se divide entre os dois)."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    lotes = [Polygon(z["_lote"]) for z in zs]
+    perto = [Polygon(_alargar(z["_lote"], 1)) for z in zs]
+    for i, z in enumerate(zs):
+        outros = [perto[j] for j in range(len(zs)) if j != i and perto[j].intersects(Polygon(z["ring"]))]
+        if outros:
+            g = Polygon(z["ring"]).difference(unary_union(outros))
+            if g.geom_type != "Polygon":
+                partes = [p for p in getattr(g, "geoms", []) if p.geom_type == "Polygon"]
+                g = max(partes, key=lambda p: p.intersection(lotes[i]).area) if partes else lotes[i]
+            if not g.is_empty:
+                z["ring"] = [list(c) for c in g.exterior.coords]
+        z.pop("_lote")
     return zs
