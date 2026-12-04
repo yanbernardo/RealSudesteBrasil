@@ -211,6 +211,16 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
         R.add("morros_visuais", "ok" if not ruins else "falha",
               f"{len(cfg['morrosVisuais'])} morros" + ("; base fechada, rocha no lugar" if not ruins else "; " + "; ".join(ruins)))
 
+    # K69: o KnoxMap põe uma agulha de campanário (pilha de ramps_01_19) ao lado de toda
+    # igreja; prédio-marco desenhado (paredes do Kit Brasil) não pode ganhar uma
+    agulhas = [k for k, p in chao.items() if "ramps_01_19" in p]
+    coladas = [k for k in agulhas if any(any(n.startswith("rsb_paredes_") for n in chao.get((k[0] + dx, k[1] + dy), []))
+                                         for dx in range(-2, 3) for dy in range(-2, 3))]
+    R.add("agulhas_marcos", "ok" if not coladas else "falha",
+          f"{len(agulhas)} agulhas de igreja do KnoxMap; " + ("nenhuma colada em prédio desenhado" if not coladas
+                                                               else f"{len(coladas)} coladas em prédio desenhado"),
+          exemplos=coladas[:5])
+
     # U46
     R.add("faixas_pedestre", "ok" if cfg.get("semFaixasPedestre") else "aviso",
           "faixas de pedestre do KnoxMap desligadas" if cfg.get("semFaixasPedestre")

@@ -40,3 +40,14 @@ Ao terminar, clique em **Copiar resultado** e cole na conversa.
 - [ ] No Viewpoint, com "Model packs' models within" em 16: da praia aparecem as 3 estações e o cabo reto até o Pão de Açúcar, por cima dos morros. ______
 - [ ] O cabo não entra no morro em nenhum trecho e as cabines ficam penduradas no cabo. ______
 - [ ] Com o anel em 6: perto da praia aparece a parte de baixo do bondinho (o resto some de longe, esperado).
+
+## 6. Igreja da Candelária (teleporte: "Igreja da Candelaria - em frente a fachada")
+Só depois de instalar a versão nova (ainda não instalada).
+- [ ] Visão isométrica: a fachada com as duas torres, a cúpula com a cruz e as torres com o bulbo aparecem inteiras, sem pedaços faltando. ______
+- [ ] As 3 portas da fachada (a do meio é dupla) e as portas dos lados abrem e fecham.
+- [ ] Dentro: bancos virados para o altar, colunas, piso de mármore, paredes de mármore vermelho e rosado. ______
+- [ ] Uma janela de igreja (em arco) abre e fecha.
+- [ ] Interruptor: cada cômodo tem um (nave, capela-mor, sacristia, escritório, banheiro, depósito, vestíbulo, torres, coro); ao ligar, os lustres e as arandelas acendem. ______
+- [ ] Escada da torre: dá para subir até o alto (3º andar) e, no 1º andar, entrar no coro alto com o órgão.
+- [ ] No Viewpoint: a cúpula e o alto das torres aparecem em 3D em cima da igreja. ______
+- [ ] O que achou do tamanho e do jeito da igreja: ______

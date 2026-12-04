@@ -80,6 +80,8 @@ plain white background, no ground, no mountain, no clouds, no shadow, no text, n
 - Ajustes: limite de ~10.000 faces, textura padrão, quad mesh desligado; baixar em **GLB**.
 
 **Igreja da Candelária (foto ou texto; 04/12/2026)**
+
+> **Não usar (04/12/2026, D-52):** o usuário decidiu que a Candelária é um prédio entrável feito como os do jogo (`candelaria_tbx.py`); só a cúpula e o alto das torres são 3D, feitos em código (`candelaria_cupula.py`). O prompt fica só como referência.
 ```
 Candelaria Church of Rio de Janeiro, large late-baroque and neoclassical Catholic basilica,
 long rectangular nave with a tall central dome over the crossing near the back,

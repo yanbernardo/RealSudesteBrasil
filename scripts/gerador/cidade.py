@@ -1415,7 +1415,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                           {"rsb_copia": m["chave"], "rsb_frente": lado, "name": m["nome"],
                            **({"rsb_legenda": m["legenda"]} if m.get("legenda") else {})}, m["andares"], "marco")
                 resumo["marcos"][m["nome"]] = [lado, [round(v) for v in Q[k].caixa(*ret).bounds]]
-                marcos_feitos.append((m.get("tipo", "hotel"), Q[k].caixa(*ret).centroid))
+                marcos_feitos.append((m.get("legenda") or m.get("tipo", "hotel"), Q[k].caixa(*ret).centroid))
                 break
 
     # 1) Serviços especiais, no quarteirão mais perto do ponto real. Mesmo tipo
