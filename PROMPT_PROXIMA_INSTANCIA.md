@@ -6,6 +6,9 @@
 - D-49: reservas novas (Jardim Botânico, Parque Lage, Forte de São João, faixa do Aterro do Flamengo); folga de 2 tiles em volta de toda reserva (K71). Item novo e 2 teleportes no `TESTE_RIO_PILOTO.md`.
 - K12 olhado nas imagens: não parece mais erro; o usuário julga no teste. U2/U3 eram de prédios reais do OSM (T1); o gerador atual não faz prédio girado nem suspenso.
 - A11: o PC desligou no meio do trabalho; Git consertado (índice e ponteiro do ramo zerados) e `conferir_mapa.py` restaurado.
+- U4 (em parte): prédio de apartamento brasileiro desenhado à mão (`predio_br_tbx.py`, 10 x 11, portaria, 1 apartamento de 1 quarto por andar, área de serviço com tanque de cimento do Kit Brasil, caixa d'água na laje; 5/8/11/14 andares, 4 frentes); metade das vagas de prédio no Rio piloto (48). Parte 4 nova no `TESTE_RIO_PILOTO.md` com teleporte.
+- `kit_3d.py`: modelos 3D do Viewpoint para 40 peças de objeto do Kit Brasil (pacote `rsb_kit`, instalado pelo pipeline). Paredes e pisos do Kit já tinham 3D pelo próprio Viewpoint (peças de parede/piso comuns).
+- Tudo **instalado (04/12/2026, noite)**, sem teste em jogo.
 - **Falta:** o usuário jogar `TESTE_RELEVO_10.md` e `TESTE_RIO_PILOTO.md`.
 
 ## ESTADO ANTERIOR (04/12/2026, tarde): Candelária no gramado perto da Praça Pio X, gerada, APROVADA e instalada (sem teste em jogo); ramo claude/autonomo-0412
