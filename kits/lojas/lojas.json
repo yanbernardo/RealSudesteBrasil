@@ -69,7 +69,7 @@
    "origem": "Knox County, celula 23_20, predio 51 (quartel de Louisville: firegarage, firestorage, alojamento, academia; 26 x 20, portoes da garagem ao sul)"
   }
  },
- "candelaria": {"vanilla": [{"arquivo": "../marcos/candelaria_S.tbx", "frente": "S"}], "origem": "Desenhada à mão (scripts/gerador/candelaria_tbx.py; peças kit_candelaria.py e candelaria_cupula.py): Igreja da Candelária entrável, fachada para o sul"},
+ "candelaria": {"vanilla": [{"arquivo": "../marcos/candelaria_E.tbx", "frente": "E"}], "origem": "Desenhada à mão (scripts/gerador/candelaria_tbx.py; peças kit_candelaria.py e candelaria_cupula.py): Igreja da Candelária entrável, fachada para o leste como a real (--frente E), na Praça Pio X"},
  "hotel_atlantida": {
   "vanilla": [
    {

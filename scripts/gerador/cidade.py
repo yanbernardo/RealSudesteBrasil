@@ -1205,6 +1205,72 @@ def com_cruzamentos(ruas):
     return out
 
 
+def pracas_marcos(ruas, tipos, n_av, kit, relatorio):
+    """Prédio-marco no LUGAR REAL, numa praça com rua em volta (kit "predios_marco" com "praca"; ex.: a
+    Candelária na Praça Pio X, pedido do usuário em 04/12/2026, D-51). A "caixa" é o prédio; tudo o que
+    passa a menos de "afastamento" dela é cortado, e uma rua em volta liga as pontas cortadas. Com "oeste",
+    essa avenida faz o lado oeste da praça (a Candelária tem as costas na Av. Rio Branco, onde a Presidente
+    Vargas termina) e a rua em volta só tem os lados norte, leste e sul, das duas pontas na avenida."""
+    for m in kit.get("predios_marco", []):
+        pr = m.get("praca")
+        if not pr:
+            continue
+        x0, y0, x1, y1 = pr["caixa"]
+        d = pr.get("afastamento", 7)
+        P = box(x0 - d, y0 - d, x1 + d, y1 + d)
+        av = None
+        if pr.get("oeste"):
+            av = linemerge([l for l, t in zip(ruas, tipos) if t[2] == pr["oeste"]])
+            if av.is_empty:
+                raise ValueError(f"praça de {m['nome']}: a avenida {pr['oeste']} não está no mapa")
+
+            def x_em(y):
+                corte = av.intersection(LineString([(x0 - 80, y), (x0, y)]))
+                pts = [g for g in getattr(corte, "geoms", [corte]) if g.geom_type == "Point"]
+                if not pts:
+                    raise ValueError(f"praça de {m['nome']}: a {pr['oeste']} não passa a oeste em y = {y}")
+                return max(p.x for p in pts)
+            nx, sx = x_em(y0 - d), x_em(y1 + d)
+            trecho = linemerge(av.intersection(box(x0 - 80, y0 - d - 1e-6, x0, y1 + d + 1e-6)))
+            folga = min(trecho.distance(box(x0, y0, x1, y1)), 99)
+            if trecho.geom_type == "LineString":
+                cs = list(trecho.coords)
+                if cs[0][1] > cs[-1][1]:
+                    cs.reverse()
+            else:
+                cs = [(nx, y0 - d), (sx, y1 + d)]
+            # entre a avenida e o prédio também é praça (o lado oeste da volta é a própria avenida)
+            P = P.union(Polygon(cs + [(x0, y1 + d), (x0, y0 - d)]).buffer(0))
+            volta = LineString([(nx, y0 - d), (x1 + d, y0 - d), (x1 + d, y1 + d), (sx, y1 + d)])
+        else:
+            folga = None
+            volta = LineString([(x0 - d, y0 - d), (x1 + d, y0 - d), (x1 + d, y1 + d), (x0 - d, y1 + d), (x0 - d, y0 - d)])
+        novas_av, novas = [], []
+        cortadas = []
+        for i, (l, t) in enumerate(zip(ruas, tipos)):
+            if av is not None and t[2] == pr["oeste"] or not l.intersects(P):
+                (novas_av if i < n_av else novas).append((l, t))
+                continue
+            cortadas.append(t[2] or t[0])
+            for q in linhas(l.difference(P)):
+                if q.length < 2:
+                    continue
+                cs = list(q.coords)
+                for k in (0, -1):           # ponta cortada: em cima da rua em volta (ou da avenida do oeste)
+                    pt = Point(cs[k])
+                    for alvo in (volta, av):
+                        if alvo is not None and alvo.distance(pt) < 0.5:
+                            cs[k] = tuple(alvo.interpolate(alvo.project(pt)).coords[0])
+                            break
+                (novas_av if i < n_av else novas).append((LineString(cs), t))
+        novas.append((volta, ("residential", 6, pr.get("nome", ""))))
+        ruas = [l for l, _t in novas_av] + [l for l, _t in novas]
+        tipos = [t for _l, t in novas_av] + [t for _l, t in novas]
+        n_av = len(novas_av)
+        relatorio[m["nome"]] = {"cortadas": sorted(set(cortadas)), "folga_oeste": None if folga is None else round(folga, 1)}
+    return com_cruzamentos(ruas), tipos, n_av
+
+
 # ---------------------------------------------------------------- lotes
 def pontos_reais(dados, kit, recorte):
     lojas, especiais = [], {}
@@ -1390,6 +1456,20 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
     resumo["marcos"] = {}
     marcos_feitos = []      # (tipo, centro): um marco-igreja conta como a igreja do bairro (sem genérica ao lado)
     for m in kit.get("predios_marco", []):
+        if m.get("praca"):      # no lugar real, na praça aberta por pracas_marcos (sem procurar lote)
+            x0, y0, x1, y1 = m["praca"]["caixa"]
+            lado = next(iter(m["frentes"]))
+            lote = box(x0, y0, x1, y1)
+            for B in Q:
+                if B.caixa(0, 0, *B.M.shape).intersects(lote):
+                    r0, c0 = y0 - B.y0, x0 - B.x0
+                    B.ocupar(max(r0, 0), max(c0, 0), y1 - y0 + min(r0, 0), x1 - x0 + min(c0, 0), vao=VAO_COPIA)
+            registrar(m.get("tipo", "hotel"), lote,
+                      {"rsb_copia": m["chave"], "rsb_frente": lado, "name": m["nome"],
+                       **({"rsb_legenda": m["legenda"]} if m.get("legenda") else {})}, m["andares"], "marco")
+            resumo["marcos"][m["nome"]] = [lado, [x0, y0, x1, y1]]
+            marcos_feitos.append((m.get("legenda") or m.get("tipo", "hotel"), lote.centroid))
+            continue
         p = Point(grade.latlon_para_tile(m["lat"], m["lon"]))
         cand = []
         for k in centros.query(p.buffer(m.get("raio", 60))):     # perto do lugar real, não no bairro vizinho
@@ -1730,6 +1810,21 @@ def main() -> int:
         if a.get("Tipo") in ("Área urbanizada", "Outros equipamentos urbanos") and g.intersects(recorte_ll):
             urb.append(tiles(g.buffer(0)))
     urbano = unary_union(urb).intersection(recorte).intersection(terra).buffer(-1).buffer(1)
+    # Praça de marco perto da água (a Candelária, em escala de jogo, chega à beira da baía): a praça
+    # e uma margem viram terra urbana (o Centro ali é aterro de verdade); sem isso entrava mar nos
+    # recortes da planta da igreja
+    for m in kit.get("predios_marco", []):
+        if m.get("praca"):
+            x0, y0, x1, y1 = m["praca"]["caixa"]
+            d = m["praca"].get("afastamento", 7) + m["praca"].get("aterro", 6)
+            aterro = box(x0 - d, y0 - d, x1 + d, y1 + d).intersection(recorte)
+            # em volta, canal de água mais estreito que 6 tiles também vira terra (ao norte da praça
+            # sobrava um canal de 3-5 tiles entre um lote e o píer, e a parede ficava colada na água)
+            zona = box(x0 - d - 15, y0 - d - 15, x1 + d + 15, y1 + d + 15)
+            perto = mar.intersection(zona).difference(aterro)
+            largo = perto.buffer(-3).buffer(3).intersection(perto)
+            aterro = aterro.union(perto.difference(largo)).intersection(recorte)
+            mar, terra, urbano = mar.difference(aterro), terra.union(aterro), urbano.union(aterro)
 
     aceitas, info, moldadas = esqueleto(dados, kit, recorte, terra)
     # Areia também do lado da terra, da costa até a avenida da orla (o resto
@@ -1821,6 +1916,10 @@ def main() -> int:
     sobra = []
     ligar_ilhas(ruas, terra, recorte, sobra, morros)
     print("ilhas no fim:", sobra, flush=True)
+    rel_praca = {}
+    ruas, tipos, n_av = pracas_marcos(ruas, tipos, n_av, kit, rel_praca)
+    if rel_praca:
+        print("praças de marcos:", rel_praca, flush=True)
     # conferência (fora do Git): cada rua com tipo, nome e coordenadas em tiles
     (png.parent / "ruas_debug.json").write_text(json.dumps(
         {"esqueleto": [{"nome": nm, "tipo": k, "coords": [[round(x, 1), round(y, 1)] for x, y in l.coords]}
@@ -1831,6 +1930,10 @@ def main() -> int:
 
     corredor = unary_union([l.buffer(FAIXA_AVENIDA if i < n_av else RECUO - 0.5)
                             for i, l in enumerate(ruas)])
+    # praça de marco: a ponta de uma avenida cortada na rua em volta não come o terreno do prédio
+    for m in kit.get("predios_marco", []):
+        if m.get("praca"):
+            corredor = corredor.difference(box(*m["praca"]["caixa"]))
     livre = urbano.difference(nao_construir).difference(corredor).difference(lagoas)
     # U48: nenhum lote encostado na água sem nada no meio (no Arpoador, posto e prédio
     # saíam na beira do mar); fica uma faixa de chão livre de BORDA_AGUA tiles

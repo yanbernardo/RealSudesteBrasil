@@ -16,7 +16,7 @@ Antes:
 
 Ao terminar, clique em **Copiar resultado** e cole na conversa.
 
-## 1. Com "Model packs' models within" em 6
+## 1. Com "Model packs' models within" em 6 (teleporte "1-2. Cristo Redentor")
 - [ ] Saindo do mirante e andando para trás, o Cristo 3D vira a coluna sem ficar um trecho invisível.
 - [ ] Na hora da troca, as duas coisas não aparecem juntas (ou só por um instante).
 - [ ] Voltando para perto, a coluna vira o Cristo 3D de novo (sem precisar trocar de visão). ______
@@ -29,25 +29,28 @@ Ao terminar, clique em **Copiar resultado** e cole na conversa.
 ## 3. Desempenho
 - [ ] FPS com o relevo ligado: ______ (no 9º teste: 106)
 
-## 4. Pão de Açúcar (teleporte, grupo TESTE)
-- [ ] "Praia Vermelha - Pão de Açúcar visto de baixo": o morro fica bonito visto de baixo (rocha cinza nos paredões, mata no resto). ______
-- [ ] "Pé do Pão de Açúcar": as pedras grandes na base não deixam passar; não achei um jeito de subir. ______
+## 4. Pão de Açúcar (teleportes "4. ...", grupo TESTE)
+- [ ] "4. Praia Vermelha": o morro fica bonito visto de baixo (rocha cinza nos paredões, mata no resto). ______
+- [ ] "4. Pe do Pao de Acucar": as pedras grandes na base não deixam passar; não achei um jeito de subir. ______
 - [ ] O Morro da Urca continua com cara de mata (pouca rocha).
 
-## 5. Bondinho (teleporte: "Bondinho - estação da Praia Vermelha")
+## 5. Bondinho (teleporte "5. Bondinho - estacao da Praia Vermelha")
 - [ ] Visão isométrica (sem Viewpoint): a estação perto da areia e o cabo subindo em arco com as cabines aparecem sem pedaços faltando. ______
 - [ ] Dá para andar por baixo do cabo; só as estações bloqueiam. Não dá para entrar nem embarcar.
 - [ ] No Viewpoint, com "Model packs' models within" em 16: da praia aparecem as 3 estações e o cabo reto até o Pão de Açúcar, por cima dos morros. ______
 - [ ] O cabo não entra no morro em nenhum trecho e as cabines ficam penduradas no cabo. ______
 - [ ] Com o anel em 6: perto da praia aparece a parte de baixo do bondinho (o resto some de longe, esperado).
 
-## 6. Igreja da Candelária (teleporte: "Igreja da Candelaria - em frente a fachada")
-Só depois de instalar a versão nova (ainda não instalada).
-- [ ] Visão isométrica: a fachada com as duas torres, a cúpula com a cruz e as torres com o bulbo aparecem inteiras, sem pedaços faltando. ______
+## 6. Igreja da Candelária (teleportes "6. Candelaria - ...")
+Só depois de instalar a versão nova (ainda não instalada). Agora ela fica no lugar real, na Praça Pio X, com a fachada para o leste
+(para o lado da baía) e as costas na Av. Rio Branco, onde a Presidente Vargas termina; uma rua contorna os outros três lados.
+- [ ] "em frente a fachada": a fachada com as duas torres, a cúpula com a cruz e as torres com o bulbo aparecem inteiras, sem pedaços faltando. ______
+- [ ] A rua em volta da praça liga nas outras ruas (dá para dar a volta de carro na igreja). ______
+- [ ] "atras, na Av. Rio Branco": a Presidente Vargas chega nas costas da igreja e a Rio Branco passa por trás.
 - [ ] As 3 portas da fachada (a do meio é dupla) e as portas dos lados abrem e fecham.
-- [ ] Dentro: bancos virados para o altar, colunas, piso de mármore, paredes de mármore vermelho e rosado. ______
+- [ ] "dentro, no meio da nave": bancos virados para o altar (a oeste), colunas, piso de mármore, paredes de mármore vermelho e rosado. ______
 - [ ] Uma janela de igreja (em arco) abre e fecha.
 - [ ] Interruptor: cada cômodo tem um (nave, capela-mor, sacristia, escritório, banheiro, depósito, vestíbulo, torres, coro); ao ligar, os lustres e as arandelas acendem. ______
-- [ ] Escada da torre: dá para subir até o alto (3º andar) e, no 1º andar, entrar no coro alto com o órgão.
+- [ ] "dentro da torre sul": a escada sobe até o alto (3º andar) e, no 1º andar, dá para entrar no coro alto com o órgão.
 - [ ] No Viewpoint: a cúpula e o alto das torres aparecem em 3D em cima da igreja. ______
 - [ ] O que achou do tamanho e do jeito da igreja: ______

@@ -148,7 +148,7 @@ class Girado:
     def mob(self, nivel, movel, x, y, orient):
         nome, _camada, orients = self.p.moveis[movel]
         pes = [tuple(map(int, k.split(","))) for k in orients[orient]]
-        novo = orient if len(orients) == 1 else GIRO[orient]        # lustre: sem lado
+        novo = orient if nome.startswith("lustre") else GIRO[orient]     # lustre pendurado: sem lado
         if novo not in orients:
             troca = TROCA.get((nome, novo), "?")
             if troca == "?":

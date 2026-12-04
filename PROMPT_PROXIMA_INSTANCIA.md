@@ -1,6 +1,11 @@
 # Prompt para a próxima instância (atualizado em 04/12/2026)
 
-## ESTADO (04/12/2026, manhã): Igreja da Candelária entrável, gerada e APROVADA, não instalada
+## ESTADO (04/12/2026, tarde): Candelária no lugar real (Praça Pio X), gerada e APROVADA, não instalada
+
+- Fachada para o leste (`candelaria_tbx.py --frente E`, classe `Girado`), cúpula girada junto (`"giro"` na planta; peças refeitas em `saida/candelaria/cupula_E`). `cidade.py: pracas_marcos` corta as ruas na caixa + 7 tiles e faz a rua em volta de ponta a ponta na Av. Rio Branco (lado oeste); o prédio entra direto na caixa. Aterro da praça e dos canais de água estreitos em volta (K70). Teleporte TESTE: só os 9 pontos do `TESTE_RELEVO_10.md` (regra do usuário: teleporte para todo lugar do teste, e tirar os que não serão usados).
+- **Falta:** instalar (jogo fechado) e o usuário jogar o `TESTE_RELEVO_10.md` (partes 1 a 6).
+
+## ESTADO ANTERIOR (04/12/2026, manhã): Igreja da Candelária entrável, gerada e APROVADA, não instalada
 
 - **Candelária (D-52):** construção comum do jogo, não modelo do Tripo. Paredes de cantaria e mármore e pisos de mármore próprios (`scripts/gerador/kit_candelaria.py`, folhas em `kits/tiles/`, filtro D-46); planta 26 × 44, fachada ao sul (a planta real, 42 × 29 virada a leste, não cabia no quarteirão), ~77 tiles do ponto real (que cai num cruzamento). `scripts/gerador/candelaria_tbx.py` grava `kits/marcos/candelaria_S.tbx` (16 cômodos: nave, transepto, capela-mor, sacristia, escritório, banheiro, depósito, vestíbulo, torres em 4 andares, coro com órgão); portas e janelas do jogo (abrem), escadas nas duas torres e no coro, bancos, altares, lustres de cristal, arandelas e um interruptor por cômodo. Cúpula e alto das torres: `candelaria_cupula.py` → folha `rsb_cupula_candelaria_01` (466 peças) + pacote do Viewpoint `rsb_marcos`. No kit: `predios_marco` com `"tipo": "townhall"`, `"legenda": "church"` (K69: o KnoxMap põe agulha `ramps_01_19` ao lado de todo prédio do tipo church; regra `agulhas_marcos` no conferidor). `cidade.py` não põe a igreja genérica perto do marco. Ponto TESTE "Igreja da Candelaria - em frente a fachada (entravel)".
 - **Falta:** instalar (jogo fechado) e o usuário jogar `TESTE_RELEVO_10.md` (partes 1 a 6). Nada da Candelária foi visto em jogo nem no Viewpoint.
