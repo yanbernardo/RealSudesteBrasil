@@ -490,7 +490,28 @@ Construção especial e rara nas favelas do RJ, para dar história e um bom pont
 - **Como o Viewpoint 0.1.7 faz o relevo** (lido do Viewpoint.jar): grade de alturas em metros, um ponto a cada 4 quadrados, a partir do quadrado (0, 0) do mundo; só monta a grade para o Muldraugh (pasta "Muldraugh, KY"), com alturas que vêm dentro do próprio jar. Os shaders levantam tudo (chão, prédios, modelos, personagens) pela grade; a referência é o chão sob a câmera (fica em 0). Altura na tela, em quadrados = metros × Height (opção, padrão 0,5) × 0,82. O Rolling Hills (D-26) não estava instalado; a referência usada foi o addon de relevo do Real USA (só lido, não copiado).
 - **Addon `rsb_relevo`** (D-26, opcional, Java/ZombieBuddy; código em `addons/rsb_relevo/src/rsbrelevo/`, compilado e instalado por `scripts/addon_relevo.py`): entrega a nossa grade ao Viewpoint só no nosso mundo e desloca todas as leituras para a origem do arquivo (K52). Tudo por reflexão e com try/catch: um erro desliga o addon e devolve o Viewpoint ao normal.
 - **Arquivo de alturas** (`scripts/gerador/relevo.py`, gravado na instalação pelo pipeline em `<mod do mapa>/common/media/relevo/rsb_relevo.bin`): Copernicus GLO-30 (`dados/dem/`, 46 MB, bloco S23 W044), picos corrigidos (K53, `"relevo"` no kit da cidade), prédios em patamares quando o desnível é pequeno, mirante do Cristo plano no topo (704 m), bordas descendo até o mar. Escala 1:10 com o Height padrão; **1:15 = Height 0,33** (o usuário compara no próprio jogo, D-27).
-- Falta: teste em jogo (aparência, FPS, prédios em encosta, trilha do Cristo, Pão de Açúcar ao longe); depois, o trajeto D-30 do Pão de Açúcar.
+- ~~Falta: teste em jogo (aparência, FPS, prédios em encosta, trilha do Cristo, Pão de Açúcar ao longe)~~: feito em 9 rodadas (`TESTE_RELEVO_CRISTO.md` e `TESTE_RELEVO_2.md` a `_9.md`, 03 e 04/12/2026); o trajeto D-30 do Pão de Açúcar continua por fazer.
+
+**Andamento (04/12/2026, noite, PC potente): 9 testes em jogo feitos, 10º instalado.**
+- **Aprovado em jogo:**
+  - Relevo da Zona Sul (D-27: morros a 1:6,7, cidade a 1:15, versão "cidade" como principal) e mar no nível certo.
+  - Praia em rampa até a Av. Atlântica (K63) e ruas e casas da cidade (K60, K62, K65).
+  - Pão de Açúcar encorpado com topo em cúpula, e Urca sem a rua inventada pelo morro (K67).
+  - Túnel Zuzu Angel como corte no morro, inclusive a rua sem nome da boca (K66).
+  - Mirante do Cristo plano até a grade, mãos inteiras e trilha (K64).
+  - Cristo 2x no 3D de perto (D-51).
+  - Cristo de longe como cruz clara no alto do Corcovado, com os braços no ar (K61; addon 0.3.4 a 0.3.6).
+  - FPS de 102 a 120 com o relevo ligado (106 no 9º teste).
+- **Instalado no 10º teste, sem teste em jogo (addon 0.3.7, `TESTE_RELEVO_10.md`):**
+  - Braços de longe com 1 andar de grossura.
+  - Coluna logo onde o Cristo 3D acaba, seja qual for o "Model packs' models within" do jogador (K61).
+- **Descoberta do 9º teste:** o "Model packs' models within (chunks)" do Viewpoint (`lod.packRing`) vem em **6** por padrão, menos que os chunks carregados (9). Por isso o Cristo 3D some antes de sair dos chunks carregados.
+- **Pendentes:**
+  1. Com o anel em 6, o Cristo 3D não voltava ao se aproximar (só trocando de visão). O 10º teste compara o anel em 6 e em 16. Se for do Viewpoint, a saída é um patch no addon ou recomendar o anel alto na página do mod: decisão do usuário.
+  2. Morros que mudam de forma ao se aproximar (simplificação do Viewpoint à distância).
+  3. Sombra de longe dos braços até o chão.
+  4. Trajeto D-30 do Pão de Açúcar (passo 4).
+  5. Decisão final de usar o relevo (P10).
 
 ### Etapa 3: Entre cidades (corredor de teste)
 
