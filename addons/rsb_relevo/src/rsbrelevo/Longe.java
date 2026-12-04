@@ -30,6 +30,7 @@ public final class Longe {
     static volatile boolean quebrado;
     static Map<String, float[]> tabela;      // nome -> {coluna, altura, cor}
     static volatile float[] area;            // "@area x0 y0 x1 y1" (tiles do mundo; fim exclusivo)
+    static volatile float[] braco;           // "@braco" (10 números; marco_longe.braco)
     static long proximaTentativa;
     static Field fKind, fHeight, fColour, fShell, fNorth, fPage, fMesh, fVerts;
     static Object[] compartilhados;
@@ -58,11 +59,17 @@ public final class Longe {
                 area = new float[] {Float.parseFloat(p[1]), Float.parseFloat(p[2]), Float.parseFloat(p[3]), Float.parseFloat(p[4])};
                 continue;
             }
+            if (p[0].equals("@braco") && p.length >= 11) {
+                float[] b = new float[10];
+                for (int i = 0; i < 10; i++) b[i] = Float.parseFloat(p[i + 1]);
+                braco = b;
+                continue;
+            }
             if (p.length < 6) continue;
             int cor = (Integer.parseInt(p[3]) & 255) << 16 | (Integer.parseInt(p[4]) & 255) << 8 | (Integer.parseInt(p[5]) & 255);
             t.put(p[0], new float[] {Integer.parseInt(p[1]), Float.parseFloat(p[2]), cor});
         }
-        tabela = t;
+        tabela = t;   // @area e @braco já lidos: camera() só os usa depois
         Relevo.log("marcos de longe: " + t.size() + " peças lidas de " + caminho);
         return t;
     }

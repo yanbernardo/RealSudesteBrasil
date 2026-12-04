@@ -861,6 +861,7 @@ A **beta do RJ** (fim da Etapa 4) fica em ~37–73 sessões: cerca de 3 a 6 mese
 - **04/12/2026 (PC potente) — D-27 mudou:** o usuário escolheu a versão "cidade" do relevo como a principal: cidade a 1:15, morros a 1:6,7 (`"cidade_real": true` no kit; `relevo.cidade_real`). A versão 1:6,7 em tudo fica guardada no mod (`RSB.bat relevo rio_piloto normal`).
 - **04/12/2026 (PC potente) — 7º teste do relevo (K61, K66, K67):** mirante, mãos do Cristo e trilha aprovados; túnel melhor; FPS 118. Feito: Cristo de longe pela área liberada no `far.frag` além do anel dos modelos (addon 0.3.4), topo em cúpula do Pão de Açúcar, corte da rua solta da Urca, ponta da rua sem nome do Zuzu Angel no corte. Checklist `TESTE_RELEVO_8.md`.
 - **04/12/2026 (PC potente, tarde) — 8º teste do relevo:** o Cristo aparece de longe como coluna clara, bem apoiada no morro; Pão de Açúcar arredondado, Urca sem a rua solta, túnel, mirante e cidade aprovados; FPS 102. Falta: o trecho invisível ao se afastar (addon 0.3.5: a coluna começa logo depois dos chunks carregados). Checklist `TESTE_RELEVO_9.md`.
+- **04/12/2026 (PC potente, tarde):** o usuário pediu braços na coluna de longe do Cristo: addon 0.3.6 corta a parte de baixo das caixas dos braços no `far.frag` (K61; `"bracos_longe"` na folha do Cristo, linha `@braco` no `rsb_longe.txt`). Entra no `TESTE_RELEVO_9.md`.
 
 ## 13. Glossário rápido
 

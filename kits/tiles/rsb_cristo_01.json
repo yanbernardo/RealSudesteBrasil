@@ -4,6 +4,7 @@
  "estilo": "pz_v1",
  "marco": "rsb_cristo",
  "frente": "E",
+ "bracos_longe": [7, 9],
  "andares": 11,
  "pecas": [
   {

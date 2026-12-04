@@ -12,6 +12,12 @@ uma linha por peça de marco (folhas kits/tiles/*.json com "marco"), com:
 - altura: altura da caixa em andares, a partir do andar da peça;
 - r g b: cor de longe ("cor_longe" no json da folha; padrão pedra clara).
 O addon também faz toda peça listada ser desenhada em relevo em todas as distâncias do mundo distante.
+
+Braços (K61, 9ª rodada): toda caixa do mundo distante desce até o chão (é uma altura por quadrado).
+Com "bracos_longe": [andar_de_baixo, andar_de_cima] no json da folha, os quadrados fora das fileiras
+do núcleo que têm peça nesses andares viram caixa até o andar de cima, e a linha "@braco" diz ao
+addon onde cortar a parte de baixo dessas caixas (o far.frag descarta a parede entre o pedestal, ou
+o chão, e o andar de baixo do braço). Os braços ficam ao longo do eixo y (norte-sul), como no Cristo.
 """
 from __future__ import annotations
 
@@ -22,6 +28,33 @@ COR_PADRAO = (210, 206, 196)  # pedra-sabão clara, como o Cristo visto de longe
 
 
 NUCLEO = 3   # quadrados do centro (raio): de longe o marco vira uma coluna de (2 * NUCLEO + 1)² quadrados
+
+
+def _bracos(d: dict, nucleo: int) -> tuple[dict, int, int] | None:
+    """Quadrados (dx, dy) de braço: fora das fileiras do núcleo (|dy| > nucleo), com peça entre os
+    andares de "bracos_longe". Devolve {quadrado: andar mais baixo com peça ali}, andar de baixo, topo."""
+    faixa = d.get("bracos_longe")
+    if not faixa:
+        return None
+    base, topo = int(faixa[0]), int(faixa[1])
+    quad: dict = {}
+    for p in d["pecas"]:
+        if not p.get("deslocamento"):
+            continue
+        x, y, z = p["deslocamento"]
+        if abs(y) <= nucleo:
+            continue
+        if base <= z < topo:
+            quad.setdefault((x, y), None)
+    if not quad:
+        return None
+    for p in d["pecas"]:
+        if not p.get("deslocamento"):
+            continue
+        x, y, z = p["deslocamento"]
+        if (x, y) in quad and (quad[(x, y)] is None or z < quad[(x, y)]):
+            quad[(x, y)] = z
+    return quad, base, topo
 
 
 def linhas(pasta_tiles: Path, elevar: dict | None = None) -> list[str]:
@@ -45,12 +78,17 @@ def linhas(pasta_tiles: Path, elevar: dict | None = None) -> list[str]:
         extra = (elevar or {}).get(arq.stem) or {}
         ocupado = {tuple(p["deslocamento"]) for p in d["pecas"] if p.get("deslocamento")}
         altura = max(z for _x, _y, z in ocupado) + 1
+        br = _bracos(d, nucleo)
         for p in d["pecas"]:
             if not p.get("deslocamento"):
                 continue
             x, y, z = p["deslocamento"]
             alt = 0.0
-            if z == 0:
+            if br and (x, y) in br[0]:
+                # braço: a peça mais baixa do quadrado vira caixa até o topo do braço
+                if z == br[0][(x, y)]:
+                    alt = float(br[2] - z)
+            elif z == 0:
                 r = max(abs(x), abs(y))
                 if r <= 1:
                     alt = float(altura)
@@ -84,11 +122,42 @@ def area(pasta_tiles: Path, marcos: list[dict] | None) -> list[int] | None:
     return None
 
 
+def braco(pasta_tiles: Path, marcos: list[dict] | None) -> list[float] | None:
+    """Linha "@braco" do primeiro marco com "bracos_longe": retângulo dos braços (x0 y0 x1 y1, tiles do
+    mundo, fim exclusivo), fileiras do núcleo (m0 m1), fileiras do pé (p0 p1), altura do pedestal e do
+    andar de baixo do braço acima do chão (em andares; +0,5 como em relevo.longe_elevar)."""
+    for m in marcos or []:
+        arq = pasta_tiles / f"{m.get('modelo')}.json"
+        if not m.get("modelo") or "centro_tiles" not in m or not arq.exists():
+            continue
+        d = json.loads(arq.read_text(encoding="utf-8"))
+        nucleo = int(d.get("nucleo_longe", NUCLEO))
+        br = _bracos(d, nucleo)
+        if not br:
+            continue
+        cx, cy = m["centro_tiles"]
+        q = list(br[0])
+        ocupado = {tuple(p["deslocamento"]) for p in d["pecas"] if p.get("deslocamento")}
+        pe = [(x, y) for x, y, z in ocupado if z == 0]
+        k = 0   # pedestal: andares empilhados sem buraco no pé, fora do núcleo
+        while all((x, y, k) in ocupado for x, y in pe if max(abs(x), abs(y)) > nucleo):
+            k += 1
+        return [cx + min(x for x, _ in q), cy + min(y for _, y in q), cx + max(x for x, _ in q) + 1,
+                cy + max(y for _, y in q) + 1, cy - nucleo, cy + nucleo + 1,
+                cy + min(y for _, y in pe), cy + max(y for _, y in pe) + 1, k + 0.5, br[1] + 0.5]
+    return None
+
+
 def gravar(pasta_tiles: Path, destino: Path, elevar: dict | None = None, marcos: list[dict] | None = None) -> int:
     ls = linhas(pasta_tiles, elevar)
     if not ls:
         return 0
     a = area(pasta_tiles, marcos)
+    b = braco(pasta_tiles, marcos)
+    if b:
+        ls = ["@braco " + " ".join(f"{v:g}" for v in b)] + ls
+        if a:   # a área liberada no shell distante passa a cobrir os braços
+            a = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
     if a:
         ls = [f"@area {a[0]} {a[1]} {a[2]} {a[3]}"] + ls
     destino.parent.mkdir(parents=True, exist_ok=True)

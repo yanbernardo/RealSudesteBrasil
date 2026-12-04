@@ -30,7 +30,7 @@ import java.nio.file.Files;
  * no nosso mapa) e escreve uma linha "[RSB Relevo]" no console.txt. Não mexe em nada fora do nosso mundo.
  */
 public final class Relevo {
-    static final String VERSAO = "0.3.5";
+    static final String VERSAO = "0.3.6";
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
@@ -258,6 +258,12 @@ public final class Relevo {
     // agora uRsbMarcoPerto = 0.
     static final String MARCO = "uRsbMarco";
     static final String FAR_DESCARTE = "if (shell > 1.5 || shell > 0.5 && (vFace != 0 || vHeight > 0.01)) discard;";
+    // K61 (9ª rodada): os braços. Toda caixa de longe desce até o chão; nas caixas dos braços (linha
+    // @braco de rsb_longe.txt) a parede entre o pedestal (ou o chão) e o andar de baixo do braço é
+    // descartada, e o braço fica no ar. A altura é medida acima do relevo de verdade, em andares.
+    static final String BRACO = "uRsbBraco";
+    static final String FAR_NORMAL = "  vec3 n = reliefNormalAt(NORMALS[vFace], world);";
+    static volatile int programasComBraco;
 
     /** Troca o primeiro "clamp(node," depois de 'funcao' (no corpo dela) por 'novo'; -1 se não achou. */
     private static String trocarNoCorpo(String t, String funcao, String novo) {
@@ -278,6 +284,11 @@ public final class Relevo {
         if (texto != null && texto.indexOf(FAR_DESCARTE) >= 0 && texto.indexOf("rsbMarco(") < 0) {
             texto = texto.replace(FAR_DESCARTE, "if (!rsbMarco(world, vPos) && (shell > 1.5 || shell > 0.5 && (vFace != 0 || vHeight > 0.01))) discard;");
             log("marcos de longe: caixas do marco liberadas no shell distante (" + nome + ")");
+            if (texto.indexOf(FAR_NORMAL) >= 0 && texto.indexOf("const vec2 INSIDE[5]") >= 0 && texto.indexOf("uniform float uInterior;") >= 0) {
+                texto = texto.replace(FAR_NORMAL, "  if (uInterior < 0.5 && vFace != 0 && rsbBracoCorta(world + INSIDE[vFace],"
+                        + " vHeight + reliefCoarse(world) - relief(world))) discard;\n" + FAR_NORMAL);
+                log("marcos de longe: braços cortados embaixo (" + nome + ")");
+            }
         }
         if (texto == null || texto.indexOf(NO_GRID) < 0 || texto.indexOf(ORIGEM) >= 0) return texto;
         try {
@@ -288,6 +299,13 @@ public final class Relevo {
                     + "\nbool rsbMarco(vec2 world, vec3 rel) { return " + MARCO + ".z > " + MARCO + ".x"
                     + " && all(greaterThanEqual(world, " + MARCO + ".xy)) && all(lessThan(world, " + MARCO + ".zw))"
                     + " && dot(rel.xz, rel.xz) > " + MARCO + "Perto * " + MARCO + "Perto; }"
+                    + "\nuniform vec4 " + BRACO + ";\nuniform vec4 " + BRACO + "Y;\nuniform vec4 " + BRACO + "H;"
+                    + "\nbool rsbBracoCorta(vec2 at, float h) { vec2 sq = floor(at);"
+                    + " if (" + BRACO + ".z <= " + BRACO + ".x || any(lessThan(sq, " + BRACO + ".xy))"
+                    + " || any(greaterThanEqual(sq, " + BRACO + ".zw))) return false;"
+                    + " if (sq.y >= " + BRACO + "Y.x && sq.y < " + BRACO + "Y.y) return false;"
+                    + " float piso = sq.y >= " + BRACO + "Y.z && sq.y < " + BRACO + "Y.w ? " + BRACO + "H.x : -1.0e9;"
+                    + " return h > piso && h < " + BRACO + "H.y; }"
                     + texto.substring(g + GRADE.length());
             t = trocarNoCorpo(t, NO_GRID, "clamp(node - ivec2(" + ORIGEM + " / RELIEF_SPACING),");
             if (t == null) throw new IllegalStateException("leitura de alturas fora do formato");
@@ -337,6 +355,19 @@ public final class Relevo {
                                 a[0], a[1], a[2], a[3]));
                 } else {
                     mSet4.invoke(programa, MARCO, 0f, 0f, 0f, 0f);
+                }
+            }
+            if (mSet4 != null && (Boolean) mHas.invoke(programa, BRACO)) {
+                float[] b = nosso ? Longe.braco : null;
+                if (b != null) {
+                    mSet4.invoke(programa, BRACO, b[0], b[1], b[2], b[3]);
+                    mSet4.invoke(programa, BRACO + "Y", b[4], b[5], b[6], b[7]);
+                    mSet4.invoke(programa, BRACO + "H", b[8], b[9], 0f, 0f);
+                    if (programasComBraco++ == 0)
+                        log(String.format("marcos de longe: braços de %.0f,%.0f a %.0f,%.0f, do andar %.1f acima do chão",
+                                b[0], b[1], b[2], b[3], b[9]));
+                } else {
+                    mSet4.invoke(programa, BRACO, 0f, 0f, 0f, 0f);
                 }
             }
             if ((Boolean) mHas.invoke(programa, ORIGEM)) {

@@ -598,7 +598,7 @@ SPLIT_LONGE = 32   # K61: o Viewpoint 0.1.7 apoia as caixas de longe num relevo 
 #                    (FarRelief.SPLIT, reliefCoarse em far.vert), alinhado ao quadrado (0, 0) do mundo
 
 
-def longe_elevar(real: np.ndarray, kit: dict, x0: int, y0: int, raio: int = 4) -> dict:
+def longe_elevar(real: np.ndarray, kit: dict, x0: int, y0: int, raio: int = 12) -> dict:
     """K61 (5º teste: o Cristo não aparece de longe): as caixas do mundo distante sobem pelo relevo
     grosso (pontos a cada SPLIT_LONGE quadrados). No topo do Corcovado ele fica bem abaixo do relevo
     de verdade, e a coluna do Cristo ficava enterrada no morro. Devolve, por folha de marco
