@@ -1216,6 +1216,9 @@ def pracas_marcos(ruas, tipos, n_av, kit, relatorio):
         if not pr:
             continue
         x0, y0, x1, y1 = pr["caixa"]
+        if pr.get("desvio"):
+            ruas, tipos, n_av = _desvio_marco(ruas, tipos, n_av, m, relatorio)
+            continue
         d = pr.get("afastamento", 7)
         P = box(x0 - d, y0 - d, x1 + d, y1 + d)
         av = None
@@ -1269,6 +1272,53 @@ def pracas_marcos(ruas, tipos, n_av, kit, relatorio):
         n_av = len(novas_av)
         relatorio[m["nome"]] = {"cortadas": sorted(set(cortadas)), "folga_oeste": None if folga is None else round(folga, 1)}
     return com_cruzamentos(ruas), tipos, n_av
+
+
+def linha_desvio(pr):
+    """O trecho novo de uma avenida desviada em volta de um prédio-marco (kit: praca.desvio)."""
+    dv = pr["desvio"]
+    return LineString([tuple(dv["de"])] + [tuple(p) for p in dv["pontos"]] + [tuple(dv["ate"])])
+
+
+def _desvio_marco(ruas, tipos, n_av, m, relatorio):
+    """Usuário (04/12/2026): a praça quadrada com rua em volta ficou "muito quadrada"; a Candelária vai para
+    o gramado entre a Av. Rio Branco, a Av. Nilo Peçanha e a avenida da beira da baía, e o espaço é ampliado
+    afastando SÓ a avenida da baía (praca.desvio: o trecho entre os vértices "de" e "ate" vira os "pontos",
+    contornando o prédio pelo norte e pelo leste com as quinas cortadas). As outras ruas ficam como estão;
+    o que passar a menos de "folga_ruas" (6) do prédio é cortado."""
+    pr, dv = m["praca"], m["praca"]["desvio"]
+    x0, y0, x1, y1 = pr["caixa"]
+    caixa = box(x0, y0, x1, y1)
+    P = caixa.buffer(pr.get("folga_ruas", 6))     # 6: rua da grade a 4 tiles, paralela ao desvio, saía; quinas redondas: a ponta da Presidente Vargas (7,7 tiles da quina) fica
+    novas_av, novas, cortadas = [], [], []
+    feito = False
+    for i, (l, t) in enumerate(zip(ruas, tipos)):
+        destino = novas_av if i < n_av else novas
+        cs = list(l.coords)
+        if t[2] == dv["rua"] and not feito:
+            ia = min(range(len(cs)), key=lambda k: math.dist(cs[k], dv["de"]))
+            ib = min(range(len(cs)), key=lambda k: math.dist(cs[k], dv["ate"]))
+            if math.dist(cs[ia], dv["de"]) < 1.5 and math.dist(cs[ib], dv["ate"]) < 1.5 and ia != ib:
+                pts = [tuple(p) for p in dv["pontos"]]
+                if ia > ib:
+                    ia, ib, pts = ib, ia, pts[::-1]
+                destino.append((LineString(cs[:ia + 1] + pts + cs[ib:]), t))
+                feito = True
+                continue
+        if not l.intersects(P):
+            destino.append((l, t))
+            continue
+        cortadas.append(t[2] or t[0])
+        for q in linhas(l.difference(P)):
+            if q.length >= 2:
+                destino.append((q, t))
+    if not feito:
+        raise ValueError(f"desvio de {m['nome']}: a {dv['rua']} não tem os vértices {dv['de']} e {dv['ate']}")
+    ruas = [l for l, _t in novas_av] + [l for l, _t in novas]
+    tipos = [t for _l, t in novas_av] + [t for _l, t in novas]
+    folga = min(l.distance(caixa) for l in ruas)
+    relatorio[m["nome"]] = {"desvio": dv["rua"], "cortadas": sorted(set(cortadas)), "rua_mais_perto": round(folga, 1)}
+    return ruas, tipos, len(novas_av)
 
 
 # ---------------------------------------------------------------- lotes
@@ -1817,14 +1867,22 @@ def main() -> int:
         if m.get("praca"):
             x0, y0, x1, y1 = m["praca"]["caixa"]
             d = m["praca"].get("afastamento", 7) + m["praca"].get("aterro", 6)
-            aterro = box(x0 - d, y0 - d, x1 + d, y1 + d).intersection(recorte)
+            if m["praca"].get("desvio"):    # aterro do prédio e da avenida desviada (acompanha a avenida, não quadrado)
+                d = m["praca"].get("afastamento", 7)
+                aterro = box(x0 - d, y0 - d, x1 + d, y1 + d).union(
+                    linha_desvio(m["praca"]).buffer(m["praca"].get("aterro", 10))).intersection(recorte)
+            else:
+                aterro = box(x0 - d, y0 - d, x1 + d, y1 + d).intersection(recorte)
             # em volta, canal de água mais estreito que 6 tiles também vira terra (ao norte da praça
             # sobrava um canal de 3-5 tiles entre um lote e o píer, e a parede ficava colada na água)
-            zona = box(x0 - d - 15, y0 - d - 15, x1 + d + 15, y1 + d + 15)
+            zona = aterro.envelope.buffer(20)     # 20 tiles em volta do aterro
             perto = mar.intersection(zona).difference(aterro)
             largo = perto.buffer(-3).buffer(3).intersection(perto)
             aterro = aterro.union(perto.difference(largo)).intersection(recorte)
-            mar, terra, urbano = mar.difference(aterro), terra.union(aterro), urbano.union(aterro)
+            # só o terreno do prédio conta como cidade; o resto do aterro (em volta da avenida desviada) fica de
+            # mato: como cidade, o preenchimento abria uma rua da grade colada na avenida, a 4 tiles da igreja
+            cidade = box(x0 - 7, y0 - 7, x1 + 7, y1 + 7) if m["praca"].get("desvio") else aterro
+            mar, terra, urbano = mar.difference(aterro), terra.union(aterro), urbano.union(cidade)
 
     aceitas, info, moldadas = esqueleto(dados, kit, recorte, terra)
     # Areia também do lado da terra, da costa até a avenida da orla (o resto

@@ -33,38 +33,38 @@
           ]
         },
         {
-          "nome": "6. Candelaria - em frente a fachada (Praca Pio X)",
+          "nome": "6. Candelaria - em frente a fachada",
           "tile": [
-            69848,
-            65648
+            69855,
+            65665
           ]
         },
         {
           "nome": "6. Candelaria - dentro, no meio da nave",
           "tile": [
-            69830,
-            65648
+            69838,
+            65665
           ]
         },
         {
           "nome": "6. Candelaria - dentro, em frente ao altar-mor",
           "tile": [
-            69806,
-            65648
+            69814,
+            65665
           ]
         },
         {
           "nome": "6. Candelaria - dentro da torre sul (escada)",
           "tile": [
-            69841,
-            65656
+            69849,
+            65673
           ]
         },
         {
-          "nome": "6. Candelaria - atras, na Av. Rio Branco",
+          "nome": "6. Candelaria - atras, no gramado perto da Av. Rio Branco",
           "tile": [
-            69790,
-            65648
+            69800,
+            65665
           ]
         }
       ]

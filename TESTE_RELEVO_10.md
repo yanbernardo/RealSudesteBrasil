@@ -42,11 +42,12 @@ Ao terminar, clique em **Copiar resultado** e cole na conversa.
 - [ ] Com o anel em 6: perto da praia aparece a parte de baixo do bondinho (o resto some de longe, esperado).
 
 ## 6. Igreja da Candelária (teleportes "6. Candelaria - ...")
-Só depois de instalar a versão nova (ainda não instalada). Agora ela fica no lugar real, na Praça Pio X, com a fachada para o leste
-(para o lado da baía) e as costas na Av. Rio Branco, onde a Presidente Vargas termina; uma rua contorna os outros três lados.
+Só depois de instalar a versão nova (ainda não instalada). Agora ela fica perto do lugar real (Praça Pio X), no gramado entre a
+Av. Rio Branco (atrás), a Av. Nilo Peçanha (sul) e a avenida da beira da baía, que contorna a igreja pelo norte e pelo leste. Fachada
+para o leste, como a real.
 - [ ] "em frente a fachada": a fachada com as duas torres, a cúpula com a cruz e as torres com o bulbo aparecem inteiras, sem pedaços faltando. ______
-- [ ] A rua em volta da praça liga nas outras ruas (dá para dar a volta de carro na igreja). ______
-- [ ] "atras, na Av. Rio Branco": a Presidente Vargas chega nas costas da igreja e a Rio Branco passa por trás.
+- [ ] A avenida da baía faz a curva em volta da igreja sem degraus estranhos e liga nas outras ruas. ______
+- [ ] "atras, no gramado perto da Av. Rio Branco": gramado atrás da igreja, com a Rio Branco passando logo depois. ______
 - [ ] As 3 portas da fachada (a do meio é dupla) e as portas dos lados abrem e fecham.
 - [ ] "dentro, no meio da nave": bancos virados para o altar (a oeste), colunas, piso de mármore, paredes de mármore vermelho e rosado. ______
 - [ ] Uma janela de igreja (em arco) abre e fecha.

@@ -1,6 +1,8 @@
 # Prompt para a próxima instância (atualizado em 04/12/2026)
 
-## ESTADO (04/12/2026, tarde): Candelária no lugar real (Praça Pio X), gerada e APROVADA, não instalada
+## ESTADO (04/12/2026, tarde): Candelária no gramado perto da Praça Pio X, gerada e APROVADA, não instalada
+
+- Versão final do dia: a praça quadrada com rua em volta (abaixo) foi trocada a pedido do usuário ("muito quadrada") por `praca.desvio`: a igreja no gramado entre Rio Branco, Nilo Peçanha e a avenida da baía, que é afastada e contorna a igreja (norte e leste, quinas cortadas; `cidade.py: _desvio_marco`). Caixa [69808, 65652, 69852, 65678].
 
 - Fachada para o leste (`candelaria_tbx.py --frente E`, classe `Girado`), cúpula girada junto (`"giro"` na planta; peças refeitas em `saida/candelaria/cupula_E`). `cidade.py: pracas_marcos` corta as ruas na caixa + 7 tiles e faz a rua em volta de ponta a ponta na Av. Rio Branco (lado oeste); o prédio entra direto na caixa. Aterro da praça e dos canais de água estreitos em volta (K70). Teleporte TESTE: só os 9 pontos do `TESTE_RELEVO_10.md` (regra do usuário: teleporte para todo lugar do teste, e tirar os que não serão usados).
 - **Falta:** instalar (jogo fechado) e o usuário jogar o `TESTE_RELEVO_10.md` (partes 1 a 6).
