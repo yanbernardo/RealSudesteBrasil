@@ -66,6 +66,8 @@ def montar(pasta: Path, textura_vp: Path, folha: str, pacote: str = "rsb_marcos"
     dono = _donos(np.array(idi), cor[..., 3], int(info.get("niveis", 8)))
 
     pecas = sorted(info["pecas"], key=lambda p: p["n"])
+    # "solidos" (pecas.json): só estes tiles do andar 0 bloqueiam a passagem (bondinho: as estações)
+    solidos = {tuple(s) for s in info["solidos"]} if "solidos" in info else None
     linhas = (len(pecas) + COLS - 1) // COLS
     out = np.zeros((linhas * 256, COLS * 128, 4), np.uint8)
     man_pecas, vazias, fora = [], [], 0
@@ -86,11 +88,13 @@ def montar(pasta: Path, textura_vp: Path, folha: str, pacote: str = "rsb_marcos"
         man_pecas.append({"peca": f"{folha}_{n}", "nome": f"{nome}_{n}",
                           "descricao": f"{nome}: tile {p['i']:+d},{p['j']:+d} do centro, andar {p['k']}",
                           "deslocamento": [p["i"], p["j"], p["k"]],
-                          "props": SOLIDO if p["k"] == 0 else []})
+                          "props": SOLIDO if p["k"] == 0 and (solidos is None or (p["i"], p["j"]) in solidos) else []})
     kit = RAIZ / "kits" / "tiles"
     Image.fromarray(out, "RGBA").save(kit / f"{folha}.png")
     man = {"folha": folha, "tipo": "objeto", "estilo": estilo_pz.ESTILO, "marco": nome,
            "frente": info["frente"], "andares": info["andares"], "pecas": man_pecas, "moveis": []}
+    if info.get("longe") is False:      # sem coluna no mundo distante do Viewpoint (marco_longe.py)
+        man["longe"] = False
     antigo = kit / f"{folha}.json"
     if antigo.exists():   # ajustes de longe (marco_longe.py) feitos à mão ficam
         velho = json.loads(antigo.read_text(encoding="utf-8"))

@@ -627,7 +627,7 @@ def longe_elevar(real: np.ndarray, kit: dict, x0: int, y0: int, raio: int = 12) 
 
     saida = {}
     for m in kit.get("marcos") or []:
-        if not m.get("modelo") or "centro_tiles" not in m:
+        if not m.get("modelo") or "centro_tiles" not in m or m.get("tipo") == "cenario":
             continue
         cx, cy = m["centro_tiles"]
         por = {}

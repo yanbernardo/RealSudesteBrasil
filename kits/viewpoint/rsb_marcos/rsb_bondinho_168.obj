@@ -1,0 +1,10 @@
+# rsb_bondinho_168 (versão 3D, scripts/gerador/bondinho.py): tile +1,+1, andar 1
+mtllib rsb_bondinho.mtl
+o rsb_bondinho_168
+usemtl rsb_bondinho
+v 0 0 0.5
+v 0.001 0 0.5
+v 0 0.001 0.5
+vt 0.125 0.75
+vn 0 0 1
+f 1/1/1 2/1/1 3/1/1

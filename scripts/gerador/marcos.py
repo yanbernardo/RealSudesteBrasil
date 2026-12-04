@@ -18,6 +18,8 @@ Para cada marco do config (`"marcos"`, vindo do kit da cidade pelo `cidade.py`):
   do modelo 3D repartido por scripts/blender/marco_pecas.py): cada peça da estátua no
   seu tile e no seu andar, em volta de centro_tiles. O Viewpoint troca cada peça pelo
   pedaço do modelo 3D (pacote kits/viewpoint/rsb_marcos, instalado pelo pipeline).
+- tipo "cenario" (ex.: bondinho do Pão de Açúcar, scripts/gerador/bondinho.py): só as peças do
+  `modelo`, por cima do que já existe, sem plataforma nem reserva; ninguém sobe (D-28).
 
 Só peças do jogo original (escolhidas pela folha `saida/marcos/folha_*.png`). As
 grades do jogo ficam na borda oeste (W) ou norte (N) de um tile: a borda leste da
@@ -269,6 +271,22 @@ def modelo(M: Mapa, m: dict) -> dict:
     return n
 
 
+def _conferir_cenario(M: Mapa, m: dict) -> list[str]:
+    """Cenário (bondinho): todas as peças no lugar e nada no andar 0 em cima de rua, prédio ou água."""
+    pm = pecas_modelo(m)
+    if not pm:
+        return [f"{m['nome']}: sem peças (folha {m.get('modelo')} não achada)"]
+    ruins = []
+    falta = [(x, y, z) for x, y, z, s in pm if s not in M.pilha(x, y, z)]
+    if falta:
+        ruins.append(f"{m['nome']}: {len(falta)} de {len(pm)} peças fora do lugar (ex.: {falta[0]})")
+    ruim = [(x, y) for x, y, z, _s in pm if z == 0 and (_e_rua(M.pilha(x, y)) or any(
+        n.startswith(("walls_", "floors_interior", "roofs_", "blends_natural_02")) for n in M.pilha(x, y)))]
+    if ruim:
+        ruins.append(f"{m['nome']}: {len(ruim)} peças no chão em cima de rua, prédio ou água (ex.: {ruim[0]})")
+    return ruins
+
+
 def aplicar(lots: Path, marcos: list[dict]) -> dict:
     M = Mapa(Path(lots))
     res = {}
@@ -277,6 +295,8 @@ def aplicar(lots: Path, marcos: list[dict]) -> dict:
             res[m["nome"]] = mirante(M, m)
             res[m["nome"]]["estacionamento"] = estacionamento(M, m)
             res[m["nome"]]["modelo"] = modelo(M, m)
+        elif m.get("tipo") == "cenario":
+            res[m["nome"]] = {"modelo": modelo(M, m)}
     M.gravar()
     return res
 
@@ -286,6 +306,9 @@ def conferir(lots: Path, marcos: list[dict]) -> list[str]:
     M = Mapa(Path(lots))
     ruins = []
     for m in marcos:
+        if m.get("tipo") == "cenario":
+            ruins += _conferir_cenario(M, m)
+            continue
         if m.get("tipo") != "mirante":
             continue
         x0, y0, x1, y1 = caixa(m)

@@ -21,7 +21,8 @@
       {"nome": "Estacionamento das Paineiras - inicio da trilha ate o Cristo (Etapa 2.4)", "tile": [69525, 65986]},
       {"nome": "Trilha do Corcovado - meio da subida ate o Cristo (Etapa 2.4)", "tile": [69546, 66001]},
       {"nome": "Praia Vermelha - Pao de Acucar visto de baixo (D-28)", "tile": [69875, 66045]},
-      {"nome": "Pe do Pao de Acucar - pedras na base, nao da para subir (D-28)", "tile": [69912, 66030]}
+      {"nome": "Pe do Pao de Acucar - pedras na base, nao da para subir (D-28)", "tile": [69912, 66030]},
+      {"nome": "Bondinho - estacao da Praia Vermelha, so cenario (D-28)", "tile": [69871, 66049]}
     ]},
     {"grupo": "Rio de Janeiro - Marcos", "pontos": [
       {"nome": "Cristo Redentor (Corcovado)", "lat": -22.9519, "lon": -43.2105},

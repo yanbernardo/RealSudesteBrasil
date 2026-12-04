@@ -1702,6 +1702,8 @@ def main() -> int:
     # D-49 (sem lote nem rua da grade) e a plataforma é carimbada depois de compilar
     # (scripts/gerador/marcos.py).
     for m in kit.get("marcos", []):
+        if m.get("tipo") == "cenario":      # só peças por cima do que já existe (bondinho)
+            continue
         est = m.get("estacionamento")
         # "reserva_tipo": no Corcovado é "forest" (um parque ganha trilhas do KnoxMap, e uma passava por baixo do mirante)
         kit.setdefault("reservas", []).append({"nome": m["nome"], "tipo": m.get("reserva_tipo", "park"),

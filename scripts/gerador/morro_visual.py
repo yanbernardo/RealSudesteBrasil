@@ -146,6 +146,11 @@ def _chao_rocha(x, y, P) -> str:
     return lista[((x * 7919) ^ (y * 104729)) % len(lista)]
 
 
+def _marco(pilha) -> list[str]:
+    """Peças de marco já carimbadas (marcos.py roda antes; ex.: estações e cabo do bondinho) ficam."""
+    return [n for n in pilha if n.startswith("rsb_")]
+
+
 def aplicar(lots: Path, cfg: dict) -> dict:
     M = MK.Mapa(Path(lots))
     res = {}
@@ -156,11 +161,11 @@ def aplicar(lots: Path, cfg: dict) -> dict:
         for x, y in P["rocha"]:
             if (x, y) in P["pedras"]:
                 continue
-            M.por(x, y, [_chao_rocha(x, y, P)])
+            M.por(x, y, [_chao_rocha(x, y, P)] + _marco(M.pilha(x, y)))
             n["rocha"] += 1
         for x, y in P["pedras"]:
             chao = _chao_rocha(x, y, P) if (x, y) in P["rocha"] else MK._so_chao(M.pilha(x, y))[0]
-            M.por(x, y, [chao, PEDRAS[(x * 5 + y * 11) % len(PEDRAS)]])
+            M.por(x, y, [chao, PEDRAS[(x * 5 + y * 11) % len(PEDRAS)]] + _marco(M.pilha(x, y)))
             n["pedras"] += 1
         res[mv["nome"]] = n
     M.gravar()
