@@ -52,6 +52,15 @@ Os eventos só são sorteados na primeira vez que a área carrega; nem toda zona
 - [ ] **Zona de história de praia - Copacabana** (D-40): guarda-sol, churrasco, toalha etc. na areia.
 - [ ] Casas com bagunça/sobrevivente morto aparecem de vez em quando.
 
+## 4. Prédio de apartamento brasileiro (U4, novo em 04/12/2026)
+
+Teleporte: **Predio brasileiro (portaria e apartamento de 1 quarto)**. Há uns 48 iguais pelo mapa (5, 8, 11 ou 14 andares, fachada de grafiato amarela, pêssego, verde ou branca).
+- [ ] A portaria tem a mesa do porteiro, sofá e plantas; a porta da rua abre para a calçada.
+- [ ] A escada sobe até o último andar sem travar (as escadas alternam de coluna a cada andar).
+- [ ] Cada andar tem um apartamento com sala, quarto com cama de casal, banheiro com chuveiro, cozinha e área de serviço com máquina e tanque.
+- [ ] O chuveiro, as pias e o tanque dão água; a luz acende pelos interruptores.
+- [ ] Parece um prédio brasileiro (anote o que falta: interfone, caixas de correio, varal, grade na frente...).
+
 ## Resultado do 1º teste (29/11/2026, resumo)
 Aprovados e fora do grupo TESTE: quartéis copiados, calçadão de Copacabana, praias de Flamengo, Botafogo e Vermelha, orla sem casas, Leblon emendado no Jardim de Alah, Rua Santa Clara e Túnel Zuzu Angel, prédios de Copacabana, mata do Corcovado. Problemas achados e corrigidos neste 2º teste: redes de vôlei nas calçadas (U45), faixas de pedestre fora do lugar (U46), lojas copiadas que não apareciam (U47), delegacias sem saída (U41), posto e prédio na beira do mar no Arpoador (U48), quadras cortadas pelo calçadão (U50). Opinião registrada: as casas do KnoxMap 1.8.7.2 parecem americanas e coladas; o estilo brasileiro vem do Kit Brasil e do BuildingEd.
 

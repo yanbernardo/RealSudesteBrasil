@@ -1705,6 +1705,15 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     # fazem o "paredão"; o espaço não dá para muitos prédios a 1:15)
                     fr = rnd.randint(*mix.get("predio_frente", [10, 14]))
                     fu_max = mix.get("predio_fundo", 14)
+                    # U4 (04/12/2026): parte dos prédios sai como o prédio brasileiro desenhado à mão
+                    # (predio_br_tbx.py: portaria, apartamento de 1 quarto por andar), no lugar da
+                    # torre pequena do KnoxMap, que só tinha quitinete sem cama. Sorteio à parte,
+                    # para não mexer no resto do quarteirão.
+                    br = kit.get("predio_br")
+                    if br and random.Random(f"{base}:br:{k}:{lado}:{r}:{c}").random() < br.get("chance", 0.5):
+                        a_br = max([a for a in br["andares"] if a <= andares] or [min(br["andares"])])
+                        tentativas.append(("predio", None, "apartments",
+                                           {"rsb_copia": f"apto_br_{a_br}", "rsb_frente": lado}, 10, 11, a_br))
                     for f, fu in ((fr, fu_max), (fr, 12), (min(fr, 14), 12), (10, 11)):
                         tentativas.append(("predio", None, "apartments", None, f, fu, andares))
                 # casa (só na 2ª passada): se a sorteada não couber, a menor
@@ -1729,7 +1738,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     if not ret:
                         continue
                     lote = B.caixa(*ret)
-                    B.ocupar(*ret)
+                    B.ocupar(*ret, vao=2 if (tags or {}).get("rsb_copia") else 1)   # cópia: não colar no vizinho (K35)
                     if tipo in cota:
                         cota[tipo] -= 1
                     if tipo == "loja":

@@ -1,93 +1,185 @@
 {
- "_sobre": "Qual prédio vale para cada etiqueta shop= do OSM. 'vanilla': cópia inteira de um prédio do mapa original (estrutura, móveis, cômodos), usada onde a rua fica do lado da 'frente' dela; senão, 'planta' (nossa, em plantas/).",
- "chemist": {
-  "planta": "farmacia",
-  "vanilla": {
-   "arquivo": "vanilla/farmacia_pharmahug.tbx",
-   "frente": "W",
-   "origem": "Knox County, célula 46_26, prédio 32 (Pharmahug)"
-  }
- },
- "pharmacy": {
-  "planta": "farmacia",
-  "vanilla": {
-   "arquivo": "vanilla/farmacia_pharmahug.tbx",
-   "frente": "W",
-   "origem": "Knox County, célula 46_26, prédio 32 (Pharmahug)"
-  }
- },
- "weapons": {
-  "planta": "loja_armas",
-  "vanilla": {
-   "arquivo": "vanilla/loja_armas_14_33.tbx",
-   "frente": "W",
-   "origem": "Knox County, célula 14_33, prédio 3"
-  }
- },
- "convenience": {
-  "vanilla": {
-   "arquivo": "vanilla/mercado_52_8.tbx",
-   "frente": "S",
-   "origem": "Knox County, célula 52_8, prédio 191 (mercearia: grocery + grocerystorage + bathroom, 11 x 14)"
-  }
- },
- "greengrocer": {
-  "vanilla": {
-   "arquivo": "vanilla/mercado_52_8.tbx",
-   "frente": "S",
-   "origem": "Knox County, célula 52_8, prédio 191 (mercearia: grocery + grocerystorage + bathroom, 11 x 14)"
-  }
- },
- "police": {
-  "vanilla": [
-   {
-    "arquivo": "vanilla/delegacia_9_54_entorno.tbx",
-    "frente": "E",
-    "origem": "Knox County 9_54 predio 40 com o estacionamento (aprovada pelo usuario)"
-   },
-   {
-    "arquivo": "vanilla/delegacia_46_26.tbx",
-    "frente": "S",
-    "origem": "Knox County 46_26 predio 21 (26 x 23), rua ao sul"
-   },
-   {
-    "arquivo": "vanilla/delegacia_7_23.tbx",
-    "frente": "N",
-    "origem": "Knox County 7_23 predio 0 (26 x 21), rua ao norte"
-   },
-   {
-    "arquivo": "vanilla/delegacia_41_40.tbx",
-    "frente": "W",
-    "origem": "Knox County 41_40 predio 3 (36 x 23), rua a oeste"
-   }
-  ]
- },
- "fire": {
-  "vanilla": {
-   "arquivo": "vanilla/quartel_23_20.tbx",
-   "frente": "S",
-   "origem": "Knox County, celula 23_20, predio 51 (quartel de Louisville: firegarage, firestorage, alojamento, academia; 26 x 20, portoes da garagem ao sul)"
-  }
- },
- "candelaria": {"vanilla": [{"arquivo": "../marcos/candelaria_E.tbx", "frente": "E"}], "origem": "Desenhada à mão (scripts/gerador/candelaria_tbx.py; peças kit_candelaria.py e candelaria_cupula.py): Igreja da Candelária entrável, fachada para o leste como a real (--frente E), na Praça Pio X"},
- "hotel_atlantida": {
-  "vanilla": [
-   {
-    "arquivo": "../marcos/hotel_atlantida_E.tbx",
-    "frente": "E"
-   },
-   {
-    "arquivo": "../marcos/hotel_atlantida_S.tbx",
-    "frente": "S"
-   }
-  ],
-  "origem": "Desenhado (scripts/gerador/predio_desenhado.py, kits/marcos/hotel_atlantida.json): inspirado no Copacabana Palace, nome ficticio"
- },
- "casa_laje_exemplo": {
-  "vanilla": {
-   "arquivo": "brasil/casa_laje_exemplo.tbx",
-   "frente": "S"
+  "_sobre": "Qual prédio vale para cada etiqueta shop= do OSM. 'vanilla': cópia inteira de um prédio do mapa original (estrutura, móveis, cômodos), usada onde a rua fica do lado da 'frente' dela; senão, 'planta' (nossa, em plantas/).",
+  "chemist": {
+    "planta": "farmacia",
+    "vanilla": {
+      "arquivo": "vanilla/farmacia_pharmahug.tbx",
+      "frente": "W",
+      "origem": "Knox County, célula 46_26, prédio 32 (Pharmahug)"
+    }
   },
-  "origem": "Exemplo de casa com laje para o usuario (scripts/gerador/predio_desenhado.py + laje.py)"
- }
+  "pharmacy": {
+    "planta": "farmacia",
+    "vanilla": {
+      "arquivo": "vanilla/farmacia_pharmahug.tbx",
+      "frente": "W",
+      "origem": "Knox County, célula 46_26, prédio 32 (Pharmahug)"
+    }
+  },
+  "weapons": {
+    "planta": "loja_armas",
+    "vanilla": {
+      "arquivo": "vanilla/loja_armas_14_33.tbx",
+      "frente": "W",
+      "origem": "Knox County, célula 14_33, prédio 3"
+    }
+  },
+  "convenience": {
+    "vanilla": {
+      "arquivo": "vanilla/mercado_52_8.tbx",
+      "frente": "S",
+      "origem": "Knox County, célula 52_8, prédio 191 (mercearia: grocery + grocerystorage + bathroom, 11 x 14)"
+    }
+  },
+  "greengrocer": {
+    "vanilla": {
+      "arquivo": "vanilla/mercado_52_8.tbx",
+      "frente": "S",
+      "origem": "Knox County, célula 52_8, prédio 191 (mercearia: grocery + grocerystorage + bathroom, 11 x 14)"
+    }
+  },
+  "police": {
+    "vanilla": [
+      {
+        "arquivo": "vanilla/delegacia_9_54_entorno.tbx",
+        "frente": "E",
+        "origem": "Knox County 9_54 predio 40 com o estacionamento (aprovada pelo usuario)"
+      },
+      {
+        "arquivo": "vanilla/delegacia_46_26.tbx",
+        "frente": "S",
+        "origem": "Knox County 46_26 predio 21 (26 x 23), rua ao sul"
+      },
+      {
+        "arquivo": "vanilla/delegacia_7_23.tbx",
+        "frente": "N",
+        "origem": "Knox County 7_23 predio 0 (26 x 21), rua ao norte"
+      },
+      {
+        "arquivo": "vanilla/delegacia_41_40.tbx",
+        "frente": "W",
+        "origem": "Knox County 41_40 predio 3 (36 x 23), rua a oeste"
+      }
+    ]
+  },
+  "fire": {
+    "vanilla": {
+      "arquivo": "vanilla/quartel_23_20.tbx",
+      "frente": "S",
+      "origem": "Knox County, celula 23_20, predio 51 (quartel de Louisville: firegarage, firestorage, alojamento, academia; 26 x 20, portoes da garagem ao sul)"
+    }
+  },
+  "candelaria": {
+    "vanilla": [
+      {
+        "arquivo": "../marcos/candelaria_E.tbx",
+        "frente": "E"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/candelaria_tbx.py; peças kit_candelaria.py e candelaria_cupula.py): Igreja da Candelária entrável, fachada para o leste como a real (--frente E), na Praça Pio X"
+  },
+  "hotel_atlantida": {
+    "vanilla": [
+      {
+        "arquivo": "../marcos/hotel_atlantida_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "../marcos/hotel_atlantida_S.tbx",
+        "frente": "S"
+      }
+    ],
+    "origem": "Desenhado (scripts/gerador/predio_desenhado.py, kits/marcos/hotel_atlantida.json): inspirado no Copacabana Palace, nome ficticio"
+  },
+  "casa_laje_exemplo": {
+    "vanilla": {
+      "arquivo": "brasil/casa_laje_exemplo.tbx",
+      "frente": "S"
+    },
+    "origem": "Exemplo de casa com laje para o usuario (scripts/gerador/predio_desenhado.py + laje.py)"
+  },
+  "apto_br_5": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/predio_br_5_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/predio_br_5_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/predio_br_5_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/predio_br_5_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/predio_br_tbx.py): prédio brasileiro de 1 quarto por andar, U4"
+  },
+  "apto_br_8": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/predio_br_8_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/predio_br_8_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/predio_br_8_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/predio_br_8_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/predio_br_tbx.py): prédio brasileiro de 1 quarto por andar, U4"
+  },
+  "apto_br_11": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/predio_br_11_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/predio_br_11_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/predio_br_11_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/predio_br_11_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/predio_br_tbx.py): prédio brasileiro de 1 quarto por andar, U4"
+  },
+  "apto_br_14": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/predio_br_14_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/predio_br_14_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/predio_br_14_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/predio_br_14_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/predio_br_tbx.py): prédio brasileiro de 1 quarto por andar, U4"
+  }
 }
