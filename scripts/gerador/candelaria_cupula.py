@@ -228,6 +228,10 @@ def montar(saida: Path, planta: dict | None = None) -> dict:
     topo = cupula(m, cx, cy, p["tambor_r"])
     for tx, ty, larg, prof in p.get("torres_caixa", [[t[0], t[1], 7, 6] for t in p["torres"]]):
         torre(m, cx + tx, cy + ty, p["torre_dz"], larg, prof)
+    # igreja com a fachada para o leste (candelaria_tbx.py --frente E): o modelo é montado com a
+    # fachada ao sul e girado em volta do centro da cúpula, sul -> leste ((dx, dy) -> (dy, -dx))
+    for _ in range(int(p.get("giro", 0)) % 4):
+        m.v = [(cx + (y - cy), cy - (x - cx), z) for x, y, z in m.v]
     m.gravar(saida)
     info = {"vertices": len(m.v), "faces": len(m.f), "topo_cupula": round(topo, 2),
             "andares_cupula": math.ceil(topo / ANDAR)}
