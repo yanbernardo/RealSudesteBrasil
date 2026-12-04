@@ -79,6 +79,25 @@ plain white background, no ground, no mountain, no clouds, no shadow, no text, n
 - Foto ideal (Foto → 3D): de frente e um pouco de baixo, com céu limpo ao fundo, estátua inteira com o pedestal. Se a base aparecer, tudo bem: o Claude corta no Blender. O tamanho no jogo sai do teste T5c.
 - Ajustes: limite de ~10.000 faces, textura padrão, quad mesh desligado; baixar em **GLB**.
 
+**Igreja da Candelária (foto ou texto; 04/12/2026)**
+```
+Candelaria Church of Rio de Janeiro, large late-baroque and neoclassical Catholic basilica,
+long rectangular nave with a tall central dome over the crossing near the back,
+dome of pale grey stone with ribs, small round windows and a lantern with a cross on top,
+main facade facing forward with two tall square bell towers, one on each side of the entrance,
+each tower with arched belfry openings and a small bulb-shaped cap with a cross,
+three arched entrance doors, triangular pediment and scroll details between the towers,
+walls of light grey and cream stone with white trim, dark grey roofs,
+symmetrical left and right, whole building visible from the front steps to the top of the dome,
+single object, centered, full object visible,
+realistic low-poly game asset, clean simple shapes, matte stone materials, even neutral lighting,
+plain white background, no ground, no street, no trees, no cars, no shadow, no text, no people
+```
+- Medidas reais (para o Claude ajustar a escala): cúpula com cerca de 62 m de altura e 17 m de diâmetro por fora; duas torres na fachada. O tamanho no jogo depende da decisão sobre o marco (D-51).
+- Foto ideal (Foto → 3D): a fachada vista de frente e um pouco de lado (3/4), com as duas torres e a cúpula aparecendo atrás. Evite fotos de baixo, muito perto: a cúpula some atrás da fachada.
+- Se a cúpula sair no meio da nave ou baixa demais: acrescente `the dome is the tallest part of the building, clearly higher than the two towers`.
+- Ajustes: limite de ~10.000 faces, textura padrão, quad mesh desligado; baixar em **GLB**.
+
 **Arcos da Lapa (foto/multi-vista, ou texto)**
 ```
 white colonial stone aqueduct viaduct, two tiers of round arches,

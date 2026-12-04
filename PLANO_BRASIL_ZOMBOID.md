@@ -510,7 +510,7 @@ Construção especial e rara nas favelas do RJ, para dar história e um bom pont
   1. Com o anel em 6, o Cristo 3D não voltava ao se aproximar (só trocando de visão). O 10º teste compara o anel em 6 e em 16. Se for do Viewpoint, a saída é um patch no addon ou recomendar o anel alto na página do mod: decisão do usuário.
   2. Morros que mudam de forma ao se aproximar (simplificação do Viewpoint à distância).
   3. Sombra de longe dos braços até o chão.
-  4. ~~Trajeto D-30 do Pão de Açúcar~~: descartado pelo usuário (04/12/2026). O Pão de Açúcar fica só visual (D-28): `morro_visual.py` (rocha nas encostas íngremes, base fechada com pedras; gerado e APROVADO, não instalado). Bondinho como cenário feito (`scripts/gerador/bondinho.py`, folha `rsb_bondinho_01`, marco tipo `"cenario"`, K68; ver Registro de 04/12/2026, madrugada); falta o teste em jogo.
+  4. ~~Trajeto D-30 do Pão de Açúcar~~: descartado pelo usuário (04/12/2026). O Pão de Açúcar fica só visual (D-28): `morro_visual.py` (rocha nas encostas íngremes, base fechada com pedras; instalado em 04/12/2026). Bondinho como cenário feito (`scripts/gerador/bondinho.py`, folha `rsb_bondinho_01`, marco tipo `"cenario"`, K68; ver Registro de 04/12/2026, madrugada); falta o teste em jogo.
   5. Decisão final de usar o relevo (P10).
 
 ### Etapa 3: Entre cidades (corredor de teste)
