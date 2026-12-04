@@ -1,6 +1,6 @@
 # Teste em jogo do Rio piloto (`rsb_rio_piloto`) — 2º teste no PC potente
 
-Versão gerada em **29/11/2026** no PC potente: KnoxMap 1.8.7.2 (D-48), jogo 42.22.2.
+Versão gerada em **29/11/2026** no PC potente: KnoxMap 1.8.7.2 (D-48), jogo 42.22.2. **Ainda não jogado** (04/12/2026: os testes de relevo passaram na frente; teleportes refeitos no mapa atual, grupo próprio). Pode ser jogado no mesmo save do `TESTE_RELEVO_10`.
 O que mudou desde o 1º teste: correções U41, U45, U46, U47, U48, U50 e a decisão D-49.
 Marque `[x]` no que der certo e anote o que der errado (o que viu, onde, print se puder).
 Ao terminar, **feche o jogo** e avise o Claude: ele lê o `console.txt` com o `conferente-mapa`.
@@ -8,7 +8,7 @@ Ao terminar, **feche o jogo** e avise o Claude: ele lê o `console.txt` com o `c
 ## Antes de começar
 - [ ] No menu **Mods**, só o `RSB Etapa 2 - Rio (Centro e Zona Sul)` ativo entre os mapas RSB (J3).
 - [ ] **Jogo novo** (save antigo não pega o mapa novo, D-34).
-- [ ] Jogo em **modo debug**, para o teleporte: botão direito no chão → menu **RSB Teleporte** → grupo **TESTE**.
+- [ ] Jogo em **modo debug**, para o teleporte: botão direito no chão → menu **RSB Teleporte** → grupo **TESTE Rio piloto 2** (os nomes começam pelo número da parte).
 - [ ] **Anote o horário de cada teleporte e quantos segundos o jogo fica travado** depois dele (U29). Ex.: "22:10 Arpoador, 4 s".
 
 ## 1. Geral

@@ -29,7 +29,7 @@ Ao terminar, clique em **Copiar resultado** e cole na conversa.
 ## 3. Desempenho
 - [ ] FPS com o relevo ligado: ______ (no 9º teste: 106)
 
-## 4. Pão de Açúcar (teleportes "4. ...", grupo TESTE)
+## 4. Pão de Açúcar (teleportes "4. ...", grupo TESTE Relevo 10)
 - [ ] "4. Praia Vermelha": o morro fica bonito visto de baixo (rocha cinza nos paredões, mata no resto). ______
 - [ ] "4. Pe do Pao de Acucar": as pedras grandes na base não deixam passar; não achei um jeito de subir. ______
 - [ ] O Morro da Urca continua com cara de mata (pouca rocha).
