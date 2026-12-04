@@ -1289,6 +1289,7 @@ def _desvio_marco(ruas, tipos, n_av, m, relatorio):
     pr, dv = m["praca"], m["praca"]["desvio"]
     x0, y0, x1, y1 = pr["caixa"]
     caixa = box(x0, y0, x1, y1)
+    desvio = linha_desvio(pr)
     P = caixa.buffer(pr.get("folga_ruas", 6))     # 6: rua da grade a 4 tiles, paralela ao desvio, saía; quinas redondas: a ponta da Presidente Vargas (7,7 tiles da quina) fica
     novas_av, novas, cortadas = [], [], []
     feito = False
@@ -1310,8 +1311,19 @@ def _desvio_marco(ruas, tipos, n_av, m, relatorio):
             continue
         cortadas.append(t[2] or t[0])
         for q in linhas(l.difference(P)):
-            if q.length >= 2:
-                destino.append((q, t))
+            cs = list(q.coords)
+            soltas = 0
+            for k in (0, -1):       # ponta cortada: liga na avenida desviada, se estiver perto
+                pt = Point(cs[k])
+                if P.exterior.distance(pt) > 0.01:
+                    continue
+                if desvio.distance(pt) < 4:
+                    cs[k] = tuple(desvio.interpolate(desvio.project(pt)).coords[0])
+                else:
+                    soltas += 1
+            # pedaço curto que ficou solto não leva a lugar nenhum (sobrava um toco de 3 tiles na beira da baía)
+            if q.length >= 5 and not (soltas and q.length < 25):
+                destino.append((LineString(cs), t))
     if not feito:
         raise ValueError(f"desvio de {m['nome']}: a {dv['rua']} não tem os vértices {dv['de']} e {dv['ate']}")
     ruas = [l for l, _t in novas_av] + [l for l, _t in novas]
