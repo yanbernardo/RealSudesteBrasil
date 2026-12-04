@@ -1,6 +1,10 @@
 # Prompt para a próxima instância (atualizado em 03/12/2026)
 
-## ESTADO (04/12/2026, tarde): relevo e Cristo na 9ª rodada, falta o TESTE_RELEVO_9
+## ESTADO (04/12/2026, noite): relevo e Cristo na 10ª rodada, falta o TESTE_RELEVO_10
+
+- **10ª rodada:** 9º teste: cruz aprovada, FPS 106. O usuário estava com "Model packs' models within" em 6 (padrão do Viewpoint), menor que os chunks carregados: o Cristo 3D sumia antes da coluna e não voltava ao se aproximar. Addon 0.3.7 (instalado, sem teste): coluna fora do anel dos pacotes + 1, mesmo nos chunks carregados (K61); braços de 1 andar. Se o Cristo 3D ainda não voltar com o anel em 6, mas voltar em 16, é do Viewpoint (refazer o chunk quando entra no anel): pensar num patch ou em recomendar o anel alto na página do mod.
+
+## ESTADO (04/12/2026, tarde): relevo e Cristo na 9ª rodada (TESTE_RELEVO_9 jogado)
 
 - **9ª rodada:** 8º teste respondido: quase tudo aprovado (coluna clara de longe, Pão de Açúcar redondo, Urca sem a rua, túnel, mirante, cidade). Falta: trecho invisível entre o Cristo 3D (chunks carregados, 72 quadrados) e a coluna (começava em 136). Addon 0.3.5 (`uRsbMarcoPerto` = 0; sem `PShellAdd`/`PShellCoisa`); instalar só o addon com o jogo fechado: `py -3.12 -I -X utf8 scripts/addon_relevo.py instalar`. FPS caiu para 102: conferir se volta com o diagnóstico fora.
 - **Braços na coluna de longe** (pedido do usuário): addon 0.3.6 + `rsb_longe.txt` com `@braco` (gerado em `saida/rsb_rio_piloto/relevo/rsb_longe.txt`, **instalado em 04/12/2026**, sem teste em jogo). Detalhes em K61. No `console.txt`: `marcos de longe: braços cortados embaixo (far.frag)` e `marcos de longe: braços de ...`.

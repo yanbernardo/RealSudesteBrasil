@@ -30,7 +30,7 @@ import java.nio.file.Files;
  * no nosso mapa) e escreve uma linha "[RSB Relevo]" no console.txt. Não mexe em nada fora do nosso mundo.
  */
 public final class Relevo {
-    static final String VERSAO = "0.3.6";
+    static final String VERSAO = "0.3.7";
     static final String ARQUIVO = "media/relevo/rsb_relevo.bin";
 
     /** Verdadeiro só com a nossa grade instalada no Viewpoint e o nosso mundo carregado. */
@@ -113,6 +113,12 @@ public final class Relevo {
         } catch (Throwable e) {
             mSet4 = null;
             log("marcos de longe: sem os uniformes (" + e + "); o Cristo de longe fica como o Viewpoint faz");
+        }
+        try {
+            mAnel = metodoDe(Class.forName("viewpoint.packs.ModelPacks", true, cl), "ring");
+        } catch (Throwable e) {
+            mAnel = null;
+            log("marcos de longe: anel dos pacotes não achado (" + e + "); a coluna usa o padrão (6 chunks)");
         }
     }
 
@@ -264,6 +270,15 @@ public final class Relevo {
     static final String BRACO = "uRsbBraco";
     static final String FAR_NORMAL = "  vec3 n = reliefNormalAt(NORMALS[vFace], world);";
     static volatile int programasComBraco;
+    // K61 (9º teste): o Cristo 3D só existe até o anel dos pacotes ("Model packs' models within",
+    // lod.packRing; padrão 6 chunks, menor que os chunks carregados) e um anel a mais de folga ao se
+    // afastar (ChunkWalk.refresh). Na área do marco, fora desse anel (em chunks, como o Viewpoint
+    // conta), a coluna aparece mesmo nos chunks carregados. uRsbMarcoPerto = anel + 1; -1 se os
+    // pacotes estão desligados (só a coluna).
+    static final String FAR_MASCARA = "      && builtOver(texelFetch(uMask, ivec2(chunk), 0).r)) discard;";
+    static final String FAR_PERTO = "  if (uInterior < 0.5 && dot(vPos.xz, vPos.xz) < uNearReach * uNearReach) discard;";
+    static Method mAnel;
+    static volatile float ultimoAnel = Float.NaN;
 
     /** Troca o primeiro "clamp(node," depois de 'funcao' (no corpo dela) por 'novo'; -1 se não achou. */
     private static String trocarNoCorpo(String t, String funcao, String novo) {
@@ -289,6 +304,11 @@ public final class Relevo {
                         + " vHeight + reliefCoarse(world) - relief(world))) discard;\n" + FAR_NORMAL);
                 log("marcos de longe: braços cortados embaixo (" + nome + ")");
             }
+            if (texto.indexOf(FAR_MASCARA) >= 0 && texto.indexOf(FAR_PERTO) >= 0) {
+                texto = texto.replace(FAR_MASCARA, FAR_MASCARA.replace(")) discard;", ") && !rsbMarcoSolto(world, vPos)) discard;"));
+                texto = texto.replace(FAR_PERTO, FAR_PERTO.replace(") discard;", " && !rsbMarcoSolto(world, vPos)) discard;"));
+                log("marcos de longe: coluna também nos chunks carregados fora do anel dos pacotes (" + nome + ")");
+            }
         }
         if (texto == null || texto.indexOf(NO_GRID) < 0 || texto.indexOf(ORIGEM) >= 0) return texto;
         try {
@@ -298,7 +318,10 @@ public final class Relevo {
                     + "\nuniform vec4 " + MARCO + ";\nuniform float " + MARCO + "Perto;"
                     + "\nbool rsbMarco(vec2 world, vec3 rel) { return " + MARCO + ".z > " + MARCO + ".x"
                     + " && all(greaterThanEqual(world, " + MARCO + ".xy)) && all(lessThan(world, " + MARCO + ".zw))"
-                    + " && dot(rel.xz, rel.xz) > " + MARCO + "Perto * " + MARCO + "Perto; }"
+                    + "; }"
+                    + "\nbool rsbMarcoSolto(vec2 world, vec3 rel) { if (!rsbMarco(world, rel)) return false;"
+                    + " vec2 d = abs(floor(world / 8.0) - floor((world + rel.xz) / 8.0));"
+                    + " return max(d.x, d.y) > " + MARCO + "Perto; }"
                     + "\nuniform vec4 " + BRACO + ";\nuniform vec4 " + BRACO + "Y;\nuniform vec4 " + BRACO + "H;"
                     + "\nbool rsbBracoCorta(vec2 at, float h) { vec2 sq = floor(at);"
                     + " if (" + BRACO + ".z <= " + BRACO + ".x || any(lessThan(sq, " + BRACO + ".xy))"
@@ -349,7 +372,17 @@ public final class Relevo {
                 float[] a = nosso ? Longe.area : null;
                 if (a != null) {
                     mSet4.invoke(programa, MARCO, a[0], a[1], a[2], a[3]);
-                    mSet1.invoke(programa, MARCO + "Perto", 0f);
+                    float anel = 7f;
+                    if (mAnel != null) {
+                        int r = (Integer) mAnel.invoke(null);
+                        anel = r < 0 ? -1f : r + 1f;
+                    }
+                    mSet1.invoke(programa, MARCO + "Perto", anel);
+                    if (anel != ultimoAnel) {
+                        ultimoAnel = anel;
+                        log(anel < 0 ? "marcos de longe: pacotes desligados, só a coluna"
+                                : String.format("marcos de longe: coluna a partir de %.0f chunks (anel dos pacotes + 1)", anel + 1));
+                    }
                     if (programasComMarco++ == 0)
                         log(String.format("marcos de longe: área %.0f,%.0f a %.0f,%.0f desenhada de longe (fora dos chunks carregados)",
                                 a[0], a[1], a[2], a[3]));
