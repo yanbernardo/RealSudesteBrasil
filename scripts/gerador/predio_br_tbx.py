@@ -12,8 +12,8 @@ Planta (frente para o SUL, 10 x 11 tiles; x de oeste para leste, y de norte para
 - andares: um apartamento de quarto e sala por andar ("apartamento de 1 quarto"):
   sala na frente (sofá, TV, mesa de jantar), corredorzinho, quarto (cama de casal, guarda-roupa,
   cômoda), banheiro com box e chuveiro (não banheira), cozinha com azulejo (fogão, geladeira, pia,
-  bancada, armário, mesinha) e área de serviço (máquina de lavar e tanque);
-- laje plana no alto.
+  bancada, armário, mesinha) e área de serviço (máquina de lavar e tanque de cimento do Kit Brasil);
+- laje plana no alto, com a caixa d'água azul em cima da escada.
 Fachada de grafiato do Kit Brasil (cor por número de andares), paredes brancas por dentro, cerâmica
 na cozinha, no banheiro e na área.
 
@@ -66,8 +66,10 @@ JOGO = {   # orient = lado das COSTAS (peças do catálogo do KnoxMap, knoxbuild
     "pia_cozinha": {"W": {"0,0": "fixtures_sinks_01_008"}, "N": {"0,0": "fixtures_sinks_01_009"}, "E": {"0,0": "fixtures_sinks_01_010"}, "S": {"0,0": "fixtures_sinks_01_011"}},
     "bancada": {"W": {"0,0": "fixtures_counters_01_003"}, "N": {"0,0": "fixtures_counters_01_005"}, "E": {"0,0": "fixtures_counters_01_007"}, "S": {"0,0": "fixtures_counters_01_001"}},
     "maquina_lavar": {"W": {"0,0": "appliances_laundry_01_001"}, "N": {"0,0": "appliances_laundry_01_000"}, "E": {"0,0": "appliances_laundry_01_003"}, "S": {"0,0": "appliances_laundry_01_002"}},
-    # tanque: a pia de serviço do jogo (louça grande) faz as vezes do tanque de cimento
-    "tanque": {"N": {"0,0": "fixtures_sinks_01_012"}, "W": {"0,0": "fixtures_sinks_01_013"}, "E": {"0,0": "fixtures_sinks_01_029"}, "S": {"0,0": "fixtures_sinks_01_028"}},
+    # tanque de cimento do Kit Brasil (rsb_objetos_casa_01: frente S, L, N, O; com água, como a pia do
+    # jogo; modelo 3D em scripts/gerador/kit_3d.py)
+    "tanque": {"N": {"0,0": "rsb_objetos_casa_01_0"}, "W": {"0,0": "rsb_objetos_casa_01_1"},
+               "S": {"0,0": "rsb_objetos_casa_01_2"}, "E": {"0,0": "rsb_objetos_casa_01_3"}},
     "vaso": {"W": {"0,0": "fixtures_bathroom_01_001"}, "N": {"0,0": "fixtures_bathroom_01_000"}, "E": {"0,0": "fixtures_bathroom_01_002"}, "S": {"0,0": "fixtures_bathroom_01_003"}},
     "pia_banheiro": {"W": {"0,0": "fixtures_sinks_01_001"}, "N": {"0,0": "fixtures_sinks_01_002"}, "E": {"0,0": "fixtures_sinks_01_003"}, "S": {"0,0": "fixtures_sinks_01_000"}},
     "box_chuveiro": {"W": {"0,0": "fixtures_bathroom_01_035"}, "N": {"0,0": "fixtures_bathroom_01_034"}, "E": {"0,0": "fixtures_bathroom_01_035"}, "S": {"0,0": "fixtures_bathroom_01_034"}},
@@ -140,6 +142,9 @@ class Girado:
             self.p.escada(nivel, xs.pop(), min(ys), "N", tile)
         else:
             self.p.escada(nivel, min(xs), ys.pop(), "W", tile)
+
+    def pintar(self, nivel, x, y, peca, camada="Furniture"):
+        self.p.pintar(nivel, *self.t(x, y), peca, camada)
 
     def laje(self, nivel, x, y, w, h, topo, cap, slope):
         a, b = self.t(x, y)
@@ -218,7 +223,8 @@ def montar(andares: int, frente: str = "S") -> Predio:
         sala(nv, "lobby" if nv == 0 else "hall", 0, 0, 3, H, ardosia, branco)
         if nv < andares - 1:
             p.escada(nv, nv % 2, 1, escada)
-        p.janela(nv, 0, 6, "W", janela)
+        for y in (2, 6, 9):                                     # janelas do hall da escada (fachada lateral)
+            p.janela(nv, 0, y, "W", janela)
         m(nv, "interruptor", 2, 6, "E")
         if nv == 0:
             p.porta(0, 1, H, "N", porta, moldura)               # entrada do prédio, na rua
@@ -274,7 +280,8 @@ def montar(andares: int, frente: str = "S") -> Predio:
         # quarto (x 3..6, y 0..2): cama de casal, guarda-roupa, cômoda
         sala(nv, "bedroom", 3, 0, 4, 3, tacos, branco)
         p.porta(nv, 5, 3, "N", porta, moldura)
-        p.janela(nv, 4, 0, "N", janela)
+        for x in (4, 5):                                        # janela larga do quarto (fundo)
+            p.janela(nv, x, 0, "N", janela)
         m(nv, "cama_casal", 3, 0, "N")
         m(nv, "comoda", 5, 0, "N")
         m(nv, "guarda_roupa", 6, 0, "E")
@@ -303,11 +310,14 @@ def montar(andares: int, frente: str = "S") -> Predio:
         sala(nv, "laundry", 7, 0, 3, 3, ceramica, azulejo)
         p.porta(nv, 8, 3, "N", porta, moldura)
         p.janela(nv, W, 1, "W", janela)
+        p.janela(nv, 8, 0, "N", janela)                          # basculante da área, no fundo
         m(nv, "maquina_lavar", 9, 0, "N")
         m(nv, "tanque", 8, 0, "N")
         m(nv, "estante", 7, 0, "N")
         m(nv, "interruptor", 7, 1, "W")
     p.laje(andares - 1, 0, 0, W, H, topo, cap, slope)
+    # caixa d'água azul de 1000 L na laje, em cima da escada (como nos prédios daqui); modelo 3D no kit_3d.py
+    p.pintar(andares, 1, 2, "rsb_objetos_laje_01_0")
     return base
 
 

@@ -309,16 +309,16 @@
  </furniture>
  <furniture>
   <entry orient="W">
-   <tile x="0" y="0" name="fixtures_sinks_01_013"/>
+   <tile x="0" y="0" name="rsb_objetos_casa_01_1"/>
   </entry>
   <entry orient="N">
-   <tile x="0" y="0" name="fixtures_sinks_01_012"/>
+   <tile x="0" y="0" name="rsb_objetos_casa_01_0"/>
   </entry>
   <entry orient="E">
-   <tile x="0" y="0" name="fixtures_sinks_01_029"/>
+   <tile x="0" y="0" name="rsb_objetos_casa_01_3"/>
   </entry>
   <entry orient="S">
-   <tile x="0" y="0" name="fixtures_sinks_01_028"/>
+   <tile x="0" y="0" name="rsb_objetos_casa_01_2"/>
   </entry>
  </furniture>
  <furniture>
@@ -483,6 +483,9 @@
    <tile x="1" y="0" name="walls_decoration_01_001"/>
   </entry>
  </furniture>
+ <user_tiles>
+  <tile tile="rsb_objetos_laje_01_0"/>
+ </user_tiles>
  <used_tiles>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15</used_tiles>
  <used_furniture>0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27</used_furniture>
  <room Name="lobby" InternalName="lobby" Color="120 200 220" InteriorWall="2" InteriorWallTrim="0" Floor="10" GrimeFloor="0" GrimeWall="0" Ceiling="15"/>
@@ -500,7 +503,9 @@
   <object type="door" FrameTile="5" x="7" y="8" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="0" y="9" dir="W" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
@@ -543,14 +548,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -604,14 +613,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -665,14 +678,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -726,14 +743,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -787,14 +808,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -848,14 +873,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -909,14 +938,18 @@
   <object type="door" FrameTile="5" x="5" y="6" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="5" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="8" dir="N" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="8" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="4" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="10" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="2" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="5" y="11" dir="N" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="11" dir="N" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="9" dir="W" Tile="6"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="11" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="2" y="2"/>
@@ -977,5 +1010,19 @@
 0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0
 </rooms>
+  <tiles layer="Furniture">
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,1,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0
+</tiles>
  </floor>
 </building>

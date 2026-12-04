@@ -168,6 +168,7 @@ def main() -> int:
                               "modId": cfg.get("modId", name)})
         kit_tiles()
         viewpoint_marcos()
+        viewpoint_kit()
         relevo()
         zonas_historias()
         teleporte_debug()
@@ -217,6 +218,40 @@ def main() -> int:
         import marco_longe as _ml
         n = _ml.gravar(raiz / "kits" / "tiles", media / "relevo" / "rsb_longe.txt")
         print(f"viewpoint: {n} peças de marco com cor de longe -> {media / 'relevo' / 'rsb_longe.txt'}", flush=True)
+
+    def viewpoint_kit() -> None:
+        """D-07 (usuário, 04/12/2026: toda peça nova com modelo 3D): modelos 3D dos objetos do
+        Kit Brasil (tanque, caixa d'água..., scripts/gerador/kit_3d.py) para o Viewpoint, num
+        pacote à parte (kits/viewpoint/rsb_kit), registrado como o dos marcos."""
+        import shutil
+        from pathlib import Path
+        raiz = Path(__file__).resolve().parent.parent
+        pac = raiz / "kits" / "viewpoint" / "rsb_kit"
+        if not (pac / "pack.properties").exists():
+            print("viewpoint: pacote do Kit Brasil ainda não montado (rode scripts/gerador/kit_3d.py)", flush=True)
+            return
+        mod_id = cfg.get("modId", name)
+        media = Path.home() / "Zomboid" / "mods" / mod_id / "common" / "media"
+        destino = media / "modelpacks" / "rsb_kit"
+        if destino.exists():
+            shutil.rmtree(destino)
+        shutil.copytree(pac, destino)
+        lua = media / "lua" / "client" / "RSB" / "RSB_ViewpointKit.lua"
+        lua.parent.mkdir(parents=True, exist_ok=True)
+        lua.write_text(
+            "-- Real Sudeste Brasil: modelos 3D dos objetos do Kit Brasil para o Viewpoint (opcional).\n"
+            "local feito = false\n"
+            "local function registrar()\n"
+            "    if feito or not Viewpoint or not Viewpoint.ModelPacks then return end\n"
+            f"    local ok, res = pcall(Viewpoint.ModelPacks.register, \"{mod_id}\", "
+            "\"media/modelpacks/rsb_kit/pack.properties\")\n"
+            "    if ok and res then feito = true elseif not ok then print(\"[RSB] Viewpoint kit: \" .. tostring(res)) end\n"
+            "end\n"
+            "registrar()\n"
+            "Events.OnGameBoot.Add(registrar)\n"
+            "Events.OnGameStart.Add(registrar)\n", encoding="utf-8")
+        n = sum(1 for l in (pac / "pack.properties").read_text(encoding="utf-8").splitlines() if l.startswith("bind."))
+        print(f"viewpoint: {n} peças do Kit Brasil com modelo 3D -> {destino}", flush=True)
 
     def relevo() -> None:
         """Etapa 2.7 (D-26/D-27): arquivo de alturas do relevo visual do Viewpoint
