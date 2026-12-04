@@ -1,6 +1,14 @@
 # Prompt para a próxima instância (atualizado em 04/12/2026)
 
-## ESTADO (04/12/2026, tarde): Candelária no gramado perto da Praça Pio X, gerada, APROVADA e instalada (sem teste em jogo); ramo claude/autonomo-0412
+## ESTADO (04/12/2026, noite): trabalho autônomo no ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+
+- U14: casas e prédios de apartamento sem porão (`"porao_casas": 0` no kit → `basement_share` do KnoxMap); o porão de apartamento virava lavanderia de moedas com até 9 máquinas. Regra `poroes_lavanderia` no conferidor (63 → 14 porões, só de prédios grandes).
+- D-49: reservas novas (Jardim Botânico, Parque Lage, Forte de São João, faixa do Aterro do Flamengo); folga de 2 tiles em volta de toda reserva (K71). Item novo e 2 teleportes no `TESTE_RIO_PILOTO.md`.
+- K12 olhado nas imagens: não parece mais erro; o usuário julga no teste. U2/U3 eram de prédios reais do OSM (T1); o gerador atual não faz prédio girado nem suspenso.
+- A11: o PC desligou no meio do trabalho; Git consertado (índice e ponteiro do ramo zerados) e `conferir_mapa.py` restaurado.
+- **Falta:** o usuário jogar `TESTE_RELEVO_10.md` e `TESTE_RIO_PILOTO.md`.
+
+## ESTADO ANTERIOR (04/12/2026, tarde): Candelária no gramado perto da Praça Pio X, gerada, APROVADA e instalada (sem teste em jogo); ramo claude/autonomo-0412
 
 - Versão final do dia: a praça quadrada com rua em volta (abaixo) foi trocada a pedido do usuário ("muito quadrada") por `praca.desvio`: a igreja no gramado entre Rio Branco, Nilo Peçanha e a avenida da baía, que é afastada e contorna a igreja (norte e leste, quinas cortadas; `cidade.py: _desvio_marco`). Caixa [69808, 65652, 69852, 65678].
 

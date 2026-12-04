@@ -326,6 +326,10 @@
      "osm_tags": [["landuse", "military"]]},
     {"nome": "Ponta entre o Arpoador e o Forte", "tipo": "park",
      "centro_tiles": [69708, 66276], "raio": 9,
-     "_leia": "fecha o vão entre as duas áreas (no 1º acerto, um posto e depois um café caíram ali)"}
+     "_leia": "fecha o vão entre as duas áreas (no 1º acerto, um posto e depois um café caíram ali)"},
+    {"nome": "Jardim Botânico", "tipo": "park", "centro_tiles": [69473, 66136], "raio": 24, "_leia": "D-49 (04/12/2026, trabalho autônomo): arboreto real ~1,2 x 0,8 km; centro pela grade (-22,9676, -43,2241)"},
+    {"nome": "Parque Lage", "tipo": "park", "centro_tiles": [69557, 66083], "raio": 14, "_leia": "D-49: centro pela grade (-22,9603, -43,2120); o resto do parque é mata no morro"},
+    {"nome": "Forte de São João (Urca)", "tipo": "park", "centro_tiles": [69907, 65987], "raio": 12, "_leia": "D-49: centro pela grade (-22,9467, -43,1610)"},
+    {"nome": "Aterro do Flamengo", "tipo": "park", "centro_tiles": [69856, 65835], "raio": 6, "caixas": [[69846, 65780, 69870, 65890]], "_leia": "D-49: faixa entre a avenida e o mar, da Glória ao Morro da Viúva (só a terra conta); tirava um prédio colado na água perto de (69850, 65800)"}
   ]
 }

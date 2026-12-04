@@ -164,6 +164,20 @@
           ]
         },
         {
+          "nome": "2. Jardim Botanico - area reservada (D-49)",
+          "tile": [
+            69473,
+            66136
+          ]
+        },
+        {
+          "nome": "2. Parque Lage - area reservada (D-49)",
+          "tile": [
+            69557,
+            66083
+          ]
+        },
+        {
           "nome": "3. Avenida diagonal com zona de historias de estrada (U43)",
           "tile": [
             69828,

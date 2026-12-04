@@ -1,7 +1,7 @@
 # Teste em jogo do Rio piloto (`rsb_rio_piloto`) — 2º teste no PC potente
 
 Versão gerada em **29/11/2026** no PC potente: KnoxMap 1.8.7.2 (D-48), jogo 42.22.2. **Ainda não jogado** (04/12/2026: os testes de relevo passaram na frente; teleportes refeitos no mapa atual, grupo próprio). Pode ser jogado no mesmo save do `TESTE_RELEVO_10`.
-O que mudou desde o 1º teste: correções U41, U45, U46, U47, U48, U50 e a decisão D-49.
+O que mudou desde o 1º teste: correções U41, U45, U46, U47, U48, U50, U14 (04/12/2026) e a decisão D-49 (reservas novas em 04/12/2026).
 Marque `[x]` no que der certo e anote o que der errado (o que viu, onde, print se puder).
 Ao terminar, **feche o jogo** e avise o Claude: ele lê o `console.txt` com o `conferente-mapa`.
 
@@ -40,6 +40,11 @@ Teleporte: **Arpoador: Pedra e Parque Garota de Ipanema** e **Forte de Copacaban
 - [ ] Na ponta do Arpoador não há mais posto nem prédio na beira do mar: é parque até a água.
 - [ ] A área do Forte de Copacabana está livre (parque), esperando o marco.
 - [ ] Em geral, nenhum prédio encostado na água do mar ou da Lagoa (sempre sobra um pedaço de chão, praia ou calçada).
+
+Teleporte: **Jardim Botânico - área reservada** e **Parque Lage - área reservada** (D-49, novas em 04/12/2026; também ficaram reservados o Forte de São João, na Urca, e o Aterro do Flamengo)
+- [ ] O Jardim Botânico é um parque grande com árvores, sem casas nem lojas dentro, esperando o marco.
+- [ ] O Parque Lage está livre (parque), com os prédios só do outro lado da rua.
+- [ ] Casas e prédios de apartamento sem porão (U14); se achar um porão, não tem fileira de máquinas de lavar.
 
 ## 3. Histórias do jogo (eventos) — ficaram do 1º teste
 Os eventos só são sorteados na primeira vez que a área carrega; nem toda zona ganha um.

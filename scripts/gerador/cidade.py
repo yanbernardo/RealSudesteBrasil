@@ -1912,7 +1912,9 @@ def main() -> int:
     reservas = [(n, t, g.difference(praia).difference(areas.get("sand", Polygon())))
                 for n, t, g in reservas_marcos(dados, kit, terra)]
     nao_construir = unary_union([areas.get(k, Polygon()) for k in ("sand", "park", "cemetery", "pitch")]
-                                + [praia] + [g for _n, _t, g in reservas])
+                                + [praia] + [g.buffer(2) for _n, _t, g in reservas])
+    # ^ folga de 2 tiles: o lote encostava na borda da reserva e a parede caía no último
+    #   tile, com o centro ainda dentro dela (Jardim Botânico, 04/12/2026; regra reservas_d49)
     mata = terra.difference(urbano).difference(areas.get("sand", Polygon())).difference(praia)
     mata = clareiras(mata, kit, random.Random(semente + 7))
     area_urb = urbano.difference(nao_construir)
