@@ -3,7 +3,7 @@
 ## ESTADO (04/12/2026, tarde): relevo e Cristo na 9ª rodada, falta o TESTE_RELEVO_9
 
 - **9ª rodada:** 8º teste respondido: quase tudo aprovado (coluna clara de longe, Pão de Açúcar redondo, Urca sem a rua, túnel, mirante, cidade). Falta: trecho invisível entre o Cristo 3D (chunks carregados, 72 quadrados) e a coluna (começava em 136). Addon 0.3.5 (`uRsbMarcoPerto` = 0; sem `PShellAdd`/`PShellCoisa`); instalar só o addon com o jogo fechado: `py -3.12 -I -X utf8 scripts/addon_relevo.py instalar`. FPS caiu para 102: conferir se volta com o diagnóstico fora.
-- **Braços na coluna de longe** (pedido do usuário): addon 0.3.6 + `rsb_longe.txt` com `@braco` (gerado em `saida/rsb_rio_piloto/relevo/rsb_longe.txt`, falta copiar para o mod com o jogo fechado, junto com `addon_relevo.py instalar`). Detalhes em K61.
+- **Braços na coluna de longe** (pedido do usuário): addon 0.3.6 + `rsb_longe.txt` com `@braco` (gerado em `saida/rsb_rio_piloto/relevo/rsb_longe.txt`, **instalado em 04/12/2026**, sem teste em jogo). Detalhes em K61. No `console.txt`: `marcos de longe: braços cortados embaixo (far.frag)` e `marcos de longe: braços de ...`.
 
 ## ESTADO (04/12/2026): relevo e Cristo na 8ª rodada (TESTE_RELEVO_8 jogado)
 
