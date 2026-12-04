@@ -6,7 +6,8 @@ O que mudou desde o 9º teste:
   depois de todos os chunks carregados (uns 9). Agora o addon (versão **0.3.7**) lê esse número e põe
   a coluna logo onde o Cristo 3D acaba, seja qual for o valor.
 - **Braços mais finos:** de 2 andares de grossura para 1.
-- O mapa não mudou: só o addon e a lista das peças de longe.
+- **Instalado depois (04/12/2026, madrugada):** o Pão de Açúcar só visual (rocha nas encostas, pedras na
+  base, não dá para subir) e o **bondinho** só como enfeite (partes 4 e 5). Os outros pontos não mudaram.
 
 Antes:
 - O **ZombieBuddy pergunta de novo** sobre o `RSB_Relevo.jar` (o arquivo mudou): aceite.
@@ -27,3 +28,15 @@ Ao terminar, clique em **Copiar resultado** e cole na conversa.
 
 ## 3. Desempenho
 - [ ] FPS com o relevo ligado: ______ (no 9º teste: 106)
+
+## 4. Pão de Açúcar (teleporte, grupo TESTE)
+- [ ] "Praia Vermelha - Pão de Açúcar visto de baixo": o morro fica bonito visto de baixo (rocha cinza nos paredões, mata no resto). ______
+- [ ] "Pé do Pão de Açúcar": as pedras grandes na base não deixam passar; não achei um jeito de subir. ______
+- [ ] O Morro da Urca continua com cara de mata (pouca rocha).
+
+## 5. Bondinho (teleporte: "Bondinho - estação da Praia Vermelha")
+- [ ] Visão isométrica (sem Viewpoint): a estação perto da areia e o cabo subindo em arco com as cabines aparecem sem pedaços faltando. ______
+- [ ] Dá para andar por baixo do cabo; só as estações bloqueiam. Não dá para entrar nem embarcar.
+- [ ] No Viewpoint, com "Model packs' models within" em 16: da praia aparecem as 3 estações e o cabo reto até o Pão de Açúcar, por cima dos morros. ______
+- [ ] O cabo não entra no morro em nenhum trecho e as cabines ficam penduradas no cabo. ______
+- [ ] Com o anel em 6: perto da praia aparece a parte de baixo do bondinho (o resto some de longe, esperado).
