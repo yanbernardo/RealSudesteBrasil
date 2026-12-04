@@ -1,0 +1,5930 @@
+{
+ "folha": "rsb_cupula_candelaria_01",
+ "tipo": "objeto",
+ "estilo": "pz_v1",
+ "marco": "rsb_cupula_candelaria",
+ "frente": "N",
+ "andares": 6,
+ "pecas": [
+  {
+   "peca": "rsb_cupula_candelaria_01_0",
+   "nome": "rsb_cupula_candelaria_0",
+   "descricao": "rsb_cupula_candelaria: tile -3,-5 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -5,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_1",
+   "nome": "rsb_cupula_candelaria_1",
+   "descricao": "rsb_cupula_candelaria: tile -2,-5 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -5,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_2",
+   "nome": "rsb_cupula_candelaria_2",
+   "descricao": "rsb_cupula_candelaria: tile -1,-5 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -5,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_3",
+   "nome": "rsb_cupula_candelaria_3",
+   "descricao": "rsb_cupula_candelaria: tile +0,-5 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -5,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_4",
+   "nome": "rsb_cupula_candelaria_4",
+   "descricao": "rsb_cupula_candelaria: tile +1,-5 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -5,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_5",
+   "nome": "rsb_cupula_candelaria_5",
+   "descricao": "rsb_cupula_candelaria: tile +2,-5 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -5,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_6",
+   "nome": "rsb_cupula_candelaria_6",
+   "descricao": "rsb_cupula_candelaria: tile -4,-4 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_7",
+   "nome": "rsb_cupula_candelaria_7",
+   "descricao": "rsb_cupula_candelaria: tile -3,-4 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_8",
+   "nome": "rsb_cupula_candelaria_8",
+   "descricao": "rsb_cupula_candelaria: tile -2,-4 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_9",
+   "nome": "rsb_cupula_candelaria_9",
+   "descricao": "rsb_cupula_candelaria: tile -1,-4 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_10",
+   "nome": "rsb_cupula_candelaria_10",
+   "descricao": "rsb_cupula_candelaria: tile +0,-4 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_11",
+   "nome": "rsb_cupula_candelaria_11",
+   "descricao": "rsb_cupula_candelaria: tile +1,-4 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_12",
+   "nome": "rsb_cupula_candelaria_12",
+   "descricao": "rsb_cupula_candelaria: tile +2,-4 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_13",
+   "nome": "rsb_cupula_candelaria_13",
+   "descricao": "rsb_cupula_candelaria: tile +3,-4 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_14",
+   "nome": "rsb_cupula_candelaria_14",
+   "descricao": "rsb_cupula_candelaria: tile -5,-3 do centro, andar 0",
+   "deslocamento": [
+    -5,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_15",
+   "nome": "rsb_cupula_candelaria_15",
+   "descricao": "rsb_cupula_candelaria: tile -4,-3 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_16",
+   "nome": "rsb_cupula_candelaria_16",
+   "descricao": "rsb_cupula_candelaria: tile -3,-3 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_17",
+   "nome": "rsb_cupula_candelaria_17",
+   "descricao": "rsb_cupula_candelaria: tile -2,-3 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_18",
+   "nome": "rsb_cupula_candelaria_18",
+   "descricao": "rsb_cupula_candelaria: tile -1,-3 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_19",
+   "nome": "rsb_cupula_candelaria_19",
+   "descricao": "rsb_cupula_candelaria: tile +0,-3 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_20",
+   "nome": "rsb_cupula_candelaria_20",
+   "descricao": "rsb_cupula_candelaria: tile +1,-3 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_21",
+   "nome": "rsb_cupula_candelaria_21",
+   "descricao": "rsb_cupula_candelaria: tile +2,-3 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_22",
+   "nome": "rsb_cupula_candelaria_22",
+   "descricao": "rsb_cupula_candelaria: tile +3,-3 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_23",
+   "nome": "rsb_cupula_candelaria_23",
+   "descricao": "rsb_cupula_candelaria: tile +4,-3 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_24",
+   "nome": "rsb_cupula_candelaria_24",
+   "descricao": "rsb_cupula_candelaria: tile -5,-2 do centro, andar 0",
+   "deslocamento": [
+    -5,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_25",
+   "nome": "rsb_cupula_candelaria_25",
+   "descricao": "rsb_cupula_candelaria: tile -4,-2 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_26",
+   "nome": "rsb_cupula_candelaria_26",
+   "descricao": "rsb_cupula_candelaria: tile -3,-2 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_27",
+   "nome": "rsb_cupula_candelaria_27",
+   "descricao": "rsb_cupula_candelaria: tile -2,-2 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_28",
+   "nome": "rsb_cupula_candelaria_28",
+   "descricao": "rsb_cupula_candelaria: tile -1,-2 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_29",
+   "nome": "rsb_cupula_candelaria_29",
+   "descricao": "rsb_cupula_candelaria: tile +0,-2 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_30",
+   "nome": "rsb_cupula_candelaria_30",
+   "descricao": "rsb_cupula_candelaria: tile +1,-2 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_31",
+   "nome": "rsb_cupula_candelaria_31",
+   "descricao": "rsb_cupula_candelaria: tile +2,-2 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_32",
+   "nome": "rsb_cupula_candelaria_32",
+   "descricao": "rsb_cupula_candelaria: tile +3,-2 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_33",
+   "nome": "rsb_cupula_candelaria_33",
+   "descricao": "rsb_cupula_candelaria: tile +4,-2 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_34",
+   "nome": "rsb_cupula_candelaria_34",
+   "descricao": "rsb_cupula_candelaria: tile -5,-1 do centro, andar 0",
+   "deslocamento": [
+    -5,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_35",
+   "nome": "rsb_cupula_candelaria_35",
+   "descricao": "rsb_cupula_candelaria: tile -4,-1 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_36",
+   "nome": "rsb_cupula_candelaria_36",
+   "descricao": "rsb_cupula_candelaria: tile -3,-1 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_37",
+   "nome": "rsb_cupula_candelaria_37",
+   "descricao": "rsb_cupula_candelaria: tile -2,-1 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_38",
+   "nome": "rsb_cupula_candelaria_38",
+   "descricao": "rsb_cupula_candelaria: tile -1,-1 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_39",
+   "nome": "rsb_cupula_candelaria_39",
+   "descricao": "rsb_cupula_candelaria: tile +0,-1 do centro, andar 0",
+   "deslocamento": [
+    0,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_40",
+   "nome": "rsb_cupula_candelaria_40",
+   "descricao": "rsb_cupula_candelaria: tile +1,-1 do centro, andar 0",
+   "deslocamento": [
+    1,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_41",
+   "nome": "rsb_cupula_candelaria_41",
+   "descricao": "rsb_cupula_candelaria: tile +2,-1 do centro, andar 0",
+   "deslocamento": [
+    2,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_42",
+   "nome": "rsb_cupula_candelaria_42",
+   "descricao": "rsb_cupula_candelaria: tile +3,-1 do centro, andar 0",
+   "deslocamento": [
+    3,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_43",
+   "nome": "rsb_cupula_candelaria_43",
+   "descricao": "rsb_cupula_candelaria: tile +4,-1 do centro, andar 0",
+   "deslocamento": [
+    4,
+    -1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_44",
+   "nome": "rsb_cupula_candelaria_44",
+   "descricao": "rsb_cupula_candelaria: tile -5,+0 do centro, andar 0",
+   "deslocamento": [
+    -5,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_45",
+   "nome": "rsb_cupula_candelaria_45",
+   "descricao": "rsb_cupula_candelaria: tile -4,+0 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_46",
+   "nome": "rsb_cupula_candelaria_46",
+   "descricao": "rsb_cupula_candelaria: tile -3,+0 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_47",
+   "nome": "rsb_cupula_candelaria_47",
+   "descricao": "rsb_cupula_candelaria: tile -2,+0 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_48",
+   "nome": "rsb_cupula_candelaria_48",
+   "descricao": "rsb_cupula_candelaria: tile -1,+0 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_49",
+   "nome": "rsb_cupula_candelaria_49",
+   "descricao": "rsb_cupula_candelaria: tile +0,+0 do centro, andar 0",
+   "deslocamento": [
+    0,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_50",
+   "nome": "rsb_cupula_candelaria_50",
+   "descricao": "rsb_cupula_candelaria: tile +1,+0 do centro, andar 0",
+   "deslocamento": [
+    1,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_51",
+   "nome": "rsb_cupula_candelaria_51",
+   "descricao": "rsb_cupula_candelaria: tile +2,+0 do centro, andar 0",
+   "deslocamento": [
+    2,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_52",
+   "nome": "rsb_cupula_candelaria_52",
+   "descricao": "rsb_cupula_candelaria: tile +3,+0 do centro, andar 0",
+   "deslocamento": [
+    3,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_53",
+   "nome": "rsb_cupula_candelaria_53",
+   "descricao": "rsb_cupula_candelaria: tile +4,+0 do centro, andar 0",
+   "deslocamento": [
+    4,
+    0,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_54",
+   "nome": "rsb_cupula_candelaria_54",
+   "descricao": "rsb_cupula_candelaria: tile -5,+1 do centro, andar 0",
+   "deslocamento": [
+    -5,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_55",
+   "nome": "rsb_cupula_candelaria_55",
+   "descricao": "rsb_cupula_candelaria: tile -4,+1 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_56",
+   "nome": "rsb_cupula_candelaria_56",
+   "descricao": "rsb_cupula_candelaria: tile -3,+1 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_57",
+   "nome": "rsb_cupula_candelaria_57",
+   "descricao": "rsb_cupula_candelaria: tile -2,+1 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_58",
+   "nome": "rsb_cupula_candelaria_58",
+   "descricao": "rsb_cupula_candelaria: tile -1,+1 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_59",
+   "nome": "rsb_cupula_candelaria_59",
+   "descricao": "rsb_cupula_candelaria: tile +0,+1 do centro, andar 0",
+   "deslocamento": [
+    0,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_60",
+   "nome": "rsb_cupula_candelaria_60",
+   "descricao": "rsb_cupula_candelaria: tile +1,+1 do centro, andar 0",
+   "deslocamento": [
+    1,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_61",
+   "nome": "rsb_cupula_candelaria_61",
+   "descricao": "rsb_cupula_candelaria: tile +2,+1 do centro, andar 0",
+   "deslocamento": [
+    2,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_62",
+   "nome": "rsb_cupula_candelaria_62",
+   "descricao": "rsb_cupula_candelaria: tile +3,+1 do centro, andar 0",
+   "deslocamento": [
+    3,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_63",
+   "nome": "rsb_cupula_candelaria_63",
+   "descricao": "rsb_cupula_candelaria: tile +4,+1 do centro, andar 0",
+   "deslocamento": [
+    4,
+    1,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_64",
+   "nome": "rsb_cupula_candelaria_64",
+   "descricao": "rsb_cupula_candelaria: tile -5,+2 do centro, andar 0",
+   "deslocamento": [
+    -5,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_65",
+   "nome": "rsb_cupula_candelaria_65",
+   "descricao": "rsb_cupula_candelaria: tile -4,+2 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_66",
+   "nome": "rsb_cupula_candelaria_66",
+   "descricao": "rsb_cupula_candelaria: tile -3,+2 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_67",
+   "nome": "rsb_cupula_candelaria_67",
+   "descricao": "rsb_cupula_candelaria: tile -2,+2 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_68",
+   "nome": "rsb_cupula_candelaria_68",
+   "descricao": "rsb_cupula_candelaria: tile -1,+2 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_69",
+   "nome": "rsb_cupula_candelaria_69",
+   "descricao": "rsb_cupula_candelaria: tile +0,+2 do centro, andar 0",
+   "deslocamento": [
+    0,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_70",
+   "nome": "rsb_cupula_candelaria_70",
+   "descricao": "rsb_cupula_candelaria: tile +1,+2 do centro, andar 0",
+   "deslocamento": [
+    1,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_71",
+   "nome": "rsb_cupula_candelaria_71",
+   "descricao": "rsb_cupula_candelaria: tile +2,+2 do centro, andar 0",
+   "deslocamento": [
+    2,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_72",
+   "nome": "rsb_cupula_candelaria_72",
+   "descricao": "rsb_cupula_candelaria: tile +3,+2 do centro, andar 0",
+   "deslocamento": [
+    3,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_73",
+   "nome": "rsb_cupula_candelaria_73",
+   "descricao": "rsb_cupula_candelaria: tile +4,+2 do centro, andar 0",
+   "deslocamento": [
+    4,
+    2,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_74",
+   "nome": "rsb_cupula_candelaria_74",
+   "descricao": "rsb_cupula_candelaria: tile -4,+3 do centro, andar 0",
+   "deslocamento": [
+    -4,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_75",
+   "nome": "rsb_cupula_candelaria_75",
+   "descricao": "rsb_cupula_candelaria: tile -3,+3 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_76",
+   "nome": "rsb_cupula_candelaria_76",
+   "descricao": "rsb_cupula_candelaria: tile -2,+3 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_77",
+   "nome": "rsb_cupula_candelaria_77",
+   "descricao": "rsb_cupula_candelaria: tile -1,+3 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_78",
+   "nome": "rsb_cupula_candelaria_78",
+   "descricao": "rsb_cupula_candelaria: tile +0,+3 do centro, andar 0",
+   "deslocamento": [
+    0,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_79",
+   "nome": "rsb_cupula_candelaria_79",
+   "descricao": "rsb_cupula_candelaria: tile +1,+3 do centro, andar 0",
+   "deslocamento": [
+    1,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_80",
+   "nome": "rsb_cupula_candelaria_80",
+   "descricao": "rsb_cupula_candelaria: tile +2,+3 do centro, andar 0",
+   "deslocamento": [
+    2,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_81",
+   "nome": "rsb_cupula_candelaria_81",
+   "descricao": "rsb_cupula_candelaria: tile +3,+3 do centro, andar 0",
+   "deslocamento": [
+    3,
+    3,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_82",
+   "nome": "rsb_cupula_candelaria_82",
+   "descricao": "rsb_cupula_candelaria: tile -3,+4 do centro, andar 0",
+   "deslocamento": [
+    -3,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_83",
+   "nome": "rsb_cupula_candelaria_83",
+   "descricao": "rsb_cupula_candelaria: tile -2,+4 do centro, andar 0",
+   "deslocamento": [
+    -2,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_84",
+   "nome": "rsb_cupula_candelaria_84",
+   "descricao": "rsb_cupula_candelaria: tile -1,+4 do centro, andar 0",
+   "deslocamento": [
+    -1,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_85",
+   "nome": "rsb_cupula_candelaria_85",
+   "descricao": "rsb_cupula_candelaria: tile +0,+4 do centro, andar 0",
+   "deslocamento": [
+    0,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_86",
+   "nome": "rsb_cupula_candelaria_86",
+   "descricao": "rsb_cupula_candelaria: tile +1,+4 do centro, andar 0",
+   "deslocamento": [
+    1,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_87",
+   "nome": "rsb_cupula_candelaria_87",
+   "descricao": "rsb_cupula_candelaria: tile +2,+4 do centro, andar 0",
+   "deslocamento": [
+    2,
+    4,
+    0
+   ],
+   "props": [
+    [
+     "solid",
+     ""
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_88",
+   "nome": "rsb_cupula_candelaria_88",
+   "descricao": "rsb_cupula_candelaria: tile -3,-5 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -5,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_89",
+   "nome": "rsb_cupula_candelaria_89",
+   "descricao": "rsb_cupula_candelaria: tile -2,-5 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -5,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_90",
+   "nome": "rsb_cupula_candelaria_90",
+   "descricao": "rsb_cupula_candelaria: tile -1,-5 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -5,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_91",
+   "nome": "rsb_cupula_candelaria_91",
+   "descricao": "rsb_cupula_candelaria: tile +0,-5 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -5,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_92",
+   "nome": "rsb_cupula_candelaria_92",
+   "descricao": "rsb_cupula_candelaria: tile +1,-5 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -5,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_93",
+   "nome": "rsb_cupula_candelaria_93",
+   "descricao": "rsb_cupula_candelaria: tile +2,-5 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -5,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_94",
+   "nome": "rsb_cupula_candelaria_94",
+   "descricao": "rsb_cupula_candelaria: tile -4,-4 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_95",
+   "nome": "rsb_cupula_candelaria_95",
+   "descricao": "rsb_cupula_candelaria: tile -3,-4 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_96",
+   "nome": "rsb_cupula_candelaria_96",
+   "descricao": "rsb_cupula_candelaria: tile -2,-4 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_97",
+   "nome": "rsb_cupula_candelaria_97",
+   "descricao": "rsb_cupula_candelaria: tile -1,-4 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_98",
+   "nome": "rsb_cupula_candelaria_98",
+   "descricao": "rsb_cupula_candelaria: tile +0,-4 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_99",
+   "nome": "rsb_cupula_candelaria_99",
+   "descricao": "rsb_cupula_candelaria: tile +1,-4 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_100",
+   "nome": "rsb_cupula_candelaria_100",
+   "descricao": "rsb_cupula_candelaria: tile +2,-4 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_101",
+   "nome": "rsb_cupula_candelaria_101",
+   "descricao": "rsb_cupula_candelaria: tile +3,-4 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_102",
+   "nome": "rsb_cupula_candelaria_102",
+   "descricao": "rsb_cupula_candelaria: tile -5,-3 do centro, andar 1",
+   "deslocamento": [
+    -5,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_103",
+   "nome": "rsb_cupula_candelaria_103",
+   "descricao": "rsb_cupula_candelaria: tile -4,-3 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_104",
+   "nome": "rsb_cupula_candelaria_104",
+   "descricao": "rsb_cupula_candelaria: tile -3,-3 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_105",
+   "nome": "rsb_cupula_candelaria_105",
+   "descricao": "rsb_cupula_candelaria: tile -2,-3 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_106",
+   "nome": "rsb_cupula_candelaria_106",
+   "descricao": "rsb_cupula_candelaria: tile -1,-3 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_107",
+   "nome": "rsb_cupula_candelaria_107",
+   "descricao": "rsb_cupula_candelaria: tile +0,-3 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_108",
+   "nome": "rsb_cupula_candelaria_108",
+   "descricao": "rsb_cupula_candelaria: tile +1,-3 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_109",
+   "nome": "rsb_cupula_candelaria_109",
+   "descricao": "rsb_cupula_candelaria: tile +2,-3 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_110",
+   "nome": "rsb_cupula_candelaria_110",
+   "descricao": "rsb_cupula_candelaria: tile +3,-3 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_111",
+   "nome": "rsb_cupula_candelaria_111",
+   "descricao": "rsb_cupula_candelaria: tile +4,-3 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_112",
+   "nome": "rsb_cupula_candelaria_112",
+   "descricao": "rsb_cupula_candelaria: tile -5,-2 do centro, andar 1",
+   "deslocamento": [
+    -5,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_113",
+   "nome": "rsb_cupula_candelaria_113",
+   "descricao": "rsb_cupula_candelaria: tile -4,-2 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_114",
+   "nome": "rsb_cupula_candelaria_114",
+   "descricao": "rsb_cupula_candelaria: tile -3,-2 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_115",
+   "nome": "rsb_cupula_candelaria_115",
+   "descricao": "rsb_cupula_candelaria: tile -2,-2 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_116",
+   "nome": "rsb_cupula_candelaria_116",
+   "descricao": "rsb_cupula_candelaria: tile -1,-2 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_117",
+   "nome": "rsb_cupula_candelaria_117",
+   "descricao": "rsb_cupula_candelaria: tile +0,-2 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_118",
+   "nome": "rsb_cupula_candelaria_118",
+   "descricao": "rsb_cupula_candelaria: tile +1,-2 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_119",
+   "nome": "rsb_cupula_candelaria_119",
+   "descricao": "rsb_cupula_candelaria: tile +2,-2 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_120",
+   "nome": "rsb_cupula_candelaria_120",
+   "descricao": "rsb_cupula_candelaria: tile +3,-2 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_121",
+   "nome": "rsb_cupula_candelaria_121",
+   "descricao": "rsb_cupula_candelaria: tile +4,-2 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_122",
+   "nome": "rsb_cupula_candelaria_122",
+   "descricao": "rsb_cupula_candelaria: tile -5,-1 do centro, andar 1",
+   "deslocamento": [
+    -5,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_123",
+   "nome": "rsb_cupula_candelaria_123",
+   "descricao": "rsb_cupula_candelaria: tile -4,-1 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_124",
+   "nome": "rsb_cupula_candelaria_124",
+   "descricao": "rsb_cupula_candelaria: tile -3,-1 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_125",
+   "nome": "rsb_cupula_candelaria_125",
+   "descricao": "rsb_cupula_candelaria: tile -2,-1 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_126",
+   "nome": "rsb_cupula_candelaria_126",
+   "descricao": "rsb_cupula_candelaria: tile -1,-1 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_127",
+   "nome": "rsb_cupula_candelaria_127",
+   "descricao": "rsb_cupula_candelaria: tile +0,-1 do centro, andar 1",
+   "deslocamento": [
+    0,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_128",
+   "nome": "rsb_cupula_candelaria_128",
+   "descricao": "rsb_cupula_candelaria: tile +1,-1 do centro, andar 1",
+   "deslocamento": [
+    1,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_129",
+   "nome": "rsb_cupula_candelaria_129",
+   "descricao": "rsb_cupula_candelaria: tile +2,-1 do centro, andar 1",
+   "deslocamento": [
+    2,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_130",
+   "nome": "rsb_cupula_candelaria_130",
+   "descricao": "rsb_cupula_candelaria: tile +3,-1 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_131",
+   "nome": "rsb_cupula_candelaria_131",
+   "descricao": "rsb_cupula_candelaria: tile +4,-1 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_132",
+   "nome": "rsb_cupula_candelaria_132",
+   "descricao": "rsb_cupula_candelaria: tile -5,+0 do centro, andar 1",
+   "deslocamento": [
+    -5,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_133",
+   "nome": "rsb_cupula_candelaria_133",
+   "descricao": "rsb_cupula_candelaria: tile -4,+0 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_134",
+   "nome": "rsb_cupula_candelaria_134",
+   "descricao": "rsb_cupula_candelaria: tile -3,+0 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_135",
+   "nome": "rsb_cupula_candelaria_135",
+   "descricao": "rsb_cupula_candelaria: tile -2,+0 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_136",
+   "nome": "rsb_cupula_candelaria_136",
+   "descricao": "rsb_cupula_candelaria: tile -1,+0 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_137",
+   "nome": "rsb_cupula_candelaria_137",
+   "descricao": "rsb_cupula_candelaria: tile +0,+0 do centro, andar 1",
+   "deslocamento": [
+    0,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_138",
+   "nome": "rsb_cupula_candelaria_138",
+   "descricao": "rsb_cupula_candelaria: tile +1,+0 do centro, andar 1",
+   "deslocamento": [
+    1,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_139",
+   "nome": "rsb_cupula_candelaria_139",
+   "descricao": "rsb_cupula_candelaria: tile +2,+0 do centro, andar 1",
+   "deslocamento": [
+    2,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_140",
+   "nome": "rsb_cupula_candelaria_140",
+   "descricao": "rsb_cupula_candelaria: tile +3,+0 do centro, andar 1",
+   "deslocamento": [
+    3,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_141",
+   "nome": "rsb_cupula_candelaria_141",
+   "descricao": "rsb_cupula_candelaria: tile +4,+0 do centro, andar 1",
+   "deslocamento": [
+    4,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_142",
+   "nome": "rsb_cupula_candelaria_142",
+   "descricao": "rsb_cupula_candelaria: tile -5,+1 do centro, andar 1",
+   "deslocamento": [
+    -5,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_143",
+   "nome": "rsb_cupula_candelaria_143",
+   "descricao": "rsb_cupula_candelaria: tile -4,+1 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_144",
+   "nome": "rsb_cupula_candelaria_144",
+   "descricao": "rsb_cupula_candelaria: tile -3,+1 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_145",
+   "nome": "rsb_cupula_candelaria_145",
+   "descricao": "rsb_cupula_candelaria: tile -2,+1 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_146",
+   "nome": "rsb_cupula_candelaria_146",
+   "descricao": "rsb_cupula_candelaria: tile -1,+1 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_147",
+   "nome": "rsb_cupula_candelaria_147",
+   "descricao": "rsb_cupula_candelaria: tile +0,+1 do centro, andar 1",
+   "deslocamento": [
+    0,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_148",
+   "nome": "rsb_cupula_candelaria_148",
+   "descricao": "rsb_cupula_candelaria: tile +1,+1 do centro, andar 1",
+   "deslocamento": [
+    1,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_149",
+   "nome": "rsb_cupula_candelaria_149",
+   "descricao": "rsb_cupula_candelaria: tile +2,+1 do centro, andar 1",
+   "deslocamento": [
+    2,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_150",
+   "nome": "rsb_cupula_candelaria_150",
+   "descricao": "rsb_cupula_candelaria: tile +3,+1 do centro, andar 1",
+   "deslocamento": [
+    3,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_151",
+   "nome": "rsb_cupula_candelaria_151",
+   "descricao": "rsb_cupula_candelaria: tile +4,+1 do centro, andar 1",
+   "deslocamento": [
+    4,
+    1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_152",
+   "nome": "rsb_cupula_candelaria_152",
+   "descricao": "rsb_cupula_candelaria: tile -5,+2 do centro, andar 1",
+   "deslocamento": [
+    -5,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_153",
+   "nome": "rsb_cupula_candelaria_153",
+   "descricao": "rsb_cupula_candelaria: tile -4,+2 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_154",
+   "nome": "rsb_cupula_candelaria_154",
+   "descricao": "rsb_cupula_candelaria: tile -3,+2 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_155",
+   "nome": "rsb_cupula_candelaria_155",
+   "descricao": "rsb_cupula_candelaria: tile -2,+2 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_156",
+   "nome": "rsb_cupula_candelaria_156",
+   "descricao": "rsb_cupula_candelaria: tile -1,+2 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_157",
+   "nome": "rsb_cupula_candelaria_157",
+   "descricao": "rsb_cupula_candelaria: tile +0,+2 do centro, andar 1",
+   "deslocamento": [
+    0,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_158",
+   "nome": "rsb_cupula_candelaria_158",
+   "descricao": "rsb_cupula_candelaria: tile +1,+2 do centro, andar 1",
+   "deslocamento": [
+    1,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_159",
+   "nome": "rsb_cupula_candelaria_159",
+   "descricao": "rsb_cupula_candelaria: tile +2,+2 do centro, andar 1",
+   "deslocamento": [
+    2,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_160",
+   "nome": "rsb_cupula_candelaria_160",
+   "descricao": "rsb_cupula_candelaria: tile +3,+2 do centro, andar 1",
+   "deslocamento": [
+    3,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_161",
+   "nome": "rsb_cupula_candelaria_161",
+   "descricao": "rsb_cupula_candelaria: tile +4,+2 do centro, andar 1",
+   "deslocamento": [
+    4,
+    2,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_162",
+   "nome": "rsb_cupula_candelaria_162",
+   "descricao": "rsb_cupula_candelaria: tile -4,+3 do centro, andar 1",
+   "deslocamento": [
+    -4,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_163",
+   "nome": "rsb_cupula_candelaria_163",
+   "descricao": "rsb_cupula_candelaria: tile -3,+3 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_164",
+   "nome": "rsb_cupula_candelaria_164",
+   "descricao": "rsb_cupula_candelaria: tile -2,+3 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_165",
+   "nome": "rsb_cupula_candelaria_165",
+   "descricao": "rsb_cupula_candelaria: tile -1,+3 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_166",
+   "nome": "rsb_cupula_candelaria_166",
+   "descricao": "rsb_cupula_candelaria: tile +0,+3 do centro, andar 1",
+   "deslocamento": [
+    0,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_167",
+   "nome": "rsb_cupula_candelaria_167",
+   "descricao": "rsb_cupula_candelaria: tile +1,+3 do centro, andar 1",
+   "deslocamento": [
+    1,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_168",
+   "nome": "rsb_cupula_candelaria_168",
+   "descricao": "rsb_cupula_candelaria: tile +2,+3 do centro, andar 1",
+   "deslocamento": [
+    2,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_169",
+   "nome": "rsb_cupula_candelaria_169",
+   "descricao": "rsb_cupula_candelaria: tile +3,+3 do centro, andar 1",
+   "deslocamento": [
+    3,
+    3,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_170",
+   "nome": "rsb_cupula_candelaria_170",
+   "descricao": "rsb_cupula_candelaria: tile -3,+4 do centro, andar 1",
+   "deslocamento": [
+    -3,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_171",
+   "nome": "rsb_cupula_candelaria_171",
+   "descricao": "rsb_cupula_candelaria: tile -2,+4 do centro, andar 1",
+   "deslocamento": [
+    -2,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_172",
+   "nome": "rsb_cupula_candelaria_172",
+   "descricao": "rsb_cupula_candelaria: tile -1,+4 do centro, andar 1",
+   "deslocamento": [
+    -1,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_173",
+   "nome": "rsb_cupula_candelaria_173",
+   "descricao": "rsb_cupula_candelaria: tile +0,+4 do centro, andar 1",
+   "deslocamento": [
+    0,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_174",
+   "nome": "rsb_cupula_candelaria_174",
+   "descricao": "rsb_cupula_candelaria: tile +1,+4 do centro, andar 1",
+   "deslocamento": [
+    1,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_175",
+   "nome": "rsb_cupula_candelaria_175",
+   "descricao": "rsb_cupula_candelaria: tile +2,+4 do centro, andar 1",
+   "deslocamento": [
+    2,
+    4,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_176",
+   "nome": "rsb_cupula_candelaria_176",
+   "descricao": "rsb_cupula_candelaria: tile -13,+24 do centro, andar 1",
+   "deslocamento": [
+    -13,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_177",
+   "nome": "rsb_cupula_candelaria_177",
+   "descricao": "rsb_cupula_candelaria: tile -12,+24 do centro, andar 1",
+   "deslocamento": [
+    -12,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_178",
+   "nome": "rsb_cupula_candelaria_178",
+   "descricao": "rsb_cupula_candelaria: tile -11,+24 do centro, andar 1",
+   "deslocamento": [
+    -11,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_179",
+   "nome": "rsb_cupula_candelaria_179",
+   "descricao": "rsb_cupula_candelaria: tile -10,+24 do centro, andar 1",
+   "deslocamento": [
+    -10,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_180",
+   "nome": "rsb_cupula_candelaria_180",
+   "descricao": "rsb_cupula_candelaria: tile -9,+24 do centro, andar 1",
+   "deslocamento": [
+    -9,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_181",
+   "nome": "rsb_cupula_candelaria_181",
+   "descricao": "rsb_cupula_candelaria: tile -8,+24 do centro, andar 1",
+   "deslocamento": [
+    -8,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_182",
+   "nome": "rsb_cupula_candelaria_182",
+   "descricao": "rsb_cupula_candelaria: tile -7,+24 do centro, andar 1",
+   "deslocamento": [
+    -7,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_183",
+   "nome": "rsb_cupula_candelaria_183",
+   "descricao": "rsb_cupula_candelaria: tile +6,+24 do centro, andar 1",
+   "deslocamento": [
+    6,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_184",
+   "nome": "rsb_cupula_candelaria_184",
+   "descricao": "rsb_cupula_candelaria: tile +7,+24 do centro, andar 1",
+   "deslocamento": [
+    7,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_185",
+   "nome": "rsb_cupula_candelaria_185",
+   "descricao": "rsb_cupula_candelaria: tile +8,+24 do centro, andar 1",
+   "deslocamento": [
+    8,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_186",
+   "nome": "rsb_cupula_candelaria_186",
+   "descricao": "rsb_cupula_candelaria: tile +9,+24 do centro, andar 1",
+   "deslocamento": [
+    9,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_187",
+   "nome": "rsb_cupula_candelaria_187",
+   "descricao": "rsb_cupula_candelaria: tile +10,+24 do centro, andar 1",
+   "deslocamento": [
+    10,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_188",
+   "nome": "rsb_cupula_candelaria_188",
+   "descricao": "rsb_cupula_candelaria: tile +11,+24 do centro, andar 1",
+   "deslocamento": [
+    11,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_189",
+   "nome": "rsb_cupula_candelaria_189",
+   "descricao": "rsb_cupula_candelaria: tile +12,+24 do centro, andar 1",
+   "deslocamento": [
+    12,
+    24,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_190",
+   "nome": "rsb_cupula_candelaria_190",
+   "descricao": "rsb_cupula_candelaria: tile -13,+25 do centro, andar 1",
+   "deslocamento": [
+    -13,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_191",
+   "nome": "rsb_cupula_candelaria_191",
+   "descricao": "rsb_cupula_candelaria: tile -12,+25 do centro, andar 1",
+   "deslocamento": [
+    -12,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_192",
+   "nome": "rsb_cupula_candelaria_192",
+   "descricao": "rsb_cupula_candelaria: tile -11,+25 do centro, andar 1",
+   "deslocamento": [
+    -11,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_193",
+   "nome": "rsb_cupula_candelaria_193",
+   "descricao": "rsb_cupula_candelaria: tile -10,+25 do centro, andar 1",
+   "deslocamento": [
+    -10,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_194",
+   "nome": "rsb_cupula_candelaria_194",
+   "descricao": "rsb_cupula_candelaria: tile -9,+25 do centro, andar 1",
+   "deslocamento": [
+    -9,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_195",
+   "nome": "rsb_cupula_candelaria_195",
+   "descricao": "rsb_cupula_candelaria: tile -8,+25 do centro, andar 1",
+   "deslocamento": [
+    -8,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_196",
+   "nome": "rsb_cupula_candelaria_196",
+   "descricao": "rsb_cupula_candelaria: tile -7,+25 do centro, andar 1",
+   "deslocamento": [
+    -7,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_197",
+   "nome": "rsb_cupula_candelaria_197",
+   "descricao": "rsb_cupula_candelaria: tile +6,+25 do centro, andar 1",
+   "deslocamento": [
+    6,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_198",
+   "nome": "rsb_cupula_candelaria_198",
+   "descricao": "rsb_cupula_candelaria: tile +7,+25 do centro, andar 1",
+   "deslocamento": [
+    7,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_199",
+   "nome": "rsb_cupula_candelaria_199",
+   "descricao": "rsb_cupula_candelaria: tile +8,+25 do centro, andar 1",
+   "deslocamento": [
+    8,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_200",
+   "nome": "rsb_cupula_candelaria_200",
+   "descricao": "rsb_cupula_candelaria: tile +9,+25 do centro, andar 1",
+   "deslocamento": [
+    9,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_201",
+   "nome": "rsb_cupula_candelaria_201",
+   "descricao": "rsb_cupula_candelaria: tile +10,+25 do centro, andar 1",
+   "deslocamento": [
+    10,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_202",
+   "nome": "rsb_cupula_candelaria_202",
+   "descricao": "rsb_cupula_candelaria: tile +11,+25 do centro, andar 1",
+   "deslocamento": [
+    11,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_203",
+   "nome": "rsb_cupula_candelaria_203",
+   "descricao": "rsb_cupula_candelaria: tile +12,+25 do centro, andar 1",
+   "deslocamento": [
+    12,
+    25,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_204",
+   "nome": "rsb_cupula_candelaria_204",
+   "descricao": "rsb_cupula_candelaria: tile -13,+26 do centro, andar 1",
+   "deslocamento": [
+    -13,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_205",
+   "nome": "rsb_cupula_candelaria_205",
+   "descricao": "rsb_cupula_candelaria: tile -12,+26 do centro, andar 1",
+   "deslocamento": [
+    -12,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_206",
+   "nome": "rsb_cupula_candelaria_206",
+   "descricao": "rsb_cupula_candelaria: tile -11,+26 do centro, andar 1",
+   "deslocamento": [
+    -11,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_207",
+   "nome": "rsb_cupula_candelaria_207",
+   "descricao": "rsb_cupula_candelaria: tile -10,+26 do centro, andar 1",
+   "deslocamento": [
+    -10,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_208",
+   "nome": "rsb_cupula_candelaria_208",
+   "descricao": "rsb_cupula_candelaria: tile -9,+26 do centro, andar 1",
+   "deslocamento": [
+    -9,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_209",
+   "nome": "rsb_cupula_candelaria_209",
+   "descricao": "rsb_cupula_candelaria: tile -8,+26 do centro, andar 1",
+   "deslocamento": [
+    -8,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_210",
+   "nome": "rsb_cupula_candelaria_210",
+   "descricao": "rsb_cupula_candelaria: tile -7,+26 do centro, andar 1",
+   "deslocamento": [
+    -7,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_211",
+   "nome": "rsb_cupula_candelaria_211",
+   "descricao": "rsb_cupula_candelaria: tile +6,+26 do centro, andar 1",
+   "deslocamento": [
+    6,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_212",
+   "nome": "rsb_cupula_candelaria_212",
+   "descricao": "rsb_cupula_candelaria: tile +7,+26 do centro, andar 1",
+   "deslocamento": [
+    7,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_213",
+   "nome": "rsb_cupula_candelaria_213",
+   "descricao": "rsb_cupula_candelaria: tile +8,+26 do centro, andar 1",
+   "deslocamento": [
+    8,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_214",
+   "nome": "rsb_cupula_candelaria_214",
+   "descricao": "rsb_cupula_candelaria: tile +9,+26 do centro, andar 1",
+   "deslocamento": [
+    9,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_215",
+   "nome": "rsb_cupula_candelaria_215",
+   "descricao": "rsb_cupula_candelaria: tile +10,+26 do centro, andar 1",
+   "deslocamento": [
+    10,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_216",
+   "nome": "rsb_cupula_candelaria_216",
+   "descricao": "rsb_cupula_candelaria: tile +11,+26 do centro, andar 1",
+   "deslocamento": [
+    11,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_217",
+   "nome": "rsb_cupula_candelaria_217",
+   "descricao": "rsb_cupula_candelaria: tile +12,+26 do centro, andar 1",
+   "deslocamento": [
+    12,
+    26,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_218",
+   "nome": "rsb_cupula_candelaria_218",
+   "descricao": "rsb_cupula_candelaria: tile -13,+27 do centro, andar 1",
+   "deslocamento": [
+    -13,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_219",
+   "nome": "rsb_cupula_candelaria_219",
+   "descricao": "rsb_cupula_candelaria: tile -12,+27 do centro, andar 1",
+   "deslocamento": [
+    -12,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_220",
+   "nome": "rsb_cupula_candelaria_220",
+   "descricao": "rsb_cupula_candelaria: tile -11,+27 do centro, andar 1",
+   "deslocamento": [
+    -11,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_221",
+   "nome": "rsb_cupula_candelaria_221",
+   "descricao": "rsb_cupula_candelaria: tile -10,+27 do centro, andar 1",
+   "deslocamento": [
+    -10,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_222",
+   "nome": "rsb_cupula_candelaria_222",
+   "descricao": "rsb_cupula_candelaria: tile -9,+27 do centro, andar 1",
+   "deslocamento": [
+    -9,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_223",
+   "nome": "rsb_cupula_candelaria_223",
+   "descricao": "rsb_cupula_candelaria: tile -8,+27 do centro, andar 1",
+   "deslocamento": [
+    -8,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_224",
+   "nome": "rsb_cupula_candelaria_224",
+   "descricao": "rsb_cupula_candelaria: tile -7,+27 do centro, andar 1",
+   "deslocamento": [
+    -7,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_225",
+   "nome": "rsb_cupula_candelaria_225",
+   "descricao": "rsb_cupula_candelaria: tile +6,+27 do centro, andar 1",
+   "deslocamento": [
+    6,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_226",
+   "nome": "rsb_cupula_candelaria_226",
+   "descricao": "rsb_cupula_candelaria: tile +7,+27 do centro, andar 1",
+   "deslocamento": [
+    7,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_227",
+   "nome": "rsb_cupula_candelaria_227",
+   "descricao": "rsb_cupula_candelaria: tile +8,+27 do centro, andar 1",
+   "deslocamento": [
+    8,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_228",
+   "nome": "rsb_cupula_candelaria_228",
+   "descricao": "rsb_cupula_candelaria: tile +9,+27 do centro, andar 1",
+   "deslocamento": [
+    9,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_229",
+   "nome": "rsb_cupula_candelaria_229",
+   "descricao": "rsb_cupula_candelaria: tile +10,+27 do centro, andar 1",
+   "deslocamento": [
+    10,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_230",
+   "nome": "rsb_cupula_candelaria_230",
+   "descricao": "rsb_cupula_candelaria: tile +11,+27 do centro, andar 1",
+   "deslocamento": [
+    11,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_231",
+   "nome": "rsb_cupula_candelaria_231",
+   "descricao": "rsb_cupula_candelaria: tile +12,+27 do centro, andar 1",
+   "deslocamento": [
+    12,
+    27,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_232",
+   "nome": "rsb_cupula_candelaria_232",
+   "descricao": "rsb_cupula_candelaria: tile -13,+28 do centro, andar 1",
+   "deslocamento": [
+    -13,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_233",
+   "nome": "rsb_cupula_candelaria_233",
+   "descricao": "rsb_cupula_candelaria: tile -12,+28 do centro, andar 1",
+   "deslocamento": [
+    -12,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_234",
+   "nome": "rsb_cupula_candelaria_234",
+   "descricao": "rsb_cupula_candelaria: tile -11,+28 do centro, andar 1",
+   "deslocamento": [
+    -11,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_235",
+   "nome": "rsb_cupula_candelaria_235",
+   "descricao": "rsb_cupula_candelaria: tile -10,+28 do centro, andar 1",
+   "deslocamento": [
+    -10,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_236",
+   "nome": "rsb_cupula_candelaria_236",
+   "descricao": "rsb_cupula_candelaria: tile -9,+28 do centro, andar 1",
+   "deslocamento": [
+    -9,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_237",
+   "nome": "rsb_cupula_candelaria_237",
+   "descricao": "rsb_cupula_candelaria: tile -8,+28 do centro, andar 1",
+   "deslocamento": [
+    -8,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_238",
+   "nome": "rsb_cupula_candelaria_238",
+   "descricao": "rsb_cupula_candelaria: tile -7,+28 do centro, andar 1",
+   "deslocamento": [
+    -7,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_239",
+   "nome": "rsb_cupula_candelaria_239",
+   "descricao": "rsb_cupula_candelaria: tile +6,+28 do centro, andar 1",
+   "deslocamento": [
+    6,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_240",
+   "nome": "rsb_cupula_candelaria_240",
+   "descricao": "rsb_cupula_candelaria: tile +7,+28 do centro, andar 1",
+   "deslocamento": [
+    7,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_241",
+   "nome": "rsb_cupula_candelaria_241",
+   "descricao": "rsb_cupula_candelaria: tile +8,+28 do centro, andar 1",
+   "deslocamento": [
+    8,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_242",
+   "nome": "rsb_cupula_candelaria_242",
+   "descricao": "rsb_cupula_candelaria: tile +9,+28 do centro, andar 1",
+   "deslocamento": [
+    9,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_243",
+   "nome": "rsb_cupula_candelaria_243",
+   "descricao": "rsb_cupula_candelaria: tile +10,+28 do centro, andar 1",
+   "deslocamento": [
+    10,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_244",
+   "nome": "rsb_cupula_candelaria_244",
+   "descricao": "rsb_cupula_candelaria: tile +11,+28 do centro, andar 1",
+   "deslocamento": [
+    11,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_245",
+   "nome": "rsb_cupula_candelaria_245",
+   "descricao": "rsb_cupula_candelaria: tile +12,+28 do centro, andar 1",
+   "deslocamento": [
+    12,
+    28,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_246",
+   "nome": "rsb_cupula_candelaria_246",
+   "descricao": "rsb_cupula_candelaria: tile -13,+29 do centro, andar 1",
+   "deslocamento": [
+    -13,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_247",
+   "nome": "rsb_cupula_candelaria_247",
+   "descricao": "rsb_cupula_candelaria: tile -12,+29 do centro, andar 1",
+   "deslocamento": [
+    -12,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_248",
+   "nome": "rsb_cupula_candelaria_248",
+   "descricao": "rsb_cupula_candelaria: tile -11,+29 do centro, andar 1",
+   "deslocamento": [
+    -11,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_249",
+   "nome": "rsb_cupula_candelaria_249",
+   "descricao": "rsb_cupula_candelaria: tile -10,+29 do centro, andar 1",
+   "deslocamento": [
+    -10,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_250",
+   "nome": "rsb_cupula_candelaria_250",
+   "descricao": "rsb_cupula_candelaria: tile -9,+29 do centro, andar 1",
+   "deslocamento": [
+    -9,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_251",
+   "nome": "rsb_cupula_candelaria_251",
+   "descricao": "rsb_cupula_candelaria: tile -8,+29 do centro, andar 1",
+   "deslocamento": [
+    -8,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_252",
+   "nome": "rsb_cupula_candelaria_252",
+   "descricao": "rsb_cupula_candelaria: tile -7,+29 do centro, andar 1",
+   "deslocamento": [
+    -7,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_253",
+   "nome": "rsb_cupula_candelaria_253",
+   "descricao": "rsb_cupula_candelaria: tile +6,+29 do centro, andar 1",
+   "deslocamento": [
+    6,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_254",
+   "nome": "rsb_cupula_candelaria_254",
+   "descricao": "rsb_cupula_candelaria: tile +7,+29 do centro, andar 1",
+   "deslocamento": [
+    7,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_255",
+   "nome": "rsb_cupula_candelaria_255",
+   "descricao": "rsb_cupula_candelaria: tile +8,+29 do centro, andar 1",
+   "deslocamento": [
+    8,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_256",
+   "nome": "rsb_cupula_candelaria_256",
+   "descricao": "rsb_cupula_candelaria: tile +9,+29 do centro, andar 1",
+   "deslocamento": [
+    9,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_257",
+   "nome": "rsb_cupula_candelaria_257",
+   "descricao": "rsb_cupula_candelaria: tile +10,+29 do centro, andar 1",
+   "deslocamento": [
+    10,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_258",
+   "nome": "rsb_cupula_candelaria_258",
+   "descricao": "rsb_cupula_candelaria: tile +11,+29 do centro, andar 1",
+   "deslocamento": [
+    11,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_259",
+   "nome": "rsb_cupula_candelaria_259",
+   "descricao": "rsb_cupula_candelaria: tile +12,+29 do centro, andar 1",
+   "deslocamento": [
+    12,
+    29,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_260",
+   "nome": "rsb_cupula_candelaria_260",
+   "descricao": "rsb_cupula_candelaria: tile -2,-5 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    -5,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_261",
+   "nome": "rsb_cupula_candelaria_261",
+   "descricao": "rsb_cupula_candelaria: tile -1,-5 do centro, andar 2",
+   "deslocamento": [
+    -1,
+    -5,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_262",
+   "nome": "rsb_cupula_candelaria_262",
+   "descricao": "rsb_cupula_candelaria: tile +0,-5 do centro, andar 2",
+   "deslocamento": [
+    0,
+    -5,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_263",
+   "nome": "rsb_cupula_candelaria_263",
+   "descricao": "rsb_cupula_candelaria: tile +1,-5 do centro, andar 2",
+   "deslocamento": [
+    1,
+    -5,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_264",
+   "nome": "rsb_cupula_candelaria_264",
+   "descricao": "rsb_cupula_candelaria: tile -4,-4 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_265",
+   "nome": "rsb_cupula_candelaria_265",
+   "descricao": "rsb_cupula_candelaria: tile -3,-4 do centro, andar 2",
+   "deslocamento": [
+    -3,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_266",
+   "nome": "rsb_cupula_candelaria_266",
+   "descricao": "rsb_cupula_candelaria: tile -2,-4 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_267",
+   "nome": "rsb_cupula_candelaria_267",
+   "descricao": "rsb_cupula_candelaria: tile -1,-4 do centro, andar 2",
+   "deslocamento": [
+    -1,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_268",
+   "nome": "rsb_cupula_candelaria_268",
+   "descricao": "rsb_cupula_candelaria: tile +0,-4 do centro, andar 2",
+   "deslocamento": [
+    0,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_269",
+   "nome": "rsb_cupula_candelaria_269",
+   "descricao": "rsb_cupula_candelaria: tile +1,-4 do centro, andar 2",
+   "deslocamento": [
+    1,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_270",
+   "nome": "rsb_cupula_candelaria_270",
+   "descricao": "rsb_cupula_candelaria: tile +2,-4 do centro, andar 2",
+   "deslocamento": [
+    2,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_271",
+   "nome": "rsb_cupula_candelaria_271",
+   "descricao": "rsb_cupula_candelaria: tile +3,-4 do centro, andar 2",
+   "deslocamento": [
+    3,
+    -4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_272",
+   "nome": "rsb_cupula_candelaria_272",
+   "descricao": "rsb_cupula_candelaria: tile -4,-3 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_273",
+   "nome": "rsb_cupula_candelaria_273",
+   "descricao": "rsb_cupula_candelaria: tile -3,-3 do centro, andar 2",
+   "deslocamento": [
+    -3,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_274",
+   "nome": "rsb_cupula_candelaria_274",
+   "descricao": "rsb_cupula_candelaria: tile -2,-3 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_275",
+   "nome": "rsb_cupula_candelaria_275",
+   "descricao": "rsb_cupula_candelaria: tile +1,-3 do centro, andar 2",
+   "deslocamento": [
+    1,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_276",
+   "nome": "rsb_cupula_candelaria_276",
+   "descricao": "rsb_cupula_candelaria: tile +2,-3 do centro, andar 2",
+   "deslocamento": [
+    2,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_277",
+   "nome": "rsb_cupula_candelaria_277",
+   "descricao": "rsb_cupula_candelaria: tile +3,-3 do centro, andar 2",
+   "deslocamento": [
+    3,
+    -3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_278",
+   "nome": "rsb_cupula_candelaria_278",
+   "descricao": "rsb_cupula_candelaria: tile -5,-2 do centro, andar 2",
+   "deslocamento": [
+    -5,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_279",
+   "nome": "rsb_cupula_candelaria_279",
+   "descricao": "rsb_cupula_candelaria: tile -4,-2 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_280",
+   "nome": "rsb_cupula_candelaria_280",
+   "descricao": "rsb_cupula_candelaria: tile -3,-2 do centro, andar 2",
+   "deslocamento": [
+    -3,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_281",
+   "nome": "rsb_cupula_candelaria_281",
+   "descricao": "rsb_cupula_candelaria: tile +2,-2 do centro, andar 2",
+   "deslocamento": [
+    2,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_282",
+   "nome": "rsb_cupula_candelaria_282",
+   "descricao": "rsb_cupula_candelaria: tile +3,-2 do centro, andar 2",
+   "deslocamento": [
+    3,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_283",
+   "nome": "rsb_cupula_candelaria_283",
+   "descricao": "rsb_cupula_candelaria: tile +4,-2 do centro, andar 2",
+   "deslocamento": [
+    4,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_284",
+   "nome": "rsb_cupula_candelaria_284",
+   "descricao": "rsb_cupula_candelaria: tile -5,-1 do centro, andar 2",
+   "deslocamento": [
+    -5,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_285",
+   "nome": "rsb_cupula_candelaria_285",
+   "descricao": "rsb_cupula_candelaria: tile -4,-1 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_286",
+   "nome": "rsb_cupula_candelaria_286",
+   "descricao": "rsb_cupula_candelaria: tile +3,-1 do centro, andar 2",
+   "deslocamento": [
+    3,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_287",
+   "nome": "rsb_cupula_candelaria_287",
+   "descricao": "rsb_cupula_candelaria: tile +4,-1 do centro, andar 2",
+   "deslocamento": [
+    4,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_288",
+   "nome": "rsb_cupula_candelaria_288",
+   "descricao": "rsb_cupula_candelaria: tile -5,+0 do centro, andar 2",
+   "deslocamento": [
+    -5,
+    0,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_289",
+   "nome": "rsb_cupula_candelaria_289",
+   "descricao": "rsb_cupula_candelaria: tile -4,+0 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    0,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_290",
+   "nome": "rsb_cupula_candelaria_290",
+   "descricao": "rsb_cupula_candelaria: tile +3,+0 do centro, andar 2",
+   "deslocamento": [
+    3,
+    0,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_291",
+   "nome": "rsb_cupula_candelaria_291",
+   "descricao": "rsb_cupula_candelaria: tile +4,+0 do centro, andar 2",
+   "deslocamento": [
+    4,
+    0,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_292",
+   "nome": "rsb_cupula_candelaria_292",
+   "descricao": "rsb_cupula_candelaria: tile -5,+1 do centro, andar 2",
+   "deslocamento": [
+    -5,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_293",
+   "nome": "rsb_cupula_candelaria_293",
+   "descricao": "rsb_cupula_candelaria: tile -4,+1 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_294",
+   "nome": "rsb_cupula_candelaria_294",
+   "descricao": "rsb_cupula_candelaria: tile -3,+1 do centro, andar 2",
+   "deslocamento": [
+    -3,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_295",
+   "nome": "rsb_cupula_candelaria_295",
+   "descricao": "rsb_cupula_candelaria: tile +2,+1 do centro, andar 2",
+   "deslocamento": [
+    2,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_296",
+   "nome": "rsb_cupula_candelaria_296",
+   "descricao": "rsb_cupula_candelaria: tile +3,+1 do centro, andar 2",
+   "deslocamento": [
+    3,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_297",
+   "nome": "rsb_cupula_candelaria_297",
+   "descricao": "rsb_cupula_candelaria: tile +4,+1 do centro, andar 2",
+   "deslocamento": [
+    4,
+    1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_298",
+   "nome": "rsb_cupula_candelaria_298",
+   "descricao": "rsb_cupula_candelaria: tile -4,+2 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_299",
+   "nome": "rsb_cupula_candelaria_299",
+   "descricao": "rsb_cupula_candelaria: tile -3,+2 do centro, andar 2",
+   "deslocamento": [
+    -3,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_300",
+   "nome": "rsb_cupula_candelaria_300",
+   "descricao": "rsb_cupula_candelaria: tile -2,+2 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_301",
+   "nome": "rsb_cupula_candelaria_301",
+   "descricao": "rsb_cupula_candelaria: tile +1,+2 do centro, andar 2",
+   "deslocamento": [
+    1,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_302",
+   "nome": "rsb_cupula_candelaria_302",
+   "descricao": "rsb_cupula_candelaria: tile +2,+2 do centro, andar 2",
+   "deslocamento": [
+    2,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_303",
+   "nome": "rsb_cupula_candelaria_303",
+   "descricao": "rsb_cupula_candelaria: tile +3,+2 do centro, andar 2",
+   "deslocamento": [
+    3,
+    2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_304",
+   "nome": "rsb_cupula_candelaria_304",
+   "descricao": "rsb_cupula_candelaria: tile -4,+3 do centro, andar 2",
+   "deslocamento": [
+    -4,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_305",
+   "nome": "rsb_cupula_candelaria_305",
+   "descricao": "rsb_cupula_candelaria: tile -3,+3 do centro, andar 2",
+   "deslocamento": [
+    -3,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_306",
+   "nome": "rsb_cupula_candelaria_306",
+   "descricao": "rsb_cupula_candelaria: tile -2,+3 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_307",
+   "nome": "rsb_cupula_candelaria_307",
+   "descricao": "rsb_cupula_candelaria: tile -1,+3 do centro, andar 2",
+   "deslocamento": [
+    -1,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_308",
+   "nome": "rsb_cupula_candelaria_308",
+   "descricao": "rsb_cupula_candelaria: tile +0,+3 do centro, andar 2",
+   "deslocamento": [
+    0,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_309",
+   "nome": "rsb_cupula_candelaria_309",
+   "descricao": "rsb_cupula_candelaria: tile +1,+3 do centro, andar 2",
+   "deslocamento": [
+    1,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_310",
+   "nome": "rsb_cupula_candelaria_310",
+   "descricao": "rsb_cupula_candelaria: tile +2,+3 do centro, andar 2",
+   "deslocamento": [
+    2,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_311",
+   "nome": "rsb_cupula_candelaria_311",
+   "descricao": "rsb_cupula_candelaria: tile +3,+3 do centro, andar 2",
+   "deslocamento": [
+    3,
+    3,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_312",
+   "nome": "rsb_cupula_candelaria_312",
+   "descricao": "rsb_cupula_candelaria: tile -2,+4 do centro, andar 2",
+   "deslocamento": [
+    -2,
+    4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_313",
+   "nome": "rsb_cupula_candelaria_313",
+   "descricao": "rsb_cupula_candelaria: tile -1,+4 do centro, andar 2",
+   "deslocamento": [
+    -1,
+    4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_314",
+   "nome": "rsb_cupula_candelaria_314",
+   "descricao": "rsb_cupula_candelaria: tile +0,+4 do centro, andar 2",
+   "deslocamento": [
+    0,
+    4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_315",
+   "nome": "rsb_cupula_candelaria_315",
+   "descricao": "rsb_cupula_candelaria: tile +1,+4 do centro, andar 2",
+   "deslocamento": [
+    1,
+    4,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_316",
+   "nome": "rsb_cupula_candelaria_316",
+   "descricao": "rsb_cupula_candelaria: tile -12,+24 do centro, andar 2",
+   "deslocamento": [
+    -12,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_317",
+   "nome": "rsb_cupula_candelaria_317",
+   "descricao": "rsb_cupula_candelaria: tile -11,+24 do centro, andar 2",
+   "deslocamento": [
+    -11,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_318",
+   "nome": "rsb_cupula_candelaria_318",
+   "descricao": "rsb_cupula_candelaria: tile -10,+24 do centro, andar 2",
+   "deslocamento": [
+    -10,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_319",
+   "nome": "rsb_cupula_candelaria_319",
+   "descricao": "rsb_cupula_candelaria: tile -9,+24 do centro, andar 2",
+   "deslocamento": [
+    -9,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_320",
+   "nome": "rsb_cupula_candelaria_320",
+   "descricao": "rsb_cupula_candelaria: tile -8,+24 do centro, andar 2",
+   "deslocamento": [
+    -8,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_321",
+   "nome": "rsb_cupula_candelaria_321",
+   "descricao": "rsb_cupula_candelaria: tile +7,+24 do centro, andar 2",
+   "deslocamento": [
+    7,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_322",
+   "nome": "rsb_cupula_candelaria_322",
+   "descricao": "rsb_cupula_candelaria: tile +8,+24 do centro, andar 2",
+   "deslocamento": [
+    8,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_323",
+   "nome": "rsb_cupula_candelaria_323",
+   "descricao": "rsb_cupula_candelaria: tile +9,+24 do centro, andar 2",
+   "deslocamento": [
+    9,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_324",
+   "nome": "rsb_cupula_candelaria_324",
+   "descricao": "rsb_cupula_candelaria: tile +10,+24 do centro, andar 2",
+   "deslocamento": [
+    10,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_325",
+   "nome": "rsb_cupula_candelaria_325",
+   "descricao": "rsb_cupula_candelaria: tile +11,+24 do centro, andar 2",
+   "deslocamento": [
+    11,
+    24,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_326",
+   "nome": "rsb_cupula_candelaria_326",
+   "descricao": "rsb_cupula_candelaria: tile -13,+25 do centro, andar 2",
+   "deslocamento": [
+    -13,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_327",
+   "nome": "rsb_cupula_candelaria_327",
+   "descricao": "rsb_cupula_candelaria: tile -12,+25 do centro, andar 2",
+   "deslocamento": [
+    -12,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_328",
+   "nome": "rsb_cupula_candelaria_328",
+   "descricao": "rsb_cupula_candelaria: tile -11,+25 do centro, andar 2",
+   "deslocamento": [
+    -11,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_329",
+   "nome": "rsb_cupula_candelaria_329",
+   "descricao": "rsb_cupula_candelaria: tile -10,+25 do centro, andar 2",
+   "deslocamento": [
+    -10,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_330",
+   "nome": "rsb_cupula_candelaria_330",
+   "descricao": "rsb_cupula_candelaria: tile -9,+25 do centro, andar 2",
+   "deslocamento": [
+    -9,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_331",
+   "nome": "rsb_cupula_candelaria_331",
+   "descricao": "rsb_cupula_candelaria: tile -8,+25 do centro, andar 2",
+   "deslocamento": [
+    -8,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_332",
+   "nome": "rsb_cupula_candelaria_332",
+   "descricao": "rsb_cupula_candelaria: tile -7,+25 do centro, andar 2",
+   "deslocamento": [
+    -7,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_333",
+   "nome": "rsb_cupula_candelaria_333",
+   "descricao": "rsb_cupula_candelaria: tile +6,+25 do centro, andar 2",
+   "deslocamento": [
+    6,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_334",
+   "nome": "rsb_cupula_candelaria_334",
+   "descricao": "rsb_cupula_candelaria: tile +7,+25 do centro, andar 2",
+   "deslocamento": [
+    7,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_335",
+   "nome": "rsb_cupula_candelaria_335",
+   "descricao": "rsb_cupula_candelaria: tile +8,+25 do centro, andar 2",
+   "deslocamento": [
+    8,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_336",
+   "nome": "rsb_cupula_candelaria_336",
+   "descricao": "rsb_cupula_candelaria: tile +9,+25 do centro, andar 2",
+   "deslocamento": [
+    9,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_337",
+   "nome": "rsb_cupula_candelaria_337",
+   "descricao": "rsb_cupula_candelaria: tile +10,+25 do centro, andar 2",
+   "deslocamento": [
+    10,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_338",
+   "nome": "rsb_cupula_candelaria_338",
+   "descricao": "rsb_cupula_candelaria: tile +11,+25 do centro, andar 2",
+   "deslocamento": [
+    11,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_339",
+   "nome": "rsb_cupula_candelaria_339",
+   "descricao": "rsb_cupula_candelaria: tile +12,+25 do centro, andar 2",
+   "deslocamento": [
+    12,
+    25,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_340",
+   "nome": "rsb_cupula_candelaria_340",
+   "descricao": "rsb_cupula_candelaria: tile -13,+26 do centro, andar 2",
+   "deslocamento": [
+    -13,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_341",
+   "nome": "rsb_cupula_candelaria_341",
+   "descricao": "rsb_cupula_candelaria: tile -12,+26 do centro, andar 2",
+   "deslocamento": [
+    -12,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_342",
+   "nome": "rsb_cupula_candelaria_342",
+   "descricao": "rsb_cupula_candelaria: tile -11,+26 do centro, andar 2",
+   "deslocamento": [
+    -11,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_343",
+   "nome": "rsb_cupula_candelaria_343",
+   "descricao": "rsb_cupula_candelaria: tile -10,+26 do centro, andar 2",
+   "deslocamento": [
+    -10,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_344",
+   "nome": "rsb_cupula_candelaria_344",
+   "descricao": "rsb_cupula_candelaria: tile -9,+26 do centro, andar 2",
+   "deslocamento": [
+    -9,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_345",
+   "nome": "rsb_cupula_candelaria_345",
+   "descricao": "rsb_cupula_candelaria: tile -8,+26 do centro, andar 2",
+   "deslocamento": [
+    -8,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_346",
+   "nome": "rsb_cupula_candelaria_346",
+   "descricao": "rsb_cupula_candelaria: tile -7,+26 do centro, andar 2",
+   "deslocamento": [
+    -7,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_347",
+   "nome": "rsb_cupula_candelaria_347",
+   "descricao": "rsb_cupula_candelaria: tile +6,+26 do centro, andar 2",
+   "deslocamento": [
+    6,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_348",
+   "nome": "rsb_cupula_candelaria_348",
+   "descricao": "rsb_cupula_candelaria: tile +7,+26 do centro, andar 2",
+   "deslocamento": [
+    7,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_349",
+   "nome": "rsb_cupula_candelaria_349",
+   "descricao": "rsb_cupula_candelaria: tile +8,+26 do centro, andar 2",
+   "deslocamento": [
+    8,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_350",
+   "nome": "rsb_cupula_candelaria_350",
+   "descricao": "rsb_cupula_candelaria: tile +9,+26 do centro, andar 2",
+   "deslocamento": [
+    9,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_351",
+   "nome": "rsb_cupula_candelaria_351",
+   "descricao": "rsb_cupula_candelaria: tile +10,+26 do centro, andar 2",
+   "deslocamento": [
+    10,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_352",
+   "nome": "rsb_cupula_candelaria_352",
+   "descricao": "rsb_cupula_candelaria: tile +11,+26 do centro, andar 2",
+   "deslocamento": [
+    11,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_353",
+   "nome": "rsb_cupula_candelaria_353",
+   "descricao": "rsb_cupula_candelaria: tile +12,+26 do centro, andar 2",
+   "deslocamento": [
+    12,
+    26,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_354",
+   "nome": "rsb_cupula_candelaria_354",
+   "descricao": "rsb_cupula_candelaria: tile -13,+27 do centro, andar 2",
+   "deslocamento": [
+    -13,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_355",
+   "nome": "rsb_cupula_candelaria_355",
+   "descricao": "rsb_cupula_candelaria: tile -12,+27 do centro, andar 2",
+   "deslocamento": [
+    -12,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_356",
+   "nome": "rsb_cupula_candelaria_356",
+   "descricao": "rsb_cupula_candelaria: tile -11,+27 do centro, andar 2",
+   "deslocamento": [
+    -11,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_357",
+   "nome": "rsb_cupula_candelaria_357",
+   "descricao": "rsb_cupula_candelaria: tile -10,+27 do centro, andar 2",
+   "deslocamento": [
+    -10,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_358",
+   "nome": "rsb_cupula_candelaria_358",
+   "descricao": "rsb_cupula_candelaria: tile -9,+27 do centro, andar 2",
+   "deslocamento": [
+    -9,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_359",
+   "nome": "rsb_cupula_candelaria_359",
+   "descricao": "rsb_cupula_candelaria: tile -8,+27 do centro, andar 2",
+   "deslocamento": [
+    -8,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_360",
+   "nome": "rsb_cupula_candelaria_360",
+   "descricao": "rsb_cupula_candelaria: tile -7,+27 do centro, andar 2",
+   "deslocamento": [
+    -7,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_361",
+   "nome": "rsb_cupula_candelaria_361",
+   "descricao": "rsb_cupula_candelaria: tile +6,+27 do centro, andar 2",
+   "deslocamento": [
+    6,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_362",
+   "nome": "rsb_cupula_candelaria_362",
+   "descricao": "rsb_cupula_candelaria: tile +7,+27 do centro, andar 2",
+   "deslocamento": [
+    7,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_363",
+   "nome": "rsb_cupula_candelaria_363",
+   "descricao": "rsb_cupula_candelaria: tile +8,+27 do centro, andar 2",
+   "deslocamento": [
+    8,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_364",
+   "nome": "rsb_cupula_candelaria_364",
+   "descricao": "rsb_cupula_candelaria: tile +9,+27 do centro, andar 2",
+   "deslocamento": [
+    9,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_365",
+   "nome": "rsb_cupula_candelaria_365",
+   "descricao": "rsb_cupula_candelaria: tile +10,+27 do centro, andar 2",
+   "deslocamento": [
+    10,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_366",
+   "nome": "rsb_cupula_candelaria_366",
+   "descricao": "rsb_cupula_candelaria: tile +11,+27 do centro, andar 2",
+   "deslocamento": [
+    11,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_367",
+   "nome": "rsb_cupula_candelaria_367",
+   "descricao": "rsb_cupula_candelaria: tile +12,+27 do centro, andar 2",
+   "deslocamento": [
+    12,
+    27,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_368",
+   "nome": "rsb_cupula_candelaria_368",
+   "descricao": "rsb_cupula_candelaria: tile -13,+28 do centro, andar 2",
+   "deslocamento": [
+    -13,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_369",
+   "nome": "rsb_cupula_candelaria_369",
+   "descricao": "rsb_cupula_candelaria: tile -12,+28 do centro, andar 2",
+   "deslocamento": [
+    -12,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_370",
+   "nome": "rsb_cupula_candelaria_370",
+   "descricao": "rsb_cupula_candelaria: tile -11,+28 do centro, andar 2",
+   "deslocamento": [
+    -11,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_371",
+   "nome": "rsb_cupula_candelaria_371",
+   "descricao": "rsb_cupula_candelaria: tile -10,+28 do centro, andar 2",
+   "deslocamento": [
+    -10,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_372",
+   "nome": "rsb_cupula_candelaria_372",
+   "descricao": "rsb_cupula_candelaria: tile -9,+28 do centro, andar 2",
+   "deslocamento": [
+    -9,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_373",
+   "nome": "rsb_cupula_candelaria_373",
+   "descricao": "rsb_cupula_candelaria: tile -8,+28 do centro, andar 2",
+   "deslocamento": [
+    -8,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_374",
+   "nome": "rsb_cupula_candelaria_374",
+   "descricao": "rsb_cupula_candelaria: tile -7,+28 do centro, andar 2",
+   "deslocamento": [
+    -7,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_375",
+   "nome": "rsb_cupula_candelaria_375",
+   "descricao": "rsb_cupula_candelaria: tile +6,+28 do centro, andar 2",
+   "deslocamento": [
+    6,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_376",
+   "nome": "rsb_cupula_candelaria_376",
+   "descricao": "rsb_cupula_candelaria: tile +7,+28 do centro, andar 2",
+   "deslocamento": [
+    7,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_377",
+   "nome": "rsb_cupula_candelaria_377",
+   "descricao": "rsb_cupula_candelaria: tile +8,+28 do centro, andar 2",
+   "deslocamento": [
+    8,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_378",
+   "nome": "rsb_cupula_candelaria_378",
+   "descricao": "rsb_cupula_candelaria: tile +9,+28 do centro, andar 2",
+   "deslocamento": [
+    9,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_379",
+   "nome": "rsb_cupula_candelaria_379",
+   "descricao": "rsb_cupula_candelaria: tile +10,+28 do centro, andar 2",
+   "deslocamento": [
+    10,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_380",
+   "nome": "rsb_cupula_candelaria_380",
+   "descricao": "rsb_cupula_candelaria: tile +11,+28 do centro, andar 2",
+   "deslocamento": [
+    11,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_381",
+   "nome": "rsb_cupula_candelaria_381",
+   "descricao": "rsb_cupula_candelaria: tile +12,+28 do centro, andar 2",
+   "deslocamento": [
+    12,
+    28,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_382",
+   "nome": "rsb_cupula_candelaria_382",
+   "descricao": "rsb_cupula_candelaria: tile -12,+29 do centro, andar 2",
+   "deslocamento": [
+    -12,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_383",
+   "nome": "rsb_cupula_candelaria_383",
+   "descricao": "rsb_cupula_candelaria: tile -11,+29 do centro, andar 2",
+   "deslocamento": [
+    -11,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_384",
+   "nome": "rsb_cupula_candelaria_384",
+   "descricao": "rsb_cupula_candelaria: tile -10,+29 do centro, andar 2",
+   "deslocamento": [
+    -10,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_385",
+   "nome": "rsb_cupula_candelaria_385",
+   "descricao": "rsb_cupula_candelaria: tile -9,+29 do centro, andar 2",
+   "deslocamento": [
+    -9,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_386",
+   "nome": "rsb_cupula_candelaria_386",
+   "descricao": "rsb_cupula_candelaria: tile -8,+29 do centro, andar 2",
+   "deslocamento": [
+    -8,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_387",
+   "nome": "rsb_cupula_candelaria_387",
+   "descricao": "rsb_cupula_candelaria: tile +7,+29 do centro, andar 2",
+   "deslocamento": [
+    7,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_388",
+   "nome": "rsb_cupula_candelaria_388",
+   "descricao": "rsb_cupula_candelaria: tile +8,+29 do centro, andar 2",
+   "deslocamento": [
+    8,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_389",
+   "nome": "rsb_cupula_candelaria_389",
+   "descricao": "rsb_cupula_candelaria: tile +9,+29 do centro, andar 2",
+   "deslocamento": [
+    9,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_390",
+   "nome": "rsb_cupula_candelaria_390",
+   "descricao": "rsb_cupula_candelaria: tile +10,+29 do centro, andar 2",
+   "deslocamento": [
+    10,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_391",
+   "nome": "rsb_cupula_candelaria_391",
+   "descricao": "rsb_cupula_candelaria: tile +11,+29 do centro, andar 2",
+   "deslocamento": [
+    11,
+    29,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_392",
+   "nome": "rsb_cupula_candelaria_392",
+   "descricao": "rsb_cupula_candelaria: tile -2,-4 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    -4,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_393",
+   "nome": "rsb_cupula_candelaria_393",
+   "descricao": "rsb_cupula_candelaria: tile -1,-4 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    -4,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_394",
+   "nome": "rsb_cupula_candelaria_394",
+   "descricao": "rsb_cupula_candelaria: tile +0,-4 do centro, andar 3",
+   "deslocamento": [
+    0,
+    -4,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_395",
+   "nome": "rsb_cupula_candelaria_395",
+   "descricao": "rsb_cupula_candelaria: tile +1,-4 do centro, andar 3",
+   "deslocamento": [
+    1,
+    -4,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_396",
+   "nome": "rsb_cupula_candelaria_396",
+   "descricao": "rsb_cupula_candelaria: tile -3,-3 do centro, andar 3",
+   "deslocamento": [
+    -3,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_397",
+   "nome": "rsb_cupula_candelaria_397",
+   "descricao": "rsb_cupula_candelaria: tile -2,-3 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_398",
+   "nome": "rsb_cupula_candelaria_398",
+   "descricao": "rsb_cupula_candelaria: tile -1,-3 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_399",
+   "nome": "rsb_cupula_candelaria_399",
+   "descricao": "rsb_cupula_candelaria: tile +0,-3 do centro, andar 3",
+   "deslocamento": [
+    0,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_400",
+   "nome": "rsb_cupula_candelaria_400",
+   "descricao": "rsb_cupula_candelaria: tile +1,-3 do centro, andar 3",
+   "deslocamento": [
+    1,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_401",
+   "nome": "rsb_cupula_candelaria_401",
+   "descricao": "rsb_cupula_candelaria: tile +2,-3 do centro, andar 3",
+   "deslocamento": [
+    2,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_402",
+   "nome": "rsb_cupula_candelaria_402",
+   "descricao": "rsb_cupula_candelaria: tile -4,-2 do centro, andar 3",
+   "deslocamento": [
+    -4,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_403",
+   "nome": "rsb_cupula_candelaria_403",
+   "descricao": "rsb_cupula_candelaria: tile -3,-2 do centro, andar 3",
+   "deslocamento": [
+    -3,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_404",
+   "nome": "rsb_cupula_candelaria_404",
+   "descricao": "rsb_cupula_candelaria: tile -2,-2 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_405",
+   "nome": "rsb_cupula_candelaria_405",
+   "descricao": "rsb_cupula_candelaria: tile -1,-2 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_406",
+   "nome": "rsb_cupula_candelaria_406",
+   "descricao": "rsb_cupula_candelaria: tile +0,-2 do centro, andar 3",
+   "deslocamento": [
+    0,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_407",
+   "nome": "rsb_cupula_candelaria_407",
+   "descricao": "rsb_cupula_candelaria: tile +1,-2 do centro, andar 3",
+   "deslocamento": [
+    1,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_408",
+   "nome": "rsb_cupula_candelaria_408",
+   "descricao": "rsb_cupula_candelaria: tile +2,-2 do centro, andar 3",
+   "deslocamento": [
+    2,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_409",
+   "nome": "rsb_cupula_candelaria_409",
+   "descricao": "rsb_cupula_candelaria: tile +3,-2 do centro, andar 3",
+   "deslocamento": [
+    3,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_410",
+   "nome": "rsb_cupula_candelaria_410",
+   "descricao": "rsb_cupula_candelaria: tile -4,-1 do centro, andar 3",
+   "deslocamento": [
+    -4,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_411",
+   "nome": "rsb_cupula_candelaria_411",
+   "descricao": "rsb_cupula_candelaria: tile -3,-1 do centro, andar 3",
+   "deslocamento": [
+    -3,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_412",
+   "nome": "rsb_cupula_candelaria_412",
+   "descricao": "rsb_cupula_candelaria: tile -2,-1 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_413",
+   "nome": "rsb_cupula_candelaria_413",
+   "descricao": "rsb_cupula_candelaria: tile -1,-1 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_414",
+   "nome": "rsb_cupula_candelaria_414",
+   "descricao": "rsb_cupula_candelaria: tile +0,-1 do centro, andar 3",
+   "deslocamento": [
+    0,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_415",
+   "nome": "rsb_cupula_candelaria_415",
+   "descricao": "rsb_cupula_candelaria: tile +1,-1 do centro, andar 3",
+   "deslocamento": [
+    1,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_416",
+   "nome": "rsb_cupula_candelaria_416",
+   "descricao": "rsb_cupula_candelaria: tile +2,-1 do centro, andar 3",
+   "deslocamento": [
+    2,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_417",
+   "nome": "rsb_cupula_candelaria_417",
+   "descricao": "rsb_cupula_candelaria: tile +3,-1 do centro, andar 3",
+   "deslocamento": [
+    3,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_418",
+   "nome": "rsb_cupula_candelaria_418",
+   "descricao": "rsb_cupula_candelaria: tile -4,+0 do centro, andar 3",
+   "deslocamento": [
+    -4,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_419",
+   "nome": "rsb_cupula_candelaria_419",
+   "descricao": "rsb_cupula_candelaria: tile -3,+0 do centro, andar 3",
+   "deslocamento": [
+    -3,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_420",
+   "nome": "rsb_cupula_candelaria_420",
+   "descricao": "rsb_cupula_candelaria: tile -2,+0 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_421",
+   "nome": "rsb_cupula_candelaria_421",
+   "descricao": "rsb_cupula_candelaria: tile -1,+0 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_422",
+   "nome": "rsb_cupula_candelaria_422",
+   "descricao": "rsb_cupula_candelaria: tile +0,+0 do centro, andar 3",
+   "deslocamento": [
+    0,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_423",
+   "nome": "rsb_cupula_candelaria_423",
+   "descricao": "rsb_cupula_candelaria: tile +1,+0 do centro, andar 3",
+   "deslocamento": [
+    1,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_424",
+   "nome": "rsb_cupula_candelaria_424",
+   "descricao": "rsb_cupula_candelaria: tile +2,+0 do centro, andar 3",
+   "deslocamento": [
+    2,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_425",
+   "nome": "rsb_cupula_candelaria_425",
+   "descricao": "rsb_cupula_candelaria: tile +3,+0 do centro, andar 3",
+   "deslocamento": [
+    3,
+    0,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_426",
+   "nome": "rsb_cupula_candelaria_426",
+   "descricao": "rsb_cupula_candelaria: tile -4,+1 do centro, andar 3",
+   "deslocamento": [
+    -4,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_427",
+   "nome": "rsb_cupula_candelaria_427",
+   "descricao": "rsb_cupula_candelaria: tile -3,+1 do centro, andar 3",
+   "deslocamento": [
+    -3,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_428",
+   "nome": "rsb_cupula_candelaria_428",
+   "descricao": "rsb_cupula_candelaria: tile -2,+1 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_429",
+   "nome": "rsb_cupula_candelaria_429",
+   "descricao": "rsb_cupula_candelaria: tile -1,+1 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_430",
+   "nome": "rsb_cupula_candelaria_430",
+   "descricao": "rsb_cupula_candelaria: tile +0,+1 do centro, andar 3",
+   "deslocamento": [
+    0,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_431",
+   "nome": "rsb_cupula_candelaria_431",
+   "descricao": "rsb_cupula_candelaria: tile +1,+1 do centro, andar 3",
+   "deslocamento": [
+    1,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_432",
+   "nome": "rsb_cupula_candelaria_432",
+   "descricao": "rsb_cupula_candelaria: tile +2,+1 do centro, andar 3",
+   "deslocamento": [
+    2,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_433",
+   "nome": "rsb_cupula_candelaria_433",
+   "descricao": "rsb_cupula_candelaria: tile +3,+1 do centro, andar 3",
+   "deslocamento": [
+    3,
+    1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_434",
+   "nome": "rsb_cupula_candelaria_434",
+   "descricao": "rsb_cupula_candelaria: tile -3,+2 do centro, andar 3",
+   "deslocamento": [
+    -3,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_435",
+   "nome": "rsb_cupula_candelaria_435",
+   "descricao": "rsb_cupula_candelaria: tile -2,+2 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_436",
+   "nome": "rsb_cupula_candelaria_436",
+   "descricao": "rsb_cupula_candelaria: tile -1,+2 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_437",
+   "nome": "rsb_cupula_candelaria_437",
+   "descricao": "rsb_cupula_candelaria: tile +0,+2 do centro, andar 3",
+   "deslocamento": [
+    0,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_438",
+   "nome": "rsb_cupula_candelaria_438",
+   "descricao": "rsb_cupula_candelaria: tile +1,+2 do centro, andar 3",
+   "deslocamento": [
+    1,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_439",
+   "nome": "rsb_cupula_candelaria_439",
+   "descricao": "rsb_cupula_candelaria: tile +2,+2 do centro, andar 3",
+   "deslocamento": [
+    2,
+    2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_440",
+   "nome": "rsb_cupula_candelaria_440",
+   "descricao": "rsb_cupula_candelaria: tile -2,+3 do centro, andar 3",
+   "deslocamento": [
+    -2,
+    3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_441",
+   "nome": "rsb_cupula_candelaria_441",
+   "descricao": "rsb_cupula_candelaria: tile -1,+3 do centro, andar 3",
+   "deslocamento": [
+    -1,
+    3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_442",
+   "nome": "rsb_cupula_candelaria_442",
+   "descricao": "rsb_cupula_candelaria: tile +0,+3 do centro, andar 3",
+   "deslocamento": [
+    0,
+    3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_443",
+   "nome": "rsb_cupula_candelaria_443",
+   "descricao": "rsb_cupula_candelaria: tile +1,+3 do centro, andar 3",
+   "deslocamento": [
+    1,
+    3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_444",
+   "nome": "rsb_cupula_candelaria_444",
+   "descricao": "rsb_cupula_candelaria: tile -11,+26 do centro, andar 3",
+   "deslocamento": [
+    -11,
+    26,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_445",
+   "nome": "rsb_cupula_candelaria_445",
+   "descricao": "rsb_cupula_candelaria: tile -10,+26 do centro, andar 3",
+   "deslocamento": [
+    -10,
+    26,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_446",
+   "nome": "rsb_cupula_candelaria_446",
+   "descricao": "rsb_cupula_candelaria: tile -9,+26 do centro, andar 3",
+   "deslocamento": [
+    -9,
+    26,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_447",
+   "nome": "rsb_cupula_candelaria_447",
+   "descricao": "rsb_cupula_candelaria: tile +8,+26 do centro, andar 3",
+   "deslocamento": [
+    8,
+    26,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_448",
+   "nome": "rsb_cupula_candelaria_448",
+   "descricao": "rsb_cupula_candelaria: tile +9,+26 do centro, andar 3",
+   "deslocamento": [
+    9,
+    26,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_449",
+   "nome": "rsb_cupula_candelaria_449",
+   "descricao": "rsb_cupula_candelaria: tile +10,+26 do centro, andar 3",
+   "deslocamento": [
+    10,
+    26,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_450",
+   "nome": "rsb_cupula_candelaria_450",
+   "descricao": "rsb_cupula_candelaria: tile -11,+27 do centro, andar 3",
+   "deslocamento": [
+    -11,
+    27,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_451",
+   "nome": "rsb_cupula_candelaria_451",
+   "descricao": "rsb_cupula_candelaria: tile -10,+27 do centro, andar 3",
+   "deslocamento": [
+    -10,
+    27,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_452",
+   "nome": "rsb_cupula_candelaria_452",
+   "descricao": "rsb_cupula_candelaria: tile -9,+27 do centro, andar 3",
+   "deslocamento": [
+    -9,
+    27,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_453",
+   "nome": "rsb_cupula_candelaria_453",
+   "descricao": "rsb_cupula_candelaria: tile +8,+27 do centro, andar 3",
+   "deslocamento": [
+    8,
+    27,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_454",
+   "nome": "rsb_cupula_candelaria_454",
+   "descricao": "rsb_cupula_candelaria: tile +9,+27 do centro, andar 3",
+   "deslocamento": [
+    9,
+    27,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_455",
+   "nome": "rsb_cupula_candelaria_455",
+   "descricao": "rsb_cupula_candelaria: tile +10,+27 do centro, andar 3",
+   "deslocamento": [
+    10,
+    27,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_456",
+   "nome": "rsb_cupula_candelaria_456",
+   "descricao": "rsb_cupula_candelaria: tile -1,-1 do centro, andar 4",
+   "deslocamento": [
+    -1,
+    -1,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_457",
+   "nome": "rsb_cupula_candelaria_457",
+   "descricao": "rsb_cupula_candelaria: tile +0,-1 do centro, andar 4",
+   "deslocamento": [
+    0,
+    -1,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_458",
+   "nome": "rsb_cupula_candelaria_458",
+   "descricao": "rsb_cupula_candelaria: tile -1,+0 do centro, andar 4",
+   "deslocamento": [
+    -1,
+    0,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_459",
+   "nome": "rsb_cupula_candelaria_459",
+   "descricao": "rsb_cupula_candelaria: tile +0,+0 do centro, andar 4",
+   "deslocamento": [
+    0,
+    0,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_460",
+   "nome": "rsb_cupula_candelaria_460",
+   "descricao": "rsb_cupula_candelaria: tile +1,+0 do centro, andar 4",
+   "deslocamento": [
+    1,
+    0,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_461",
+   "nome": "rsb_cupula_candelaria_461",
+   "descricao": "rsb_cupula_candelaria: tile +0,+1 do centro, andar 4",
+   "deslocamento": [
+    0,
+    1,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_462",
+   "nome": "rsb_cupula_candelaria_462",
+   "descricao": "rsb_cupula_candelaria: tile -1,-1 do centro, andar 5",
+   "deslocamento": [
+    -1,
+    -1,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_463",
+   "nome": "rsb_cupula_candelaria_463",
+   "descricao": "rsb_cupula_candelaria: tile +0,-1 do centro, andar 5",
+   "deslocamento": [
+    0,
+    -1,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_464",
+   "nome": "rsb_cupula_candelaria_464",
+   "descricao": "rsb_cupula_candelaria: tile -1,+0 do centro, andar 5",
+   "deslocamento": [
+    -1,
+    0,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_cupula_candelaria_01_465",
+   "nome": "rsb_cupula_candelaria_465",
+   "descricao": "rsb_cupula_candelaria: tile +0,+0 do centro, andar 5",
+   "deslocamento": [
+    0,
+    0,
+    5
+   ],
+   "props": []
+  }
+ ],
+ "moveis": [],
+ "longe": false
+}

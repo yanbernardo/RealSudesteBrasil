@@ -266,7 +266,11 @@
       ]
     }
   },
-  "predios_marco": [],
+  "predios_marco": [
+    {"nome": "Igreja da Candelária", "chave": "candelaria", "tipo": "church", "andares": 4,
+     "lat": -22.9009, "lon": -43.1776, "frentes": {"S": [26, 44]}, "raio": 90,
+     "_sobre": "Pedido do usuário (04/12/2026): igreja entrável como as do jogo. Prédio em kits/marcos/candelaria_S.tbx (scripts/gerador/candelaria_tbx.py). A real tem a fachada para o leste; no Centro gerado só cabe com a frente para o norte ou o sul (26 x 44), e o lote mais perto (S) fica a ~77 tiles do ponto real, que caiu num cruzamento. A igreja genérica do OSM perto dela não é feita (cidade.py, marcos_feitos)."}
+  ],
   "_morros_visuais": "D-28 (usuário, 04/12/2026: o Pão de Açúcar fica só visual, bonito visto de baixo, sem o jogador subir; bondinho só como cenário). scripts/gerador/morro_visual.py, depois de compilar: rocha (granito do jogo) onde a encosta do relevo passa de 'incl_rocha' (quadrados de altura por tile; um por pico, o mais perto decide) e pedras grandes que não se atravessam na base, acima de 'altura_bloqueio' quadrados, numa faixa de 'largura_bloqueio' tiles. 'caixa' = tiles do mundo onde procurar (a parte alta não pode encostar na borda).",
   "morros_visuais": [
     {"nome": "Pão de Açúcar e Morro da Urca", "picos": ["Pão de Açúcar", "Morro da Urca"],

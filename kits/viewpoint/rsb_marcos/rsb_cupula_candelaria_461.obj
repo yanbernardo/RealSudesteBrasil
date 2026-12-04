@@ -1,0 +1,11 @@
+# rsb_cupula_candelaria_461 - Z up, tile units (1 tile = 1.0), origin at tile centre/floor
+# peça do marco rsb_cupula_candelaria: tile +0,+1 do centro, andar 4
+mtllib rsb_cupula_candelaria.mtl
+o rsb_cupula_candelaria_461
+usemtl rsb_cupula_candelaria
+v -0.50000 -0.50000 0.90051
+v -0.50000 -0.50000 1.05051
+vt 0.87500 0.75000
+vn 0.0000 0.0000 1.0000
+f 1/1/1 2/1/1 2/1/1
+f 1/1/1 1/1/1 2/1/1

@@ -1,0 +1,605 @@
+{
+ "folha": "rsb_paredes_candelaria_01",
+ "tipo": "parede",
+ "pecas": [
+  {
+   "peca": "rsb_paredes_candelaria_01_0",
+   "nome": "candelaria_cantaria WallW",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_1",
+   "nome": "candelaria_cantaria WallN",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_2",
+   "nome": "candelaria_cantaria WallNW",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "CornerNorthWall",
+     "rsb_paredes_candelaria_01_1"
+    ],
+    [
+     "CornerWestWall",
+     "rsb_paredes_candelaria_01_0"
+    ],
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallNW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_3",
+   "nome": "candelaria_cantaria WallSE",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallSE",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_4",
+   "nome": "candelaria_marmore WallW",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_5",
+   "nome": "candelaria_marmore WallN",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_6",
+   "nome": "candelaria_marmore WallNW",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "CornerNorthWall",
+     "rsb_paredes_candelaria_01_5"
+    ],
+    [
+     "CornerWestWall",
+     "rsb_paredes_candelaria_01_4"
+    ],
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallNW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_7",
+   "nome": "candelaria_marmore WallSE",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallSE",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_8",
+   "nome": "candelaria_cantaria WindowW",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "WindowW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_9",
+   "nome": "candelaria_cantaria WindowN",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "WindowN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_10",
+   "nome": "candelaria_cantaria DoorWallW",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "DoorWallW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_11",
+   "nome": "candelaria_cantaria DoorWallN",
+   "descricao": "Candelária: cantaria de pedra clara (fachada)",
+   "props": [
+    [
+     "DoorWallN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_12",
+   "nome": "candelaria_marmore WindowW",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "WindowW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_13",
+   "nome": "candelaria_marmore WindowN",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "WindowN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_14",
+   "nome": "candelaria_marmore DoorWallW",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "DoorWallW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_15",
+   "nome": "candelaria_marmore DoorWallN",
+   "descricao": "Candelária: mármore vermelho e rosado com filetes dourados (interior)",
+   "props": [
+    [
+     "DoorWallN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_16",
+   "nome": "candelaria_cantaria_topo WallW",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_17",
+   "nome": "candelaria_cantaria_topo WallN",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_18",
+   "nome": "candelaria_cantaria_topo WallNW",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "CornerNorthWall",
+     "rsb_paredes_candelaria_01_17"
+    ],
+    [
+     "CornerWestWall",
+     "rsb_paredes_candelaria_01_16"
+    ],
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallNW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_19",
+   "nome": "candelaria_cantaria_topo WallSE",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "WallSE",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_20",
+   "nome": "candelaria_embasamento WallW",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_21",
+   "nome": "candelaria_embasamento WallN",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_22",
+   "nome": "candelaria_embasamento WallNW",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_23",
+   "nome": "candelaria_embasamento WallSE",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "WallSE",
+     ""
+    ],
+    [
+     "attachedSE",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_24",
+   "nome": "candelaria_cantaria_topo WindowW",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "WindowW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_25",
+   "nome": "candelaria_cantaria_topo WindowN",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "WindowN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_26",
+   "nome": "candelaria_cantaria_topo DoorWallW",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "DoorWallW",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_27",
+   "nome": "candelaria_cantaria_topo DoorWallN",
+   "descricao": "Candelária: cantaria com cornija (último andar)",
+   "props": [
+    [
+     "DoorWallN",
+     ""
+    ],
+    [
+     "wall",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_28",
+   "nome": "candelaria_embasamento WindowW",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_29",
+   "nome": "candelaria_embasamento WindowN",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_30",
+   "nome": "candelaria_embasamento DoorWallW",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_paredes_candelaria_01_31",
+   "nome": "candelaria_embasamento DoorWallN",
+   "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
+   "props": [
+    [
+     "attachedN",
+     ""
+    ]
+   ]
+  }
+ ],
+ "buildingtiles": {
+  "exterior_walls": [
+   {
+    "West": 0,
+    "North": 1,
+    "NorthWest": 2,
+    "SouthEast": 3,
+    "WestWindow": 8,
+    "NorthWindow": 9,
+    "WestDoor": 10,
+    "NorthDoor": 11
+   },
+   {
+    "West": 16,
+    "North": 17,
+    "NorthWest": 18,
+    "SouthEast": 19,
+    "WestWindow": 24,
+    "NorthWindow": 25,
+    "WestDoor": 26,
+    "NorthDoor": 27
+   }
+  ],
+  "interior_walls": [
+   {
+    "West": 4,
+    "North": 5,
+    "NorthWest": 6,
+    "SouthEast": 7,
+    "WestWindow": 12,
+    "NorthWindow": 13,
+    "WestDoor": 14,
+    "NorthDoor": 15
+   },
+   {
+    "West": 0,
+    "North": 1,
+    "NorthWest": 2,
+    "SouthEast": 3,
+    "WestWindow": 8,
+    "NorthWindow": 9,
+    "WestDoor": 10,
+    "NorthDoor": 11
+   },
+   {
+    "West": 16,
+    "North": 17,
+    "NorthWest": 18,
+    "SouthEast": 19,
+    "WestWindow": 24,
+    "NorthWindow": 25,
+    "WestDoor": 26,
+    "NorthDoor": 27
+   }
+  ],
+  "exterior_wall_trim": [
+   {
+    "West": 20,
+    "North": 21,
+    "NorthWest": 22,
+    "SouthEast": 23,
+    "WestWindow": 28,
+    "NorthWindow": 29,
+    "WestDoor": 30,
+    "NorthDoor": 31
+   }
+  ]
+ },
+ "bt_nomes_prontos": false,
+ "moveis": [],
+ "estilo": "pz_v1"
+}

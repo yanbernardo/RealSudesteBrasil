@@ -1388,6 +1388,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
     #    Copacabana Palace): no quarteirão mais perto do lugar real, com a rua do lado
     #    de uma das frentes que o prédio tem (a cópia não gira).
     resumo["marcos"] = {}
+    marcos_feitos = []      # (tipo, centro): um marco-igreja conta como a igreja do bairro (sem genérica ao lado)
     for m in kit.get("predios_marco", []):
         p = Point(grade.latlon_para_tile(m["lat"], m["lon"]))
         cand = []
@@ -1400,7 +1401,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
             caber = {}
             for lado in m["frentes"]:
                 for fr in range(50, 15, -2):
-                    for fu in (18, 16, 14):
+                    for fu in (46, 42, 38, 34, 30, 26, 22, 18, 16, 14):
                         if any(Q[k].encaixe(lado, r, c, fr, fu) for _d, k, ld, r, c in cand if ld == lado):
                             caber.setdefault(lado, []).append((fr, fu))
                             break
@@ -1414,6 +1415,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                           {"rsb_copia": m["chave"], "rsb_frente": lado, "name": m["nome"],
                            **({"rsb_legenda": m["legenda"]} if m.get("legenda") else {})}, m["andares"], "marco")
                 resumo["marcos"][m["nome"]] = [lado, [round(v) for v in Q[k].caixa(*ret).bounds]]
+                marcos_feitos.append((m.get("tipo", "hotel"), Q[k].caixa(*ret).centroid))
                 break
 
     # 1) Serviços especiais, no quarteirão mais perto do ponto real. Mesmo tipo
@@ -1428,6 +1430,8 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
     for (tipo, w, d, minimo), pts in sorted(por_tipo.items(), key=lambda kv: prioridade.index(kv[0][0])):
         for p in espalhar(pts, minimo):
             if any(p.distance(q) < ESPECIAL_ENTRE for q in postos_esp):
+                continue
+            if any(t == tipo and p.distance(q) < minimo for t, q in marcos_feitos):
                 continue
             postos_esp.append(p)
             feito = False

@@ -1,0 +1,117 @@
+{
+ "folha": "rsb_pisos_candelaria_01",
+ "tipo": "piso",
+ "pecas": [
+  {
+   "peca": "rsb_pisos_candelaria_01_0",
+   "nome": "marmore_losangos",
+   "descricao": "Candelária: mármore branco com losangos cinza",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "diamondFloor",
+     ""
+    ],
+    [
+     "solidfloor",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_1",
+   "nome": "marmore_vermelho",
+   "descricao": "Candelária: mármore vermelho em placas",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "diamondFloor",
+     ""
+    ],
+    [
+     "solidfloor",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_2",
+   "nome": "marmore_branco",
+   "descricao": "Candelária: mármore branco liso",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "diamondFloor",
+     ""
+    ],
+    [
+     "solidfloor",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_3",
+   "nome": "marmore_xadrez",
+   "descricao": "Candelária: xadrez diagonal de mármore preto e branco",
+   "props": [
+    [
+     "MaterialType",
+     "Stone"
+    ],
+    [
+     "diamondFloor",
+     ""
+    ],
+    [
+     "solidfloor",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_4",
+   "props": []
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_5",
+   "props": []
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_6",
+   "props": []
+  },
+  {
+   "peca": "rsb_pisos_candelaria_01_7",
+   "props": []
+  }
+ ],
+ "buildingtiles": {
+  "floors": [
+   {
+    "Floor": 0
+   },
+   {
+    "Floor": 1
+   },
+   {
+    "Floor": 2
+   },
+   {
+    "Floor": 3
+   }
+  ]
+ },
+ "bt_nomes_prontos": false,
+ "moveis": [],
+ "estilo": "pz_v1"
+}
