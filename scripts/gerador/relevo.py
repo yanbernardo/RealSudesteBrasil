@@ -870,6 +870,22 @@ def figura(destino: Path, real: np.ndarray, mascara: np.ndarray) -> None:
 
 def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None,
           fig: Path | None = None, variante: str = "") -> dict:
+    real, x0, y0, info, mascara = calcular(lots, dem, kit, variante)
+    w, h = real.shape[1], real.shape[0]
+    metros = metros_viewpoint(real)
+    gravar(saida, x0, y0, metros, mapa)
+    if fig:
+        figura(fig, real, mascara)
+    return {"arquivo": str(saida), "x0": x0, "y0": y0, "pontos": [w, h],
+            "altura_real_max_m": round(float(real.max()), 1),
+            "quadrados_max_no_jogo": round(float(real.max()) / ESCALA, 1), **info,
+            "kb": round(saida.stat().st_size / 1024)}
+
+
+def calcular(lots: Path, dem: Path, kit: dict | None = None, variante: str = ""):
+    """As alturas finais (m reais, já na versão escolhida) sem gravar nada: (real, x0, y0, info,
+    máscara dos prédios). Altura no jogo, em quadrados = real / ESCALA. Usado também pelo
+    planejador de trilhas (trilha_relevo.py)."""
     x0, y0, x1, y1 = limites(lots)
     w, h = (x1 - x0) // PASSO + 1, (y1 - y0) // PASSO + 1
     real = amostrar_dem(dem, x0, y0, w, h)
@@ -913,17 +929,10 @@ def gerar(lots: Path, dem: Path, saida: Path, mapa: str, kit: dict | None = None
     if variante == "cidade" or (variante != "normal" and ((kit or {}).get("relevo") or {}).get("cidade_real")):
         real = cidade_real(real)
     elevar = longe_elevar(real, kit or {}, x0, y0)
-    metros = metros_viewpoint(real)
-    gravar(saida, x0, y0, metros, mapa)
-    if fig:
-        figura(fig, real, mascara)
-    return {"arquivo": str(saida), "x0": x0, "y0": y0, "pontos": [w, h],
-            "altura_real_max_m": round(float(real.max()), 1),
-            "quadrados_max_no_jogo": round(float(real.max()) / ESCALA, 1),
-            "pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()), "pontos_de_agua": int(agua.sum()),
+    info = {"pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()), "pontos_de_agua": int(agua.sum()),
             "predios": len(lista), "grupos_de_predios": n_grupos, "grupos_planos": n_planos,
-            "picos": cumes, "marcos": marcos, "longe_elevar": elevar, "tuneis_cortados": n_tuneis,
-            "kb": round(saida.stat().st_size / 1024)}
+            "picos": cumes, "marcos": marcos, "longe_elevar": elevar, "tuneis_cortados": n_tuneis}
+    return real, x0, y0, info, mascara
 
 
 if __name__ == "__main__":

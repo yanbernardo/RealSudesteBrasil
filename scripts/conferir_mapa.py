@@ -204,6 +204,13 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
         R.add("marcos", "ok" if not ruins else "falha",
               f"{len(cfg['marcos'])} marcos" + ("; plataformas e entradas certas" if not ruins else "; " + "; ".join(ruins)))
 
+    # D-28 (04/12/2026): morro só visual com a base fechada (ninguém sobe andando)
+    if cfg.get("morrosVisuais") and cfg.get("relevo"):
+        import morro_visual as MV
+        ruins = MV.conferir(lots, cfg)
+        R.add("morros_visuais", "ok" if not ruins else "falha",
+              f"{len(cfg['morrosVisuais'])} morros" + ("; base fechada, rocha no lugar" if not ruins else "; " + "; ".join(ruins)))
+
     # U46
     R.add("faixas_pedestre", "ok" if cfg.get("semFaixasPedestre") else "aviso",
           "faixas de pedestre do KnoxMap desligadas" if cfg.get("semFaixasPedestre")

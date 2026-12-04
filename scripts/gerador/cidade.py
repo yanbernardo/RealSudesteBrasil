@@ -1936,6 +1936,8 @@ def main() -> int:
                                      "meio_pedestal", "estacionamento", "trilha", "modelo") if k in m} for m in kit.get("marcos", [])],
         # Etapa 2.7 (D-26/D-27): relevo visual do Viewpoint, gravado na instalação (scripts/gerador/relevo.py)
         "relevo": kit.get("relevo"),
+        # D-28 (04/12/2026): morros só visuais, sem subir (scripts/gerador/morro_visual.py)
+        "morrosVisuais": kit.get("morros_visuais") or [],
         "limparOrla": True,            # U25 (scripts/gerador/limpar_orla.py)
         # Desligado (usuário, 08/11/2026): a borda do asfalto com meios-tiles em rua
         # diagonal ficou feia; avenida diagonal fica com a calçada em degraus até o

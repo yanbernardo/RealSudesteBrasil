@@ -483,6 +483,15 @@ def main() -> int:
         print("marcos:", json.dumps(_marcos.aplicar(Path(knox) / "output" / name / "lots", cfg["marcos"]),
                                     ensure_ascii=False), flush=True)
 
+    # D-28: morros só visuais (Pão de Açúcar): rocha nas encostas íngremes e base fechada com pedras
+    # (scripts/gerador/morro_visual.py; usa o relevo final, então roda depois dos marcos)
+    if cfg.get("morrosVisuais") and cfg.get("relevo"):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import morro_visual as _mv
+        print("morros visuais:", json.dumps(_mv.aplicar(Path(knox) / "output" / name / "lots", cfg),
+                                            ensure_ascii=False), flush=True)
+
     # U41: entrada de carro do estacionamento das cópias até a pista (scripts/gerador/saidas.py)
     if cfg.get("saidasEstacionamento"):
         from pathlib import Path

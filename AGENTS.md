@@ -127,5 +127,5 @@ O agente principal da conversa é o arquiteto: só ele fala com o usuário, deci
 ## Morros e marcos (relevo e vista do alto)
 - Relevo real no Viewpoint (D-26/D-27), só visual. A decisão final de usar só sai depois de ver como fica em jogo (Etapa 2.7 do plano).
 - Cristo: modelo 3D + tile; primeiro teste em chão plano (T5c). Corcovado: relevo visual com estrada até o topo (D-28).
-- Pão de Açúcar (D-30, PROPOSTO, em teste): o usuário quer visitar e ver a vista do alto. Não construir a montanha inteira em andares; fazer só um trajeto (trilha/escadaria com patamares) até um mirante, com a montanha como relevo visual. É o primeiro a ser prototipado na Etapa 2.7. Se falhar (FPS, visual), vale o D-28: rocha esculpida sem escalada.
+- Pão de Açúcar (D-30 DESCARTADO pelo usuário em 04/12/2026; vale o D-28): só visual, bonito visto de baixo, sem o jogador subir; sem mirante no topo. Rocha nas encostas e base fechada com pedras (`scripts/gerador/morro_visual.py`, `"morros_visuais"` no kit). Bondinho só como cenário (cabos e cabines parados, no isométrico e no 3D), sem embarque.
 - Limite de altura da B42: 32 andares. Andares em excesso pesam na memória.

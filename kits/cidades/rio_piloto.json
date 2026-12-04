@@ -267,6 +267,13 @@
     }
   },
   "predios_marco": [],
+  "_morros_visuais": "D-28 (usuário, 04/12/2026: o Pão de Açúcar fica só visual, bonito visto de baixo, sem o jogador subir; bondinho só como cenário). scripts/gerador/morro_visual.py, depois de compilar: rocha (granito do jogo) onde a encosta do relevo passa de 'incl_rocha' (quadrados de altura por tile; um por pico, o mais perto decide) e pedras grandes que não se atravessam na base, acima de 'altura_bloqueio' quadrados, numa faixa de 'largura_bloqueio' tiles. 'caixa' = tiles do mundo onde procurar (a parte alta não pode encostar na borda).",
+  "morros_visuais": [
+    {"nome": "Pão de Açúcar e Morro da Urca", "picos": ["Pão de Açúcar", "Morro da Urca"],
+     "caixa": [69840, 65965, 69985, 66060],
+     "incl_rocha": {"Pão de Açúcar": 1.5, "Morro da Urca": 2.4},
+     "altura_bloqueio": 3.0, "largura_bloqueio": 2}
+  ],
   "_relevo": "Etapa 2.7 (D-26, D-27): relevo visual do Viewpoint (scripts/gerador/relevo.py, addon addons/rsb_relevo). O DEM Copernicus (radar, 30 m) achata os morros íngremes; cada pico ganha uma lombada suave até a altura real (altura_m, cume em lat/lon; raio_m = largura da correção).",
   "relevo": {
     "_cidade_real": "D-27 (04/12/2026, usuário: a versão 'cidade' vira a principal): cidade a 1:15 e morros a 1:6,7 (relevo.cidade_real). false volta a 1:6,7 em tudo.",
