@@ -1718,7 +1718,14 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                         tentativas.append(("predio", None, "apartments", None, f, fu, andares))
                 # casa (só na 2ª passada): se a sorteada não couber, a menor
                 # casa (7 x 8) ainda tenta no mesmo lugar
-                if passada == 2 and mix.get("sem_casas"):
+                if passada == 2 and mix.get("favela"):
+                    # quadra de favela (favela_tbx.py): da maior à menor que couber, variante sorteada
+                    sorte = random.Random(f"{base}:fav:{k}:{lado}:{r}:{c}")
+                    for fw, fh in ((12, 12), (10, 10), (8, 10), (6, 8)):
+                        tentativas.append(("casa", None, "house",
+                                           {"rsb_copia": f"favela_{fw}x{fh}_{sorte.randrange(6)}",
+                                            "rsb_frente": lado, "rsb_favela": "1"}, fw, fh, 1))
+                elif passada == 2 and mix.get("sem_casas"):
                     # Bairro sem casas (orla de Copacabana, Ipanema e Leblon; usuário,
                     # 08/11/2026: "não seria fidedigno"): o lote que sobra vira prédio
                     # baixo ou comércio de rua (lanchonete, loja), do pequeno ao mínimo.
@@ -1747,7 +1754,9 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     if not ret:
                         continue
                     lote = B.caixa(*ret)
-                    B.ocupar(*ret, vao=2 if (tags or {}).get("rsb_copia") else 1)   # cópia: não colar no vizinho (K35)
+                    # cópia: não colar no vizinho (K35); a favela é colada (vão de 1)
+                    t_ = tags or {}
+                    B.ocupar(*ret, vao=2 if t_.get("rsb_copia") and not t_.get("rsb_favela") else 1)
                     if tipo in cota:
                         cota[tipo] -= 1
                     if tipo == "loja":
@@ -2037,11 +2046,48 @@ def main() -> int:
     arv_b = STRtree(list(nomes.values()))
     nomes_l = list(nomes)
 
+    # favelas (pedido do usuário, 04/12/2026): área em volta do ponto real vira bairro "favela"
+    favelas = [Point(f["centro_tiles"]).buffer(f["raio"]) for f in kit.get("favelas", [])]
+
     def bairro_de(p):
+        if any(f.contains(p) for f in favelas):
+            return "favela"
         return tipo_de_nome.get(nomes_l[int(arv_b.nearest(p))], "misto")
 
     lojas, especiais = pontos_reais(dados, kit, recorte_ll)
     lotes_, resumo = lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=faixa_orla)
+
+    # Favelas no morro (04/12/2026): quase não há rua no OSM dentro delas, então quase não há
+    # quarteirão. Dentro do círculo de cada favela, na terra livre (fora de rua, reserva, água e
+    # lote já posto; a mata do morro entra), quadras de favela (favela_tbx.py) lado a lado, com 1
+    # tile de beco entre elas; a mata sai de baixo.
+    if favelas:
+        ocupado = unary_union([g for _k, g, _t in lotes_ if g.geom_type == "Polygon"]).buffer(1)
+        area_f = (unary_union(favelas).intersection(terra).intersection(recorte)
+                  .difference(corredor.buffer(1)).difference(nao_construir)
+                  .difference(unary_union([mar, lagoas]).buffer(BORDA_AGUA)).difference(ocupado))
+        shapely.prepare(area_f)
+        postos = []
+        sorte = random.Random(f"favela_morro:{kit.get('nome', '')}")
+        n_fav = 0
+        x0f, y0f, x1f, y1f = (int(v) for v in area_f.bounds) if not area_f.is_empty else (0, 0, -1, -1)
+        for y in range(y0f, y1f + 1):
+            for x in range(x0f, x1f + 1):
+                for fw, fh in ((12, 12), (10, 10), (8, 10), (6, 8)):
+                    lado = sorte.choice("SENW")
+                    w_, h_ = (fw, fh) if lado in "SN" else (fh, fw)
+                    b_ = box(x, y, x + w_, y + h_)
+                    if not area_f.contains(b_) or any(b_.intersects(q) for q in postos):
+                        continue
+                    postos.append(b_.buffer(1, join_style=2))
+                    lotes_.append(("house", b_, {"rsb_copia": f"favela_{fw}x{fh}_{sorte.randrange(6)}",
+                                                 "rsb_frente": lado, "rsb_favela": "1", "building:levels": "1"}))
+                    n_fav += 1
+                    break
+        if postos:
+            mata = mata.difference(unary_union(postos).buffer(1))
+        resumo["favelas_morro"] = n_fav
+        print("quadras de favela no morro:", n_fav, flush=True)
 
     feats = []
     for p in poligonos(mar.simplify(0.5)):

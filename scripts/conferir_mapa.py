@@ -17,6 +17,7 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   saidas              estacionamento das cópias ligado à pista (U41)
   marcos              plataforma de cada marco no lugar, sem árvore, com rua na entrada (Etapa 2.4)
   faixas_pedestre     faixas do KnoxMap desligadas (U46)
+  quintal_proprio     casa brasileira e favela sem caixa de correio e canteiro do KnoxMap (K74)
   teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
   minimos             contagens mínimas do arquivo do mapa
   variacao            contagens que caíram muito desde a última conferência (aviso)
@@ -188,7 +189,7 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     # K73: casas e prédios de apartamento desenhados (casa_br, predio_br) às vezes perdem o lote para
     # um vizinho que o KnoxMap empurrou para fora da calçada (_clear_of); ali sai uma casa ou prédio
     # comum do KnoxMap. Até 5% deles é aviso; lojas, serviços e marcos continuam sem tolerância.
-    resid = re.compile(r"RSB Vanilla (casa|predio)_br_")
+    resid = re.compile(r"RSB Vanilla ((casa|predio)_br|favela)_")
     falta_resid = sum(q - usadas.get(n, 0) for n, q in pedidas.items() if resid.match(n) and usadas.get(n, 0) < q)
     pedidas_resid = sum(q for n, q in pedidas.items() if resid.match(n))
     so_resid = all(resid.match(n) for n in faltando)
@@ -198,6 +199,17 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
         R.add("plantas_copiadas", estado,
               f"{cont['plantas_usadas']} de {cont['plantas_pedidas']} prédios com a planta pedida"
               + (f"; faltam: {faltando}" if faltando else ""), por_planta=usadas)
+
+    # K74: casas com quintal próprio (casa brasileira, favela) sem o quintal americano do KnoxMap
+    com_quintal = sum(q for n, q in usadas.items() if re.match(r"RSB Vanilla (casa_br|favela)_", n))
+    if com_quintal:
+        log = RAIZ / "saida" / cfg_path.stem / "pipeline_log.txt"
+        txt = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+        achados = re.findall(r"quintal americano do KnoxMap: fora de (\d+) casas", txt)
+        n_fora = int(achados[-1]) if achados else 0
+        R.add("quintal_proprio", "ok" if n_fora >= com_quintal else "falha",
+              f"{com_quintal} casas com quintal próprio; {n_fora} sem o quintal americano do KnoxMap"
+              + ("" if achados else " (linha do pipeline não achada: troca do K74 desligada?)"))
 
     # U41: estacionamento ligado à pista
     if cfg.get("saidasEstacionamento"):

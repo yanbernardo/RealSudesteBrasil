@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 
 def main() -> int:
@@ -58,6 +59,32 @@ def main() -> int:
         _roads.paint_crossings = lambda veg, landscape, buckets, proj: {
             "crosswalk": 0, "stop_line": 0, "kerb_cut": 0}
         print("faixas de pedestre do KnoxMap: desligadas (U46)", flush=True)
+
+    # K74 (04/12/2026): o KnoxMap enfeita toda casa com quintal americano (caminho, caixa de
+    # correio, lixeira, canteiro de flores, entrada de carro com cobertura). A casa brasileira
+    # (muro, portão e garagem próprios) e as quadras de favela (becos) já trazem o quintal delas:
+    # nessas, a casa vai ao `paint_paths` com outro tipo, fora da lista que recebe os enfeites.
+    # O build.py importa o paint_paths na hora de chamar, então a troca no módulo yards vale (K42).
+    if cfg.get("quintaisProprios", True):
+        from knoxbuild import yards as _yards
+        _paint_original = _yards.paint_paths
+        _marcas = ("rsb_muros_casa_01", "rsb_paredes_favela_01")
+
+        def _paint_sem_quintal(out_dir, map_name, rows, *a, **kw):
+            novos, n = [], 0
+            for r in rows:
+                try:
+                    txt = Path(out_dir, "buildings", r["file"]).read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    txt = ""
+                if r.get("kind") == "house" and any(m in txt for m in _marcas):
+                    r = {**r, "kind": "rsb_quintal_proprio"}
+                    n += 1
+                novos.append(r)
+            print(f"quintal americano do KnoxMap: fora de {n} casas com quintal próprio (K74)", flush=True)
+            return _paint_original(out_dir, map_name, novos, *a, **kw)
+
+        _yards.paint_paths = _paint_sem_quintal
 
     # K48: no modo de ruas 2 o KnoxMap redesenha as ruas e arrasta o resto junto
     # (octilinear._carry), canto por canto, num campo de 4 em 4 tiles: cantos de um

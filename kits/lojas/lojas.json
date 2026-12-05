@@ -265,5 +265,509 @@
       }
     ],
     "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py): casa térrea brasileira com muro, portão, garagem descoberta e laje, D-16"
+  },
+  "favela_12x12_0": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_12x12_0_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_0_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_0_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_0_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_12x12_1": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_12x12_1_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_1_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_1_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_1_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_12x12_2": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_12x12_2_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_2_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_2_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_2_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_12x12_3": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_12x12_3_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_3_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_3_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_3_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_12x12_4": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_12x12_4_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_4_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_4_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_4_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_12x12_5": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_12x12_5_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_5_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_5_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_12x12_5_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_10x10_0": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_10x10_0_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_0_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_0_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_0_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_10x10_1": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_10x10_1_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_1_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_1_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_1_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_10x10_2": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_10x10_2_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_2_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_2_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_2_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_10x10_3": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_10x10_3_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_3_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_3_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_3_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_10x10_4": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_10x10_4_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_4_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_4_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_4_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_10x10_5": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_10x10_5_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_5_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_5_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_10x10_5_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_8x10_0": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_8x10_0_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_0_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_0_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_0_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_8x10_1": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_8x10_1_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_1_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_1_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_1_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_8x10_2": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_8x10_2_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_2_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_2_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_2_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_8x10_3": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_8x10_3_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_3_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_3_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_3_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_8x10_4": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_8x10_4_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_4_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_4_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_4_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_8x10_5": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_8x10_5_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_5_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_5_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_8x10_5_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_6x8_0": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_6x8_0_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_0_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_0_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_0_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_6x8_1": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_6x8_1_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_1_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_1_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_1_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_6x8_2": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_6x8_2_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_2_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_2_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_2_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_6x8_3": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_6x8_3_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_3_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_3_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_3_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_6x8_4": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_6x8_4_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_4_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_4_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_4_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "favela_6x8_5": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/favela_6x8_5_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_5_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_5_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/favela_6x8_5_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
   }
 }
