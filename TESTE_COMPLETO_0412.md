@@ -101,6 +101,7 @@ Novo: 24 tipos de casa de classe média. Térrea ou sobrado; telhado de telha (v
 - [ ] As janelas são de correr (abrem para o lado, como as daqui). Abrem, fecham, quebram e dá para tirar o vidro.
 - [ ] Na frente da casa **não** aparecem caixa de correio americana, canteiro de flores nem cobertura de carro (K74).
 - [ ] (Viewpoint) Tanque, botijão, cadeiras, churrasqueira, caixa d'água, antena, varal e janelas de correr aparecem em 3D.
+- [ ] (Viewpoint) Muros, portões de garagem e portãozinho aparecem em 3D e abrem, sem buraco nem peça chapada. ______
 - [ ] Parece rua de bairro de classe média do Rio (anote o que falta).
 
 ## 11. Sobrado de classe alta (teleportes "11. ...", Gávea e Laranjeiras)
@@ -115,6 +116,7 @@ O mapa não tem nomes de favela.
 - [ ] Casas coladas de 1 a 3 andares, cada uma de uma cor (reboco, tijolo, bloco), com becos de 1 tile entre elas.
 - [ ] Barracos de madeira de 1 cômodo aqui e ali.
 - [ ] Toda casa tem porta para o beco ou para a rua; as escadas por dentro levam ao andar de cima.
+- [ ] (Viewpoint) As escadas de dentro das casas da favela e as paredes de tijolo e reboco aparecem em 3D, sem buraco. ______
 - [ ] Por dentro: cozinha com fogão, botijão, pia e geladeira; banheiro; quartos com cama.
 - [ ] Nas lajes: caixa d'água, varal, antena, churrasqueira, pilha de tijolos e ferro de espera.
 - [ ] **Novo:** as lajes são lisas (cimento ou manta escura), sem a mesma poça ou rachadura repetida em cada quadrado (K76). ______
