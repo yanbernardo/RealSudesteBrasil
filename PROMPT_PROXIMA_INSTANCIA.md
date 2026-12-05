@@ -1,6 +1,8 @@
 # Prompt para a próxima instância (atualizado em 04/12/2026)
 
 ## ESTADO (04/12/2026, madrugada do dia 5): casas variadas, telhados e paredes sem fresta; checklist único TESTE_COMPLETO_0412; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+
+- Depois: modelos 3D do Viewpoint do CIEP (carteira, bebedouro, quadro verde, letreiro "CIEP 501", janela larga inteira/quebrada/sem vidro) em `kit_3d.py: ciep()`; pacote `kits/viewpoint/rsb_kit` com 100 peças. **Não instalado** (jogo aberto). O CIEP ainda não está no mapa do Rio piloto (só a planta `kits/lojas/brasil/ciep_01_S.tbx`). Falta 3D (o Viewpoint pode já montar sozinho): escadas da favela, portões e muros da casa; paredes e pisos o Viewpoint monta.
 - Casas de classe média em 24 tipos (m01–m24) e populares em 8 (p01–p08) em `casa_br_tbx.py` (térrea ou sobrado, espelhada, telha de quatro águas ou laje, cores, muros, quintais; sorteio por "baralho", K76). Lajes da favela sem detalhe repetido (K76, regra no `conferir_tbx.py`).
 - Telhado de quatro águas com quinas e cumeeira (`tbx_mao.pecas_telhado30`, K77; regra no `conferir_tbx.py`).
 - Paredes do Kit Brasil sem listra entre peças (K78): mapeamento de textura de 64 px em todos os geradores de parede, folhas refeitas; `scripts/conferir_emendas.py` = regra `emendas_parede` do conferidor.
