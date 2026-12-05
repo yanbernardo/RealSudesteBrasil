@@ -9,6 +9,7 @@ Ao terminar, clique em **Copiar resultado**, cole na conversa e **feche o jogo**
 - [ ] No menu **Mods**, só o `RSB Etapa 2 - Rio (Centro e Zona Sul)` ativo entre os mapas RSB (J3).
 - [ ] **Jogo novo** (save antigo não pega o mapa novo, D-34).
 - [ ] O **ZombieBuddy pergunta de novo** sobre o `RSB_Relevo.jar` (o arquivo mudou): aceite.
+- [ ] **Cuidado no modo debug:** não segure **Ctrl** enquanto aperta **A, S, D, V ou Z**. É um atalho de rede do próprio jogo que, sozinho (single player), derruba a partida para o menu (U49).
 - [ ] Jogo em **modo debug**, para o teleporte: botão direito no chão → menu **RSB Teleporte** → grupo **TESTE Completo 0412** (os nomes começam pelo número da parte).
 - [ ] Viewpoint: comece com "Model packs' models within (chunks)" em **6** (o padrão). Na parte 3 você troca para **16**.
 - [ ] **Anote o horário de cada teleporte e quantos segundos o jogo fica travado** depois dele (U29). Ex.: "22:10 Arpoador, 4 s".
