@@ -809,7 +809,7 @@
   <object type="furniture" FurnitureTiles="18" orient="S" x="0" y="3"/>
   <object type="furniture" FurnitureTiles="29" orient="W" x="1" y="3"/>
   <object type="furniture" FurnitureTiles="2" orient="E" x="3" y="2"/>
-  <object type="furniture" FurnitureTiles="31" orient="S" x="3" y="3"/>
+  <object type="furniture" FurnitureTiles="31" orient="S" x="2" y="3"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="3" y="1"/>
   <object type="furniture" FurnitureTiles="12" orient="S" x="0" y="1"/>
   <object type="furniture" FurnitureTiles="10" orient="S" x="1" y="1"/>

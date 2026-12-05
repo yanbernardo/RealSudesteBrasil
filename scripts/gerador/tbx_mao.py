@@ -171,7 +171,7 @@ class Predio:
                 out.append(f'  <tiles layer="{camada}">' + escape("".join(txt)) + "</tiles>")
             out.append(" </floor>")
         out.append("</building>")
-        return "\n".join(out) + "\n"
+        return acertar_interruptores("\n".join(out) + "\n")
 
 
 def pecas_telhado30(folha: str) -> dict:
@@ -191,3 +191,100 @@ def pecas_telhado30(folha: str) -> dict:
             f"Peak30NS{n}": t(96 + i), f"Peak30WE{n}": t(109 - i), f"Peak30Quad{n}": t(112 + i),
         })
     return out
+
+
+# K86: o jogo tem 2 interruptores para cada lado da parede, um em cada ponta do quadrado
+# (lighting_indoor_01_0..3 e 4..7, mesmas propriedades). A ponta errada cai em cima do batente da
+# porta (ou da moldura da janela) do quadrado vizinho. Aqui, depois de montar o .tbx, cada
+# interruptor vai para a ponta longe da porta/janela vizinha na mesma parede.
+INTERRUPTOR = {"N": "lighting_indoor_01_000", "W": "lighting_indoor_01_001",
+               "E": "lighting_indoor_01_002", "S": "lighting_indoor_01_003"}
+INTERRUPTOR_OUTRA_PONTA = {"N": "lighting_indoor_01_004", "W": "lighting_indoor_01_005",
+                           "E": "lighting_indoor_01_007", "S": "lighting_indoor_01_006"}
+
+
+def vizinhos_interruptor(x: int, y: int, ori: str):
+    """(borda vizinha da ponta padrão, borda vizinha da outra ponta) na mesma parede, como
+    ("N"|"W", x, y). Ponta padrão (medida nas imagens): N = leste, W = sul, E = norte, S = oeste."""
+    return {"N": (("N", x + 1, y), ("N", x - 1, y)),
+            "W": (("W", x, y + 1), ("W", x, y - 1)),
+            "E": (("W", x + 1, y - 1), ("W", x + 1, y + 1)),
+            "S": (("N", x - 1, y + 1), ("N", x + 1, y + 1))}[ori]
+
+
+def acertar_interruptores(txt: str) -> str:
+    import re
+    blocos = list(re.finditer(r" <furniture[^>]*>.*?</furniture>\n", txt, re.S))
+    alvo = [i for i, b in enumerate(blocos) if all(v in b.group(0) for v in INTERRUPTOR.values())]
+    if not alvo:
+        return txt
+    novo_idx = len(blocos)
+    de_parede = {i for i, b in enumerate(blocos) if re.match(r' <furniture layer="Wall', b.group(0))}
+    largura = int(re.search(r'<building[^>]* width="(\d+)"', txt).group(1))
+    partes, pos, trocou = [], 0, False
+    for fl in re.finditer(r" <floor>.*? </floor>", txt, re.S):
+        corpo = fl.group(0)
+        vaos = {("N" if o.group(4) == "N" else "W", int(o.group(2)), int(o.group(3)))
+                for o in re.finditer(r'<object type="(door|window)"[^>]*? x="(-?\d+)" y="(-?\d+)" dir="(\w)"', corpo)}
+
+        grade = {}
+        mr = re.search(r"<rooms>(.*?)</rooms>", corpo, re.S)
+        if mr:
+            vals = [v for v in re.split(r"[,\s]+", mr.group(1)) if v]
+            for i, v in enumerate(vals):
+                grade[(i % largura, i // largura)] = int(v)
+
+        def borda_de(x, y, ori):
+            return {"N": ("N", x, y), "W": ("W", x, y), "E": ("W", x + 1, y), "S": ("N", x, y + 1)}[ori]
+
+        def tem_parede(x, y, ori):
+            fora = {"N": (x, y - 1), "W": (x - 1, y), "E": (x + 1, y), "S": (x, y + 1)}[ori]
+            return grade.get((x, y), 0) != grade.get(fora, 0)
+
+        ocupadas = set()
+        for o in re.finditer(r'<object type="furniture" FurnitureTiles="(\d+)" orient="(\w)" x="(-?\d+)" y="(-?\d+)"', corpo):
+            if int(o.group(1)) in de_parede and int(o.group(1)) not in alvo:
+                ocupadas.add(borda_de(int(o.group(3)), int(o.group(4)), o.group(2)))
+
+        def serve(x, y, ori):
+            """Parede cheia, sem porta/janela nem outra peça de parede, com uma ponta livre."""
+            b = borda_de(x, y, ori)
+            if b in vaos or b in ocupadas or not tem_parede(x, y, ori):
+                return False
+            return any(v not in vaos for v in vizinhos_interruptor(x, y, ori))
+
+        def troca(m):
+            nonlocal trocou
+            k, ori, x, y = int(m.group(1)), m.group(2), int(m.group(3)), int(m.group(4))
+            if k not in alvo:
+                return m.group(0)
+            if not serve(x, y, ori):
+                # em cima de porta/janela ou entre duas: a parede cheia mais perto, no mesmo cômodo
+                sala = grade.get((x, y), 0)
+                cands = [(abs(nx - x) + abs(ny - y) + (0 if no == ori else 0.5), nx, ny, no)
+                         for (nx, ny), r in grade.items() if r == sala
+                         for no in ("N", "W", "E", "S") if serve(nx, ny, no)]
+                if cands:
+                    _d, x, y, ori = min(cands)
+            ocupadas.add(borda_de(x, y, ori))
+            perto, longe = vizinhos_interruptor(x, y, ori)
+            idx = novo_idx if (perto in vaos and longe not in vaos) else k
+            trocou |= idx != k
+            return f'<object type="furniture" FurnitureTiles="{idx}" orient="{ori}" x="{x}" y="{y}"'
+        corpo = re.sub(r'<object type="furniture" FurnitureTiles="(\d+)" orient="(\w)" x="(-?\d+)" y="(-?\d+)"',
+                       troca, corpo)
+        partes += [txt[pos:fl.start()], corpo]
+        pos = fl.end()
+    partes.append(txt[pos:])
+    txt = "".join(partes)
+    if not trocou:
+        return txt
+    camada = re.search(r'<furniture( layer="[^"]*")?>', blocos[alvo[0]].group(0)).group(1) or ""
+    bloco = [f" <furniture{camada}>"]
+    for o in ("W", "N", "E", "S"):
+        bloco += [f'  <entry orient="{o}">', f'   <tile x="0" y="0" name="{INTERRUPTOR_OUTRA_PONTA[o]}"/>', "  </entry>"]
+    fim = blocos[-1].end()
+    txt = txt[:fim] + "\n".join(bloco + [" </furniture>"]) + "\n" + txt[fim:]
+    return re.sub(r"<used_furniture>([^<]*)</used_furniture>",
+                  lambda m: f"<used_furniture>{(m.group(1) + ' ' + str(novo_idx)).strip()}</used_furniture>",
+                  txt, count=1)

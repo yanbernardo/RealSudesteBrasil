@@ -745,7 +745,7 @@
   <object type="furniture" FurnitureTiles="12" orient="W" x="3" y="4"/>
   <object type="furniture" FurnitureTiles="10" orient="W" x="3" y="3"/>
   <object type="furniture" FurnitureTiles="8" orient="N" x="4" y="3"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="5" y="3"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="5" y="3"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="4" y="2"/>
   <object type="furniture" FurnitureTiles="27" orient="S" x="5" y="2"/>
   <object type="furniture" FurnitureTiles="12" orient="E" x="5" y="0"/>
@@ -753,7 +753,7 @@
   <object type="furniture" FurnitureTiles="8" orient="W" x="3" y="1"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="5" orient="N" x="4" y="0"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="5" y="0"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="29" orient="S" x="0" y="6"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="1" y="7"/>
   <object type="furniture" FurnitureTiles="8" orient="E" x="1" y="4"/>
@@ -764,7 +764,7 @@
   <object type="furniture" FurnitureTiles="12" orient="E" x="1" y="1"/>
   <object type="furniture" FurnitureTiles="10" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="8" orient="W" x="0" y="1"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="1" y="0"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="1" y="0"/>
   <object type="stairs" x="5" y="3" dir="N" Tile="5"/>
   <object type="roof" width="3" height="3" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="20" x="3" y="0"/>
   <object type="roof" width="2" height="5" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="24" x="0" y="3"/>

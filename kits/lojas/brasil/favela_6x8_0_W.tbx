@@ -733,7 +733,7 @@
   <object type="furniture" FurnitureTiles="8" orient="S" x="5" y="5"/>
   <object type="furniture" FurnitureTiles="24" orient="S" x="6" y="5"/>
   <object type="furniture" FurnitureTiles="5" orient="S" x="4" y="5"/>
-  <object type="furniture" FurnitureTiles="31" orient="N" x="4" y="4"/>
+  <object type="furniture" FurnitureTiles="31" orient="W" x="4" y="4"/>
   <object type="furniture" FurnitureTiles="11" orient="E" x="3" y="5"/>
   <object type="furniture" FurnitureTiles="27" orient="E" x="3" y="4"/>
   <object type="furniture" FurnitureTiles="12" orient="N" x="0" y="4"/>
@@ -787,7 +787,7 @@
   <object type="furniture" FurnitureTiles="29" orient="S" x="4" y="1"/>
   <object type="furniture" FurnitureTiles="1" orient="W" x="3" y="1"/>
   <object type="furniture" FurnitureTiles="5" orient="S" x="5" y="2"/>
-  <object type="furniture" FurnitureTiles="31" orient="N" x="3" y="0"/>
+  <object type="furniture" FurnitureTiles="31" orient="W" x="3" y="0"/>
   <object type="stairs" x="3" y="0" dir="W" Tile="5"/>
   <rooms>
 0,0,0,3,3,3,3,3,

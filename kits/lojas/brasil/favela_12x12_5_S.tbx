@@ -825,7 +825,7 @@
   <object type="furniture" FurnitureTiles="24" orient="S" x="1" y="2"/>
   <object type="furniture" FurnitureTiles="5" orient="S" x="4" y="2"/>
   <object type="furniture" FurnitureTiles="3" orient="S" x="2" y="2"/>
-  <object type="furniture" FurnitureTiles="31" orient="W" x="0" y="2"/>
+  <object type="furniture" FurnitureTiles="31" orient="S" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="18" orient="N" x="5" y="3"/>
   <object type="furniture" FurnitureTiles="11" orient="N" x="0" y="3"/>
   <object type="furniture" FurnitureTiles="27" orient="N" x="1" y="3"/>
@@ -852,7 +852,7 @@
   <object type="furniture" FurnitureTiles="8" orient="S" x="8" y="2"/>
   <object type="furniture" FurnitureTiles="24" orient="S" x="10" y="2"/>
   <object type="furniture" FurnitureTiles="5" orient="S" x="9" y="2"/>
-  <object type="furniture" FurnitureTiles="31" orient="W" x="7" y="2"/>
+  <object type="furniture" FurnitureTiles="31" orient="S" x="7" y="2"/>
   <object type="furniture" FurnitureTiles="18" orient="N" x="11" y="3"/>
   <object type="furniture" FurnitureTiles="11" orient="N" x="8" y="3"/>
   <object type="furniture" FurnitureTiles="27" orient="N" x="7" y="3"/>
@@ -861,7 +861,7 @@
   <object type="furniture" FurnitureTiles="8" orient="W" x="7" y="4"/>
   <object type="furniture" FurnitureTiles="24" orient="S" x="10" y="5"/>
   <object type="furniture" FurnitureTiles="5" orient="S" x="9" y="5"/>
-  <object type="furniture" FurnitureTiles="31" orient="W" x="7" y="5"/>
+  <object type="furniture" FurnitureTiles="31" orient="S" x="7" y="5"/>
   <object type="furniture" FurnitureTiles="18" orient="N" x="11" y="7"/>
   <object type="furniture" FurnitureTiles="29" orient="N" x="7" y="7"/>
   <object type="furniture" FurnitureTiles="2" orient="N" x="10" y="7"/>
@@ -977,7 +977,7 @@
   <object type="furniture" FurnitureTiles="29" orient="N" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="1" orient="S" x="3" y="2"/>
   <object type="furniture" FurnitureTiles="5" orient="E" x="5" y="2"/>
-  <object type="furniture" FurnitureTiles="31" orient="W" x="0" y="2"/>
+  <object type="furniture" FurnitureTiles="31" orient="S" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="0" orient="N" x="2" y="7"/>
   <object type="furniture" FurnitureTiles="29" orient="N" x="1" y="7"/>
   <object type="furniture" FurnitureTiles="1" orient="N" x="4" y="7"/>

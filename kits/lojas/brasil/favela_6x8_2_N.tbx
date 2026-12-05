@@ -736,7 +736,7 @@
   <object type="furniture" FurnitureTiles="18" orient="S" x="0" y="7"/>
   <object type="furniture" FurnitureTiles="29" orient="S" x="2" y="6"/>
   <object type="furniture" FurnitureTiles="2" orient="S" x="1" y="7"/>
-  <object type="furniture" FurnitureTiles="31" orient="S" x="2" y="7"/>
+  <object type="furniture" FurnitureTiles="31" orient="E" x="2" y="7"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="0" y="5"/>
   <object type="furniture" FurnitureTiles="12" orient="E" x="2" y="4"/>
   <object type="furniture" FurnitureTiles="10" orient="W" x="0" y="4"/>
@@ -750,7 +750,7 @@
   <object type="furniture" FurnitureTiles="12" orient="S" x="2" y="1"/>
   <object type="furniture" FurnitureTiles="10" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="8" orient="N" x="1" y="0"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="2" y="0"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="2" y="0"/>
   <object type="roof" width="2" height="3" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="15" x="4" y="5"/>
   <object type="roof" width="2" height="5" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="20" x="4" y="0"/>
   <object type="roof" width="3" height="4" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="21" x="0" y="4"/>

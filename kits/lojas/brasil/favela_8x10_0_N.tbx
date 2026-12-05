@@ -772,13 +772,13 @@
   <object type="furniture" FurnitureTiles="12" orient="S" x="5" y="4"/>
   <object type="furniture" FurnitureTiles="10" orient="E" x="7" y="3"/>
   <object type="furniture" FurnitureTiles="8" orient="N" x="6" y="3"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="7" y="3"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="7" y="3"/>
   <object type="furniture" FurnitureTiles="29" orient="S" x="7" y="1"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="6" y="2"/>
   <object type="furniture" FurnitureTiles="27" orient="S" x="5" y="2"/>
   <object type="furniture" FurnitureTiles="8" orient="E" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="5" y="1"/>
-  <object type="furniture" FurnitureTiles="31" orient="S" x="7" y="2"/>
+  <object type="furniture" FurnitureTiles="31" orient="E" x="7" y="2"/>
   <object type="furniture" FurnitureTiles="18" orient="S" x="0" y="9"/>
   <object type="furniture" FurnitureTiles="29" orient="E" x="2" y="9"/>
   <object type="furniture" FurnitureTiles="2" orient="S" x="1" y="9"/>

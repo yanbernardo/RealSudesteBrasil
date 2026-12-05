@@ -812,7 +812,7 @@
   <object type="furniture" FurnitureTiles="8" orient="N" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="E" x="3" y="3"/>
   <object type="furniture" FurnitureTiles="5" orient="E" x="3" y="1"/>
-  <object type="furniture" FurnitureTiles="31" orient="S" x="3" y="4"/>
+  <object type="furniture" FurnitureTiles="31" orient="E" x="3" y="4"/>
   <object type="furniture" FurnitureTiles="18" orient="W" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="11" orient="W" x="5" y="2"/>
   <object type="furniture" FurnitureTiles="27" orient="W" x="5" y="3"/>

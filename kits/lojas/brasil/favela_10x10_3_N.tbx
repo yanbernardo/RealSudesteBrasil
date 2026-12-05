@@ -795,7 +795,7 @@
   <object type="furniture" FurnitureTiles="31" orient="E" x="9" y="5"/>
   <object type="furniture" FurnitureTiles="29" orient="S" x="9" y="2"/>
   <object type="furniture" FurnitureTiles="1" orient="S" x="7" y="3"/>
-  <object type="furniture" FurnitureTiles="31" orient="S" x="9" y="3"/>
+  <object type="furniture" FurnitureTiles="31" orient="E" x="9" y="3"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="9" y="1"/>
   <object type="furniture" FurnitureTiles="12" orient="S" x="7" y="1"/>
   <object type="furniture" FurnitureTiles="10" orient="S" x="6" y="1"/>
@@ -927,7 +927,7 @@
   <object type="furniture" FurnitureTiles="29" orient="E" x="3" y="2"/>
   <object type="furniture" FurnitureTiles="1" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="5" orient="W" x="0" y="2"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="4" y="0"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="4" y="0"/>
   <object type="stairs" x="9" y="5" dir="N" Tile="5"/>
   <object type="stairs" x="4" y="5" dir="N" Tile="5"/>
   <object type="roof" width="5" height="4" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="26" x="0" y="0"/>

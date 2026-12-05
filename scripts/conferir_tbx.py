@@ -25,6 +25,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+from tbx_mao import vizinhos_interruptor  # noqa: E402
 
 
 LAJES_COM_DETALHE = {f"rsb_lajes_01_{i:03d}" for i in (1, 2, 3, 6, 7)}
@@ -234,6 +236,29 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                 tem_quarto = True
                 if not camas.get(ri):
                     probs.append(f"andar {nv}: quarto (cômodo {ri}) sem cama (K81)")
+        # K86: interruptor na ponta da parede que encosta numa porta/janela vizinha (cai no batente)
+        # ou na mesma borda de uma porta/janela
+        vaos = {("N" if o.get("dir") == "N" else "W", int(o.get("x")), int(o.get("y")))
+                for o in fl.findall("object") if o.get("type") in ("door", "window")}
+        for o in fl.findall("object"):
+            if o.get("type") != "furniture":
+                continue
+            k, ori = int(o.get("FurnitureTiles")), o.get("orient")
+            x, y = int(o.get("x")), int(o.get("y"))
+            for _ax, _ay, nm in nomes.get((k, ori), []):
+                if not nm.startswith("lighting_indoor_01_00"):
+                    continue
+                n = int(nm.rsplit("_", 1)[1])
+                lado = {0: "N", 4: "N", 1: "W", 5: "W", 2: "E", 7: "E", 3: "S", 6: "S"}.get(n)
+                if lado is None:
+                    continue
+                padrao, outra = vizinhos_interruptor(x, y, lado)
+                perto = padrao if n < 4 else outra
+                borda = {"N": ("N", x, y), "W": ("W", x, y), "E": ("W", x + 1, y), "S": ("N", x, y + 1)}[lado]
+                if borda in vaos:
+                    probs.append(f"andar {nv}: interruptor em ({x},{y},{lado}) na mesma parede de uma porta/janela (K86)")
+                elif perto in vaos:
+                    probs.append(f"andar {nv}: interruptor em ({x},{y},{lado}) na ponta do batente da porta/janela vizinha (K86)")
     if (arq.name.startswith(("casa", "favela", "predio")) or tem_quarto) and not tem_cama and len(rooms) > 1:
         probs.append("moradia sem nenhuma cama (K81)")
     return probs

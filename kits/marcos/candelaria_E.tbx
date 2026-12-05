@@ -374,6 +374,20 @@
    <tile x="0" y="0" name="location_community_church_small_01_078"/>
   </entry>
  </furniture>
+ <furniture layer="WallFurniture">
+  <entry orient="W">
+   <tile x="0" y="0" name="lighting_indoor_01_005"/>
+  </entry>
+  <entry orient="N">
+   <tile x="0" y="0" name="lighting_indoor_01_004"/>
+  </entry>
+  <entry orient="E">
+   <tile x="0" y="0" name="lighting_indoor_01_007"/>
+  </entry>
+  <entry orient="S">
+   <tile x="0" y="0" name="lighting_indoor_01_006"/>
+  </entry>
+ </furniture>
  <user_tiles>
   <tile tile="rsb_cupula_candelaria_01_000"/>
   <tile tile="rsb_cupula_candelaria_01_001"/>
@@ -843,7 +857,7 @@
   <tile tile="rsb_cupula_candelaria_01_465"/>
  </user_tiles>
  <used_tiles>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20</used_tiles>
- <used_furniture>0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20</used_furniture>
+ <used_furniture>0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21</used_furniture>
  <room Name="church" InternalName="church" Color="220 200 120" InteriorWall="4" InteriorWallTrim="0" Floor="11" GrimeFloor="0" GrimeWall="0" Ceiling="20"/>
  <room Name="church" InternalName="church" Color="220 200 120" InteriorWall="4" InteriorWallTrim="0" Floor="14" GrimeFloor="0" GrimeWall="0" Ceiling="20"/>
  <room Name="officechurch" InternalName="officechurch" Color="150 90 200" InteriorWall="4" InteriorWallTrim="0" Floor="13" GrimeFloor="0" GrimeWall="0" Ceiling="20"/>
@@ -1001,7 +1015,7 @@
   <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="19"/>
   <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="18"/>
   <object type="furniture" FurnitureTiles="18" orient="W" x="0" y="21"/>
-  <object type="furniture" FurnitureTiles="16" orient="S" x="7" y="25"/>
+  <object type="furniture" FurnitureTiles="21" orient="S" x="7" y="25"/>
   <object type="furniture" FurnitureTiles="10" orient="W" x="2" y="3"/>
   <object type="furniture" FurnitureTiles="11" orient="E" x="3" y="4"/>
   <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="6"/>
