@@ -1,5 +1,7 @@
 # Teste em jogo: troca do Cristo 3D pela coluna e braços mais finos — 10ª rodada (04/12/2026)
 
+> **SUBSTITUÍDO (04/12/2026, noite) por `TESTE_COMPLETO_0412.md`**, que junta este checklist com as novidades. Jogue aquele; este fica só como histórico.
+
 O que mudou desde o 9º teste:
 - **Achei a causa do atraso:** no seu Viewpoint, "Model packs' models within (chunks)" estava em **6**
   (é o padrão do Viewpoint). Com 6, o Cristo 3D some a uns 6 chunks de você, mas a coluna só aparecia

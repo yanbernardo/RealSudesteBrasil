@@ -101,8 +101,8 @@ def _vao(molde_im, idx, face):
 def _uz(face):
     Y, X = np.mgrid[0:256, 0:128].astype(float)
     X, Y = X + 0.5, Y + 0.5
-    uw = np.clip((63 - X) / 63, 0, 0.9999)
-    un = np.clip((X - 63) / 63, 0, 0.9999)
+    uw = np.clip((65.5 - X) / 64, 0, 0.9999)
+    un = np.clip((X - 60.5) / 64, 0, 0.9999)
     zw, zn = 192 + 32 * uw - Y, 192 + 32 * un - Y
     oeste = np.ones_like(X, bool) if face == "W" else np.zeros_like(X, bool) if face == "N" else X < 63
     return np.where(oeste, uw, un), np.where(oeste, zw, zn)

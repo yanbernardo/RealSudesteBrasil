@@ -382,7 +382,7 @@ def textura_parede(nome: str, limpo: bool = False):
 
 def iluminar_parede(cor, h):
     """{"W", "N"}: textura com o relevo iluminado para cada face."""
-    passo_u = 63.0 / WALL_U
+    passo_u = 64.0 / WALL_U
     passo_v = 192.0 / WALL_Z
     out = {}
     for face, lu in (("W", 0.35), ("N", -0.35)):
@@ -396,7 +396,7 @@ def iluminar_parede(cor, h):
 def parede_iluminada(nome: str, limpo: bool = False):
     """Duas texturas prontas (face oeste e face norte), com o relevo iluminado."""
     cor, h = textura_parede(nome, limpo)
-    passo_u = 63.0 / WALL_U          # pixels por amostra ao longo
+    passo_u = 64.0 / WALL_U          # pixels por amostra ao longo
     passo_v = 192.0 / WALL_Z
     out = {}
     for face, lu in (("W", 0.35), ("N", -0.35)):

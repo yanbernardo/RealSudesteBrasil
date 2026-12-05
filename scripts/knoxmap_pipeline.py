@@ -79,7 +79,9 @@ def main() -> int:
                     txt = Path(out_dir, "buildings", r["file"]).read_text(encoding="utf-8", errors="replace")
                 except OSError:
                     txt = ""
-                if r.get("kind") == "house" and any(m in txt for m in _marcas):
+                # qualquer tipo de lote (casa, ou casa que o KnoxMap marcou com outro tipo):
+                # o enfeite de outros tipos (canteiro, banco, pneu) também não serve aqui
+                if any(m in txt for m in _marcas):
                     n += 1
                     continue
                 novos.append(r)

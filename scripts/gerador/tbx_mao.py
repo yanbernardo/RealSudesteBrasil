@@ -167,3 +167,22 @@ class Predio:
             out.append(" </floor>")
         out.append("</building>")
         return "\n".join(out) + "\n"
+
+
+def pecas_telhado30(folha: str) -> dict:
+    """Todas as peças de um telhado de telha a 30 graus (folha roofs_30_XX do jogo): águas, quinas de
+    fora e de dentro e cumeeiras. O telhado de quatro águas (Peak30Quad) usa as quinas e a cumeeira;
+    sem elas os cantos ficam sem peça (K77). Números copiados do que o KnoxMap/WorldEd usa."""
+    t = lambda i: f"{folha}_{i:03d}"  # noqa: E731
+    out = {}
+    for i in range(6):
+        n = i + 1
+        out.update({
+            f"Slope30S{n}": t(i), f"Slope30E{n}": t(13 - i), f"Slope30W{n}": t(16 + i), f"Slope30N{n}": t(29 - i),
+            f"InnerSlope30NW{n}": t(32 + i), f"InnerSlope30SW{n}": t(45 - i),
+            f"InnerSlope30SE{n}": t(48 + i), f"InnerSlope30NE{n}": t(61 - i),
+            f"OuterSlope30SE{n}": t(64 + i), f"OuterSlope30NE{n}": t(77 - i),
+            f"OuterSlope30SW{n}": t(80 + i), f"OuterSlope30NW{n}": t(93 - i),
+            f"Peak30NS{n}": t(96 + i), f"Peak30WE{n}": t(109 - i), f"Peak30Quad{n}": t(112 + i),
+        })
+    return out

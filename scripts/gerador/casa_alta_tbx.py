@@ -31,7 +31,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from casa_br_tbx import CATALOGO, KIT, LAJE, MUROS, OBJ, PAREDES, PISOS, Casa  # noqa: E402
 from predio_br_tbx import DE_PAREDE, FRENTES, JOGO, pecas8  # noqa: E402
-from tbx_mao import Predio  # noqa: E402
+from tbx_mao import Predio, pecas_telhado30  # noqa: E402
 
 W, H = 12, 14
 JAN = "rsb_janelas_casa_01"
@@ -77,9 +77,7 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     inclinadas = {"SlopeS1": t(0), "SlopeS2": t(1), "SlopeS3": t(2), "SlopeE1": t(5), "SlopeE2": t(4),
                   "SlopeE3": t(3), "SlopePt5S": t(15), "SlopePt5E": t(14), "SlopeOnePt5S": t(15),
                   "SlopeOnePt5E": t(14), "SlopeTwoPt5S": t(15), "SlopeTwoPt5E": t(14)}
-    for i in range(6):
-        inclinadas.update({f"Slope30S{i + 1}": t30(i), f"Slope30E{i + 1}": t30(13 - i),
-                           f"Slope30W{i + 1}": t30(16 + i), f"Slope30N{i + 1}": t30(29 - i)})
+    inclinadas.update(pecas_telhado30(t30(0)[:-4]))       # águas, quinas e cumeeira (K77)
     slope = E("roof_slopes", inclinadas)
     forro = E("ceiling", {"Ceiling": "ceilings_01_000"})
     escada = E("stairs", {"West1": "fixtures_stairs_01_000", "West2": "fixtures_stairs_01_001", "West3": "fixtures_stairs_01_002",

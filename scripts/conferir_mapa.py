@@ -18,6 +18,7 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   marcos              plataforma de cada marco no lugar, sem árvore, com rua na entrada (Etapa 2.4)
   faixas_pedestre     faixas do KnoxMap desligadas (U46)
   quintal_proprio     casa brasileira e favela sem caixa de correio e canteiro do KnoxMap (K74)
+  emendas_parede      paredes do Kit Brasil sem listra na emenda entre peças (K78)
   teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
   minimos             contagens mínimas do arquivo do mapa
   variacao            contagens que caíram muito desde a última conferência (aviso)
@@ -213,6 +214,20 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
         R.add("quintal_proprio", "ok" if n_fora >= com_quintal else "falha",
               f"{com_quintal} casas com quintal próprio; {n_fora} sem o quintal americano do KnoxMap"
               + ("" if achados else " (sem output/<mapa>/rsb_quintal_proprio.txt: troca do K74 desligada?)"))
+
+    # K78: emenda entre peças de parede do Kit Brasil (listra a cada tile)
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import conferir_emendas as CE
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()) as saida_ce:
+        sys.argv_ce, sys.argv = sys.argv, ["conferir_emendas.py", str(RAIZ / "kits" / "tiles")]
+        try:
+            ruim = CE.main()
+        finally:
+            sys.argv = sys.argv_ce
+    linhas_ce = [l for l in saida_ce.getvalue().splitlines() if not l.endswith(": ok")]
+    R.add("emendas_parede", "falha" if ruim else "ok",
+          "; ".join(linhas_ce) if ruim else "paredes do Kit Brasil sem listra na emenda entre peças")
 
     # U41: estacionamento ligado à pista
     if cfg.get("saidasEstacionamento"):

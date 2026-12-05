@@ -1,5 +1,7 @@
 # Teste em jogo do Rio piloto (`rsb_rio_piloto`) — 2º teste no PC potente
 
+> **SUBSTITUÍDO (04/12/2026, noite) por `TESTE_COMPLETO_0412.md`**, que junta este checklist com as novidades. Jogue aquele; este fica só como histórico.
+
 Versão gerada em **29/11/2026** no PC potente: KnoxMap 1.8.7.2 (D-48), jogo 42.22.2. **Ainda não jogado** (04/12/2026: os testes de relevo passaram na frente; teleportes refeitos no mapa atual, grupo próprio). Pode ser jogado no mesmo save do `TESTE_RELEVO_10`.
 O que mudou desde o 1º teste: correções U41, U45, U46, U47, U48, U50, U14 (04/12/2026) e a decisão D-49 (reservas novas em 04/12/2026).
 Marque `[x]` no que der certo e anote o que der errado (o que viu, onde, print se puder).

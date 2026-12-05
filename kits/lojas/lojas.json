@@ -849,5 +849,645 @@
         "frente": "W"
       }
     ]
+  },
+  "casa_br_m01": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m01_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m01_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m01_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m01_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m02": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m02_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m02_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m02_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m02_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m03": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m03_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m03_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m03_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m03_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m04": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m04_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m04_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m04_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m04_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m05": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m05_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m05_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m05_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m05_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m06": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m06_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m06_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m06_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m06_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m07": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m07_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m07_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m07_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m07_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m08": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m08_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m08_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m08_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m08_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m09": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m09_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m09_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m09_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m09_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m10": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m10_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m10_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m10_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m10_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m11": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m11_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m11_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m11_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m11_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m12": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m12_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m12_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m12_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m12_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m13": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m13_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m13_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m13_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m13_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m14": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m14_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m14_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m14_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m14_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m15": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m15_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m15_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m15_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m15_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m16": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m16_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m16_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m16_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m16_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m17": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m17_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m17_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m17_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m17_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m18": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m18_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m18_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m18_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m18_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m19": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m19_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m19_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m19_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m19_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m20": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m20_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m20_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m20_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m20_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m21": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m21_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m21_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m21_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m21_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m22": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m22_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m22_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m22_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m22_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m23": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m23_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m23_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m23_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m23_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_m24": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_m24_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_m24_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_m24_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_m24_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p01": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p01_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p01_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p01_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p01_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p02": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p02_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p02_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p02_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p02_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p03": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p03_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p03_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p03_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p03_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p04": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p04_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p04_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p04_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p04_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p05": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p05_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p05_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p05_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p05_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p06": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p06_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p06_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p06_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p06_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p07": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p07_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p07_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p07_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p07_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_br_p08": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_br_p08_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_br_p08_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_br_p08_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_br_p08_W.tbx",
+        "frente": "W"
+      }
+    ]
   }
 }

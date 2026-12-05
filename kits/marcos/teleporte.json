@@ -1,239 +1,241 @@
 {
-  "_leia": "Pontos do menu de teleporte do modo debug (D-39). Grupos TESTE (um por checklist ainda não jogado, nome começando com TESTE): só os locais desses testes, em tile do jogo (tile: [x, y]); pedido do usuário (04/12/2026): cada teste novo ganha teleporte para os lugares a visitar, e os que não vão ser usados saem (os antigos ficam no histórico do Git). Outros grupos aceitam lat/lon reais ou 'localidade' (localidades_rj.csv), convertidos pela grade (D-02). O script scripts/gerador/teleporte_debug.py gera o Lua.",
-  "grupos": [
+ "_leia": "Pontos do menu de teleporte do modo debug (D-39). Grupos TESTE (um por checklist ainda não jogado, nome começando com TESTE): só os locais desses testes, em tile do jogo (tile: [x, y]); pedido do usuário (04/12/2026): cada teste novo ganha teleporte para os lugares a visitar, e os que não vão ser usados saem (os antigos ficam no histórico do Git). Outros grupos aceitam lat/lon reais ou 'localidade' (localidades_rj.csv), convertidos pela grade (D-02). O script scripts/gerador/teleporte_debug.py gera o Lua.",
+ "grupos": [
+  {
+   "grupo": "TESTE Completo 0412 (TESTE_COMPLETO_0412)",
+   "pontos": [
     {
-      "grupo": "TESTE Relevo 10 (TESTE_RELEVO_10)",
-      "pontos": [
-        {
-          "nome": "1-2. Cristo Redentor - mirante no topo do Corcovado",
-          "tile": [
-            69564,
-            66021
-          ]
-        },
-        {
-          "nome": "4. Praia Vermelha - Pao de Acucar visto de baixo",
-          "tile": [
-            69875,
-            66045
-          ]
-        },
-        {
-          "nome": "4. Pe do Pao de Acucar - pedras na base",
-          "tile": [
-            69912,
-            66030
-          ]
-        },
-        {
-          "nome": "5. Bondinho - estacao da Praia Vermelha",
-          "tile": [
-            69871,
-            66049
-          ]
-        },
-        {
-          "nome": "6. Candelaria - em frente a fachada",
-          "tile": [
-            69855,
-            65665
-          ]
-        },
-        {
-          "nome": "6. Candelaria - dentro, no meio da nave",
-          "tile": [
-            69838,
-            65665
-          ]
-        },
-        {
-          "nome": "6. Candelaria - dentro, em frente ao altar-mor",
-          "tile": [
-            69814,
-            65665
-          ]
-        },
-        {
-          "nome": "6. Candelaria - dentro da torre sul (escada)",
-          "tile": [
-            69849,
-            65673
-          ]
-        },
-        {
-          "nome": "6. Candelaria - atras, no gramado perto da Av. Rio Branco",
-          "tile": [
-            69800,
-            65665
-          ]
-        }
-      ]
+     "nome": "2-3. Cristo Redentor - mirante no topo do Corcovado",
+     "tile": [
+      69564,
+      66021
+     ]
     },
     {
-      "grupo": "TESTE Rio piloto 2 (TESTE_RIO_PILOTO)",
-      "pontos": [
-        {
-          "nome": "2. Casas e calcadas sem redes de volei (U45)",
-          "tile": [
-            69630,
-            65840
-          ]
-        },
-        {
-          "nome": "2. Quadra de volei - Copacabana, perto do calcadao (U50)",
-          "tile": [
-            69754,
-            66203
-          ]
-        },
-        {
-          "nome": "2. Quadra de volei - Copacabana, perto do Leme (U50)",
-          "tile": [
-            69841,
-            66142
-          ]
-        },
-        {
-          "nome": "2. Delegacia - Catete: saida do estacionamento (U41)",
-          "tile": [
-            69790,
-            65805
-          ]
-        },
-        {
-          "nome": "2. Delegacia - Leblon: saida do estacionamento (U41)",
-          "tile": [
-            69497,
-            66259
-          ]
-        },
-        {
-          "nome": "2. Mercado copiado do jogo - Catete (U47)",
-          "tile": [
-            69808,
-            65820
-          ]
-        },
-        {
-          "nome": "2. Mercado copiado do jogo - Ipanema (U47)",
-          "tile": [
-            69638,
-            66274
-          ]
-        },
-        {
-          "nome": "2. Farmacia copiada (Pharmahug) - Flamengo (U47)",
-          "tile": [
-            69801,
-            65863
-          ]
-        },
-        {
-          "nome": "2. Farmacia copiada (Pharmahug) - Copacabana (U47)",
-          "tile": [
-            69694,
-            66129
-          ]
-        },
-        {
-          "nome": "2. Farmacia do kit (RSB Farmacia S) - Ipanema (U47)",
-          "tile": [
-            69663,
-            66271
-          ]
-        },
-        {
-          "nome": "2. Farmacia do kit (RSB Farmacia S) - Botafogo (U47)",
-          "tile": [
-            69801,
-            66040
-          ]
-        },
-        {
-          "nome": "2. Arpoador: Pedra e Parque Garota de Ipanema (D-49, U48)",
-          "tile": [
-            69694,
-            66290
-          ]
-        },
-        {
-          "nome": "2. Forte de Copacabana - area reservada (D-49)",
-          "tile": [
-            69732,
-            66274
-          ]
-        },
-        {
-          "nome": "2. Jardim Botanico - area reservada (D-49)",
-          "tile": [
-            69473,
-            66136
-          ]
-        },
-        {
-          "nome": "2. Parque Lage - area reservada (D-49)",
-          "tile": [
-            69557,
-            66083
-          ]
-        },
-        {
-          "nome": "3. Avenida diagonal com zona de historias de estrada (U43)",
-          "tile": [
-            69828,
-            65957
-          ]
-        },
-        {
-          "nome": "3. Zona de historia de praia - Copacabana (D-40)",
-          "tile": [
-            69815,
-            66148
-          ]
-        },
-        {
-          "nome": "4. Predio brasileiro (portaria e apartamento de 1 quarto)",
-          "tile": [
-            69338,
-            66270
-          ]
-        },
-        {
-          "nome": "5. Casa brasileira (muro e portao)",
-          "tile": [
-            69597,
-            65949
-          ]
-        },
-        {
-          "nome": "6. Sobrado de classe alta (Gavea)",
-          "tile": [
-            69419,
-            66263
-          ]
-        },
-        {
-          "nome": "6. Sobrado de classe alta (Laranjeiras)",
-          "tile": [
-            69622,
-            65868
-          ]
-        },
-        {
-          "nome": "7. Favela no morro (Botafogo)",
-          "tile": [
-            69675,
-            65995
-          ]
-        },
-        {
-          "nome": "8. Bairro pobre: casas simples e casinhas coladas",
-          "tile": [
-            69628,
-            65817
-          ]
-        }
-      ]
+     "nome": "4. Praia Vermelha - Pao de Acucar visto de baixo",
+     "tile": [
+      69875,
+      66045
+     ]
+    },
+    {
+     "nome": "4. Pe do Pao de Acucar - pedras na base",
+     "tile": [
+      69912,
+      66030
+     ]
+    },
+    {
+     "nome": "5. Bondinho - estacao da Praia Vermelha",
+     "tile": [
+      69871,
+      66049
+     ]
+    },
+    {
+     "nome": "6. Candelaria - em frente a fachada",
+     "tile": [
+      69855,
+      65665
+     ]
+    },
+    {
+     "nome": "6. Candelaria - dentro, no meio da nave",
+     "tile": [
+      69838,
+      65665
+     ]
+    },
+    {
+     "nome": "6. Candelaria - dentro, em frente ao altar-mor",
+     "tile": [
+      69814,
+      65665
+     ]
+    },
+    {
+     "nome": "6. Candelaria - dentro da torre sul (escada)",
+     "tile": [
+      69849,
+      65673
+     ]
+    },
+    {
+     "nome": "6. Candelaria - atras, no gramado perto da Av. Rio Branco",
+     "tile": [
+      69800,
+      65665
+     ]
+    },
+    {
+     "nome": "7. Casas e calcadas sem redes de volei (U45)",
+     "tile": [
+      69630,
+      65840
+     ]
+    },
+    {
+     "nome": "7. Quadra de volei - Copacabana, perto do calcadao (U50)",
+     "tile": [
+      69754,
+      66203
+     ]
+    },
+    {
+     "nome": "7. Quadra de volei - Copacabana, perto do Leme (U50)",
+     "tile": [
+      69841,
+      66142
+     ]
+    },
+    {
+     "nome": "7. Delegacia - Catete: saida do estacionamento (U41)",
+     "tile": [
+      69790,
+      65805
+     ]
+    },
+    {
+     "nome": "7. Delegacia - Leblon: saida do estacionamento (U41)",
+     "tile": [
+      69497,
+      66259
+     ]
+    },
+    {
+     "nome": "7. Mercado copiado do jogo - Catete (U47)",
+     "tile": [
+      69808,
+      65820
+     ]
+    },
+    {
+     "nome": "7. Mercado copiado do jogo - Ipanema (U47)",
+     "tile": [
+      69638,
+      66274
+     ]
+    },
+    {
+     "nome": "7. Farmacia copiada (Pharmahug) - Flamengo (U47)",
+     "tile": [
+      69801,
+      65863
+     ]
+    },
+    {
+     "nome": "7. Farmacia copiada (Pharmahug) - Copacabana (U47)",
+     "tile": [
+      69694,
+      66129
+     ]
+    },
+    {
+     "nome": "7. Farmacia do kit (RSB Farmacia S) - Ipanema (U47)",
+     "tile": [
+      69663,
+      66271
+     ]
+    },
+    {
+     "nome": "7. Farmacia do kit (RSB Farmacia S) - Botafogo (U47)",
+     "tile": [
+      69801,
+      66040
+     ]
+    },
+    {
+     "nome": "7. Arpoador: Pedra e Parque Garota de Ipanema (D-49, U48)",
+     "tile": [
+      69694,
+      66290
+     ]
+    },
+    {
+     "nome": "7. Forte de Copacabana - area reservada (D-49)",
+     "tile": [
+      69732,
+      66274
+     ]
+    },
+    {
+     "nome": "7. Jardim Botanico - area reservada (D-49)",
+     "tile": [
+      69473,
+      66136
+     ]
+    },
+    {
+     "nome": "7. Parque Lage - area reservada (D-49)",
+     "tile": [
+      69557,
+      66083
+     ]
+    },
+    {
+     "nome": "8. Avenida diagonal com zona de historias de estrada (U43)",
+     "tile": [
+      69828,
+      65957
+     ]
+    },
+    {
+     "nome": "8. Zona de historia de praia - Copacabana (D-40)",
+     "tile": [
+      69815,
+      66148
+     ]
+    },
+    {
+     "nome": "9. Predio brasileiro (portaria e apartamento de 1 quarto)",
+     "tile": [
+      69338,
+      66270
+     ]
+    },
+    {
+     "nome": "10. Rua de classe media (casas variadas)",
+     "tile": [
+      69637,
+      65951
+     ]
+    },
+    {
+     "nome": "10. Sobrado de classe media",
+     "tile": [
+      69597,
+      65949
+     ]
+    },
+    {
+     "nome": "11. Sobrado de classe alta (Gavea)",
+     "tile": [
+      69419,
+      66263
+     ]
+    },
+    {
+     "nome": "11. Sobrado de classe alta (Laranjeiras)",
+     "tile": [
+      69622,
+      65868
+     ]
+    },
+    {
+     "nome": "12. Favela no morro (Botafogo)",
+     "tile": [
+      69675,
+      65995
+     ]
+    },
+    {
+     "nome": "13. Bairro pobre: casas simples e casinhas coladas",
+     "tile": [
+      69628,
+      65817
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

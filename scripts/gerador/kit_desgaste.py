@@ -35,8 +35,8 @@ PAPEIS = kf.PAPEIS            # (deslocamento, face, papel) das 8 peças de um e
 
 
 def _face(X, Y, face):
-    uw = np.clip((63 - X) / 63, 0, 0.9999)
-    un = np.clip((X - 63) / 63, 0, 0.9999)
+    uw = np.clip((65.5 - X) / 64, 0, 0.9999)
+    un = np.clip((X - 60.5) / 64, 0, 0.9999)
     zw, zn = 192 + 32 * uw - Y, 192 + 32 * un - Y
     if face == "W":
         oeste = np.ones_like(X, dtype=bool)

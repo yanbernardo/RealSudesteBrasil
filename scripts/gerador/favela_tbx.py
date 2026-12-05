@@ -150,7 +150,9 @@ def montar(W, H, semente, frente="S") -> Predio:
         piso = E("floors", {"Floor": f"{PISOS}_00{rnd.choice((0, 1, 4, 5, 6, 7) if not barraco else (0, 1))}"})
         piso_cima = E("floors", {"Floor": f"{PISOS}_00{rnd.choice((2, 6, 7))}"})
         janela = jan_madeira if barraco or rnd.random() < 0.6 else jan_alu
-        topo = E("roof_tops", {k2: f"{LAJES}_{(6 if barraco else rnd.choice((0, 0, 1, 2, 3, 4, 5))):03d}"
+        # K76: o telhado plano usa UMA peça na laje inteira; peça com detalhe único (poça 1, rachadura
+        # 2, entulho 3, remendo 6, ralo 7) vira padrão de manchas repetidas. Só lajes lisas aqui.
+        topo = E("roof_tops", {k2: f"{LAJES}_{(4 if barraco else rnd.choice((0, 0, 0, 4, 5))):03d}"
                                for k2 in ("West1", "West2", "West3", "North1", "North2", "North3")})
         ids = {}
 

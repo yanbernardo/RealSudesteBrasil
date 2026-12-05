@@ -9,6 +9,8 @@ varal e antena (pedido do usuário, 08/11/2026; refeito com mais detalhe em
   musgo, com entulho), manta asfáltica (2), manta com remendo de alumínio, laje
   com ralo, terraço de cerâmica vermelha e bege (2 cada). Texturas com relevo
   (`texturas_favela.py`). No BuildingEd: pisos e telhado plano ("Roof Tops").
+  Como telhado plano (uma peça para a laje toda) só as lisas: 0, 4 e 5 (K76); as
+  de detalhe único (1, 2, 3, 6, 7) repetem o detalhe em cada quadrado.
 - `rsb_muretas_favela_01` (parede): mureta de laje de meia altura, baixa e
   parede inacabada em degraus, em 4 acabamentos; molde: as muretas do jogo
   (`walls_exterior_house_low_01`), mesma forma, sombra e propriedades (pulável).

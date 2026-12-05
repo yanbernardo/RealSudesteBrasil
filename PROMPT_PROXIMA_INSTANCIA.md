@@ -1,6 +1,13 @@
 # Prompt para a próxima instância (atualizado em 04/12/2026)
 
-## ESTADO (04/12/2026, fim da noite): classes sociais do Rio (D-53), favelas e janelas de correr; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+## ESTADO (04/12/2026, madrugada do dia 5): casas variadas, telhados e paredes sem fresta; checklist único TESTE_COMPLETO_0412; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+- Casas de classe média em 24 tipos (m01–m24) e populares em 8 (p01–p08) em `casa_br_tbx.py` (térrea ou sobrado, espelhada, telha de quatro águas ou laje, cores, muros, quintais; sorteio por "baralho", K76). Lajes da favela sem detalhe repetido (K76, regra no `conferir_tbx.py`).
+- Telhado de quatro águas com quinas e cumeeira (`tbx_mao.pecas_telhado30`, K77; regra no `conferir_tbx.py`).
+- Paredes do Kit Brasil sem listra entre peças (K78): mapeamento de textura de 64 px em todos os geradores de parede, folhas refeitas; `scripts/conferir_emendas.py` = regra `emendas_parede` do conferidor.
+- Próximo: o usuário joga `TESTE_COMPLETO_0412.md` (página `saida/testes/TESTE_COMPLETO_0412.html`; teleporte grupo `TESTE Completo 0412`). Depois: `conferente-mapa` lê o `console.txt`.
+- Ideias que ficaram: telhado de duas águas como opção de casa; sobrado de 10 de frente (os lotes de 12 são raros: só 2 sobrados de classe alta no mapa); prédio de classe alta na orla; janelas de 2 tiles.
+
+## ESTADO ANTERIOR (04/12/2026, fim da noite): classes sociais do Rio (D-53), favelas e janelas de correr; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
 
 - Pedidos do usuário: "nossas janelas normalmente abrem para o lado" e "Tente fazer um mapa onde essas regiões mais abastadas e mais pobres sejam representadas. Faça barracos, casas de favela e também faça casas de classe média".
 - Janelas de correr (`scripts/gerador/kit_janelas_br.py`, folha `rsb_janelas_casa_01`: 4 tipos × 8 peças, mesmas propriedades da janela do jogo; 3D no `kit_3d.py`). Janela de 2 tiles ainda não (dá para fazer com o recorte largo do CIEP).

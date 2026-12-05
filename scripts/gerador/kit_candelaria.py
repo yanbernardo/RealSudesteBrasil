@@ -131,8 +131,8 @@ def _so_embaixo(peca: Image.Image, face: str) -> Image.Image:
     """Apaga o que fica acima do embasamento (mesma conta de altura do kit_favela.peca_parede_tex)."""
     a = np.array(peca)
     Y, X = np.mgrid[0:256, 0:128].astype(float) + 0.5
-    zw = 192 + 32 * np.clip((63 - X) / 63, 0, 1) - Y
-    zn = 192 + 32 * np.clip((X - 63) / 63, 0, 1) - Y
+    zw = 192 + 32 * np.clip((65.5 - X) / 64, 0, 1) - Y
+    zn = 192 + 32 * np.clip((X - 60.5) / 64, 0, 1) - Y
     oeste = np.full(X.shape, face == "W") if face in ("W", "N") else X < 63
     z = np.where(oeste, zw, zn)
     a[..., 3] = np.where(z < ALTURA_TRIM, a[..., 3], 0)
