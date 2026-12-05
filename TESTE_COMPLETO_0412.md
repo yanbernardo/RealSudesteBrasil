@@ -140,6 +140,8 @@ Precisa instalar o mapa de novo (jogo fechado) e começar **jogo novo**.
 - [ ] 14-3. No Viewpoint, a favela continua plana no morro? (as casinhas coladas agora só ficam nos morros; o degrau de relevo entre casas ainda não foi feito) ______
 - [ ] 14-4. Prédio brasileiro: a porta da rua dá na portaria (mesa do porteiro), sem depósito com prateleiras na entrada; o balcão não está mais sem textura. ______
 - [ ] 14-5. Base do Pão de Açúcar, perto do bondinho: sem "?" vermelho no chão. ______
+- [ ] Bondinho (mudou de novo, 05/12): só a ligação Urca – Pão de Açúcar, sem a estação de baixo e sem a favela ao lado. As 2 estações são prédios inteiros (base de pedra, faixa de janelas, boca escura do lado do cabo, laje com beiral), sem blocos quebrados. No Viewpoint precisa do addon da parte 15 ligado. ______
+- [ ] No Viewpoint, de longe (14-1 ou da praia): os fios do bondinho aparecem como linhas finas, sem sumir. ______
 - [ ] Candelária no Viewpoint (teleportes "6. ..."): os lustres ficam pendurados, sem encostar no chão. ______
 - [ ] Parede de fora com tijolo atrás no Viewpoint: ainda acontece? Se sim, diga a coordenada (ainda em estudo, K85). ______
 

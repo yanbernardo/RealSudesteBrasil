@@ -9,10 +9,10 @@
   {
    "peca": "rsb_bondinho_01_0",
    "nome": "rsb_bondinho_0",
-   "descricao": "rsb_bondinho: tile +70,-41 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +56,-15 do centro, andar 0",
    "deslocamento": [
-    70,
-    -41,
+    56,
+    -15,
     0
    ],
    "props": []
@@ -20,10 +20,10 @@
   {
    "peca": "rsb_bondinho_01_1",
    "nome": "rsb_bondinho_1",
-   "descricao": "rsb_bondinho: tile +71,-41 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +57,-15 do centro, andar 0",
    "deslocamento": [
-    71,
-    -41,
+    57,
+    -15,
     0
    ],
    "props": []
@@ -31,10 +31,10 @@
   {
    "peca": "rsb_bondinho_01_2",
    "nome": "rsb_bondinho_2",
-   "descricao": "rsb_bondinho: tile +72,-41 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +58,-15 do centro, andar 0",
    "deslocamento": [
-    72,
-    -41,
+    58,
+    -15,
     0
    ],
    "props": []
@@ -42,10 +42,10 @@
   {
    "peca": "rsb_bondinho_01_3",
    "nome": "rsb_bondinho_3",
-   "descricao": "rsb_bondinho: tile +73,-41 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +59,-15 do centro, andar 0",
    "deslocamento": [
-    73,
-    -41,
+    59,
+    -15,
     0
    ],
    "props": []
@@ -53,10 +53,10 @@
   {
    "peca": "rsb_bondinho_01_4",
    "nome": "rsb_bondinho_4",
-   "descricao": "rsb_bondinho: tile +74,-41 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +60,-15 do centro, andar 0",
    "deslocamento": [
-    74,
-    -41,
+    60,
+    -15,
     0
    ],
    "props": []
@@ -64,10 +64,10 @@
   {
    "peca": "rsb_bondinho_01_5",
    "nome": "rsb_bondinho_5",
-   "descricao": "rsb_bondinho: tile +70,-40 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +56,-14 do centro, andar 0",
    "deslocamento": [
-    70,
-    -40,
+    56,
+    -14,
     0
    ],
    "props": []
@@ -75,10 +75,10 @@
   {
    "peca": "rsb_bondinho_01_6",
    "nome": "rsb_bondinho_6",
-   "descricao": "rsb_bondinho: tile +71,-40 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +57,-14 do centro, andar 0",
    "deslocamento": [
-    71,
-    -40,
+    57,
+    -14,
     0
    ],
    "props": [
@@ -95,10 +95,10 @@
   {
    "peca": "rsb_bondinho_01_7",
    "nome": "rsb_bondinho_7",
-   "descricao": "rsb_bondinho: tile +72,-40 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +58,-14 do centro, andar 0",
    "deslocamento": [
-    72,
-    -40,
+    58,
+    -14,
     0
    ],
    "props": [
@@ -115,10 +115,10 @@
   {
    "peca": "rsb_bondinho_01_8",
    "nome": "rsb_bondinho_8",
-   "descricao": "rsb_bondinho: tile +73,-40 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +59,-14 do centro, andar 0",
    "deslocamento": [
-    73,
-    -40,
+    59,
+    -14,
     0
    ],
    "props": [
@@ -135,10 +135,10 @@
   {
    "peca": "rsb_bondinho_01_9",
    "nome": "rsb_bondinho_9",
-   "descricao": "rsb_bondinho: tile +74,-40 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +60,-14 do centro, andar 0",
    "deslocamento": [
-    74,
-    -40,
+    60,
+    -14,
     0
    ],
    "props": []
@@ -146,10 +146,10 @@
   {
    "peca": "rsb_bondinho_01_10",
    "nome": "rsb_bondinho_10",
-   "descricao": "rsb_bondinho: tile +69,-39 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +55,-13 do centro, andar 0",
    "deslocamento": [
-    69,
-    -39,
+    55,
+    -13,
     0
    ],
    "props": []
@@ -157,10 +157,10 @@
   {
    "peca": "rsb_bondinho_01_11",
    "nome": "rsb_bondinho_11",
-   "descricao": "rsb_bondinho: tile +70,-39 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +56,-13 do centro, andar 0",
    "deslocamento": [
-    70,
-    -39,
+    56,
+    -13,
     0
    ],
    "props": []
@@ -168,10 +168,10 @@
   {
    "peca": "rsb_bondinho_01_12",
    "nome": "rsb_bondinho_12",
-   "descricao": "rsb_bondinho: tile +71,-39 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +57,-13 do centro, andar 0",
    "deslocamento": [
-    71,
-    -39,
+    57,
+    -13,
     0
    ],
    "props": [
@@ -188,10 +188,10 @@
   {
    "peca": "rsb_bondinho_01_13",
    "nome": "rsb_bondinho_13",
-   "descricao": "rsb_bondinho: tile +72,-39 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +58,-13 do centro, andar 0",
    "deslocamento": [
-    72,
-    -39,
+    58,
+    -13,
     0
    ],
    "props": [
@@ -208,10 +208,10 @@
   {
    "peca": "rsb_bondinho_01_14",
    "nome": "rsb_bondinho_14",
-   "descricao": "rsb_bondinho: tile +73,-39 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +59,-13 do centro, andar 0",
    "deslocamento": [
-    73,
-    -39,
+    59,
+    -13,
     0
    ],
    "props": [
@@ -228,10 +228,10 @@
   {
    "peca": "rsb_bondinho_01_15",
    "nome": "rsb_bondinho_15",
-   "descricao": "rsb_bondinho: tile +74,-39 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +60,-13 do centro, andar 0",
    "deslocamento": [
-    74,
-    -39,
+    60,
+    -13,
     0
    ],
    "props": []
@@ -239,10 +239,10 @@
   {
    "peca": "rsb_bondinho_01_16",
    "nome": "rsb_bondinho_16",
-   "descricao": "rsb_bondinho: tile +69,-38 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +55,-12 do centro, andar 0",
    "deslocamento": [
-    69,
-    -38,
+    55,
+    -12,
     0
    ],
    "props": []
@@ -250,10 +250,10 @@
   {
    "peca": "rsb_bondinho_01_17",
    "nome": "rsb_bondinho_17",
-   "descricao": "rsb_bondinho: tile +70,-38 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +56,-12 do centro, andar 0",
    "deslocamento": [
-    70,
-    -38,
+    56,
+    -12,
     0
    ],
    "props": []
@@ -261,10 +261,10 @@
   {
    "peca": "rsb_bondinho_01_18",
    "nome": "rsb_bondinho_18",
-   "descricao": "rsb_bondinho: tile +71,-38 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +57,-12 do centro, andar 0",
    "deslocamento": [
-    71,
-    -38,
+    57,
+    -12,
     0
    ],
    "props": [
@@ -281,10 +281,10 @@
   {
    "peca": "rsb_bondinho_01_19",
    "nome": "rsb_bondinho_19",
-   "descricao": "rsb_bondinho: tile +72,-38 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +58,-12 do centro, andar 0",
    "deslocamento": [
-    72,
-    -38,
+    58,
+    -12,
     0
    ],
    "props": [
@@ -301,10 +301,10 @@
   {
    "peca": "rsb_bondinho_01_20",
    "nome": "rsb_bondinho_20",
-   "descricao": "rsb_bondinho: tile +73,-38 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +59,-12 do centro, andar 0",
    "deslocamento": [
-    73,
-    -38,
+    59,
+    -12,
     0
    ],
    "props": [
@@ -321,10 +321,10 @@
   {
    "peca": "rsb_bondinho_01_21",
    "nome": "rsb_bondinho_21",
-   "descricao": "rsb_bondinho: tile +74,-38 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +60,-12 do centro, andar 0",
    "deslocamento": [
-    74,
-    -38,
+    60,
+    -12,
     0
    ],
    "props": []
@@ -332,10 +332,10 @@
   {
    "peca": "rsb_bondinho_01_22",
    "nome": "rsb_bondinho_22",
-   "descricao": "rsb_bondinho: tile +70,-37 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +56,-11 do centro, andar 0",
    "deslocamento": [
-    70,
-    -37,
+    56,
+    -11,
     0
    ],
    "props": []
@@ -343,10 +343,10 @@
   {
    "peca": "rsb_bondinho_01_23",
    "nome": "rsb_bondinho_23",
-   "descricao": "rsb_bondinho: tile +71,-37 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +57,-11 do centro, andar 0",
    "deslocamento": [
-    71,
-    -37,
+    57,
+    -11,
     0
    ],
    "props": []
@@ -354,10 +354,10 @@
   {
    "peca": "rsb_bondinho_01_24",
    "nome": "rsb_bondinho_24",
-   "descricao": "rsb_bondinho: tile +72,-37 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +58,-11 do centro, andar 0",
    "deslocamento": [
-    72,
-    -37,
+    58,
+    -11,
     0
    ],
    "props": []
@@ -365,10 +365,10 @@
   {
    "peca": "rsb_bondinho_01_25",
    "nome": "rsb_bondinho_25",
-   "descricao": "rsb_bondinho: tile +73,-37 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +59,-11 do centro, andar 0",
    "deslocamento": [
-    73,
-    -37,
+    59,
+    -11,
     0
    ],
    "props": []
@@ -376,10 +376,10 @@
   {
    "peca": "rsb_bondinho_01_26",
    "nome": "rsb_bondinho_26",
-   "descricao": "rsb_bondinho: tile +74,-37 do centro, andar 0",
+   "descricao": "rsb_bondinho: tile +60,-11 do centro, andar 0",
    "deslocamento": [
-    74,
-    -37,
+    60,
+    -11,
     0
    ],
    "props": []
@@ -387,362 +387,6 @@
   {
    "peca": "rsb_bondinho_01_27",
    "nome": "rsb_bondinho_27",
-   "descricao": "rsb_bondinho: tile +12,-24 do centro, andar 0",
-   "deslocamento": [
-    12,
-    -24,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_28",
-   "nome": "rsb_bondinho_28",
-   "descricao": "rsb_bondinho: tile +13,-24 do centro, andar 0",
-   "deslocamento": [
-    13,
-    -24,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_29",
-   "nome": "rsb_bondinho_29",
-   "descricao": "rsb_bondinho: tile +14,-24 do centro, andar 0",
-   "deslocamento": [
-    14,
-    -24,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_30",
-   "nome": "rsb_bondinho_30",
-   "descricao": "rsb_bondinho: tile +15,-24 do centro, andar 0",
-   "deslocamento": [
-    15,
-    -24,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_31",
-   "nome": "rsb_bondinho_31",
-   "descricao": "rsb_bondinho: tile +16,-24 do centro, andar 0",
-   "deslocamento": [
-    16,
-    -24,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_32",
-   "nome": "rsb_bondinho_32",
-   "descricao": "rsb_bondinho: tile +12,-23 do centro, andar 0",
-   "deslocamento": [
-    12,
-    -23,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_33",
-   "nome": "rsb_bondinho_33",
-   "descricao": "rsb_bondinho: tile +13,-23 do centro, andar 0",
-   "deslocamento": [
-    13,
-    -23,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_34",
-   "nome": "rsb_bondinho_34",
-   "descricao": "rsb_bondinho: tile +14,-23 do centro, andar 0",
-   "deslocamento": [
-    14,
-    -23,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_35",
-   "nome": "rsb_bondinho_35",
-   "descricao": "rsb_bondinho: tile +15,-23 do centro, andar 0",
-   "deslocamento": [
-    15,
-    -23,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_36",
-   "nome": "rsb_bondinho_36",
-   "descricao": "rsb_bondinho: tile +16,-23 do centro, andar 0",
-   "deslocamento": [
-    16,
-    -23,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_37",
-   "nome": "rsb_bondinho_37",
-   "descricao": "rsb_bondinho: tile +12,-22 do centro, andar 0",
-   "deslocamento": [
-    12,
-    -22,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_38",
-   "nome": "rsb_bondinho_38",
-   "descricao": "rsb_bondinho: tile +13,-22 do centro, andar 0",
-   "deslocamento": [
-    13,
-    -22,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_39",
-   "nome": "rsb_bondinho_39",
-   "descricao": "rsb_bondinho: tile +14,-22 do centro, andar 0",
-   "deslocamento": [
-    14,
-    -22,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_40",
-   "nome": "rsb_bondinho_40",
-   "descricao": "rsb_bondinho: tile +15,-22 do centro, andar 0",
-   "deslocamento": [
-    15,
-    -22,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_41",
-   "nome": "rsb_bondinho_41",
-   "descricao": "rsb_bondinho: tile +16,-22 do centro, andar 0",
-   "deslocamento": [
-    16,
-    -22,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_42",
-   "nome": "rsb_bondinho_42",
-   "descricao": "rsb_bondinho: tile +12,-21 do centro, andar 0",
-   "deslocamento": [
-    12,
-    -21,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_43",
-   "nome": "rsb_bondinho_43",
-   "descricao": "rsb_bondinho: tile +13,-21 do centro, andar 0",
-   "deslocamento": [
-    13,
-    -21,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_44",
-   "nome": "rsb_bondinho_44",
-   "descricao": "rsb_bondinho: tile +14,-21 do centro, andar 0",
-   "deslocamento": [
-    14,
-    -21,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_45",
-   "nome": "rsb_bondinho_45",
-   "descricao": "rsb_bondinho: tile +15,-21 do centro, andar 0",
-   "deslocamento": [
-    15,
-    -21,
-    0
-   ],
-   "props": [
-    [
-     "solid",
-     ""
-    ],
-    [
-     "BlocksPlacement",
-     ""
-    ]
-   ]
-  },
-  {
-   "peca": "rsb_bondinho_01_46",
-   "nome": "rsb_bondinho_46",
-   "descricao": "rsb_bondinho: tile +16,-21 do centro, andar 0",
-   "deslocamento": [
-    16,
-    -21,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_47",
-   "nome": "rsb_bondinho_47",
-   "descricao": "rsb_bondinho: tile +12,-20 do centro, andar 0",
-   "deslocamento": [
-    12,
-    -20,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_48",
-   "nome": "rsb_bondinho_48",
-   "descricao": "rsb_bondinho: tile +13,-20 do centro, andar 0",
-   "deslocamento": [
-    13,
-    -20,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_49",
-   "nome": "rsb_bondinho_49",
-   "descricao": "rsb_bondinho: tile +14,-20 do centro, andar 0",
-   "deslocamento": [
-    14,
-    -20,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_50",
-   "nome": "rsb_bondinho_50",
-   "descricao": "rsb_bondinho: tile +15,-20 do centro, andar 0",
-   "deslocamento": [
-    15,
-    -20,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_51",
-   "nome": "rsb_bondinho_51",
-   "descricao": "rsb_bondinho: tile +16,-20 do centro, andar 0",
-   "deslocamento": [
-    16,
-    -20,
-    0
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_52",
-   "nome": "rsb_bondinho_52",
    "descricao": "rsb_bondinho: tile -2,-2 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -752,8 +396,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_53",
-   "nome": "rsb_bondinho_53",
+   "peca": "rsb_bondinho_01_28",
+   "nome": "rsb_bondinho_28",
    "descricao": "rsb_bondinho: tile -1,-2 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -763,8 +407,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_54",
-   "nome": "rsb_bondinho_54",
+   "peca": "rsb_bondinho_01_29",
+   "nome": "rsb_bondinho_29",
    "descricao": "rsb_bondinho: tile +0,-2 do centro, andar 0",
    "deslocamento": [
     0,
@@ -774,8 +418,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_55",
-   "nome": "rsb_bondinho_55",
+   "peca": "rsb_bondinho_01_30",
+   "nome": "rsb_bondinho_30",
    "descricao": "rsb_bondinho: tile +1,-2 do centro, andar 0",
    "deslocamento": [
     1,
@@ -785,8 +429,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_56",
-   "nome": "rsb_bondinho_56",
+   "peca": "rsb_bondinho_01_31",
+   "nome": "rsb_bondinho_31",
    "descricao": "rsb_bondinho: tile +2,-2 do centro, andar 0",
    "deslocamento": [
     2,
@@ -796,8 +440,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_57",
-   "nome": "rsb_bondinho_57",
+   "peca": "rsb_bondinho_01_32",
+   "nome": "rsb_bondinho_32",
    "descricao": "rsb_bondinho: tile -2,-1 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -807,8 +451,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_58",
-   "nome": "rsb_bondinho_58",
+   "peca": "rsb_bondinho_01_33",
+   "nome": "rsb_bondinho_33",
    "descricao": "rsb_bondinho: tile -1,-1 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -827,8 +471,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_59",
-   "nome": "rsb_bondinho_59",
+   "peca": "rsb_bondinho_01_34",
+   "nome": "rsb_bondinho_34",
    "descricao": "rsb_bondinho: tile +0,-1 do centro, andar 0",
    "deslocamento": [
     0,
@@ -847,8 +491,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_60",
-   "nome": "rsb_bondinho_60",
+   "peca": "rsb_bondinho_01_35",
+   "nome": "rsb_bondinho_35",
    "descricao": "rsb_bondinho: tile +1,-1 do centro, andar 0",
    "deslocamento": [
     1,
@@ -867,8 +511,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_61",
-   "nome": "rsb_bondinho_61",
+   "peca": "rsb_bondinho_01_36",
+   "nome": "rsb_bondinho_36",
    "descricao": "rsb_bondinho: tile +2,-1 do centro, andar 0",
    "deslocamento": [
     2,
@@ -878,8 +522,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_62",
-   "nome": "rsb_bondinho_62",
+   "peca": "rsb_bondinho_01_37",
+   "nome": "rsb_bondinho_37",
    "descricao": "rsb_bondinho: tile -2,+0 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -889,8 +533,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_63",
-   "nome": "rsb_bondinho_63",
+   "peca": "rsb_bondinho_01_38",
+   "nome": "rsb_bondinho_38",
    "descricao": "rsb_bondinho: tile -1,+0 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -909,8 +553,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_64",
-   "nome": "rsb_bondinho_64",
+   "peca": "rsb_bondinho_01_39",
+   "nome": "rsb_bondinho_39",
    "descricao": "rsb_bondinho: tile +0,+0 do centro, andar 0",
    "deslocamento": [
     0,
@@ -929,8 +573,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_65",
-   "nome": "rsb_bondinho_65",
+   "peca": "rsb_bondinho_01_40",
+   "nome": "rsb_bondinho_40",
    "descricao": "rsb_bondinho: tile +1,+0 do centro, andar 0",
    "deslocamento": [
     1,
@@ -949,8 +593,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_66",
-   "nome": "rsb_bondinho_66",
+   "peca": "rsb_bondinho_01_41",
+   "nome": "rsb_bondinho_41",
    "descricao": "rsb_bondinho: tile +2,+0 do centro, andar 0",
    "deslocamento": [
     2,
@@ -960,8 +604,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_67",
-   "nome": "rsb_bondinho_67",
+   "peca": "rsb_bondinho_01_42",
+   "nome": "rsb_bondinho_42",
    "descricao": "rsb_bondinho: tile -2,+1 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -971,8 +615,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_68",
-   "nome": "rsb_bondinho_68",
+   "peca": "rsb_bondinho_01_43",
+   "nome": "rsb_bondinho_43",
    "descricao": "rsb_bondinho: tile -1,+1 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -991,8 +635,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_69",
-   "nome": "rsb_bondinho_69",
+   "peca": "rsb_bondinho_01_44",
+   "nome": "rsb_bondinho_44",
    "descricao": "rsb_bondinho: tile +0,+1 do centro, andar 0",
    "deslocamento": [
     0,
@@ -1011,8 +655,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_70",
-   "nome": "rsb_bondinho_70",
+   "peca": "rsb_bondinho_01_45",
+   "nome": "rsb_bondinho_45",
    "descricao": "rsb_bondinho: tile +1,+1 do centro, andar 0",
    "deslocamento": [
     1,
@@ -1031,8 +675,8 @@
    ]
   },
   {
-   "peca": "rsb_bondinho_01_71",
-   "nome": "rsb_bondinho_71",
+   "peca": "rsb_bondinho_01_46",
+   "nome": "rsb_bondinho_46",
    "descricao": "rsb_bondinho: tile +2,+1 do centro, andar 0",
    "deslocamento": [
     2,
@@ -1042,8 +686,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_72",
-   "nome": "rsb_bondinho_72",
+   "peca": "rsb_bondinho_01_47",
+   "nome": "rsb_bondinho_47",
    "descricao": "rsb_bondinho: tile -2,+2 do centro, andar 0",
    "deslocamento": [
     -2,
@@ -1053,8 +697,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_73",
-   "nome": "rsb_bondinho_73",
+   "peca": "rsb_bondinho_01_48",
+   "nome": "rsb_bondinho_48",
    "descricao": "rsb_bondinho: tile -1,+2 do centro, andar 0",
    "deslocamento": [
     -1,
@@ -1064,8 +708,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_74",
-   "nome": "rsb_bondinho_74",
+   "peca": "rsb_bondinho_01_49",
+   "nome": "rsb_bondinho_49",
    "descricao": "rsb_bondinho: tile +0,+2 do centro, andar 0",
    "deslocamento": [
     0,
@@ -1075,8 +719,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_75",
-   "nome": "rsb_bondinho_75",
+   "peca": "rsb_bondinho_01_50",
+   "nome": "rsb_bondinho_50",
    "descricao": "rsb_bondinho: tile +1,+2 do centro, andar 0",
    "deslocamento": [
     1,
@@ -1086,8 +730,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_76",
-   "nome": "rsb_bondinho_76",
+   "peca": "rsb_bondinho_01_51",
+   "nome": "rsb_bondinho_51",
    "descricao": "rsb_bondinho: tile +2,+2 do centro, andar 0",
    "deslocamento": [
     2,
@@ -1097,12 +741,287 @@
    "props": []
   },
   {
+   "peca": "rsb_bondinho_01_52",
+   "nome": "rsb_bondinho_52",
+   "descricao": "rsb_bondinho: tile +56,-15 do centro, andar 1",
+   "deslocamento": [
+    56,
+    -15,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_53",
+   "nome": "rsb_bondinho_53",
+   "descricao": "rsb_bondinho: tile +57,-15 do centro, andar 1",
+   "deslocamento": [
+    57,
+    -15,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_54",
+   "nome": "rsb_bondinho_54",
+   "descricao": "rsb_bondinho: tile +58,-15 do centro, andar 1",
+   "deslocamento": [
+    58,
+    -15,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_55",
+   "nome": "rsb_bondinho_55",
+   "descricao": "rsb_bondinho: tile +59,-15 do centro, andar 1",
+   "deslocamento": [
+    59,
+    -15,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_56",
+   "nome": "rsb_bondinho_56",
+   "descricao": "rsb_bondinho: tile +60,-15 do centro, andar 1",
+   "deslocamento": [
+    60,
+    -15,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_57",
+   "nome": "rsb_bondinho_57",
+   "descricao": "rsb_bondinho: tile +56,-14 do centro, andar 1",
+   "deslocamento": [
+    56,
+    -14,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_58",
+   "nome": "rsb_bondinho_58",
+   "descricao": "rsb_bondinho: tile +57,-14 do centro, andar 1",
+   "deslocamento": [
+    57,
+    -14,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_59",
+   "nome": "rsb_bondinho_59",
+   "descricao": "rsb_bondinho: tile +58,-14 do centro, andar 1",
+   "deslocamento": [
+    58,
+    -14,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_60",
+   "nome": "rsb_bondinho_60",
+   "descricao": "rsb_bondinho: tile +59,-14 do centro, andar 1",
+   "deslocamento": [
+    59,
+    -14,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_61",
+   "nome": "rsb_bondinho_61",
+   "descricao": "rsb_bondinho: tile +60,-14 do centro, andar 1",
+   "deslocamento": [
+    60,
+    -14,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_62",
+   "nome": "rsb_bondinho_62",
+   "descricao": "rsb_bondinho: tile +54,-13 do centro, andar 1",
+   "deslocamento": [
+    54,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_63",
+   "nome": "rsb_bondinho_63",
+   "descricao": "rsb_bondinho: tile +55,-13 do centro, andar 1",
+   "deslocamento": [
+    55,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_64",
+   "nome": "rsb_bondinho_64",
+   "descricao": "rsb_bondinho: tile +56,-13 do centro, andar 1",
+   "deslocamento": [
+    56,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_65",
+   "nome": "rsb_bondinho_65",
+   "descricao": "rsb_bondinho: tile +57,-13 do centro, andar 1",
+   "deslocamento": [
+    57,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_66",
+   "nome": "rsb_bondinho_66",
+   "descricao": "rsb_bondinho: tile +58,-13 do centro, andar 1",
+   "deslocamento": [
+    58,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_67",
+   "nome": "rsb_bondinho_67",
+   "descricao": "rsb_bondinho: tile +59,-13 do centro, andar 1",
+   "deslocamento": [
+    59,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_68",
+   "nome": "rsb_bondinho_68",
+   "descricao": "rsb_bondinho: tile +60,-13 do centro, andar 1",
+   "deslocamento": [
+    60,
+    -13,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_69",
+   "nome": "rsb_bondinho_69",
+   "descricao": "rsb_bondinho: tile +52,-12 do centro, andar 1",
+   "deslocamento": [
+    52,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_70",
+   "nome": "rsb_bondinho_70",
+   "descricao": "rsb_bondinho: tile +53,-12 do centro, andar 1",
+   "deslocamento": [
+    53,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_71",
+   "nome": "rsb_bondinho_71",
+   "descricao": "rsb_bondinho: tile +54,-12 do centro, andar 1",
+   "deslocamento": [
+    54,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_72",
+   "nome": "rsb_bondinho_72",
+   "descricao": "rsb_bondinho: tile +55,-12 do centro, andar 1",
+   "deslocamento": [
+    55,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_73",
+   "nome": "rsb_bondinho_73",
+   "descricao": "rsb_bondinho: tile +56,-12 do centro, andar 1",
+   "deslocamento": [
+    56,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_74",
+   "nome": "rsb_bondinho_74",
+   "descricao": "rsb_bondinho: tile +57,-12 do centro, andar 1",
+   "deslocamento": [
+    57,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_75",
+   "nome": "rsb_bondinho_75",
+   "descricao": "rsb_bondinho: tile +58,-12 do centro, andar 1",
+   "deslocamento": [
+    58,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_76",
+   "nome": "rsb_bondinho_76",
+   "descricao": "rsb_bondinho: tile +59,-12 do centro, andar 1",
+   "deslocamento": [
+    59,
+    -12,
+    1
+   ],
+   "props": []
+  },
+  {
    "peca": "rsb_bondinho_01_77",
    "nome": "rsb_bondinho_77",
-   "descricao": "rsb_bondinho: tile +70,-41 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +60,-12 do centro, andar 1",
    "deslocamento": [
-    70,
-    -41,
+    60,
+    -12,
     1
    ],
    "props": []
@@ -1110,10 +1029,10 @@
   {
    "peca": "rsb_bondinho_01_78",
    "nome": "rsb_bondinho_78",
-   "descricao": "rsb_bondinho: tile +71,-41 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +53,-11 do centro, andar 1",
    "deslocamento": [
-    71,
-    -41,
+    53,
+    -11,
     1
    ],
    "props": []
@@ -1121,10 +1040,10 @@
   {
    "peca": "rsb_bondinho_01_79",
    "nome": "rsb_bondinho_79",
-   "descricao": "rsb_bondinho: tile +72,-41 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +56,-11 do centro, andar 1",
    "deslocamento": [
-    72,
-    -41,
+    56,
+    -11,
     1
    ],
    "props": []
@@ -1132,10 +1051,10 @@
   {
    "peca": "rsb_bondinho_01_80",
    "nome": "rsb_bondinho_80",
-   "descricao": "rsb_bondinho: tile +73,-41 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +57,-11 do centro, andar 1",
    "deslocamento": [
-    73,
-    -41,
+    57,
+    -11,
     1
    ],
    "props": []
@@ -1143,10 +1062,10 @@
   {
    "peca": "rsb_bondinho_01_81",
    "nome": "rsb_bondinho_81",
-   "descricao": "rsb_bondinho: tile +74,-41 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +58,-11 do centro, andar 1",
    "deslocamento": [
-    74,
-    -41,
+    58,
+    -11,
     1
    ],
    "props": []
@@ -1154,10 +1073,10 @@
   {
    "peca": "rsb_bondinho_01_82",
    "nome": "rsb_bondinho_82",
-   "descricao": "rsb_bondinho: tile +70,-40 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +59,-11 do centro, andar 1",
    "deslocamento": [
-    70,
-    -40,
+    59,
+    -11,
     1
    ],
    "props": []
@@ -1165,10 +1084,10 @@
   {
    "peca": "rsb_bondinho_01_83",
    "nome": "rsb_bondinho_83",
-   "descricao": "rsb_bondinho: tile +71,-40 do centro, andar 1",
+   "descricao": "rsb_bondinho: tile +60,-11 do centro, andar 1",
    "deslocamento": [
-    71,
-    -40,
+    60,
+    -11,
     1
    ],
    "props": []
@@ -1176,732 +1095,6 @@
   {
    "peca": "rsb_bondinho_01_84",
    "nome": "rsb_bondinho_84",
-   "descricao": "rsb_bondinho: tile +72,-40 do centro, andar 1",
-   "deslocamento": [
-    72,
-    -40,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_85",
-   "nome": "rsb_bondinho_85",
-   "descricao": "rsb_bondinho: tile +73,-40 do centro, andar 1",
-   "deslocamento": [
-    73,
-    -40,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_86",
-   "nome": "rsb_bondinho_86",
-   "descricao": "rsb_bondinho: tile +74,-40 do centro, andar 1",
-   "deslocamento": [
-    74,
-    -40,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_87",
-   "nome": "rsb_bondinho_87",
-   "descricao": "rsb_bondinho: tile +69,-39 do centro, andar 1",
-   "deslocamento": [
-    69,
-    -39,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_88",
-   "nome": "rsb_bondinho_88",
-   "descricao": "rsb_bondinho: tile +70,-39 do centro, andar 1",
-   "deslocamento": [
-    70,
-    -39,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_89",
-   "nome": "rsb_bondinho_89",
-   "descricao": "rsb_bondinho: tile +71,-39 do centro, andar 1",
-   "deslocamento": [
-    71,
-    -39,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_90",
-   "nome": "rsb_bondinho_90",
-   "descricao": "rsb_bondinho: tile +72,-39 do centro, andar 1",
-   "deslocamento": [
-    72,
-    -39,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_91",
-   "nome": "rsb_bondinho_91",
-   "descricao": "rsb_bondinho: tile +73,-39 do centro, andar 1",
-   "deslocamento": [
-    73,
-    -39,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_92",
-   "nome": "rsb_bondinho_92",
-   "descricao": "rsb_bondinho: tile +74,-39 do centro, andar 1",
-   "deslocamento": [
-    74,
-    -39,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_93",
-   "nome": "rsb_bondinho_93",
-   "descricao": "rsb_bondinho: tile +66,-38 do centro, andar 1",
-   "deslocamento": [
-    66,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_94",
-   "nome": "rsb_bondinho_94",
-   "descricao": "rsb_bondinho: tile +67,-38 do centro, andar 1",
-   "deslocamento": [
-    67,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_95",
-   "nome": "rsb_bondinho_95",
-   "descricao": "rsb_bondinho: tile +68,-38 do centro, andar 1",
-   "deslocamento": [
-    68,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_96",
-   "nome": "rsb_bondinho_96",
-   "descricao": "rsb_bondinho: tile +69,-38 do centro, andar 1",
-   "deslocamento": [
-    69,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_97",
-   "nome": "rsb_bondinho_97",
-   "descricao": "rsb_bondinho: tile +70,-38 do centro, andar 1",
-   "deslocamento": [
-    70,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_98",
-   "nome": "rsb_bondinho_98",
-   "descricao": "rsb_bondinho: tile +71,-38 do centro, andar 1",
-   "deslocamento": [
-    71,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_99",
-   "nome": "rsb_bondinho_99",
-   "descricao": "rsb_bondinho: tile +72,-38 do centro, andar 1",
-   "deslocamento": [
-    72,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_100",
-   "nome": "rsb_bondinho_100",
-   "descricao": "rsb_bondinho: tile +73,-38 do centro, andar 1",
-   "deslocamento": [
-    73,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_101",
-   "nome": "rsb_bondinho_101",
-   "descricao": "rsb_bondinho: tile +74,-38 do centro, andar 1",
-   "deslocamento": [
-    74,
-    -38,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_102",
-   "nome": "rsb_bondinho_102",
-   "descricao": "rsb_bondinho: tile +67,-37 do centro, andar 1",
-   "deslocamento": [
-    67,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_103",
-   "nome": "rsb_bondinho_103",
-   "descricao": "rsb_bondinho: tile +68,-37 do centro, andar 1",
-   "deslocamento": [
-    68,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_104",
-   "nome": "rsb_bondinho_104",
-   "descricao": "rsb_bondinho: tile +70,-37 do centro, andar 1",
-   "deslocamento": [
-    70,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_105",
-   "nome": "rsb_bondinho_105",
-   "descricao": "rsb_bondinho: tile +71,-37 do centro, andar 1",
-   "deslocamento": [
-    71,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_106",
-   "nome": "rsb_bondinho_106",
-   "descricao": "rsb_bondinho: tile +72,-37 do centro, andar 1",
-   "deslocamento": [
-    72,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_107",
-   "nome": "rsb_bondinho_107",
-   "descricao": "rsb_bondinho: tile +73,-37 do centro, andar 1",
-   "deslocamento": [
-    73,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_108",
-   "nome": "rsb_bondinho_108",
-   "descricao": "rsb_bondinho: tile +74,-37 do centro, andar 1",
-   "deslocamento": [
-    74,
-    -37,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_109",
-   "nome": "rsb_bondinho_109",
-   "descricao": "rsb_bondinho: tile +12,-24 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -24,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_110",
-   "nome": "rsb_bondinho_110",
-   "descricao": "rsb_bondinho: tile +13,-24 do centro, andar 1",
-   "deslocamento": [
-    13,
-    -24,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_111",
-   "nome": "rsb_bondinho_111",
-   "descricao": "rsb_bondinho: tile +14,-24 do centro, andar 1",
-   "deslocamento": [
-    14,
-    -24,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_112",
-   "nome": "rsb_bondinho_112",
-   "descricao": "rsb_bondinho: tile +15,-24 do centro, andar 1",
-   "deslocamento": [
-    15,
-    -24,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_113",
-   "nome": "rsb_bondinho_113",
-   "descricao": "rsb_bondinho: tile +16,-24 do centro, andar 1",
-   "deslocamento": [
-    16,
-    -24,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_114",
-   "nome": "rsb_bondinho_114",
-   "descricao": "rsb_bondinho: tile +12,-23 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_115",
-   "nome": "rsb_bondinho_115",
-   "descricao": "rsb_bondinho: tile +13,-23 do centro, andar 1",
-   "deslocamento": [
-    13,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_116",
-   "nome": "rsb_bondinho_116",
-   "descricao": "rsb_bondinho: tile +14,-23 do centro, andar 1",
-   "deslocamento": [
-    14,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_117",
-   "nome": "rsb_bondinho_117",
-   "descricao": "rsb_bondinho: tile +15,-23 do centro, andar 1",
-   "deslocamento": [
-    15,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_118",
-   "nome": "rsb_bondinho_118",
-   "descricao": "rsb_bondinho: tile +16,-23 do centro, andar 1",
-   "deslocamento": [
-    16,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_119",
-   "nome": "rsb_bondinho_119",
-   "descricao": "rsb_bondinho: tile +17,-23 do centro, andar 1",
-   "deslocamento": [
-    17,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_120",
-   "nome": "rsb_bondinho_120",
-   "descricao": "rsb_bondinho: tile +18,-23 do centro, andar 1",
-   "deslocamento": [
-    18,
-    -23,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_121",
-   "nome": "rsb_bondinho_121",
-   "descricao": "rsb_bondinho: tile +12,-22 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -22,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_122",
-   "nome": "rsb_bondinho_122",
-   "descricao": "rsb_bondinho: tile +13,-22 do centro, andar 1",
-   "deslocamento": [
-    13,
-    -22,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_123",
-   "nome": "rsb_bondinho_123",
-   "descricao": "rsb_bondinho: tile +14,-22 do centro, andar 1",
-   "deslocamento": [
-    14,
-    -22,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_124",
-   "nome": "rsb_bondinho_124",
-   "descricao": "rsb_bondinho: tile +15,-22 do centro, andar 1",
-   "deslocamento": [
-    15,
-    -22,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_125",
-   "nome": "rsb_bondinho_125",
-   "descricao": "rsb_bondinho: tile +16,-22 do centro, andar 1",
-   "deslocamento": [
-    16,
-    -22,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_126",
-   "nome": "rsb_bondinho_126",
-   "descricao": "rsb_bondinho: tile +17,-22 do centro, andar 1",
-   "deslocamento": [
-    17,
-    -22,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_127",
-   "nome": "rsb_bondinho_127",
-   "descricao": "rsb_bondinho: tile +12,-21 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -21,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_128",
-   "nome": "rsb_bondinho_128",
-   "descricao": "rsb_bondinho: tile +13,-21 do centro, andar 1",
-   "deslocamento": [
-    13,
-    -21,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_129",
-   "nome": "rsb_bondinho_129",
-   "descricao": "rsb_bondinho: tile +14,-21 do centro, andar 1",
-   "deslocamento": [
-    14,
-    -21,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_130",
-   "nome": "rsb_bondinho_130",
-   "descricao": "rsb_bondinho: tile +15,-21 do centro, andar 1",
-   "deslocamento": [
-    15,
-    -21,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_131",
-   "nome": "rsb_bondinho_131",
-   "descricao": "rsb_bondinho: tile +16,-21 do centro, andar 1",
-   "deslocamento": [
-    16,
-    -21,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_132",
-   "nome": "rsb_bondinho_132",
-   "descricao": "rsb_bondinho: tile +12,-20 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -20,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_133",
-   "nome": "rsb_bondinho_133",
-   "descricao": "rsb_bondinho: tile +13,-20 do centro, andar 1",
-   "deslocamento": [
-    13,
-    -20,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_134",
-   "nome": "rsb_bondinho_134",
-   "descricao": "rsb_bondinho: tile +14,-20 do centro, andar 1",
-   "deslocamento": [
-    14,
-    -20,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_135",
-   "nome": "rsb_bondinho_135",
-   "descricao": "rsb_bondinho: tile +15,-20 do centro, andar 1",
-   "deslocamento": [
-    15,
-    -20,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_136",
-   "nome": "rsb_bondinho_136",
-   "descricao": "rsb_bondinho: tile +16,-20 do centro, andar 1",
-   "deslocamento": [
-    16,
-    -20,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_137",
-   "nome": "rsb_bondinho_137",
-   "descricao": "rsb_bondinho: tile +11,-19 do centro, andar 1",
-   "deslocamento": [
-    11,
-    -19,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_138",
-   "nome": "rsb_bondinho_138",
-   "descricao": "rsb_bondinho: tile +12,-19 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -19,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_139",
-   "nome": "rsb_bondinho_139",
-   "descricao": "rsb_bondinho: tile +13,-19 do centro, andar 1",
-   "deslocamento": [
-    13,
-    -19,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_140",
-   "nome": "rsb_bondinho_140",
-   "descricao": "rsb_bondinho: tile +11,-18 do centro, andar 1",
-   "deslocamento": [
-    11,
-    -18,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_141",
-   "nome": "rsb_bondinho_141",
-   "descricao": "rsb_bondinho: tile +12,-18 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -18,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_142",
-   "nome": "rsb_bondinho_142",
-   "descricao": "rsb_bondinho: tile +10,-17 do centro, andar 1",
-   "deslocamento": [
-    10,
-    -17,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_143",
-   "nome": "rsb_bondinho_143",
-   "descricao": "rsb_bondinho: tile +11,-17 do centro, andar 1",
-   "deslocamento": [
-    11,
-    -17,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_144",
-   "nome": "rsb_bondinho_144",
-   "descricao": "rsb_bondinho: tile +12,-17 do centro, andar 1",
-   "deslocamento": [
-    12,
-    -17,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_145",
-   "nome": "rsb_bondinho_145",
-   "descricao": "rsb_bondinho: tile +2,-4 do centro, andar 1",
-   "deslocamento": [
-    2,
-    -4,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_146",
-   "nome": "rsb_bondinho_146",
-   "descricao": "rsb_bondinho: tile +3,-4 do centro, andar 1",
-   "deslocamento": [
-    3,
-    -4,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_147",
-   "nome": "rsb_bondinho_147",
-   "descricao": "rsb_bondinho: tile +1,-3 do centro, andar 1",
-   "deslocamento": [
-    1,
-    -3,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_148",
-   "nome": "rsb_bondinho_148",
-   "descricao": "rsb_bondinho: tile +2,-3 do centro, andar 1",
-   "deslocamento": [
-    2,
-    -3,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_149",
-   "nome": "rsb_bondinho_149",
-   "descricao": "rsb_bondinho: tile +3,-3 do centro, andar 1",
-   "deslocamento": [
-    3,
-    -3,
-    1
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_150",
-   "nome": "rsb_bondinho_150",
    "descricao": "rsb_bondinho: tile -2,-2 do centro, andar 1",
    "deslocamento": [
     -2,
@@ -1911,8 +1104,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_151",
-   "nome": "rsb_bondinho_151",
+   "peca": "rsb_bondinho_01_85",
+   "nome": "rsb_bondinho_85",
    "descricao": "rsb_bondinho: tile -1,-2 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -1922,8 +1115,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_152",
-   "nome": "rsb_bondinho_152",
+   "peca": "rsb_bondinho_01_86",
+   "nome": "rsb_bondinho_86",
    "descricao": "rsb_bondinho: tile +0,-2 do centro, andar 1",
    "deslocamento": [
     0,
@@ -1933,8 +1126,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_153",
-   "nome": "rsb_bondinho_153",
+   "peca": "rsb_bondinho_01_87",
+   "nome": "rsb_bondinho_87",
    "descricao": "rsb_bondinho: tile +1,-2 do centro, andar 1",
    "deslocamento": [
     1,
@@ -1944,8 +1137,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_154",
-   "nome": "rsb_bondinho_154",
+   "peca": "rsb_bondinho_01_88",
+   "nome": "rsb_bondinho_88",
    "descricao": "rsb_bondinho: tile +2,-2 do centro, andar 1",
    "deslocamento": [
     2,
@@ -1955,8 +1148,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_155",
-   "nome": "rsb_bondinho_155",
+   "peca": "rsb_bondinho_01_89",
+   "nome": "rsb_bondinho_89",
    "descricao": "rsb_bondinho: tile -2,-1 do centro, andar 1",
    "deslocamento": [
     -2,
@@ -1966,8 +1159,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_156",
-   "nome": "rsb_bondinho_156",
+   "peca": "rsb_bondinho_01_90",
+   "nome": "rsb_bondinho_90",
    "descricao": "rsb_bondinho: tile -1,-1 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -1977,8 +1170,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_157",
-   "nome": "rsb_bondinho_157",
+   "peca": "rsb_bondinho_01_91",
+   "nome": "rsb_bondinho_91",
    "descricao": "rsb_bondinho: tile +0,-1 do centro, andar 1",
    "deslocamento": [
     0,
@@ -1988,8 +1181,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_158",
-   "nome": "rsb_bondinho_158",
+   "peca": "rsb_bondinho_01_92",
+   "nome": "rsb_bondinho_92",
    "descricao": "rsb_bondinho: tile +1,-1 do centro, andar 1",
    "deslocamento": [
     1,
@@ -1999,8 +1192,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_159",
-   "nome": "rsb_bondinho_159",
+   "peca": "rsb_bondinho_01_93",
+   "nome": "rsb_bondinho_93",
    "descricao": "rsb_bondinho: tile +2,-1 do centro, andar 1",
    "deslocamento": [
     2,
@@ -2010,8 +1203,41 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_160",
-   "nome": "rsb_bondinho_160",
+   "peca": "rsb_bondinho_01_94",
+   "nome": "rsb_bondinho_94",
+   "descricao": "rsb_bondinho: tile +3,-1 do centro, andar 1",
+   "deslocamento": [
+    3,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_95",
+   "nome": "rsb_bondinho_95",
+   "descricao": "rsb_bondinho: tile +4,-1 do centro, andar 1",
+   "deslocamento": [
+    4,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_96",
+   "nome": "rsb_bondinho_96",
+   "descricao": "rsb_bondinho: tile +5,-1 do centro, andar 1",
+   "deslocamento": [
+    5,
+    -1,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_97",
+   "nome": "rsb_bondinho_97",
    "descricao": "rsb_bondinho: tile -2,+0 do centro, andar 1",
    "deslocamento": [
     -2,
@@ -2021,8 +1247,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_161",
-   "nome": "rsb_bondinho_161",
+   "peca": "rsb_bondinho_01_98",
+   "nome": "rsb_bondinho_98",
    "descricao": "rsb_bondinho: tile -1,+0 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -2032,8 +1258,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_162",
-   "nome": "rsb_bondinho_162",
+   "peca": "rsb_bondinho_01_99",
+   "nome": "rsb_bondinho_99",
    "descricao": "rsb_bondinho: tile +0,+0 do centro, andar 1",
    "deslocamento": [
     0,
@@ -2043,8 +1269,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_163",
-   "nome": "rsb_bondinho_163",
+   "peca": "rsb_bondinho_01_100",
+   "nome": "rsb_bondinho_100",
    "descricao": "rsb_bondinho: tile +1,+0 do centro, andar 1",
    "deslocamento": [
     1,
@@ -2054,8 +1280,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_164",
-   "nome": "rsb_bondinho_164",
+   "peca": "rsb_bondinho_01_101",
+   "nome": "rsb_bondinho_101",
    "descricao": "rsb_bondinho: tile +2,+0 do centro, andar 1",
    "deslocamento": [
     2,
@@ -2065,8 +1291,30 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_165",
-   "nome": "rsb_bondinho_165",
+   "peca": "rsb_bondinho_01_102",
+   "nome": "rsb_bondinho_102",
+   "descricao": "rsb_bondinho: tile +3,+0 do centro, andar 1",
+   "deslocamento": [
+    3,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_103",
+   "nome": "rsb_bondinho_103",
+   "descricao": "rsb_bondinho: tile +4,+0 do centro, andar 1",
+   "deslocamento": [
+    4,
+    0,
+    1
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_104",
+   "nome": "rsb_bondinho_104",
    "descricao": "rsb_bondinho: tile -2,+1 do centro, andar 1",
    "deslocamento": [
     -2,
@@ -2076,8 +1324,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_166",
-   "nome": "rsb_bondinho_166",
+   "peca": "rsb_bondinho_01_105",
+   "nome": "rsb_bondinho_105",
    "descricao": "rsb_bondinho: tile -1,+1 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -2087,8 +1335,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_167",
-   "nome": "rsb_bondinho_167",
+   "peca": "rsb_bondinho_01_106",
+   "nome": "rsb_bondinho_106",
    "descricao": "rsb_bondinho: tile +0,+1 do centro, andar 1",
    "deslocamento": [
     0,
@@ -2098,8 +1346,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_168",
-   "nome": "rsb_bondinho_168",
+   "peca": "rsb_bondinho_01_107",
+   "nome": "rsb_bondinho_107",
    "descricao": "rsb_bondinho: tile +1,+1 do centro, andar 1",
    "deslocamento": [
     1,
@@ -2109,8 +1357,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_169",
-   "nome": "rsb_bondinho_169",
+   "peca": "rsb_bondinho_01_108",
+   "nome": "rsb_bondinho_108",
    "descricao": "rsb_bondinho: tile +2,+1 do centro, andar 1",
    "deslocamento": [
     2,
@@ -2120,8 +1368,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_170",
-   "nome": "rsb_bondinho_170",
+   "peca": "rsb_bondinho_01_109",
+   "nome": "rsb_bondinho_109",
    "descricao": "rsb_bondinho: tile -2,+2 do centro, andar 1",
    "deslocamento": [
     -2,
@@ -2131,8 +1379,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_171",
-   "nome": "rsb_bondinho_171",
+   "peca": "rsb_bondinho_01_110",
+   "nome": "rsb_bondinho_110",
    "descricao": "rsb_bondinho: tile -1,+2 do centro, andar 1",
    "deslocamento": [
     -1,
@@ -2142,8 +1390,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_172",
-   "nome": "rsb_bondinho_172",
+   "peca": "rsb_bondinho_01_111",
+   "nome": "rsb_bondinho_111",
    "descricao": "rsb_bondinho: tile +0,+2 do centro, andar 1",
    "deslocamento": [
     0,
@@ -2153,8 +1401,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_173",
-   "nome": "rsb_bondinho_173",
+   "peca": "rsb_bondinho_01_112",
+   "nome": "rsb_bondinho_112",
    "descricao": "rsb_bondinho: tile +1,+2 do centro, andar 1",
    "deslocamento": [
     1,
@@ -2164,8 +1412,8 @@
    "props": []
   },
   {
-   "peca": "rsb_bondinho_01_174",
-   "nome": "rsb_bondinho_174",
+   "peca": "rsb_bondinho_01_113",
+   "nome": "rsb_bondinho_113",
    "descricao": "rsb_bondinho: tile +2,+2 do centro, andar 1",
    "deslocamento": [
     2,
@@ -2175,2195 +1423,1579 @@
    "props": []
   },
   {
+   "peca": "rsb_bondinho_01_114",
+   "nome": "rsb_bondinho_114",
+   "descricao": "rsb_bondinho: tile +51,-12 do centro, andar 2",
+   "deslocamento": [
+    51,
+    -12,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_115",
+   "nome": "rsb_bondinho_115",
+   "descricao": "rsb_bondinho: tile +52,-12 do centro, andar 2",
+   "deslocamento": [
+    52,
+    -12,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_116",
+   "nome": "rsb_bondinho_116",
+   "descricao": "rsb_bondinho: tile +53,-12 do centro, andar 2",
+   "deslocamento": [
+    53,
+    -12,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_117",
+   "nome": "rsb_bondinho_117",
+   "descricao": "rsb_bondinho: tile +51,-11 do centro, andar 2",
+   "deslocamento": [
+    51,
+    -11,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_118",
+   "nome": "rsb_bondinho_118",
+   "descricao": "rsb_bondinho: tile +52,-11 do centro, andar 2",
+   "deslocamento": [
+    52,
+    -11,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_119",
+   "nome": "rsb_bondinho_119",
+   "descricao": "rsb_bondinho: tile +53,-11 do centro, andar 2",
+   "deslocamento": [
+    53,
+    -11,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_120",
+   "nome": "rsb_bondinho_120",
+   "descricao": "rsb_bondinho: tile +5,-2 do centro, andar 2",
+   "deslocamento": [
+    5,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_121",
+   "nome": "rsb_bondinho_121",
+   "descricao": "rsb_bondinho: tile +6,-2 do centro, andar 2",
+   "deslocamento": [
+    6,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_122",
+   "nome": "rsb_bondinho_122",
+   "descricao": "rsb_bondinho: tile +7,-2 do centro, andar 2",
+   "deslocamento": [
+    7,
+    -2,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_123",
+   "nome": "rsb_bondinho_123",
+   "descricao": "rsb_bondinho: tile +4,-1 do centro, andar 2",
+   "deslocamento": [
+    4,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_124",
+   "nome": "rsb_bondinho_124",
+   "descricao": "rsb_bondinho: tile +5,-1 do centro, andar 2",
+   "deslocamento": [
+    5,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_125",
+   "nome": "rsb_bondinho_125",
+   "descricao": "rsb_bondinho: tile +6,-1 do centro, andar 2",
+   "deslocamento": [
+    6,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_126",
+   "nome": "rsb_bondinho_126",
+   "descricao": "rsb_bondinho: tile +7,-1 do centro, andar 2",
+   "deslocamento": [
+    7,
+    -1,
+    2
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_127",
+   "nome": "rsb_bondinho_127",
+   "descricao": "rsb_bondinho: tile +49,-12 do centro, andar 3",
+   "deslocamento": [
+    49,
+    -12,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_128",
+   "nome": "rsb_bondinho_128",
+   "descricao": "rsb_bondinho: tile +50,-12 do centro, andar 3",
+   "deslocamento": [
+    50,
+    -12,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_129",
+   "nome": "rsb_bondinho_129",
+   "descricao": "rsb_bondinho: tile +51,-12 do centro, andar 3",
+   "deslocamento": [
+    51,
+    -12,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_130",
+   "nome": "rsb_bondinho_130",
+   "descricao": "rsb_bondinho: tile +49,-11 do centro, andar 3",
+   "deslocamento": [
+    49,
+    -11,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_131",
+   "nome": "rsb_bondinho_131",
+   "descricao": "rsb_bondinho: tile +50,-11 do centro, andar 3",
+   "deslocamento": [
+    50,
+    -11,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_132",
+   "nome": "rsb_bondinho_132",
+   "descricao": "rsb_bondinho: tile +51,-11 do centro, andar 3",
+   "deslocamento": [
+    51,
+    -11,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_133",
+   "nome": "rsb_bondinho_133",
+   "descricao": "rsb_bondinho: tile +9,-3 do centro, andar 3",
+   "deslocamento": [
+    9,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_134",
+   "nome": "rsb_bondinho_134",
+   "descricao": "rsb_bondinho: tile +10,-3 do centro, andar 3",
+   "deslocamento": [
+    10,
+    -3,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_135",
+   "nome": "rsb_bondinho_135",
+   "descricao": "rsb_bondinho: tile +7,-2 do centro, andar 3",
+   "deslocamento": [
+    7,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_136",
+   "nome": "rsb_bondinho_136",
+   "descricao": "rsb_bondinho: tile +8,-2 do centro, andar 3",
+   "deslocamento": [
+    8,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_137",
+   "nome": "rsb_bondinho_137",
+   "descricao": "rsb_bondinho: tile +9,-2 do centro, andar 3",
+   "deslocamento": [
+    9,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_138",
+   "nome": "rsb_bondinho_138",
+   "descricao": "rsb_bondinho: tile +10,-2 do centro, andar 3",
+   "deslocamento": [
+    10,
+    -2,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_139",
+   "nome": "rsb_bondinho_139",
+   "descricao": "rsb_bondinho: tile +7,-1 do centro, andar 3",
+   "deslocamento": [
+    7,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_140",
+   "nome": "rsb_bondinho_140",
+   "descricao": "rsb_bondinho: tile +8,-1 do centro, andar 3",
+   "deslocamento": [
+    8,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_141",
+   "nome": "rsb_bondinho_141",
+   "descricao": "rsb_bondinho: tile +9,-1 do centro, andar 3",
+   "deslocamento": [
+    9,
+    -1,
+    3
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_142",
+   "nome": "rsb_bondinho_142",
+   "descricao": "rsb_bondinho: tile +48,-11 do centro, andar 4",
+   "deslocamento": [
+    48,
+    -11,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_143",
+   "nome": "rsb_bondinho_143",
+   "descricao": "rsb_bondinho: tile +49,-11 do centro, andar 4",
+   "deslocamento": [
+    49,
+    -11,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_144",
+   "nome": "rsb_bondinho_144",
+   "descricao": "rsb_bondinho: tile +50,-11 do centro, andar 4",
+   "deslocamento": [
+    50,
+    -11,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_145",
+   "nome": "rsb_bondinho_145",
+   "descricao": "rsb_bondinho: tile +48,-10 do centro, andar 4",
+   "deslocamento": [
+    48,
+    -10,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_146",
+   "nome": "rsb_bondinho_146",
+   "descricao": "rsb_bondinho: tile +49,-10 do centro, andar 4",
+   "deslocamento": [
+    49,
+    -10,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_147",
+   "nome": "rsb_bondinho_147",
+   "descricao": "rsb_bondinho: tile +10,-3 do centro, andar 4",
+   "deslocamento": [
+    10,
+    -3,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_148",
+   "nome": "rsb_bondinho_148",
+   "descricao": "rsb_bondinho: tile +11,-3 do centro, andar 4",
+   "deslocamento": [
+    11,
+    -3,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_149",
+   "nome": "rsb_bondinho_149",
+   "descricao": "rsb_bondinho: tile +12,-3 do centro, andar 4",
+   "deslocamento": [
+    12,
+    -3,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_150",
+   "nome": "rsb_bondinho_150",
+   "descricao": "rsb_bondinho: tile +13,-3 do centro, andar 4",
+   "deslocamento": [
+    13,
+    -3,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_151",
+   "nome": "rsb_bondinho_151",
+   "descricao": "rsb_bondinho: tile +10,-2 do centro, andar 4",
+   "deslocamento": [
+    10,
+    -2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_152",
+   "nome": "rsb_bondinho_152",
+   "descricao": "rsb_bondinho: tile +11,-2 do centro, andar 4",
+   "deslocamento": [
+    11,
+    -2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_153",
+   "nome": "rsb_bondinho_153",
+   "descricao": "rsb_bondinho: tile +12,-2 do centro, andar 4",
+   "deslocamento": [
+    12,
+    -2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_154",
+   "nome": "rsb_bondinho_154",
+   "descricao": "rsb_bondinho: tile +13,-2 do centro, andar 4",
+   "deslocamento": [
+    13,
+    -2,
+    4
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_155",
+   "nome": "rsb_bondinho_155",
+   "descricao": "rsb_bondinho: tile +46,-11 do centro, andar 5",
+   "deslocamento": [
+    46,
+    -11,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_156",
+   "nome": "rsb_bondinho_156",
+   "descricao": "rsb_bondinho: tile +47,-11 do centro, andar 5",
+   "deslocamento": [
+    47,
+    -11,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_157",
+   "nome": "rsb_bondinho_157",
+   "descricao": "rsb_bondinho: tile +48,-11 do centro, andar 5",
+   "deslocamento": [
+    48,
+    -11,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_158",
+   "nome": "rsb_bondinho_158",
+   "descricao": "rsb_bondinho: tile +46,-10 do centro, andar 5",
+   "deslocamento": [
+    46,
+    -10,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_159",
+   "nome": "rsb_bondinho_159",
+   "descricao": "rsb_bondinho: tile +47,-10 do centro, andar 5",
+   "deslocamento": [
+    47,
+    -10,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_160",
+   "nome": "rsb_bondinho_160",
+   "descricao": "rsb_bondinho: tile +48,-10 do centro, andar 5",
+   "deslocamento": [
+    48,
+    -10,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_161",
+   "nome": "rsb_bondinho_161",
+   "descricao": "rsb_bondinho: tile +14,-4 do centro, andar 5",
+   "deslocamento": [
+    14,
+    -4,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_162",
+   "nome": "rsb_bondinho_162",
+   "descricao": "rsb_bondinho: tile +13,-3 do centro, andar 5",
+   "deslocamento": [
+    13,
+    -3,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_163",
+   "nome": "rsb_bondinho_163",
+   "descricao": "rsb_bondinho: tile +14,-3 do centro, andar 5",
+   "deslocamento": [
+    14,
+    -3,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_164",
+   "nome": "rsb_bondinho_164",
+   "descricao": "rsb_bondinho: tile +12,-2 do centro, andar 5",
+   "deslocamento": [
+    12,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_165",
+   "nome": "rsb_bondinho_165",
+   "descricao": "rsb_bondinho: tile +13,-2 do centro, andar 5",
+   "deslocamento": [
+    13,
+    -2,
+    5
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_166",
+   "nome": "rsb_bondinho_166",
+   "descricao": "rsb_bondinho: tile +45,-11 do centro, andar 6",
+   "deslocamento": [
+    45,
+    -11,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_167",
+   "nome": "rsb_bondinho_167",
+   "descricao": "rsb_bondinho: tile +46,-11 do centro, andar 6",
+   "deslocamento": [
+    46,
+    -11,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_168",
+   "nome": "rsb_bondinho_168",
+   "descricao": "rsb_bondinho: tile +44,-10 do centro, andar 6",
+   "deslocamento": [
+    44,
+    -10,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_169",
+   "nome": "rsb_bondinho_169",
+   "descricao": "rsb_bondinho: tile +45,-10 do centro, andar 6",
+   "deslocamento": [
+    45,
+    -10,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_170",
+   "nome": "rsb_bondinho_170",
+   "descricao": "rsb_bondinho: tile +46,-10 do centro, andar 6",
+   "deslocamento": [
+    46,
+    -10,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_171",
+   "nome": "rsb_bondinho_171",
+   "descricao": "rsb_bondinho: tile +14,-4 do centro, andar 6",
+   "deslocamento": [
+    14,
+    -4,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_172",
+   "nome": "rsb_bondinho_172",
+   "descricao": "rsb_bondinho: tile +15,-4 do centro, andar 6",
+   "deslocamento": [
+    15,
+    -4,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_173",
+   "nome": "rsb_bondinho_173",
+   "descricao": "rsb_bondinho: tile +16,-4 do centro, andar 6",
+   "deslocamento": [
+    16,
+    -4,
+    6
+   ],
+   "props": []
+  },
+  {
+   "peca": "rsb_bondinho_01_174",
+   "nome": "rsb_bondinho_174",
+   "descricao": "rsb_bondinho: tile +14,-3 do centro, andar 6",
+   "deslocamento": [
+    14,
+    -3,
+    6
+   ],
+   "props": []
+  },
+  {
    "peca": "rsb_bondinho_01_175",
    "nome": "rsb_bondinho_175",
-   "descricao": "rsb_bondinho: tile +65,-38 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +15,-3 do centro, andar 6",
    "deslocamento": [
-    65,
-    -38,
-    2
+    15,
+    -3,
+    6
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_176",
    "nome": "rsb_bondinho_176",
-   "descricao": "rsb_bondinho: tile +66,-38 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +16,-3 do centro, andar 6",
    "deslocamento": [
-    66,
-    -38,
-    2
+    16,
+    -3,
+    6
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_177",
    "nome": "rsb_bondinho_177",
-   "descricao": "rsb_bondinho: tile +67,-38 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +43,-10 do centro, andar 7",
    "deslocamento": [
-    67,
-    -38,
-    2
+    43,
+    -10,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_178",
    "nome": "rsb_bondinho_178",
-   "descricao": "rsb_bondinho: tile +65,-37 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +44,-10 do centro, andar 7",
    "deslocamento": [
-    65,
-    -37,
-    2
+    44,
+    -10,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_179",
    "nome": "rsb_bondinho_179",
-   "descricao": "rsb_bondinho: tile +66,-37 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +45,-10 do centro, andar 7",
    "deslocamento": [
-    66,
-    -37,
-    2
+    45,
+    -10,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_180",
    "nome": "rsb_bondinho_180",
-   "descricao": "rsb_bondinho: tile +67,-37 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +43,-9 do centro, andar 7",
    "deslocamento": [
-    67,
-    -37,
-    2
+    43,
+    -9,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_181",
    "nome": "rsb_bondinho_181",
-   "descricao": "rsb_bondinho: tile +18,-24 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +44,-9 do centro, andar 7",
    "deslocamento": [
-    18,
-    -24,
-    2
+    44,
+    -9,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_182",
    "nome": "rsb_bondinho_182",
-   "descricao": "rsb_bondinho: tile +19,-24 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +18,-5 do centro, andar 7",
    "deslocamento": [
-    19,
-    -24,
-    2
+    18,
+    -5,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_183",
    "nome": "rsb_bondinho_183",
-   "descricao": "rsb_bondinho: tile +20,-24 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +16,-4 do centro, andar 7",
    "deslocamento": [
-    20,
-    -24,
-    2
+    16,
+    -4,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_184",
    "nome": "rsb_bondinho_184",
-   "descricao": "rsb_bondinho: tile +17,-23 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +17,-4 do centro, andar 7",
    "deslocamento": [
     17,
-    -23,
-    2
+    -4,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_185",
    "nome": "rsb_bondinho_185",
-   "descricao": "rsb_bondinho: tile +18,-23 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +18,-4 do centro, andar 7",
    "deslocamento": [
     18,
-    -23,
-    2
+    -4,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_186",
    "nome": "rsb_bondinho_186",
-   "descricao": "rsb_bondinho: tile +19,-23 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +16,-3 do centro, andar 7",
    "deslocamento": [
-    19,
-    -23,
-    2
+    16,
+    -3,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_187",
    "nome": "rsb_bondinho_187",
-   "descricao": "rsb_bondinho: tile +20,-23 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +17,-3 do centro, andar 7",
    "deslocamento": [
-    20,
-    -23,
-    2
+    17,
+    -3,
+    7
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_188",
    "nome": "rsb_bondinho_188",
-   "descricao": "rsb_bondinho: tile +10,-17 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +41,-10 do centro, andar 8",
    "deslocamento": [
-    10,
-    -17,
-    2
+    41,
+    -10,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_189",
    "nome": "rsb_bondinho_189",
-   "descricao": "rsb_bondinho: tile +11,-17 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +42,-10 do centro, andar 8",
    "deslocamento": [
-    11,
-    -17,
-    2
+    42,
+    -10,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_190",
    "nome": "rsb_bondinho_190",
-   "descricao": "rsb_bondinho: tile +9,-16 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +43,-10 do centro, andar 8",
    "deslocamento": [
-    9,
-    -16,
-    2
+    43,
+    -10,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_191",
    "nome": "rsb_bondinho_191",
-   "descricao": "rsb_bondinho: tile +10,-16 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +41,-9 do centro, andar 8",
    "deslocamento": [
-    10,
-    -16,
-    2
+    41,
+    -9,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_192",
    "nome": "rsb_bondinho_192",
-   "descricao": "rsb_bondinho: tile +11,-16 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +42,-9 do centro, andar 8",
    "deslocamento": [
-    11,
-    -16,
-    2
+    42,
+    -9,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_193",
    "nome": "rsb_bondinho_193",
-   "descricao": "rsb_bondinho: tile +9,-15 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +43,-9 do centro, andar 8",
    "deslocamento": [
-    9,
-    -15,
-    2
+    43,
+    -9,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_194",
    "nome": "rsb_bondinho_194",
-   "descricao": "rsb_bondinho: tile +10,-15 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +18,-5 do centro, andar 8",
    "deslocamento": [
-    10,
-    -15,
-    2
+    18,
+    -5,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_195",
    "nome": "rsb_bondinho_195",
-   "descricao": "rsb_bondinho: tile +4,-8 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +19,-5 do centro, andar 8",
    "deslocamento": [
-    4,
-    -8,
-    2
+    19,
+    -5,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_196",
    "nome": "rsb_bondinho_196",
-   "descricao": "rsb_bondinho: tile +4,-7 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +20,-5 do centro, andar 8",
    "deslocamento": [
-    4,
-    -7,
-    2
+    20,
+    -5,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_197",
    "nome": "rsb_bondinho_197",
-   "descricao": "rsb_bondinho: tile +3,-6 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +21,-5 do centro, andar 8",
    "deslocamento": [
-    3,
-    -6,
-    2
+    21,
+    -5,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_198",
    "nome": "rsb_bondinho_198",
-   "descricao": "rsb_bondinho: tile +4,-6 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +18,-4 do centro, andar 8",
    "deslocamento": [
-    4,
-    -6,
-    2
+    18,
+    -4,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_199",
    "nome": "rsb_bondinho_199",
-   "descricao": "rsb_bondinho: tile +2,-5 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +19,-4 do centro, andar 8",
    "deslocamento": [
-    2,
-    -5,
-    2
+    19,
+    -4,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_200",
    "nome": "rsb_bondinho_200",
-   "descricao": "rsb_bondinho: tile +3,-5 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +20,-4 do centro, andar 8",
    "deslocamento": [
-    3,
-    -5,
-    2
+    20,
+    -4,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_201",
    "nome": "rsb_bondinho_201",
-   "descricao": "rsb_bondinho: tile +4,-5 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +21,-4 do centro, andar 8",
    "deslocamento": [
-    4,
-    -5,
-    2
+    21,
+    -4,
+    8
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_202",
    "nome": "rsb_bondinho_202",
-   "descricao": "rsb_bondinho: tile +2,-4 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +41,-10 do centro, andar 9",
    "deslocamento": [
-    2,
-    -4,
-    2
+    41,
+    -10,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_203",
    "nome": "rsb_bondinho_203",
-   "descricao": "rsb_bondinho: tile +3,-4 do centro, andar 2",
+   "descricao": "rsb_bondinho: tile +36,-9 do centro, andar 9",
    "deslocamento": [
-    3,
-    -4,
-    2
+    36,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_204",
    "nome": "rsb_bondinho_204",
-   "descricao": "rsb_bondinho: tile +63,-37 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +37,-9 do centro, andar 9",
    "deslocamento": [
-    63,
-    -37,
-    3
+    37,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_205",
    "nome": "rsb_bondinho_205",
-   "descricao": "rsb_bondinho: tile +64,-37 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +38,-9 do centro, andar 9",
    "deslocamento": [
-    64,
-    -37,
-    3
+    38,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_206",
    "nome": "rsb_bondinho_206",
-   "descricao": "rsb_bondinho: tile +65,-37 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +39,-9 do centro, andar 9",
    "deslocamento": [
-    65,
-    -37,
-    3
+    39,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_207",
    "nome": "rsb_bondinho_207",
-   "descricao": "rsb_bondinho: tile +63,-36 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +40,-9 do centro, andar 9",
    "deslocamento": [
-    63,
-    -36,
-    3
+    40,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_208",
    "nome": "rsb_bondinho_208",
-   "descricao": "rsb_bondinho: tile +64,-36 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +41,-9 do centro, andar 9",
    "deslocamento": [
-    64,
-    -36,
-    3
+    41,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_209",
    "nome": "rsb_bondinho_209",
-   "descricao": "rsb_bondinho: tile +65,-36 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +42,-9 do centro, andar 9",
    "deslocamento": [
-    65,
-    -36,
-    3
+    42,
+    -9,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_210",
    "nome": "rsb_bondinho_210",
-   "descricao": "rsb_bondinho: tile +21,-25 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +36,-8 do centro, andar 9",
    "deslocamento": [
-    21,
-    -25,
-    3
+    36,
+    -8,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_211",
    "nome": "rsb_bondinho_211",
-   "descricao": "rsb_bondinho: tile +22,-25 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +37,-8 do centro, andar 9",
    "deslocamento": [
-    22,
-    -25,
-    3
+    37,
+    -8,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_212",
    "nome": "rsb_bondinho_212",
-   "descricao": "rsb_bondinho: tile +23,-25 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +38,-8 do centro, andar 9",
    "deslocamento": [
-    23,
-    -25,
-    3
+    38,
+    -8,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_213",
    "nome": "rsb_bondinho_213",
-   "descricao": "rsb_bondinho: tile +20,-24 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +39,-8 do centro, andar 9",
    "deslocamento": [
-    20,
-    -24,
-    3
+    39,
+    -8,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_214",
    "nome": "rsb_bondinho_214",
-   "descricao": "rsb_bondinho: tile +21,-24 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +40,-8 do centro, andar 9",
    "deslocamento": [
-    21,
-    -24,
-    3
+    40,
+    -8,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_215",
    "nome": "rsb_bondinho_215",
-   "descricao": "rsb_bondinho: tile +22,-24 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +23,-6 do centro, andar 9",
    "deslocamento": [
-    22,
-    -24,
-    3
+    23,
+    -6,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_216",
    "nome": "rsb_bondinho_216",
-   "descricao": "rsb_bondinho: tile +23,-24 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +21,-5 do centro, andar 9",
    "deslocamento": [
-    23,
-    -24,
-    3
+    21,
+    -5,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_217",
    "nome": "rsb_bondinho_217",
-   "descricao": "rsb_bondinho: tile +20,-23 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +22,-5 do centro, andar 9",
    "deslocamento": [
-    20,
-    -23,
-    3
+    22,
+    -5,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_218",
    "nome": "rsb_bondinho_218",
-   "descricao": "rsb_bondinho: tile +21,-23 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +23,-5 do centro, andar 9",
    "deslocamento": [
-    21,
-    -23,
-    3
+    23,
+    -5,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_219",
    "nome": "rsb_bondinho_219",
-   "descricao": "rsb_bondinho: tile +9,-16 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +20,-4 do centro, andar 9",
    "deslocamento": [
-    9,
-    -16,
-    3
+    20,
+    -4,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_220",
    "nome": "rsb_bondinho_220",
-   "descricao": "rsb_bondinho: tile +9,-15 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +21,-4 do centro, andar 9",
    "deslocamento": [
-    9,
-    -15,
-    3
+    21,
+    -4,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_221",
    "nome": "rsb_bondinho_221",
-   "descricao": "rsb_bondinho: tile +10,-15 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +22,-4 do centro, andar 9",
    "deslocamento": [
-    10,
-    -15,
-    3
+    22,
+    -4,
+    9
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_222",
    "nome": "rsb_bondinho_222",
-   "descricao": "rsb_bondinho: tile +8,-14 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +36,-9 do centro, andar 10",
    "deslocamento": [
-    8,
-    -14,
-    3
+    36,
+    -9,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_223",
    "nome": "rsb_bondinho_223",
-   "descricao": "rsb_bondinho: tile +9,-14 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +32,-8 do centro, andar 10",
    "deslocamento": [
-    9,
-    -14,
-    3
+    32,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_224",
    "nome": "rsb_bondinho_224",
-   "descricao": "rsb_bondinho: tile +10,-14 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +33,-8 do centro, andar 10",
    "deslocamento": [
-    10,
-    -14,
-    3
+    33,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_225",
    "nome": "rsb_bondinho_225",
-   "descricao": "rsb_bondinho: tile +8,-13 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +34,-8 do centro, andar 10",
    "deslocamento": [
-    8,
-    -13,
-    3
+    34,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_226",
    "nome": "rsb_bondinho_226",
-   "descricao": "rsb_bondinho: tile +9,-13 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +35,-8 do centro, andar 10",
    "deslocamento": [
-    9,
-    -13,
-    3
+    35,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_227",
    "nome": "rsb_bondinho_227",
-   "descricao": "rsb_bondinho: tile +8,-12 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +36,-8 do centro, andar 10",
    "deslocamento": [
-    8,
-    -12,
-    3
+    36,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_228",
    "nome": "rsb_bondinho_228",
-   "descricao": "rsb_bondinho: tile +8,-11 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +37,-8 do centro, andar 10",
    "deslocamento": [
-    8,
-    -11,
-    3
+    37,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_229",
    "nome": "rsb_bondinho_229",
-   "descricao": "rsb_bondinho: tile +5,-9 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +38,-8 do centro, andar 10",
    "deslocamento": [
-    5,
-    -9,
-    3
+    38,
+    -8,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_230",
    "nome": "rsb_bondinho_230",
-   "descricao": "rsb_bondinho: tile +4,-8 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +33,-7 do centro, andar 10",
    "deslocamento": [
-    4,
-    -8,
-    3
+    33,
+    -7,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_231",
    "nome": "rsb_bondinho_231",
-   "descricao": "rsb_bondinho: tile +5,-8 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +34,-7 do centro, andar 10",
    "deslocamento": [
-    5,
-    -8,
-    3
+    34,
+    -7,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_232",
    "nome": "rsb_bondinho_232",
-   "descricao": "rsb_bondinho: tile +6,-8 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +35,-7 do centro, andar 10",
    "deslocamento": [
-    6,
-    -8,
-    3
+    35,
+    -7,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_233",
    "nome": "rsb_bondinho_233",
-   "descricao": "rsb_bondinho: tile +4,-7 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +23,-6 do centro, andar 10",
    "deslocamento": [
-    4,
-    -7,
-    3
+    23,
+    -6,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_234",
    "nome": "rsb_bondinho_234",
-   "descricao": "rsb_bondinho: tile +5,-7 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +24,-6 do centro, andar 10",
    "deslocamento": [
-    5,
-    -7,
-    3
+    24,
+    -6,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_235",
    "nome": "rsb_bondinho_235",
-   "descricao": "rsb_bondinho: tile +4,-6 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +25,-6 do centro, andar 10",
    "deslocamento": [
-    4,
+    25,
     -6,
-    3
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_236",
    "nome": "rsb_bondinho_236",
-   "descricao": "rsb_bondinho: tile +5,-6 do centro, andar 3",
+   "descricao": "rsb_bondinho: tile +22,-5 do centro, andar 10",
    "deslocamento": [
-    5,
-    -6,
-    3
+    22,
+    -5,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_237",
    "nome": "rsb_bondinho_237",
-   "descricao": "rsb_bondinho: tile +62,-37 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +23,-5 do centro, andar 10",
    "deslocamento": [
-    62,
-    -37,
-    4
+    23,
+    -5,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_238",
    "nome": "rsb_bondinho_238",
-   "descricao": "rsb_bondinho: tile +63,-37 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +24,-5 do centro, andar 10",
    "deslocamento": [
-    63,
-    -37,
-    4
+    24,
+    -5,
+    10
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_239",
    "nome": "rsb_bondinho_239",
-   "descricao": "rsb_bondinho: tile +62,-36 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +32,-8 do centro, andar 11",
    "deslocamento": [
-    62,
-    -36,
-    4
+    32,
+    -8,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_240",
    "nome": "rsb_bondinho_240",
-   "descricao": "rsb_bondinho: tile +63,-36 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +27,-7 do centro, andar 11",
    "deslocamento": [
-    63,
-    -36,
-    4
+    27,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_241",
    "nome": "rsb_bondinho_241",
-   "descricao": "rsb_bondinho: tile +64,-36 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +28,-7 do centro, andar 11",
    "deslocamento": [
-    64,
-    -36,
-    4
+    28,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_242",
    "nome": "rsb_bondinho_242",
-   "descricao": "rsb_bondinho: tile +25,-26 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +29,-7 do centro, andar 11",
    "deslocamento": [
-    25,
-    -26,
-    4
+    29,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_243",
    "nome": "rsb_bondinho_243",
-   "descricao": "rsb_bondinho: tile +26,-26 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +30,-7 do centro, andar 11",
    "deslocamento": [
-    26,
-    -26,
-    4
+    30,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_244",
    "nome": "rsb_bondinho_244",
-   "descricao": "rsb_bondinho: tile +23,-25 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +31,-7 do centro, andar 11",
    "deslocamento": [
-    23,
-    -25,
-    4
+    31,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_245",
    "nome": "rsb_bondinho_245",
-   "descricao": "rsb_bondinho: tile +24,-25 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +32,-7 do centro, andar 11",
    "deslocamento": [
-    24,
-    -25,
-    4
+    32,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_246",
    "nome": "rsb_bondinho_246",
-   "descricao": "rsb_bondinho: tile +25,-25 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +33,-7 do centro, andar 11",
    "deslocamento": [
-    25,
-    -25,
-    4
+    33,
+    -7,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_247",
    "nome": "rsb_bondinho_247",
-   "descricao": "rsb_bondinho: tile +26,-25 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +25,-6 do centro, andar 11",
    "deslocamento": [
-    26,
-    -25,
-    4
+    25,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_248",
    "nome": "rsb_bondinho_248",
-   "descricao": "rsb_bondinho: tile +23,-24 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +26,-6 do centro, andar 11",
    "deslocamento": [
-    23,
-    -24,
-    4
+    26,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_249",
    "nome": "rsb_bondinho_249",
-   "descricao": "rsb_bondinho: tile +24,-24 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +27,-6 do centro, andar 11",
    "deslocamento": [
-    24,
-    -24,
-    4
+    27,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_250",
    "nome": "rsb_bondinho_250",
-   "descricao": "rsb_bondinho: tile +8,-14 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +28,-6 do centro, andar 11",
    "deslocamento": [
-    8,
-    -14,
-    4
+    28,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_251",
    "nome": "rsb_bondinho_251",
-   "descricao": "rsb_bondinho: tile +7,-13 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +29,-6 do centro, andar 11",
    "deslocamento": [
-    7,
-    -13,
-    4
+    29,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_252",
    "nome": "rsb_bondinho_252",
-   "descricao": "rsb_bondinho: tile +8,-13 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +30,-6 do centro, andar 11",
    "deslocamento": [
-    8,
-    -13,
-    4
+    30,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_253",
    "nome": "rsb_bondinho_253",
-   "descricao": "rsb_bondinho: tile +9,-13 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +31,-6 do centro, andar 11",
    "deslocamento": [
-    9,
-    -13,
-    4
+    31,
+    -6,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_254",
    "nome": "rsb_bondinho_254",
-   "descricao": "rsb_bondinho: tile +7,-12 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +24,-5 do centro, andar 11",
    "deslocamento": [
-    7,
-    -12,
-    4
+    24,
+    -5,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_255",
    "nome": "rsb_bondinho_255",
-   "descricao": "rsb_bondinho: tile +8,-12 do centro, andar 4",
+   "descricao": "rsb_bondinho: tile +25,-5 do centro, andar 11",
    "deslocamento": [
-    8,
-    -12,
-    4
+    25,
+    -5,
+    11
    ],
    "props": []
   },
   {
    "peca": "rsb_bondinho_01_256",
    "nome": "rsb_bondinho_256",
-   "descricao": "rsb_bondinho: tile +6,-11 do centro, andar 4",
-   "deslocamento": [
-    6,
-    -11,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_257",
-   "nome": "rsb_bondinho_257",
-   "descricao": "rsb_bondinho: tile +7,-11 do centro, andar 4",
-   "deslocamento": [
-    7,
-    -11,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_258",
-   "nome": "rsb_bondinho_258",
-   "descricao": "rsb_bondinho: tile +8,-11 do centro, andar 4",
-   "deslocamento": [
-    8,
-    -11,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_259",
-   "nome": "rsb_bondinho_259",
-   "descricao": "rsb_bondinho: tile +6,-10 do centro, andar 4",
-   "deslocamento": [
-    6,
-    -10,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_260",
-   "nome": "rsb_bondinho_260",
-   "descricao": "rsb_bondinho: tile +7,-10 do centro, andar 4",
-   "deslocamento": [
-    7,
-    -10,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_261",
-   "nome": "rsb_bondinho_261",
-   "descricao": "rsb_bondinho: tile +5,-9 do centro, andar 4",
-   "deslocamento": [
-    5,
-    -9,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_262",
-   "nome": "rsb_bondinho_262",
-   "descricao": "rsb_bondinho: tile +6,-9 do centro, andar 4",
-   "deslocamento": [
-    6,
-    -9,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_263",
-   "nome": "rsb_bondinho_263",
-   "descricao": "rsb_bondinho: tile +7,-9 do centro, andar 4",
-   "deslocamento": [
-    7,
-    -9,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_264",
-   "nome": "rsb_bondinho_264",
-   "descricao": "rsb_bondinho: tile +5,-8 do centro, andar 4",
-   "deslocamento": [
-    5,
-    -8,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_265",
-   "nome": "rsb_bondinho_265",
-   "descricao": "rsb_bondinho: tile +6,-8 do centro, andar 4",
-   "deslocamento": [
-    6,
-    -8,
-    4
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_266",
-   "nome": "rsb_bondinho_266",
-   "descricao": "rsb_bondinho: tile +60,-36 do centro, andar 5",
-   "deslocamento": [
-    60,
-    -36,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_267",
-   "nome": "rsb_bondinho_267",
-   "descricao": "rsb_bondinho: tile +61,-36 do centro, andar 5",
-   "deslocamento": [
-    61,
-    -36,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_268",
-   "nome": "rsb_bondinho_268",
-   "descricao": "rsb_bondinho: tile +62,-36 do centro, andar 5",
-   "deslocamento": [
-    62,
-    -36,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_269",
-   "nome": "rsb_bondinho_269",
-   "descricao": "rsb_bondinho: tile +60,-35 do centro, andar 5",
-   "deslocamento": [
-    60,
-    -35,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_270",
-   "nome": "rsb_bondinho_270",
-   "descricao": "rsb_bondinho: tile +61,-35 do centro, andar 5",
-   "deslocamento": [
-    61,
-    -35,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_271",
-   "nome": "rsb_bondinho_271",
-   "descricao": "rsb_bondinho: tile +28,-27 do centro, andar 5",
-   "deslocamento": [
-    28,
-    -27,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_272",
-   "nome": "rsb_bondinho_272",
-   "descricao": "rsb_bondinho: tile +26,-26 do centro, andar 5",
+   "descricao": "rsb_bondinho: tile +26,-5 do centro, andar 11",
    "deslocamento": [
     26,
-    -26,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_273",
-   "nome": "rsb_bondinho_273",
-   "descricao": "rsb_bondinho: tile +27,-26 do centro, andar 5",
-   "deslocamento": [
-    27,
-    -26,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_274",
-   "nome": "rsb_bondinho_274",
-   "descricao": "rsb_bondinho: tile +28,-26 do centro, andar 5",
-   "deslocamento": [
-    28,
-    -26,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_275",
-   "nome": "rsb_bondinho_275",
-   "descricao": "rsb_bondinho: tile +26,-25 do centro, andar 5",
-   "deslocamento": [
-    26,
-    -25,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_276",
-   "nome": "rsb_bondinho_276",
-   "descricao": "rsb_bondinho: tile +27,-25 do centro, andar 5",
-   "deslocamento": [
-    27,
-    -25,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_277",
-   "nome": "rsb_bondinho_277",
-   "descricao": "rsb_bondinho: tile +6,-11 do centro, andar 5",
-   "deslocamento": [
-    6,
-    -11,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_278",
-   "nome": "rsb_bondinho_278",
-   "descricao": "rsb_bondinho: tile +7,-11 do centro, andar 5",
-   "deslocamento": [
-    7,
-    -11,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_279",
-   "nome": "rsb_bondinho_279",
-   "descricao": "rsb_bondinho: tile +8,-11 do centro, andar 5",
-   "deslocamento": [
-    8,
-    -11,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_280",
-   "nome": "rsb_bondinho_280",
-   "descricao": "rsb_bondinho: tile +7,-10 do centro, andar 5",
-   "deslocamento": [
-    7,
-    -10,
-    5
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_281",
-   "nome": "rsb_bondinho_281",
-   "descricao": "rsb_bondinho: tile +59,-36 do centro, andar 6",
-   "deslocamento": [
-    59,
-    -36,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_282",
-   "nome": "rsb_bondinho_282",
-   "descricao": "rsb_bondinho: tile +60,-36 do centro, andar 6",
-   "deslocamento": [
-    60,
-    -36,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_283",
-   "nome": "rsb_bondinho_283",
-   "descricao": "rsb_bondinho: tile +59,-35 do centro, andar 6",
-   "deslocamento": [
-    59,
-    -35,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_284",
-   "nome": "rsb_bondinho_284",
-   "descricao": "rsb_bondinho: tile +60,-35 do centro, andar 6",
-   "deslocamento": [
-    60,
-    -35,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_285",
-   "nome": "rsb_bondinho_285",
-   "descricao": "rsb_bondinho: tile +28,-27 do centro, andar 6",
-   "deslocamento": [
-    28,
-    -27,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_286",
-   "nome": "rsb_bondinho_286",
-   "descricao": "rsb_bondinho: tile +29,-27 do centro, andar 6",
-   "deslocamento": [
-    29,
-    -27,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_287",
-   "nome": "rsb_bondinho_287",
-   "descricao": "rsb_bondinho: tile +30,-27 do centro, andar 6",
-   "deslocamento": [
-    30,
-    -27,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_288",
-   "nome": "rsb_bondinho_288",
-   "descricao": "rsb_bondinho: tile +28,-26 do centro, andar 6",
-   "deslocamento": [
-    28,
-    -26,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_289",
-   "nome": "rsb_bondinho_289",
-   "descricao": "rsb_bondinho: tile +29,-26 do centro, andar 6",
-   "deslocamento": [
-    29,
-    -26,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_290",
-   "nome": "rsb_bondinho_290",
-   "descricao": "rsb_bondinho: tile +30,-26 do centro, andar 6",
-   "deslocamento": [
-    30,
-    -26,
-    6
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_291",
-   "nome": "rsb_bondinho_291",
-   "descricao": "rsb_bondinho: tile +59,-36 do centro, andar 7",
-   "deslocamento": [
-    59,
-    -36,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_292",
-   "nome": "rsb_bondinho_292",
-   "descricao": "rsb_bondinho: tile +57,-35 do centro, andar 7",
-   "deslocamento": [
-    57,
-    -35,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_293",
-   "nome": "rsb_bondinho_293",
-   "descricao": "rsb_bondinho: tile +58,-35 do centro, andar 7",
-   "deslocamento": [
-    58,
-    -35,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_294",
-   "nome": "rsb_bondinho_294",
-   "descricao": "rsb_bondinho: tile +59,-35 do centro, andar 7",
-   "deslocamento": [
-    59,
-    -35,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_295",
-   "nome": "rsb_bondinho_295",
-   "descricao": "rsb_bondinho: tile +57,-34 do centro, andar 7",
-   "deslocamento": [
-    57,
-    -34,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_296",
-   "nome": "rsb_bondinho_296",
-   "descricao": "rsb_bondinho: tile +58,-34 do centro, andar 7",
-   "deslocamento": [
-    58,
-    -34,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_297",
-   "nome": "rsb_bondinho_297",
-   "descricao": "rsb_bondinho: tile +31,-28 do centro, andar 7",
-   "deslocamento": [
-    31,
-    -28,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_298",
-   "nome": "rsb_bondinho_298",
-   "descricao": "rsb_bondinho: tile +32,-28 do centro, andar 7",
-   "deslocamento": [
-    32,
-    -28,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_299",
-   "nome": "rsb_bondinho_299",
-   "descricao": "rsb_bondinho: tile +33,-28 do centro, andar 7",
-   "deslocamento": [
-    33,
-    -28,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_300",
-   "nome": "rsb_bondinho_300",
-   "descricao": "rsb_bondinho: tile +30,-27 do centro, andar 7",
-   "deslocamento": [
-    30,
-    -27,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_301",
-   "nome": "rsb_bondinho_301",
-   "descricao": "rsb_bondinho: tile +31,-27 do centro, andar 7",
-   "deslocamento": [
-    31,
-    -27,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_302",
-   "nome": "rsb_bondinho_302",
-   "descricao": "rsb_bondinho: tile +32,-27 do centro, andar 7",
-   "deslocamento": [
-    32,
-    -27,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_303",
-   "nome": "rsb_bondinho_303",
-   "descricao": "rsb_bondinho: tile +30,-26 do centro, andar 7",
-   "deslocamento": [
-    30,
-    -26,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_304",
-   "nome": "rsb_bondinho_304",
-   "descricao": "rsb_bondinho: tile +31,-26 do centro, andar 7",
-   "deslocamento": [
-    31,
-    -26,
-    7
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_305",
-   "nome": "rsb_bondinho_305",
-   "descricao": "rsb_bondinho: tile +55,-35 do centro, andar 8",
-   "deslocamento": [
-    55,
-    -35,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_306",
-   "nome": "rsb_bondinho_306",
-   "descricao": "rsb_bondinho: tile +56,-35 do centro, andar 8",
-   "deslocamento": [
-    56,
-    -35,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_307",
-   "nome": "rsb_bondinho_307",
-   "descricao": "rsb_bondinho: tile +57,-35 do centro, andar 8",
-   "deslocamento": [
-    57,
-    -35,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_308",
-   "nome": "rsb_bondinho_308",
-   "descricao": "rsb_bondinho: tile +55,-34 do centro, andar 8",
-   "deslocamento": [
-    55,
-    -34,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_309",
-   "nome": "rsb_bondinho_309",
-   "descricao": "rsb_bondinho: tile +56,-34 do centro, andar 8",
-   "deslocamento": [
-    56,
-    -34,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_310",
-   "nome": "rsb_bondinho_310",
-   "descricao": "rsb_bondinho: tile +57,-34 do centro, andar 8",
-   "deslocamento": [
-    57,
-    -34,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_311",
-   "nome": "rsb_bondinho_311",
-   "descricao": "rsb_bondinho: tile +32,-28 do centro, andar 8",
-   "deslocamento": [
-    32,
-    -28,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_312",
-   "nome": "rsb_bondinho_312",
-   "descricao": "rsb_bondinho: tile +33,-28 do centro, andar 8",
-   "deslocamento": [
-    33,
-    -28,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_313",
-   "nome": "rsb_bondinho_313",
-   "descricao": "rsb_bondinho: tile +34,-28 do centro, andar 8",
-   "deslocamento": [
-    34,
-    -28,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_314",
-   "nome": "rsb_bondinho_314",
-   "descricao": "rsb_bondinho: tile +32,-27 do centro, andar 8",
-   "deslocamento": [
-    32,
-    -27,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_315",
-   "nome": "rsb_bondinho_315",
-   "descricao": "rsb_bondinho: tile +33,-27 do centro, andar 8",
-   "deslocamento": [
-    33,
-    -27,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_316",
-   "nome": "rsb_bondinho_316",
-   "descricao": "rsb_bondinho: tile +34,-27 do centro, andar 8",
-   "deslocamento": [
-    34,
-    -27,
-    8
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_317",
-   "nome": "rsb_bondinho_317",
-   "descricao": "rsb_bondinho: tile +55,-35 do centro, andar 9",
-   "deslocamento": [
-    55,
-    -35,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_318",
-   "nome": "rsb_bondinho_318",
-   "descricao": "rsb_bondinho: tile +52,-34 do centro, andar 9",
-   "deslocamento": [
-    52,
-    -34,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_319",
-   "nome": "rsb_bondinho_319",
-   "descricao": "rsb_bondinho: tile +53,-34 do centro, andar 9",
-   "deslocamento": [
-    53,
-    -34,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_320",
-   "nome": "rsb_bondinho_320",
-   "descricao": "rsb_bondinho: tile +54,-34 do centro, andar 9",
-   "deslocamento": [
-    54,
-    -34,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_321",
-   "nome": "rsb_bondinho_321",
-   "descricao": "rsb_bondinho: tile +55,-34 do centro, andar 9",
-   "deslocamento": [
-    55,
-    -34,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_322",
-   "nome": "rsb_bondinho_322",
-   "descricao": "rsb_bondinho: tile +56,-34 do centro, andar 9",
-   "deslocamento": [
-    56,
-    -34,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_323",
-   "nome": "rsb_bondinho_323",
-   "descricao": "rsb_bondinho: tile +52,-33 do centro, andar 9",
-   "deslocamento": [
-    52,
-    -33,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_324",
-   "nome": "rsb_bondinho_324",
-   "descricao": "rsb_bondinho: tile +53,-33 do centro, andar 9",
-   "deslocamento": [
-    53,
-    -33,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_325",
-   "nome": "rsb_bondinho_325",
-   "descricao": "rsb_bondinho: tile +54,-33 do centro, andar 9",
-   "deslocamento": [
-    54,
-    -33,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_326",
-   "nome": "rsb_bondinho_326",
-   "descricao": "rsb_bondinho: tile +55,-33 do centro, andar 9",
-   "deslocamento": [
-    55,
-    -33,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_327",
-   "nome": "rsb_bondinho_327",
-   "descricao": "rsb_bondinho: tile +35,-29 do centro, andar 9",
-   "deslocamento": [
-    35,
-    -29,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_328",
-   "nome": "rsb_bondinho_328",
-   "descricao": "rsb_bondinho: tile +36,-29 do centro, andar 9",
-   "deslocamento": [
-    36,
-    -29,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_329",
-   "nome": "rsb_bondinho_329",
-   "descricao": "rsb_bondinho: tile +34,-28 do centro, andar 9",
-   "deslocamento": [
-    34,
-    -28,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_330",
-   "nome": "rsb_bondinho_330",
-   "descricao": "rsb_bondinho: tile +35,-28 do centro, andar 9",
-   "deslocamento": [
-    35,
-    -28,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_331",
-   "nome": "rsb_bondinho_331",
-   "descricao": "rsb_bondinho: tile +36,-28 do centro, andar 9",
-   "deslocamento": [
-    36,
-    -28,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_332",
-   "nome": "rsb_bondinho_332",
-   "descricao": "rsb_bondinho: tile +34,-27 do centro, andar 9",
-   "deslocamento": [
-    34,
-    -27,
-    9
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_333",
-   "nome": "rsb_bondinho_333",
-   "descricao": "rsb_bondinho: tile +48,-33 do centro, andar 10",
-   "deslocamento": [
-    48,
-    -33,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_334",
-   "nome": "rsb_bondinho_334",
-   "descricao": "rsb_bondinho: tile +49,-33 do centro, andar 10",
-   "deslocamento": [
-    49,
-    -33,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_335",
-   "nome": "rsb_bondinho_335",
-   "descricao": "rsb_bondinho: tile +50,-33 do centro, andar 10",
-   "deslocamento": [
-    50,
-    -33,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_336",
-   "nome": "rsb_bondinho_336",
-   "descricao": "rsb_bondinho: tile +51,-33 do centro, andar 10",
-   "deslocamento": [
-    51,
-    -33,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_337",
-   "nome": "rsb_bondinho_337",
-   "descricao": "rsb_bondinho: tile +52,-33 do centro, andar 10",
-   "deslocamento": [
-    52,
-    -33,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_338",
-   "nome": "rsb_bondinho_338",
-   "descricao": "rsb_bondinho: tile +53,-33 do centro, andar 10",
-   "deslocamento": [
-    53,
-    -33,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_339",
-   "nome": "rsb_bondinho_339",
-   "descricao": "rsb_bondinho: tile +46,-32 do centro, andar 10",
-   "deslocamento": [
-    46,
-    -32,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_340",
-   "nome": "rsb_bondinho_340",
-   "descricao": "rsb_bondinho: tile +47,-32 do centro, andar 10",
-   "deslocamento": [
-    47,
-    -32,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_341",
-   "nome": "rsb_bondinho_341",
-   "descricao": "rsb_bondinho: tile +48,-32 do centro, andar 10",
-   "deslocamento": [
-    48,
-    -32,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_342",
-   "nome": "rsb_bondinho_342",
-   "descricao": "rsb_bondinho: tile +49,-32 do centro, andar 10",
-   "deslocamento": [
-    49,
-    -32,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_343",
-   "nome": "rsb_bondinho_343",
-   "descricao": "rsb_bondinho: tile +50,-32 do centro, andar 10",
-   "deslocamento": [
-    50,
-    -32,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_344",
-   "nome": "rsb_bondinho_344",
-   "descricao": "rsb_bondinho: tile +51,-32 do centro, andar 10",
-   "deslocamento": [
-    51,
-    -32,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_345",
-   "nome": "rsb_bondinho_345",
-   "descricao": "rsb_bondinho: tile +46,-31 do centro, andar 10",
-   "deslocamento": [
-    46,
-    -31,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_346",
-   "nome": "rsb_bondinho_346",
-   "descricao": "rsb_bondinho: tile +47,-31 do centro, andar 10",
-   "deslocamento": [
-    47,
-    -31,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_347",
-   "nome": "rsb_bondinho_347",
-   "descricao": "rsb_bondinho: tile +48,-31 do centro, andar 10",
-   "deslocamento": [
-    48,
-    -31,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_348",
-   "nome": "rsb_bondinho_348",
-   "descricao": "rsb_bondinho: tile +36,-29 do centro, andar 10",
-   "deslocamento": [
-    36,
-    -29,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_349",
-   "nome": "rsb_bondinho_349",
-   "descricao": "rsb_bondinho: tile +37,-29 do centro, andar 10",
-   "deslocamento": [
-    37,
-    -29,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_350",
-   "nome": "rsb_bondinho_350",
-   "descricao": "rsb_bondinho: tile +38,-29 do centro, andar 10",
-   "deslocamento": [
-    38,
-    -29,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_351",
-   "nome": "rsb_bondinho_351",
-   "descricao": "rsb_bondinho: tile +36,-28 do centro, andar 10",
-   "deslocamento": [
-    36,
-    -28,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_352",
-   "nome": "rsb_bondinho_352",
-   "descricao": "rsb_bondinho: tile +37,-28 do centro, andar 10",
-   "deslocamento": [
-    37,
-    -28,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_353",
-   "nome": "rsb_bondinho_353",
-   "descricao": "rsb_bondinho: tile +38,-28 do centro, andar 10",
-   "deslocamento": [
-    38,
-    -28,
-    10
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_354",
-   "nome": "rsb_bondinho_354",
-   "descricao": "rsb_bondinho: tile +45,-32 do centro, andar 11",
-   "deslocamento": [
-    45,
-    -32,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_355",
-   "nome": "rsb_bondinho_355",
-   "descricao": "rsb_bondinho: tile +46,-32 do centro, andar 11",
-   "deslocamento": [
-    46,
-    -32,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_356",
-   "nome": "rsb_bondinho_356",
-   "descricao": "rsb_bondinho: tile +47,-32 do centro, andar 11",
-   "deslocamento": [
-    47,
-    -32,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_357",
-   "nome": "rsb_bondinho_357",
-   "descricao": "rsb_bondinho: tile +42,-31 do centro, andar 11",
-   "deslocamento": [
-    42,
-    -31,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_358",
-   "nome": "rsb_bondinho_358",
-   "descricao": "rsb_bondinho: tile +43,-31 do centro, andar 11",
-   "deslocamento": [
-    43,
-    -31,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_359",
-   "nome": "rsb_bondinho_359",
-   "descricao": "rsb_bondinho: tile +44,-31 do centro, andar 11",
-   "deslocamento": [
-    44,
-    -31,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_360",
-   "nome": "rsb_bondinho_360",
-   "descricao": "rsb_bondinho: tile +45,-31 do centro, andar 11",
-   "deslocamento": [
-    45,
-    -31,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_361",
-   "nome": "rsb_bondinho_361",
-   "descricao": "rsb_bondinho: tile +46,-31 do centro, andar 11",
-   "deslocamento": [
-    46,
-    -31,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_362",
-   "nome": "rsb_bondinho_362",
-   "descricao": "rsb_bondinho: tile +47,-31 do centro, andar 11",
-   "deslocamento": [
-    47,
-    -31,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_363",
-   "nome": "rsb_bondinho_363",
-   "descricao": "rsb_bondinho: tile +38,-30 do centro, andar 11",
-   "deslocamento": [
-    38,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_364",
-   "nome": "rsb_bondinho_364",
-   "descricao": "rsb_bondinho: tile +39,-30 do centro, andar 11",
-   "deslocamento": [
-    39,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_365",
-   "nome": "rsb_bondinho_365",
-   "descricao": "rsb_bondinho: tile +40,-30 do centro, andar 11",
-   "deslocamento": [
-    40,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_366",
-   "nome": "rsb_bondinho_366",
-   "descricao": "rsb_bondinho: tile +41,-30 do centro, andar 11",
-   "deslocamento": [
-    41,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_367",
-   "nome": "rsb_bondinho_367",
-   "descricao": "rsb_bondinho: tile +42,-30 do centro, andar 11",
-   "deslocamento": [
-    42,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_368",
-   "nome": "rsb_bondinho_368",
-   "descricao": "rsb_bondinho: tile +43,-30 do centro, andar 11",
-   "deslocamento": [
-    43,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_369",
-   "nome": "rsb_bondinho_369",
-   "descricao": "rsb_bondinho: tile +44,-30 do centro, andar 11",
-   "deslocamento": [
-    44,
-    -30,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_370",
-   "nome": "rsb_bondinho_370",
-   "descricao": "rsb_bondinho: tile +38,-29 do centro, andar 11",
-   "deslocamento": [
-    38,
-    -29,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_371",
-   "nome": "rsb_bondinho_371",
-   "descricao": "rsb_bondinho: tile +39,-29 do centro, andar 11",
-   "deslocamento": [
-    39,
-    -29,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_372",
-   "nome": "rsb_bondinho_372",
-   "descricao": "rsb_bondinho: tile +40,-29 do centro, andar 11",
-   "deslocamento": [
-    40,
-    -29,
-    11
-   ],
-   "props": []
-  },
-  {
-   "peca": "rsb_bondinho_01_373",
-   "nome": "rsb_bondinho_373",
-   "descricao": "rsb_bondinho: tile +41,-29 do centro, andar 11",
-   "deslocamento": [
-    41,
-    -29,
+    -5,
     11
    ],
    "props": []
   }
  ],
  "moveis": [],
- "longe": false
+ "longe": "addon"
 }

@@ -89,7 +89,46 @@ public final class Marcos implements Addon {
         + "  cor = vec4(c, 1.0);\n"
         + "}\n";
 
-    /** Um marco: malha (triângulos) e textura, com o centro em quadrados do mundo. */
+    static final String VERT_L =
+        "#version 330 core\n"
+        + "layout(location = 0) in vec3 aPos;\n"
+        + "uniform mat4 uView;\n"
+        + "uniform mat4 uProj;\n"
+        + "uniform vec3 uOff;\n"
+        + "uniform vec2 uMeio;\n"
+        + "out vec3 vEye;\n"
+        + "flat out float vCentro;\n"
+        + "void main() {\n"
+        + "  vec3 s = vec3(-(aPos.x + uOff.x), aPos.z + uOff.z, -(aPos.y + uOff.y));\n"
+        + "  vec4 e = uView * vec4(s, 1.0);\n"
+        + "  vec4 c = uView * vec4(-uOff.x, uMeio.x + uOff.z, -uOff.y, 1.0);\n"
+        + "  vCentro = -c.z;\n"
+        + "  vEye = e.xyz;\n"
+        + "  gl_Position = uProj * e;\n"
+        + "}\n";
+
+    static final String FRAG_L =
+        "#version 330 core\n"
+        + "in vec3 vEye;\n"
+        + "flat in float vCentro;\n"
+        + "uniform vec4 uCena;\n"
+        + "uniform vec3 uLuz;\n"
+        + "uniform vec3 uCor;\n"
+        + "out vec4 cor;\n"
+        + "void main() {\n"
+        + "  float z = -vEye.z;\n"
+        + "  float n = uCena.x, f = uCena.y;\n"
+        + "  if (z < f * 0.97) {\n"
+        + "    gl_FragDepth = (f / (f - n)) * (1.0 - n / (z * 1.002));\n"
+        + "  } else {\n"
+        + "    float t = clamp((z - vCentro + 60.0) / 120.0, 0.0, 1.0);\n"
+        + "    gl_FragDepth = 1.0 - 1.5e-5 * (1.0 - 0.99 * t);\n"
+        + "  }\n"
+        + "  float nevoa = 1.0 - exp(-max(length(vEye) - 150.0, 0.0) / uLuz.z);\n"
+        + "  cor = vec4(mix(uCor, vec3(0.55, 0.62, 0.72) * uCena.z, nevoa * 0.45), 1.0);\n"
+        + "}\n";
+
+    /** Um marco: malha (triângulos, ou linhas se tex for "-") e textura, com o centro em quadrados do mundo. */
     static final class Obj {
         String bin, tex;
         double ax, ay;
@@ -101,12 +140,13 @@ public final class Marcos implements Addon {
         int n;
         float alto = 30f;
         double lift;
+        boolean linhas;
     }
 
     AddonContext ctx;
     Registration reg;
     volatile Obj[] objs = new Obj[0];
-    GpuProgram prog;
+    GpuProgram prog, progL;
     boolean avisou;
 
     @Override
@@ -138,8 +178,9 @@ public final class Marcos implements Addon {
         int k = 0;
         for (String l : linhas) {
             String[] p = l.trim().split("\\s+");
-            if (p.length < 5 || !p[0].equals("tri")) continue;
+            if (p.length < 5 || !(p[0].equals("tri") || p[0].equals("lin"))) continue;
             final Obj o = new Obj();
+            o.linhas = p[0].equals("lin");
             o.bin = p[1];
             o.tex = p[2];
             o.ax = Double.parseDouble(p[3]);
@@ -148,9 +189,10 @@ public final class Marcos implements Addon {
             ctx.assets().data().read(o.bin).then(new Consumer<byte[]>() {
                 @Override
                 public void accept(byte[] b) {
-                    o.verts = floats(b);
+                    o.verts = floats(b, o.linhas ? 3 : 8);
                 }
             });
+            if (o.linhas) continue;
             ctx.assets().data().read(o.tex).then(new Consumer<byte[]>() {
                 @Override
                 public void accept(byte[] b) {
@@ -163,9 +205,9 @@ public final class Marcos implements Addon {
         objs = fim;
     }
 
-    static float[] floats(byte[] b) {
+    static float[] floats(byte[] b, int por) {
         int n = le(b, 0);
-        float[] f = new float[n * 8];
+        float[] f = new float[n * por];
         for (int i = 0; i < f.length; i++) f[i] = Float.intBitsToFloat(le(b, 4 + i * 4));
         return f;
     }
@@ -181,6 +223,7 @@ public final class Marcos implements Addon {
         FrameView fv = dc.view();
         Vec3 cam = fv.sceneOrigin();
         if (prog == null) prog = g.program(VERT, FRAG);
+        if (progL == null) progL = g.program(VERT_L, FRAG_L);
         float[] P = fv.projection().clone();
         float nPerto = P[14] / (P[10] - 1f), fLonge = P[14] / (P[10] + 1f);
         float F = 200000f;
@@ -191,18 +234,24 @@ public final class Marcos implements Addon {
         prog.set("uCena", nPerto, fLonge, 1.0f, 0f);
         prog.set("uSol", -0.38f, 0.83f, 0.41f);
         prog.set("uLuz", 0.45f, 0.75f, 2600f);
+        progL.setMatrix("uView", fv.view());
+        progL.setMatrix("uProj", P);
+        progL.set("uCena", nPerto, fLonge, 1.0f, 0f);
+        progL.set("uLuz", 0.45f, 0.75f, 2600f);
+        progL.set("uCor", 0.035f, 0.035f, 0.04f);
         for (Obj o : os) {
             if (o.mesh == null) {
                 float[] v = o.verts;
                 Picture pic = o.pic;
-                if (v == null || pic == null) continue;
-                o.n = v.length / 8;
+                if (v == null || (pic == null && !o.linhas)) continue;
+                int por = o.linhas ? 3 : 8;
+                o.n = v.length / por;
                 float alto = 0f;
-                for (int i = 2; i < v.length; i += 8) alto = Math.max(alto, v[i]);
+                for (int i = 2; i < v.length; i += por) alto = Math.max(alto, v[i]);
                 o.alto = alto;
                 o.buf = g.buffer(v.length * 4).upload(v);
-                o.mesh = g.mesh(o.buf, 3, 3, 2);
-                o.gtex = g.texture(pic);
+                o.mesh = o.linhas ? g.mesh(o.buf, 3) : g.mesh(o.buf, 3, 3, 2);
+                if (!o.linhas) o.gtex = g.texture(pic);
                 o.verts = null;
             }
             try {
@@ -214,11 +263,16 @@ public final class Marcos implements Addon {
                     System.out.println("[RSB Marcos] relevo indisponivel aqui: " + e);
                 }
             }
-            prog.set("uOff", (float) (o.ax - cam.x()), (float) (o.ay - cam.y()),
-                     (float) ((o.lift - cam.z()) * RAIZ6));
-            prog.set("uMeio", o.alto * 0.5f, 0f);
-            prog.texture("uTex", 0, o.gtex);
-            g.draw(prog, o.mesh, Primitive.TRIANGLES, 0, o.n);
+            GpuProgram pr = o.linhas ? progL : prog;
+            pr.set("uOff", (float) (o.ax - cam.x()), (float) (o.ay - cam.y()),
+                   (float) ((o.lift - cam.z()) * RAIZ6));
+            pr.set("uMeio", o.alto * 0.5f, 0f);
+            if (o.linhas) {
+                g.draw(pr, o.mesh, Primitive.LINES, 0, o.n);
+            } else {
+                pr.texture("uTex", 0, o.gtex);
+                g.draw(pr, o.mesh, Primitive.TRIANGLES, 0, o.n);
+            }
         }
     }
 }

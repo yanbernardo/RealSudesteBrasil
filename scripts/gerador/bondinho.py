@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 
@@ -46,8 +47,9 @@ ANDAR = math.sqrt(6)
 NOME = "rsb_bondinho"
 
 # estações (lat, lon reais) e onde procurar o topo do relevo em volta (tiles); a 1ª é o centro do marco
+# Pedido do usuário (05/12/2026): sem a estação da Praia Vermelha (e sem a favela ao lado); só a
+# ligação entre os dois morros.
 ESTACOES = [
-    {"nome": "Praia Vermelha", "lat": -22.95466, "lon": -43.16634, "busca": 0},
     {"nome": "Morro da Urca", "lat": -22.95218, "lon": -43.16330, "busca": 7},
     {"nome": "Pão de Açúcar", "lat": -22.94880, "lon": -43.15570, "busca": 5},
 ]
@@ -62,7 +64,7 @@ CABINE = (0.8, 0.65, 0.8)   # comprimento (ao longo do cabo), largura, altura
 FOLGA_MIN = 2.0       # o cabo passa pelo menos isto (quadrados) acima do chão fora das estações
 BASE_ISO = 0.15       # piso das estações acima do chão no isométrico (e mínimo no 3D)
 CABINE_DESCE = 0.9  # do cabo ao teto da cabine
-CABINES_T = [(0.25, 0.5), (0.35, 0.65)]   # onde ficam as duas cabines de cada vão (fração do vão);
+CABINES_T = [(0.35, 0.65)]   # onde ficam as duas cabines de cada vão (fração do vão);
 #  no 1º vão a encosta da Urca sobe perto do cabo: cabines mais perto da praia
 
 # paleta (u, v no centro de cada pixel de uma imagem 4 x 2)
@@ -198,29 +200,36 @@ def montar(lots: Path, cfg: dict, saida: Path) -> dict:
     # ---------------------------------------------------------------- estações
     # bloco cheio em cada tile (sem frestas entre os tiles), faixa de janelas nos tiles da borda,
     # teto com beiral; cada coluna sobe do chão do seu tile até o piso
-    for e in est:
+    # K88 (usuário, 05/12/2026: "estações aparecendo bugadas"): cada estação é um prédio inteiro (não mais
+    # uma coluna por tile). No 3D, base de pedra que entra no morro até abaixo do chão mais baixo do pé,
+    # corpo branco, faixa de janelas, boca escura do lado do cabo e laje com beiral. As alturas do 3D são
+    # as de verdade (o addon rsb-marcos do Viewpoint desenha o bondinho inteiro de uma vez).
+    for i, e in enumerate(est):
         x, y = e["tile"]
-        topo = e["piso"] + ALTURA_EST
-        for dx in range(-MEIO, MEIO + 1):
-            for dy in range(-MEIO, MEIO + 1):
-                tx, ty = x + dx, y + dy
-                t = T(tx, ty)
-                mx, my = mod(tx, ty)
-                # 3D: cada coluna do chão do seu tile até o piso comum; isométrico (chão plano): igual
-                # em todos os tiles, com o piso a BASE_ISO do chão
-                for M, p0, tp in ((m3d, max(e["piso"] - t, 0) + BASE_ISO, topo - t),
-                                  (iso, BASE_ISO, BASE_ISO + ALTURA_EST)):
-                    M.caixa(mx, my, 0, mx + 1, my + 1, p0, "base")
-                    M.caixa(mx, my, p0, mx + 1, my + 1, tp, "parede")
-                    if max(abs(dx), abs(dy)) == MEIO:
-                        ex = 0.03
-                        M.caixa(mx - ex * (dx < 0), my - ex * (dy < 0), p0 + 0.7,
-                                mx + 1 + ex * (dx > 0), my + 1 + ex * (dy > 0), tp - 0.45, "janela")
-                    bx = 0.12
-                    M.caixa(mx - bx * (dx == -MEIO), my - bx * (dy == -MEIO), tp,
-                            mx + 1 + bx * (dx == MEIO), my + 1 + bx * (dy == MEIO), tp + TETO, "teto")
+        outro = est[1 - i] if len(est) > 1 else e
+        dx_c, dy_c = outro["tile"][0] - x, outro["tile"][1] - y
+        x0, y0 = mod(x - MEIO, y - MEIO)
+        x1, y1 = mod(x + MEIO + 1, y + MEIO + 1)
+        chao = min(T(x + dx, y + dy) for dx in range(-MEIO, MEIO + 1) for dy in range(-MEIO, MEIO + 1))
+        for M, base, p0 in ((m3d, chao - 1.0, e["piso"]), (iso, 0.0, BASE_ISO)):
+            tp = p0 + ALTURA_EST
+            M.caixa(x0 - 0.06, y0 - 0.06, base, x1 + 0.06, y1 + 0.06, p0, "base")
+            M.caixa(x0 + 0.08, y0 + 0.08, p0, x1 - 0.08, y1 - 0.08, tp, "parede")
+            ex = 0.03
+            M.caixa(x0 + 0.08 - ex, y0 + 0.08 - ex, p0 + 0.75, x1 - 0.08 + ex, y1 - 0.08 + ex, p0 + 1.55, "janela")
+            # boca do cabo, no lado que olha para a outra estação
+            cx_m, cy_m = mod(x + 0.5, y + 0.5)
+            if abs(dx_c) >= abs(dy_c):
+                xf = x1 - 0.08 if dx_c > 0 else x0 + 0.08
+                M.caixa(xf - 0.05, cy_m - 0.6, p0 + 0.35, xf + 0.05, cy_m + 0.6, tp - 0.25, "carro")
+            else:
+                yf = y1 - 0.08 if dy_c > 0 else y0 + 0.08
+                M.caixa(cx_m - 0.6, yf - 0.05, p0 + 0.35, cx_m + 0.6, yf + 0.05, tp - 0.25, "carro")
+            M.caixa(x0 - 0.2, y0 - 0.2, tp, x1 + 0.2, y1 + 0.2, tp + TETO, "teto")
+            M.caixa(x0 + 0.5, y0 + 0.5, tp + TETO, x1 - 0.5, y1 - 0.5, tp + TETO + 0.35, "teto")
     # ---------------------------------------------------------------- cabos e cabines
     cabines = []
+    linhas3d = []
     folga_iso, folga_3d = 1e9, (1e9,)
     for i in range(len(est) - 1):
         a, b = est[i], est[i + 1]
@@ -256,7 +265,8 @@ def montar(lots: Path, cfg: dict, saida: Path) -> dict:
                 q0, q1 = ponto(t0), ponto(t1)
                 meio = ponto((t0 + t1) / 2)
                 h = T(math.floor(meio[0]), math.floor(meio[1]))        # tile deste pedaço
-                m3d.tubo((*mod(q0[0], q0[1]), q0[2] - h), (*mod(q1[0], q1[1]), q1[2] - h), CABO_R, "cabo")
+                m3d.tubo((*mod(q0[0], q0[1]), q0[2]), (*mod(q1[0], q1[1]), q1[2]), CABO_R, "cabo")
+                linhas3d.append(((*mod(q0[0], q0[1]), q0[2]), (*mod(q1[0], q1[1]), q1[2])))
                 iso.tubo((*mod(q0[0], q0[1]), ziso(q0, t0)), (*mod(q1[0], q1[1]), ziso(q1, t1)), CABO_R, "cabo")
                 folga_iso = min(folga_iso, ziso(meio, (t0 + t1) / 2))
                 folga_3d = min(folga_3d, (round(meio[2] - h, 2), math.floor(meio[0]), math.floor(meio[1]), round((t0 + t1) / 2, 3), i))
@@ -270,7 +280,7 @@ def montar(lots: Path, cfg: dict, saida: Path) -> dict:
             ang = math.atan2(d[1], d[0])
             cl, cw, ch = CABINE
             ca, sa = math.cos(ang), math.sin(ang)
-            for M, h in ((m3d, T(tx, ty)), (iso, c[2] - ziso(c, melhor))):
+            for M, h in ((m3d, 0.0), (iso, c[2] - ziso(c, melhor))):
                 topo = c[2] - CABINE_DESCE - h
                 # caixa da cabine girada ao longo do cabo (cabe no tile: diagonal < 1)
                 base = len(M.v)
@@ -290,6 +300,9 @@ def montar(lots: Path, cfg: dict, saida: Path) -> dict:
     iso.gravar(saida)
     m3d.gravar(saida, f"{NOME}_3d")
     info = {"estacoes": est, "centro_tiles": [ax, ay], "cabines": cabines,
+            "chao_centro": round(T(ax, ay), 3), "cabos_3d": [[list(map(lambda v: round(v, 4), a_)),
+                                                             list(map(lambda v: round(v, 4), b_))]
+                                                            for a_, b_ in linhas3d],
             "cabo_menor_altura": {"isometrico": round(folga_iso, 2), "3d": folga_3d, "vaos": folgas},
             "vertices": len(iso.v), "faces": len(iso.f),
             "altura_max_no_modelo": round(max(v[2] for v in iso.v), 1),
@@ -380,7 +393,7 @@ def modelos_3d(saida: Path, pecas: Path) -> dict:
         base = (p["i"], p["j"], p["k"] * ANDAR)
         lin = [f"# {NOME}_{p['n']} (versão 3D, scripts/gerador/bondinho.py): tile {p['i']:+d},{p['j']:+d}, andar {p['k']}",
                f"mtllib {NOME}.mtl", f"o {NOME}_{p['n']}", f"usemtl {NOME}"]
-        lista = coluna.get(c, []) if dono.get(c) is p else []
+        lista = []   # K88: no Viewpoint o addon rsb-marcos desenha o bondinho inteiro; as peças ficam vazias
         if not lista:
             # triângulo minúsculo, por dentro do cabo/telhado
             lin += ["v 0 0 0.5", "v 0.001 0 0.5", "v 0 0.001 0.5", "vt 0.125 0.75", "vn 0 0 1", "f 1/1/1 2/1/1 3/1/1"]
@@ -409,8 +422,14 @@ def modelos_3d(saida: Path, pecas: Path) -> dict:
     ax, ay = b["centro_tiles"]
     info["solidos"] = sorted([e["tile"][0] - ax + dx, e["tile"][1] - ay + dy] for e in b["estacoes"]
                              for dx in range(-MEIO, MEIO + 1) for dy in range(-MEIO, MEIO + 1))
-    info["longe"] = False
+    info["longe"] = "addon"
     (pecas / "pecas.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    # K88: o bondinho inteiro, com as alturas de verdade, para o addon rsb-marcos (scripts/addon_marcos.py)
+    vp = RAIZ / "kits" / "viewpoint" / "rsb_marcos"
+    shutil.copy2(saida / f"{NOME}_3d.obj", vp / f"addon_{NOME}.obj")
+    (vp / f"addon_{NOME}.json").write_text(json.dumps(
+        {"centro_tiles": b["centro_tiles"], "chao_centro": b["chao_centro"], "cabos": b["cabos_3d"]},
+        ensure_ascii=False), encoding="utf-8")
     return {"pecas": len(info["pecas"]), "colunas": len(coluna), "colunas_sem_peca": sem_peca,
             "solidos": len(info["solidos"])}
 

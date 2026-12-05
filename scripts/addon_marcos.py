@@ -99,6 +99,24 @@ def malha_marco(folha: Path, pacote: Path) -> list[float]:
     return out
 
 
+def malha_obj(arq: Path, dz: float) -> list[float]:
+    """Triângulos de um .obj inteiro (X leste, Y sul, Z cima, origem no centro do marco), Z somado a dz."""
+    v, vt, vn, tris = _obj(arq)
+    out: list[float] = []
+    for tri in tris:
+        a, b, c = (v[i[0]] for i in tri)
+        n = ((b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]),
+             (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]),
+             (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
+        ln = math.sqrt(sum(x * x for x in n)) or 1.0
+        n = tuple(x / ln for x in n)
+        for i in tri:
+            x, y, z = v[i[0]]
+            u, w = vt[i[1]] if i[1] is not None and i[1] < len(vt) else (0.0, 0.0)
+            out += [x, y, z + dz, *n, u, w]
+    return out
+
+
 def dados(marcos: list[dict], pasta: Path) -> list[str]:
     """Grava os .bin e as texturas em pasta; devolve as linhas do marcos.txt."""
     linhas = []
@@ -111,13 +129,28 @@ def dados(marcos: list[dict], pasta: Path) -> list[str]:
         if d.get("longe") != "addon":
             continue
         pacote = RAIZ / "kits" / "viewpoint" / "rsb_marcos"
-        f = malha_marco(folha, pacote)
         nome = d.get("marco") or m["modelo"]
+        cx, cy = m["centro_tiles"]
+        extra = pacote / f"addon_{nome}.obj"
+        cabos = []
+        if extra.exists():
+            # K88: o modelo inteiro com as alturas de verdade (bondinho.py), contadas do chão do centro
+            meta = json.loads((pacote / f"addon_{nome}.json").read_text(encoding="utf-8"))
+            f = malha_obj(extra, -float(meta["chao_centro"]))
+            cx, cy = meta["centro_tiles"]
+            for a_, b_ in meta.get("cabos", []):
+                cabos += [a_[0], a_[1], a_[2] - meta["chao_centro"], b_[0], b_[1], b_[2] - meta["chao_centro"]]
+        else:
+            f = malha_marco(folha, pacote)
         (pasta / f"{nome}.bin").write_bytes(struct.pack("<i", len(f) // 8) + struct.pack(f"<{len(f)}f", *f))
         tex = pacote / f"{nome}.png"
         shutil.copy2(tex, pasta / tex.name)
-        cx, cy = m["centro_tiles"]
         linhas.append(f"tri {nome}.bin {tex.name} {cx + 0.5} {cy + 0.5}")
+        if cabos:
+            # fios: linhas de 1 pixel, que não somem de longe (o tubo do modelo fica fino demais)
+            (pasta / f"{nome}_fios.bin").write_bytes(struct.pack("<i", len(cabos) // 3)
+                                                     + struct.pack(f"<{len(cabos)}f", *cabos))
+            linhas.append(f"lin {nome}_fios.bin - {cx + 0.5} {cy + 0.5}")
     return linhas
 
 
@@ -159,7 +192,7 @@ def instalar(media: Path, marcos: list[dict]) -> int:
         "data=data\n"
         "draw.gpuMiB=48\n"
         "author=Real Sudeste Brasil\n"
-        "description=Cristo Redentor com o modelo 3D bom em qualquer distancia.\n", encoding="utf-8")
+        "description=Cristo Redentor e bondinho do Pao de Acucar bonitos em qualquer distancia.\n", encoding="utf-8")
     return len(linhas)
 
 

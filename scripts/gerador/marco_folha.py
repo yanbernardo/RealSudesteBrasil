@@ -93,13 +93,13 @@ def montar(pasta: Path, textura_vp: Path, folha: str, pacote: str = "rsb_marcos"
     Image.fromarray(out, "RGBA").save(kit / f"{folha}.png")
     man = {"folha": folha, "tipo": "objeto", "estilo": estilo_pz.ESTILO, "marco": nome,
            "frente": info["frente"], "andares": info["andares"], "pecas": man_pecas, "moveis": []}
-    if info.get("longe") is False:      # sem coluna no mundo distante do Viewpoint (marco_longe.py)
-        man["longe"] = False
+    if "longe" in info:   # False = sem coluna de longe; "addon" = o addon rsb-marcos desenha (K87)
+        man["longe"] = info["longe"]
     antigo = kit / f"{folha}.json"
     if antigo.exists():   # ajustes de longe (marco_longe.py) feitos à mão ficam
         velho = json.loads(antigo.read_text(encoding="utf-8"))
         for k in ("cor_longe", "nucleo_longe", "bracos_longe", "longe"):
-            if k in velho:
+            if k in velho and k not in man:
                 man[k] = velho[k]
     (kit / f"{folha}.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
 

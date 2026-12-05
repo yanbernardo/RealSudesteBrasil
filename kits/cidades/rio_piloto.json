@@ -123,7 +123,6 @@
   "favelas": [
     {"nome": "Santa Marta", "centro_tiles": [69681, 65992], "raio": 24},
     {"nome": "Tabajaras e Cabritos", "centro_tiles": [69704, 66094], "raio": 20},
-    {"nome": "Babilonia e Chapeu Mangueira", "centro_tiles": [69858, 66091], "raio": 20},
     {"nome": "Pavao-Pavaozinho e Cantagalo", "centro_tiles": [69668, 66223], "raio": 26},
     {"nome": "Vidigal", "centro_tiles": [69386, 66326], "raio": 28},
     {"nome": "Rocinha (borda)", "centro_tiles": [69308, 66285], "raio": 30},
@@ -336,8 +335,8 @@
      "_modelo": "Folha de peças do marco em 3D (kits/tiles/<modelo>.json, feita por scripts/gerador/marco_folha.py): o marcos.py põe cada peça no tile e no andar do seu deslocamento a partir de centro_tiles; o Viewpoint troca cada peça pelo pedaço do modelo 3D.",
      "modelo": "rsb_cristo_01",
      "reserva_tipo": "forest"},
-    {"nome": "Bondinho do Pão de Açúcar", "tipo": "cenario", "centro_tiles": [69869, 66046],
-     "_bondinho": "Só cenário (usuário, 04/12/2026; D-28): 3 estações (Praia Vermelha, Morro da Urca, Pão de Açúcar), cabos e 4 cabines paradas, sem embarque. Modelo, peças e folha feitos por scripts/gerador/bondinho.py (as estações saem do relevo: ao mudar o relevo, refazer e copiar aqui o centro_tiles do saida/marcos/bondinho/modelo/bondinho.json = estação da Praia Vermelha). O marcos.py só carimba as peças; sem reserva nem coluna de longe.",
+    {"nome": "Bondinho do Pão de Açúcar", "tipo": "cenario", "centro_tiles": [69883, 66020],
+     "_bondinho": "Só cenário (usuário, 04/12/2026; D-28). Só a ligação Morro da Urca – Pão de Açúcar (usuário, 05/12/2026: sem a estação da Praia Vermelha e sem a favela ao lado): 2 estações inteiras, cabos e 2 cabines paradas, sem embarque. No Viewpoint quem desenha é o addon rsb-marcos (K88). Modelo, peças e folha feitos por scripts/gerador/bondinho.py (as estações saem do relevo: ao mudar o relevo, refazer e copiar aqui o centro_tiles do saida/marcos/bondinho/modelo/bondinho.json = estação da Urca). O marcos.py só carimba as peças; sem reserva nem coluna de longe.",
      "modelo": "rsb_bondinho_01"}
   ],
   "_vias_extras": "Vias que não entram pela classe (vias.json só tem primary/secondary/tertiary), mas levam a um marco. Arquivo tirado do extrato local com scripts/dados/extrair_pbf.py. 'ate_marco' = a via para na entrada da plataforma desse marco e a ponta fica sem saída de propósito. Com 'pontos' (tiles do mundo), o traçado é desenhado à mão em retas e curvas de 45° (usuário, 03/12/2026: o traçado real da subida, a 1:15, virava uma bolha de asfalto); com 'ate_marco', a ponta final fica sem saída. Tipo 'service' (4 tiles de asfalto, sem calçada): no modo de ruas 2 do KnoxMap, 'residential' sai com 6 de pista e calçadas, 12 tiles ao todo.",

@@ -1,4 +1,4 @@
-# rsb_bondinho_151 (versão 3D, scripts/gerador/bondinho.py): tile -1,-2, andar 1
+# rsb_bondinho_151 (versão 3D, scripts/gerador/bondinho.py): tile +10,-2, andar 4
 mtllib rsb_bondinho.mtl
 o rsb_bondinho_151
 usemtl rsb_bondinho
