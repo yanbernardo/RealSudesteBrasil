@@ -45,7 +45,7 @@ ESTADOS = ((0, "fechada"), (2, "aberta"), (4, "quebrada"), (6, "sem_vidro"))
 K = 2.0                                  # a face voltada para a câmera recebe metade da luz: compensa
 
 
-def desenho(face, base, estado, vao, seed=0):
+def desenho(face, base, estado, vao, seed=0, so_moldura=False):
     """Janela no vão comum (u0..u1 ao longo da parede, z0..z1 em px do molde)."""
     _nome, cor_cx, cor_ven = TIPOS[base]
     a, b, z0, z1 = vao
@@ -70,6 +70,8 @@ def desenho(face, base, estado, vao, seed=0):
             c.caixa(d0, u0, z0_, d1, u1, z1_, cor, brilho=brilho, faces=("x1", "topo"), tex=tex)
 
     def vidro(u0, u1, d, quebrado=False):
+        if so_moldura:
+            return
         if not quebrado:
             cx(u0, u1, d, d + 0.006, za, zb, None, 0.9, tex_vidro)
             return
@@ -146,7 +148,9 @@ def janelas(defs: dict, vao, saida: Path) -> dict:
         for desloc, estado in ESTADOS:
             for j, face in enumerate(("W", "N")):
                 i = base + desloc + j
-                img.alpha_composite(desenho(face, base, estado, vao, seed=i), ((i % 8) * 128, (i // 8) * 256))
+                d = kc.vidro_translucido(desenho(face, base, estado, vao, seed=i),
+                                      desenho(face, base, estado, vao, seed=i, so_moldura=True))
+                img.alpha_composite(d, ((i % 8) * 128, (i // 8) * 256))
                 props = [[k, v] for k, v in (defs[MOLDE]["pecas"][desloc + j] or []) if k != "SnowTile"]
                 props = [[k, "Correr" if k == "GroupName" else v] for k, v in props]
                 pecas[i] = {"peca": f"{NOME}_{i}", "nome": f"janela {nome_t} {estado} {face}",

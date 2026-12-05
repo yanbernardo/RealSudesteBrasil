@@ -478,7 +478,7 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_01_008"/>
-   <tile x="1" y="0" name="location_business_office_generic_01_009"/>
+   <tile x="1" y="0" name="location_business_office_generic_01_010"/>
   </entry>
  </furniture>
  <furniture>
@@ -721,7 +721,7 @@
   <object type="door" FrameTile="5" x="7" y="12" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="7" y="7" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="5" y="12" dir="W" Tile="4"/>
-  <object type="door" FrameTile="5" x="2" y="13" dir="W" Tile="4"/>
+  <object type="door" FrameTile="5" x="2" y="12" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="12" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="1" y="10" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="5" y="9" dir="W" Tile="4"/>
@@ -746,7 +746,7 @@
   <object type="furniture" FurnitureTiles="31" orient="W" x="7" y="10"/>
   <object type="furniture" FurnitureTiles="3" orient="E" x="11" y="7"/>
   <object type="furniture" FurnitureTiles="6" orient="W" x="10" y="7"/>
-  <object type="furniture" FurnitureTiles="5" orient="W" x="7" y="7"/>
+  <object type="furniture" FurnitureTiles="5" orient="W" x="7" y="8"/>
   <object type="furniture" FurnitureTiles="4" orient="N" x="9" y="6"/>
   <object type="furniture" FurnitureTiles="22" orient="N" x="7" y="6"/>
   <object type="furniture" FurnitureTiles="31" orient="E" x="11" y="6"/>
@@ -780,7 +780,7 @@
   <object type="furniture" FurnitureTiles="28" orient="S" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="28" orient="S" x="4" y="4"/>
   <object type="furniture" FurnitureTiles="28" orient="S" x="3" y="1"/>
-  <object type="stairs" x="6" y="9" dir="N" Tile="14"/>
+  <object type="stairs" x="6" y="8" dir="N" Tile="14"/>
   <rooms>
 0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,

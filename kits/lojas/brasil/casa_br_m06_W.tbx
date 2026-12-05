@@ -482,7 +482,7 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_01_008"/>
-   <tile x="1" y="0" name="location_business_office_generic_01_009"/>
+   <tile x="1" y="0" name="location_business_office_generic_01_010"/>
   </entry>
  </furniture>
  <furniture>
@@ -725,14 +725,12 @@
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="7" y="0" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="5" orient="E" x="9" y="5"/>
   <object type="furniture" FurnitureTiles="6" orient="W" x="6" y="5"/>
-  <object type="furniture" FurnitureTiles="3" orient="W" x="4" y="5"/>
+  <object type="furniture" FurnitureTiles="3" orient="W" x="4" y="3"/>
   <object type="furniture" FurnitureTiles="4" orient="N" x="5" y="3"/>
   <object type="furniture" FurnitureTiles="31" orient="N" x="4" y="3"/>
-  <object type="furniture" FurnitureTiles="11" orient="E" x="9" y="2"/>
-  <object type="furniture" FurnitureTiles="27" orient="E" x="8" y="2"/>
-  <object type="furniture" FurnitureTiles="12" orient="E" x="9" y="1"/>
-  <object type="furniture" FurnitureTiles="13" orient="E" x="9" y="0"/>
-  <object type="furniture" FurnitureTiles="32" orient="E" x="9" y="1"/>
+  <object type="furniture" FurnitureTiles="27" orient="E" x="9" y="2"/>
+  <object type="furniture" FurnitureTiles="11" orient="E" x="9" y="1"/>
+  <object type="furniture" FurnitureTiles="12" orient="E" x="9" y="0"/>
   <object type="furniture" FurnitureTiles="32" orient="E" x="9" y="0"/>
   <object type="furniture" FurnitureTiles="10" orient="N" x="6" y="0"/>
   <object type="furniture" FurnitureTiles="8" orient="E" x="7" y="1"/>
@@ -744,7 +742,7 @@
   <object type="furniture" FurnitureTiles="25" orient="W" x="1" y="0"/>
   <object type="furniture" FurnitureTiles="28" orient="E" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="28" orient="E" x="3" y="3"/>
-  <object type="stairs" x="6" y="7" dir="W" Tile="16"/>
+  <object type="stairs" x="5" y="7" dir="W" Tile="16"/>
   <rooms>
 0,0,0,0,3,3,2,2,2,2,
 0,0,0,0,3,3,2,2,2,2,

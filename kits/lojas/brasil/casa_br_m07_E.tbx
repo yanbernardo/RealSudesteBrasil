@@ -482,7 +482,7 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_01_008"/>
-   <tile x="1" y="0" name="location_business_office_generic_01_009"/>
+   <tile x="1" y="0" name="location_business_office_generic_01_010"/>
   </entry>
  </furniture>
  <furniture>
@@ -728,15 +728,13 @@
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="2" y="0" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="5" orient="W" x="0" y="5"/>
   <object type="furniture" FurnitureTiles="6" orient="W" x="3" y="5"/>
-  <object type="furniture" FurnitureTiles="3" orient="E" x="5" y="5"/>
+  <object type="furniture" FurnitureTiles="3" orient="E" x="5" y="3"/>
   <object type="furniture" FurnitureTiles="4" orient="N" x="4" y="3"/>
   <object type="furniture" FurnitureTiles="33" orient="W" x="0" y="6"/>
   <object type="furniture" FurnitureTiles="31" orient="N" x="5" y="3"/>
-  <object type="furniture" FurnitureTiles="11" orient="W" x="0" y="2"/>
-  <object type="furniture" FurnitureTiles="27" orient="W" x="1" y="2"/>
-  <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="1"/>
-  <object type="furniture" FurnitureTiles="13" orient="W" x="0" y="0"/>
-  <object type="furniture" FurnitureTiles="32" orient="W" x="0" y="1"/>
+  <object type="furniture" FurnitureTiles="27" orient="W" x="0" y="2"/>
+  <object type="furniture" FurnitureTiles="11" orient="W" x="0" y="1"/>
+  <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="32" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="10" orient="N" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="8" orient="W" x="2" y="1"/>
@@ -747,7 +745,7 @@
   <object type="furniture" FurnitureTiles="26" orient="E" x="9" y="3"/>
   <object type="furniture" FurnitureTiles="28" orient="W" x="9" y="0"/>
   <object type="furniture" FurnitureTiles="28" orient="W" x="6" y="3"/>
-  <object type="stairs" x="1" y="7" dir="W" Tile="16"/>
+  <object type="stairs" x="0" y="7" dir="W" Tile="16"/>
   <rooms>
 2,2,2,2,3,3,0,0,0,0,
 2,2,2,2,3,3,0,0,0,0,

@@ -19,6 +19,9 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   faixas_pedestre     faixas do KnoxMap desligadas (U46)
   quintal_proprio     casa brasileira e favela sem caixa de correio e canteiro do KnoxMap (K74)
   emendas_parede      paredes do Kit Brasil sem listra na emenda entre peças (K78)
+  pecas_sem_imagem    toda peça usada tem imagem nos pacotes do jogo ou do Kit Brasil (K82)
+  plantas_desenhadas  plantas do Kit Brasil e da Candelária: pé de escada livre, nada na frente de porta,
+                      pia/fogão encostados, quarto com cama, peça proibida ou sem imagem (K79, K81, K83)
   teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
   minimos             contagens mínimas do arquivo do mapa
   variacao            contagens que caíram muito desde a última conferência (aviso)
@@ -228,6 +231,28 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     linhas_ce = [l for l in saida_ce.getvalue().splitlines() if not l.endswith(": ok")]
     R.add("emendas_parede", "falha" if ruim else "ok",
           "; ".join(linhas_ce) if ruim else "paredes do Kit Brasil sem listra na emenda entre peças")
+
+    # K82: peça sem imagem (na lista do jogo mas fora dos pacotes) vira "?" vermelho no jogo
+    import conferir_imagens as CI
+    sem_img = CI.sem_imagem(lots)
+    R.add("pecas_sem_imagem", "falha" if sem_img else "ok",
+          (f"{len(sem_img)} peças sem imagem no jogo nem no Kit Brasil" if sem_img
+           else "toda peça usada tem imagem"), exemplos=sem_img[:10])
+
+    # K79/K81/K82/K83: plantas desenhadas à mão (escada, ambiente com sentido, peça sem imagem).
+    # Parede "solta" é só aviso: a nave e as torres da Candelária e o CIEP têm parede alta de propósito.
+    import conferir_tbx as CT
+    graves, avisos_t = {}, 0
+    plantas = sorted((RAIZ / "kits" / "lojas" / "brasil").glob("*.tbx")) + [RAIZ / "kits" / "marcos" / "candelaria_E.tbx"]
+    for arq in plantas:
+        pr = CT.conferir(arq)
+        g = [p for p in pr if " solta em " not in p]
+        avisos_t += len(pr) - len(g)
+        if g:
+            graves[arq.name] = g[:3]
+    R.add("plantas_desenhadas", "falha" if graves else "ok",
+          f"{len(plantas)} plantas desenhadas; " + (f"{len(graves)} com problema" if graves else "escadas, ambientes e peças certos")
+          + (f" ({avisos_t} paredes altas sem cômodo, de propósito)" if avisos_t else ""), exemplos=dict(list(graves.items())[:5]))
 
     # U41: estacionamento ligado à pista
     if cfg.get("saidasEstacionamento"):

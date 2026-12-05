@@ -114,7 +114,7 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     sala(0, "livingroom", 7, 6, 5, 2, tacos, branco)               # sala de TV
     p.escada(0, 5, 2, escada)                                      # sobe para o norte; chega em (5, 1)
 
-    for x, y, d in ((6, 8, "N"), (2, 4, "N"), (5, 1, "W"), (5, 6, "W"), (7, 1, "W"), (10, 0, "W"),
+    for x, y, d in ((6, 8, "N"), (2, 4, "N"), (5, 1, "W"), (5, 6, "W"), (7, 1, "W"), (10, 1, "W"),   # serviço longe da bancada (K81)
                     (10, 2, "N"), (10, 4, "N"), (7, 4, "W"), (7, 6, "W")):
         p.porta(0, x, y, d, porta, moldura)
     for x, y, d in ((1, 8, "N"), (3, 8, "N"), (8, 8, "N"), (10, 8, "N"), (0, 1, "W"), (0, 5, "W"),
@@ -132,7 +132,7 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     # estar
     m("sofa", 0, 5, "W")
     m("mesa_centro", 1, 5, "W")
-    m("tv", 4, 6, "E")
+    m("tv", 4, 5, "E")                          # longe da porta do hall (5, 6) (K81)
     m("poltrona", 2, 7, "S")
     m("planta", 4, 7, "S")
     m("interruptor", 0, 7, "W")

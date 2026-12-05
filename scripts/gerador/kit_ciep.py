@@ -321,8 +321,22 @@ def recorte_largo(molde, face, base_ch, Lref, vao, forma, cp, cf):
     return Image.fromarray(im, "RGBA")
 
 
+VIDRO_ALFA = 112      # vidro das janelas do jogo (fixtures_windows_01): opacidade entre 96 e 128
+
+
+def vidro_translucido(com: Image.Image, sem: Image.Image, alfa: int = VIDRO_ALFA) -> Image.Image:
+    """Deixa o vidro semitransparente como o do jogo: o que só aparece no desenho com vidro (e não no
+    só com o caixilho) ganha opacidade `alfa`. O Viewpoint monta a janela a partir desta imagem
+    (viewpoint.world.WindowGlass) e usa a transparência para saber onde é vidro (K80)."""
+    a, b = np.array(com), np.array(sem)
+    so_vidro = (b[..., 3] == 0) & (a[..., 3] > 0)
+    a[..., 3] = np.where(so_vidro, np.minimum(a[..., 3], alfa), a[..., 3])
+    return Image.fromarray(a, "RGBA")
+
+
+
 # ================================================================ janela larga (objeto janela)
-def _janela_larga(face, forma, estado, vao, seed=0):
+def _janela_larga(face, forma, estado, vao, seed=0, so_moldura=False):
     """Janela de vidro limpo no vão largo (pedido do usuário: sem basculante/frestas):
     vidro grande com reflexo, caixilho fino de alumínio (moldura, uma bandeira em cima e
     um montante). estado: inteira, quebrada (buraco no meio, cacos na borda), sem_vidro."""
@@ -352,7 +366,9 @@ def _janela_larga(face, forma, estado, vao, seed=0):
         else:
             c.caixa(d0, u0, z0_, d1, u1, z1_, cor, brilho=brilho, faces=("x1", "topo"),
                     tex=None if tex is None else (lambda A, B, f: tex(A, B, f)))
-    if estado == "inteira":
+    if so_moldura:
+        pass
+    elif estado == "inteira":
         cx(a, b, 0.0, 0.01, za, zb, None, 0.9, tex_vidro)
     elif estado == "quebrada":
         rnd = np.random.default_rng(seed + forma)
@@ -385,7 +401,9 @@ def janelas(defs: dict, vao, saida: Path) -> dict:
     for desloc, estado in ((0, "inteira"), (64, "quebrada"), (96, "sem_vidro")):
         for j, (forma, face) in enumerate(((1, "W"), (1, "N"), (2, "W"), (2, "N"))):
             i = desloc + j
-            folha.alpha_composite(_janela_larga(face, forma, estado, vao, seed=i), ((i % 8) * 128, (i // 8) * 256))
+            img = vidro_translucido(_janela_larga(face, forma, estado, vao, seed=i),
+                                       _janela_larga(face, forma, estado, vao, seed=i, so_moldura=True))
+            folha.alpha_composite(img, ((i % 8) * 128, (i // 8) * 256))
             props = [[k, v] for k, v in (defs[molde]["pecas"][i] or []) if k != "SnowTile"]
             props = [[k, "CIEP" if k == "GroupName" else v] for k, v in props]
             pecas[i] = {"peca": f"{nome}_{i}", "nome": f"janela larga CIEP {estado} {forma} {face}",

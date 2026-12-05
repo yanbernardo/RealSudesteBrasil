@@ -71,7 +71,12 @@ class Predio:
                                                         ("Tile", tile)])))
 
     def escada(self, nivel, x, y, d, tile):
-        self.niveis[nivel]["obj"].append(("stairs", _a([("type", "stairs"), ("x", x), ("y", y), ("dir", d),
+        """Escada de 3 degraus: (x, y) é o degrau de CIMA; d "N" = degraus em (x, y..y+2), sobe para o
+        norte, pé livre em (x, y+3), chegada em cima em (x, y-1); "W" = o mesmo ao longo de x.
+        O BuildingEd põe os degraus a partir do quadrado SEGUINTE ao do objeto (conferido no lotpack
+        compilado, K79), por isso o objeto vai um quadrado antes."""
+        ox, oy = (x, y - 1) if d == "N" else (x - 1, y)
+        self.niveis[nivel]["obj"].append(("stairs", _a([("type", "stairs"), ("x", ox), ("y", oy), ("dir", d),
                                                         ("Tile", tile)])))
 
     def mob(self, nivel, movel, x, y, orient):

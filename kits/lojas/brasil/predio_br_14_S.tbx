@@ -382,7 +382,7 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_01_008"/>
-   <tile x="1" y="0" name="location_business_office_generic_01_009"/>
+   <tile x="1" y="0" name="location_business_office_generic_01_010"/>
   </entry>
  </furniture>
  <furniture>
@@ -495,6 +495,7 @@
  <room Name="lobby" InternalName="lobby" Color="120 200 220" InteriorWall="2" InteriorWallTrim="0" Floor="11" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
  <room Name="storage" InternalName="storage" Color="254 236 60" InteriorWall="2" InteriorWallTrim="0" Floor="12" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
  <room Name="bathroom" InternalName="bathroom" Color="15 66 251" InteriorWall="3" InteriorWallTrim="0" Floor="10" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
+ <room Name="storage" InternalName="storage" Color="254 236 60" InteriorWall="2" InteriorWallTrim="0" Floor="12" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
  <room Name="hall" InternalName="hall" Color="37 228 228" InteriorWall="2" InteriorWallTrim="0" Floor="11" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
  <room Name="livingroom" InternalName="livingroom" Color="233 112 19" InteriorWall="2" InteriorWallTrim="0" Floor="9" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
  <room Name="hall" InternalName="hall" Color="37 228 228" InteriorWall="2" InteriorWallTrim="0" Floor="9" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
@@ -503,7 +504,6 @@
  <room Name="laundry" InternalName="laundry" Color="50 109 111" InteriorWall="3" InteriorWallTrim="0" Floor="10" GrimeFloor="0" GrimeWall="0" Ceiling="16"/>
  <floor>
   <object type="door" FrameTile="5" x="1" y="11" dir="N" Tile="4"/>
-  <object type="door" FrameTile="5" x="3" y="8" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="3" y="2" dir="W" Tile="4"/>
   <object type="door" FrameTile="5" x="8" y="6" dir="N" Tile="4"/>
   <object type="door" FrameTile="5" x="10" y="1" dir="W" Tile="4"/>
@@ -531,11 +531,11 @@
   <object type="furniture" FurnitureTiles="23" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="23" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="E" x="9" y="2"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-1,1,1,2,2,2,2,2,2,2,
-1,1,1,2,2,2,2,2,2,2,
-1,1,1,2,2,2,2,2,2,2,
+1,1,1,2,2,2,2,4,4,4,
+1,1,1,2,2,2,2,4,4,4,
+1,1,1,2,2,2,2,4,4,4,
 1,1,1,2,2,2,2,3,3,3,
 1,1,1,2,2,2,2,3,3,3,
 1,1,1,2,2,2,2,3,3,3,
@@ -597,19 +597,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="1" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="1" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -663,19 +663,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -729,19 +729,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="1" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="1" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -795,19 +795,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -861,19 +861,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="1" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="1" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -927,19 +927,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -993,19 +993,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="1" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="1" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -1059,19 +1059,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -1125,19 +1125,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="1" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="1" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -1191,19 +1191,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -1257,19 +1257,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="1" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="1" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -1323,19 +1323,19 @@
   <object type="furniture" FurnitureTiles="15" orient="N" x="8" y="0"/>
   <object type="furniture" FurnitureTiles="21" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
-  <object type="stairs" x="0" y="1" dir="N" Tile="8"/>
+  <object type="stairs" x="0" y="0" dir="N" Tile="8"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>
@@ -1391,17 +1391,17 @@
   <object type="furniture" FurnitureTiles="24" orient="W" x="7" y="1"/>
   <object type="roof" width="10" height="11" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="14" SlopeTiles="15" TopTiles="13" x="0" y="0"/>
   <rooms>
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,7,7,7,7,9,9,9,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,3,3,6,8,8,8,8,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5,
-4,4,4,5,5,5,5,5,5,5
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,8,8,8,8,10,10,10,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,3,3,7,9,9,9,9,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6,
+5,5,5,6,6,6,6,6,6,6
 </rooms>
  </floor>
  <floor>

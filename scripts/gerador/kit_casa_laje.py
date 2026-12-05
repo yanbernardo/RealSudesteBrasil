@@ -495,8 +495,8 @@ def grade_janela(desenho):
             x = x0 + (x1 - x0) * k / 6
             c.haste((x, y, z0), (x, y, z1), 0.008, preto, 0.4)
         c.haste((x0, y, (z0 + z1) / 2), (x1, y, (z0 + z1) / 2), 0.008, preto, 0.4)
-    else:  # losangos
-        n = 4
+    else:  # losangos: poucos e largos, de barra grossa, para ler de longe na arte do jogo (K84)
+        n = 2
         for k in range(-n, n + 1):
             a = (x0 + (x1 - x0) * (k / n), z0)
             pts1 = [(a[0] + t * (x1 - x0) / 2, y, z0 + t * (z1 - z0)) for t in np.linspace(0, 1, 30)]
@@ -504,7 +504,7 @@ def grade_janela(desenho):
             for pts in (pts1, pts2):
                 dentro = [p for p in pts if x0 <= p[0] <= x1]
                 if len(dentro) > 1:
-                    c.curva(dentro, 0.007, preto, 0.4)
+                    c.curva(dentro, 0.011, preto, 0.4)
     return c
 
 
@@ -572,7 +572,8 @@ def objetos(defs: dict, saida: Path) -> dict:
             continue
         lista.append((f"tanque_{lado.lower()}", f"tanque de lavar roupa, frente para {lado}",
                       lambda lado=lado: tanque(lado), kb._props_de(defs, pia, facing_pia[fj], {"GroupName": "Tanque"})))
-    lista.append(("botijao_gas", "botijão de gás", botijao, [["BlocksPlacement", ""], ["solidtrans", ""]]))
+    # atravessável, como objeto pequeno do jogo (o usuário pediu; K84)
+    lista.append(("botijao_gas", "botijão de gás", botijao, [["BlocksPlacement", ""]]))
     lista.append(("espada_sao_jorge", "vaso de espada-de-são-jorge", espada_sao_jorge, [["BlocksPlacement", ""]]))
     for nome_cor, cor in (("vermelha", (196, 46, 40)), ("azul", (40, 96, 190)), ("verde", (40, 150, 90))):
         for lado, i in (("S", 17), ("L", 16), ("N", 18), ("O", 19)):

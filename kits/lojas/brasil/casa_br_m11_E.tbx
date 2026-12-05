@@ -474,7 +474,7 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_01_008"/>
-   <tile x="1" y="0" name="location_business_office_generic_01_009"/>
+   <tile x="1" y="0" name="location_business_office_generic_01_010"/>
   </entry>
  </furniture>
  <furniture>
@@ -742,11 +742,9 @@
   <object type="furniture" FurnitureTiles="5" orient="N" x="4" y="4"/>
   <object type="furniture" FurnitureTiles="4" orient="E" x="5" y="7"/>
   <object type="furniture" FurnitureTiles="31" orient="E" x="5" y="5"/>
-  <object type="furniture" FurnitureTiles="11" orient="W" x="3" y="3"/>
-  <object type="furniture" FurnitureTiles="27" orient="W" x="4" y="3"/>
-  <object type="furniture" FurnitureTiles="12" orient="W" x="3" y="2"/>
-  <object type="furniture" FurnitureTiles="13" orient="W" x="3" y="1"/>
-  <object type="furniture" FurnitureTiles="32" orient="W" x="3" y="2"/>
+  <object type="furniture" FurnitureTiles="27" orient="W" x="3" y="3"/>
+  <object type="furniture" FurnitureTiles="11" orient="W" x="3" y="2"/>
+  <object type="furniture" FurnitureTiles="12" orient="W" x="3" y="1"/>
   <object type="furniture" FurnitureTiles="32" orient="W" x="3" y="1"/>
   <object type="furniture" FurnitureTiles="10" orient="N" x="5" y="1"/>
   <object type="furniture" FurnitureTiles="31" orient="E" x="5" y="3"/>

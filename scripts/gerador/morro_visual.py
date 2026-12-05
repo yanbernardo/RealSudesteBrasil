@@ -32,7 +32,8 @@ import marcos as MK  # noqa: E402
 
 # granito à mostra (cinza liso, cinza-bege e um pouco de pedra solta) e, na passagem para a mata,
 # pedra com musgo
-GRANITO = ["floors_exterior_natural_01_14"] * 3 + ["floors_exterior_natural_01_13"] * 2 + ["floors_exterior_natural_01_10"]
+# _12, _13 e _14 estão na lista do jogo mas sem imagem (viram "?" vermelho; K82)
+GRANITO = ["floors_exterior_natural_01_10"] * 3 + ["floors_exterior_natural_01_11"] * 2 + ["floors_exterior_natural_01_9"]
 MUSGO = ["floors_exterior_natural_01_9", "floors_exterior_natural_01_11"]
 ROCHA = GRANITO + MUSGO
 PEDRAS = [f"boulders_{i}" for i in range(8)]          # pedras grandes, solidtrans

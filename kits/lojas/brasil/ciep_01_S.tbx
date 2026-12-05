@@ -430,7 +430,7 @@
   <object type="door" FrameTile="3" x="33" y="8" dir="N" Tile="2"/>
   <object type="door" FrameTile="3" x="0" y="6" dir="W" Tile="2"/>
   <object type="door" FrameTile="3" x="36" y="7" dir="W" Tile="2"/>
-  <object type="door" FrameTile="3" x="3" y="0" dir="N" Tile="2"/>
+  <object type="door" FrameTile="3" x="1" y="0" dir="N" Tile="2"/>
   <object type="wall" length="1" InteriorTile="21" ExteriorTrim="0" InteriorTrim="0" x="10" y="14" dir="W" Tile="20"/>
   <object type="wall" length="1" InteriorTile="23" ExteriorTrim="0" InteriorTrim="0" x="11" y="14" dir="W" Tile="22"/>
   <object type="wall" length="1" InteriorTile="21" ExteriorTrim="0" InteriorTrim="0" x="12" y="14" dir="W" Tile="20"/>
@@ -495,14 +495,11 @@
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="11" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="36" y="10" dir="W" Tile="5"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="36" y="11" dir="W" Tile="6"/>
-  <object type="furniture" FurnitureTiles="2" orient="N" x="1" y="0"/>
-  <object type="furniture" FurnitureTiles="2" orient="N" x="2" y="0"/>
-  <object type="furniture" FurnitureTiles="2" orient="N" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="2" orient="N" x="4" y="0"/>
   <object type="furniture" FurnitureTiles="2" orient="N" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="2" orient="N" x="6" y="0"/>
   <object type="furniture" FurnitureTiles="3" orient="N" x="2" y="0"/>
-  <object type="furniture" FurnitureTiles="3" orient="N" x="3" y="1"/>
+  <object type="furniture" FurnitureTiles="3" orient="N" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="5" orient="N" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="4" orient="N" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="4" orient="E" x="7" y="1"/>
@@ -538,8 +535,8 @@
   <object type="furniture" FurnitureTiles="6" orient="N" x="28" y="0"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="29" y="0"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="30" y="0"/>
+  <object type="furniture" FurnitureTiles="7" orient="S" x="27" y="5"/>
   <object type="furniture" FurnitureTiles="7" orient="S" x="28" y="5"/>
-  <object type="furniture" FurnitureTiles="7" orient="S" x="29" y="5"/>
   <object type="furniture" FurnitureTiles="0" orient="N" x="32" y="2"/>
   <object type="furniture" FurnitureTiles="1" orient="S" x="32" y="3"/>
   <object type="furniture" FurnitureTiles="0" orient="N" x="1" y="10"/>
@@ -553,7 +550,7 @@
   <object type="furniture" FurnitureTiles="8" orient="S" x="4" y="13"/>
   <object type="furniture" FurnitureTiles="8" orient="S" x="30" y="13"/>
   <object type="furniture" FurnitureTiles="13" orient="N" x="30" y="6"/>
-  <object type="stairs" x="24" y="1" dir="N" Tile="7"/>
+  <object type="stairs" x="24" y="0" dir="N" Tile="7"/>
   <rooms>
 1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,6,
 1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,6,
@@ -675,8 +672,8 @@
   <object type="furniture" FurnitureTiles="6" orient="N" x="28" y="0"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="29" y="0"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="30" y="0"/>
+  <object type="furniture" FurnitureTiles="7" orient="S" x="27" y="5"/>
   <object type="furniture" FurnitureTiles="7" orient="S" x="28" y="5"/>
-  <object type="furniture" FurnitureTiles="7" orient="S" x="29" y="5"/>
   <object type="furniture" FurnitureTiles="14" orient="W" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="0" orient="E" x="1" y="1"/>
   <object type="furniture" FurnitureTiles="12" orient="E" x="3" y="1"/>
@@ -769,7 +766,7 @@
   <object type="furniture" FurnitureTiles="12" orient="E" x="34" y="10"/>
   <object type="furniture" FurnitureTiles="12" orient="E" x="34" y="11"/>
   <object type="furniture" FurnitureTiles="12" orient="E" x="34" y="12"/>
-  <object type="stairs" x="24" y="1" dir="N" Tile="7"/>
+  <object type="stairs" x="24" y="0" dir="N" Tile="7"/>
   <rooms>
 12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,17,17,
 12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,17,17,
@@ -857,8 +854,8 @@
   <object type="furniture" FurnitureTiles="6" orient="N" x="28" y="0"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="29" y="0"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="30" y="0"/>
+  <object type="furniture" FurnitureTiles="7" orient="S" x="27" y="5"/>
   <object type="furniture" FurnitureTiles="7" orient="S" x="28" y="5"/>
-  <object type="furniture" FurnitureTiles="7" orient="S" x="29" y="5"/>
   <object type="furniture" FurnitureTiles="8" orient="N" x="1" y="0"/>
   <object type="furniture" FurnitureTiles="8" orient="N" x="2" y="0"/>
   <object type="furniture" FurnitureTiles="8" orient="N" x="3" y="0"/>

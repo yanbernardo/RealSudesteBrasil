@@ -482,7 +482,7 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_01_008"/>
-   <tile x="1" y="0" name="location_business_office_generic_01_009"/>
+   <tile x="1" y="0" name="location_business_office_generic_01_010"/>
   </entry>
  </furniture>
  <furniture>
@@ -725,14 +725,12 @@
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="8" y="7" dir="W" Tile="6"/>
   <object type="furniture" FurnitureTiles="5" orient="S" x="2" y="9"/>
   <object type="furniture" FurnitureTiles="6" orient="N" x="1" y="6"/>
-  <object type="furniture" FurnitureTiles="3" orient="N" x="1" y="4"/>
+  <object type="furniture" FurnitureTiles="3" orient="N" x="3" y="4"/>
   <object type="furniture" FurnitureTiles="4" orient="E" x="4" y="5"/>
   <object type="furniture" FurnitureTiles="31" orient="E" x="4" y="4"/>
-  <object type="furniture" FurnitureTiles="11" orient="S" x="5" y="9"/>
-  <object type="furniture" FurnitureTiles="27" orient="S" x="5" y="8"/>
-  <object type="furniture" FurnitureTiles="12" orient="S" x="6" y="9"/>
-  <object type="furniture" FurnitureTiles="13" orient="S" x="7" y="9"/>
-  <object type="furniture" FurnitureTiles="32" orient="S" x="6" y="9"/>
+  <object type="furniture" FurnitureTiles="27" orient="S" x="5" y="9"/>
+  <object type="furniture" FurnitureTiles="11" orient="S" x="6" y="9"/>
+  <object type="furniture" FurnitureTiles="12" orient="S" x="7" y="9"/>
   <object type="furniture" FurnitureTiles="32" orient="S" x="7" y="9"/>
   <object type="furniture" FurnitureTiles="10" orient="E" x="7" y="6"/>
   <object type="furniture" FurnitureTiles="8" orient="S" x="6" y="7"/>
@@ -744,7 +742,7 @@
   <object type="furniture" FurnitureTiles="25" orient="N" x="7" y="1"/>
   <object type="furniture" FurnitureTiles="28" orient="S" x="7" y="0"/>
   <object type="furniture" FurnitureTiles="28" orient="S" x="4" y="3"/>
-  <object type="stairs" x="0" y="6" dir="N" Tile="16"/>
+  <object type="stairs" x="0" y="5" dir="N" Tile="16"/>
   <rooms>
 0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,

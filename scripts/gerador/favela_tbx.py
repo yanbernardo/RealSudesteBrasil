@@ -234,12 +234,27 @@ def montar(W, H, semente, frente="S") -> Predio:
                     if t <= livre:
                         livre.difference_update(t)
                         p.mob(nv, M[nome], x, y, o)
-                        return True
+                        return (x, y, o)
             return False
+
+        def fogao_e_botijao(nv, rect):
+            """Fogão encostado na parede e o botijão do lado dele (nunca na frente; sem lugar, sem botijão)."""
+            fg = por(nv, "fogao", rect)
+            if not fg:
+                return
+            fx, fy, o = fg
+            lados = ((fx - 1, fy), (fx + 1, fy)) if o in ("N", "S") else ((fx, fy - 1), (fx, fy + 1))
+            for x, y in lados:
+                if (nv, x, y) in livre and rect[0] <= x <= rect[2] and rect[1] <= y <= rect[3]:
+                    livre.discard((nv, x, y))
+                    p.mob(nv, M["botijao"], x, y, o)
+                    return
 
         if barraco:
             p.sala(0, comodo("bedroom", piso), x0, y0, w, h)
-            for nome in ("cama_solteiro", "fogao", "botijao", "mesinha", "cadeira_fio"):
+            por(0, "cama_solteiro", (x0, y0, x1, y1))
+            fogao_e_botijao(0, (x0, y0, x1, y1))
+            for nome in ("mesinha", "cadeira_fio"):
                 por(0, nome, (x0, y0, x1, y1))
             p.mob(0, M["interruptor"], x0, y0, "N")
         else:
@@ -298,7 +313,8 @@ def montar(W, H, semente, frente="S") -> Predio:
                 por(0, "guarda_roupa", quarto) or por(0, "comoda", quarto)
                 p.mob(0, M["interruptor"], quarto[0], quarto[1], "N")
             cz = cozinha
-            for nome in ("fogao", "botijao", "pia_cozinha", "geladeira", "mesinha", "cadeira_fio", "tv", "sofa"):
+            fogao_e_botijao(0, cz)
+            for nome in ("pia_cozinha", "geladeira", "mesinha", "cadeira_fio", "tv", "sofa"):
                 por(0, nome, cz)
             p.mob(0, M["interruptor"], cz[0], cz[3], "W")
             # andares de cima: quartos

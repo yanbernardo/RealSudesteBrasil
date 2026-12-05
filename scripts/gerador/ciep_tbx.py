@@ -166,15 +166,15 @@ def montar() -> Predio:
         p.porta(0, x + w // 2, 8, "N", porta, moldura)
     p.porta(0, 0, 6, "W", porta, moldura)
     p.porta(0, W, 7, "W", porta, moldura)
-    p.porta(0, 3, 0, "N", porta, moldura)                                   # porta de serviço da cozinha
+    p.porta(0, 1, 0, "N", porta, moldura)                                   # porta de serviço da cozinha (livre, K81)
     for y in (2, 10):
         par(0, 0, y, "W")
         par(0, W, y, "W")
     p.escada(0, 24, 1, "N", escada)
     # cozinha
-    for x in range(1, 7):
+    for x in range(4, 7):
         p.mob(0, M["balcao"], x, 0, "N")
-    p.mob(0, M["fogao"], 2, 0, "N"); p.mob(0, M["fogao"], 3, 1, "N")
+    p.mob(0, M["fogao"], 2, 0, "N"); p.mob(0, M["fogao"], 3, 0, "N")
     p.mob(0, M["pia_cozinha"], 5, 0, "N"); p.mob(0, M["geladeira"], 7, 0, "N"); p.mob(0, M["geladeira"], 7, 1, "E")
     # refeitório
     for x in (9, 12, 15):
@@ -190,7 +190,7 @@ def montar() -> Predio:
     # banheiro
     for x in (27, 28, 29, 30):
         p.mob(0, M["vaso"], x, 0, "N")
-    p.mob(0, M["pia_banheiro"], 28, 5, "S"); p.mob(0, M["pia_banheiro"], 29, 5, "S")
+    p.mob(0, M["pia_banheiro"], 27, 5, "S"); p.mob(0, M["pia_banheiro"], 28, 5, "S")   # (29, 5) = frente da porta (K81)
     # consultório, secretaria, diretoria, professores
     for (x, y) in ((32, 2), (1, 10), (7, 10), (27, 10)):
         p.mob(0, M["mesa"], x, y, "N")
@@ -224,7 +224,7 @@ def montar() -> Predio:
         p.mob(nivel, M["bebedouro"], 30, 6, "N")
         for x in (27, 28, 29, 30):
             p.mob(nivel, M["vaso"], x, 0, "N")
-        p.mob(nivel, M["pia_banheiro"], 28, 5, "S"); p.mob(nivel, M["pia_banheiro"], 29, 5, "S")
+        p.mob(nivel, M["pia_banheiro"], 27, 5, "S"); p.mob(nivel, M["pia_banheiro"], 28, 5, "S")
         salas = [r for r in norte if r[0] not in (23, 27)] + sul
         for (x, y, w, h) in salas:
             if nivel == 2 and (x, y) == (0, 0):                            # biblioteca

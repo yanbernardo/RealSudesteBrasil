@@ -73,7 +73,6 @@ JOGO = {
     "gloria": {"N": {"0,0": ig(74), "1,0": ig(75)}},
     "cruz_dourada": {"N": {"0,0": ig(82)}},
     # lustres de cristal (pendurados; peças do jogo em lighting_indoor_03)
-    "lustre_cascata": {"W": {"0,1": "lighting_indoor_03_002", "1,0": "lighting_indoor_03_003"}},
     "lustre_cuba": {"W": {"0,1": "lighting_indoor_03_000", "1,0": "lighting_indoor_03_001"}},
     "mesa": {"W": {"0,0": "location_business_office_generic_01_001", "0,1": "location_business_office_generic_01_000"},
              "N": {"0,0": "location_business_office_generic_01_005", "1,0": "location_business_office_generic_01_006"}},
@@ -278,7 +277,7 @@ def montar(pecas_cupula: list[dict] | None = None, frente: str = "S") -> Predio:
     p.mob(0, M["altar"], 20, 9, "N")
     p.mob(0, M["cruz_parede"], 2, 9, "N")
     p.mob(0, M["cruz_parede"], 21, 9, "N")
-    p.mob(0, M["lustre_cascata"], 12, 13, "W")
+    p.mob(0, M["lustre_cuba"], 12, 13, "W")      # cascata (03_2): o pacote 3D do Viewpoint o põe no chão (K83)
     p.mob(0, M["lustre_cuba"], 3, 13, "W")
     p.mob(0, M["lustre_cuba"], 21, 13, "W")
     for x, y in ((8, 9), (17, 9), (8, 18), (17, 18)):                     # pilares do cruzeiro
@@ -294,7 +293,7 @@ def montar(pecas_cupula: list[dict] | None = None, frente: str = "S") -> Predio:
         for x in (9, 14, 4, 19):
             p.mob(0, M["banco"], x, y, "S")
     for y in (23, 29, 34):
-        p.mob(0, M["lustre_cascata"], 12, y, "W")
+        p.mob(0, M["lustre_cuba"], 12, y, "W")
     for y in (22, 28, 34):
         p.mob(0, M["arandela"], 3, y, "W")
     p.mob(0, M["pulpito"], 8, 19, "S")
@@ -327,7 +326,7 @@ def montar(pecas_cupula: list[dict] | None = None, frente: str = "S") -> Predio:
             p.janela(nivel, lado_rua, nv_y, "W", janela)
         p.janela(nivel, x0 + 3, H, "N", janela)
         if sobe_em is not None:
-            p.escada(nivel, sobe_em, y0, "N", escada)
+            p.escada(nivel, sobe_em, y0 + 1, "N", escada)     # degrau de cima; chegada em y0 (K79)
         return c
 
     for nivel in range(0, 4):
@@ -338,7 +337,7 @@ def montar(pecas_cupula: list[dict] | None = None, frente: str = "S") -> Predio:
             torre(nivel, TORRES[0], so)
             torre(nivel, TORRES[1], sl)
         else:
-            p.escada(0, so, 38, "N", escada); p.escada(0, sl, 38, "N", escada)
+            p.escada(0, so, 39, "N", escada); p.escada(0, sl, 39, "N", escada)     # degrau de cima (K79)
             for tx in TORRES:
                 p.janela(0, tx[0] + 3, H, "N", janela)
                 p.janela(0, tx[0] if tx[0] == 0 else tx[0] + tx[2], 40, "W", janela)

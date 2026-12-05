@@ -35,7 +35,12 @@ PALETA = {"cimento": (168, 166, 160), "cimento_escuro": (120, 118, 112), "agua":
           "ferro": (60, 62, 66), "azul_carteira": (40, 80, 150), "madeira_clara": (200, 160, 110),
           "inox": (196, 200, 206), "verde_quadro": (40, 86, 62), "madeira_quadro": (150, 108, 64),
           "letreiro_fundo": (238, 236, 228), "letreiro_azul": (40, 70, 140), "letreiro_texto": (60, 60, 60),
-          "aluminio_claro": (214, 216, 220)}
+          "aluminio_claro": (214, 216, 220),
+          # escadas maciças da favela (kit_favela.escadas)
+          "escada_cru": (158, 154, 146), "escada_vermelha": (128, 54, 46),
+          # portões da casa (kit_casa_laje.portoes)
+          "verde_portao": (40, 92, 60), "chapa_branca": (240, 240, 236), "chapa_marrom": (120, 76, 52),
+          "perfil": (70, 70, 74)}
 CORES = list(PALETA)
 G = 8                                    # textura: grade de G x G cores
 
@@ -164,15 +169,28 @@ def na_parede_n(x0, x1, z0, z1, cor, fundo=0.06) -> Modelo:
 def grade_n(losango: bool) -> Modelo:
     m = Modelo()
     z0, z1 = 0.85, 2.0
-    for i in range(6):
+    for i in range(6 if not losango else 0):
         x = -0.4 + i * 0.16
+        m.caixa(x, x + 0.02, -0.5, -0.47, z0, z1, "preto")
+    for x in (-0.42, 0.40):
         m.caixa(x, x + 0.02, -0.5, -0.47, z0, z1, "preto")
     for z in ((z0, z1) if losango else (z0, (z0 + z1) / 2, z1)):
         m.caixa(-0.42, 0.42, -0.5, -0.47, z - 0.01, z + 0.01, "preto")
-    if losango:
-        for i in range(4):
-            xa = -0.4 + i * 0.2
-            m.quad([(xa, -0.47, z0), (xa + 0.02, -0.47, z0), (xa + 0.22, -0.47, z1), (xa + 0.2, -0.47, z1)], "preto")
+    if losango:   # mesmo desenho do isométrico (kit_casa_laje.grade_janela): losangos largos (K84)
+        xa, xb = -0.42, 0.42
+        w = xb - xa
+        for k in range(-2, 3):
+            base = xa + w * k / 2
+            for sinal in (1, -1):
+                # reta de (base, z0) a (base + sinal * w / 2, z1), cortada dentro da grade
+                ta, tb = ((xl - base) / (sinal * w / 2) for xl in (xa, xb))
+                t0, t1 = max(0.0, min(ta, tb)), min(1.0, max(ta, tb))
+                if t1 - t0 < 0.02:
+                    continue
+                pa = (base + sinal * w / 2 * t0, z0 + (z1 - z0) * t0)
+                pb = (base + sinal * w / 2 * t1, z0 + (z1 - z0) * t1)
+                e = 0.012
+                m.quad([(pa[0] - e, -0.47, pa[1]), (pa[0] + e, -0.47, pa[1]), (pb[0] + e, -0.47, pb[1]), (pb[0] - e, -0.47, pb[1])], "preto")
     return m
 
 
@@ -253,79 +271,10 @@ def tijolos() -> Modelo:
     return m
 
 
-# ---- janelas de correr (kit_janelas_br.py): vão da janela comum das paredes, u 0,214-0,770 do tile e
-# 1,08-2,10 m de altura (kit_ciep._vao_padrao); 2,8 m = um andar
-JA, JB = 0.214 - 0.5, 0.770 - 0.5
-JZ0, JZ1 = 1.08 / 2.8 * ANDAR, 2.10 / 2.8 * ANDAR
-JANELA_TIPOS = {0: ("aluminio", None), 8: ("branco", None), 16: ("branco", "branco"), 24: ("madeira", "madeira")}
-
-
-def janela_n(base: int, estado: str) -> Modelo:
-    """Janela de correr na parede N (y = -0.5); a câmera vê o lado de +y (o de fora, na fachada)."""
-    caix, ven = JANELA_TIPOS[base]
-    m = Modelo()
-    y0 = -0.5
-    meio = (JA + JB) / 2
-
-    def folha(x0, x1, d, vidro=True, quebrado=False):
-        if vidro:
-            z1 = JZ0 + (JZ1 - JZ0) * (0.35 if quebrado else 1.0)     # caco embaixo
-            m.quad([(x0, y0 + d, JZ0), (x1, y0 + d, JZ0), (x1, y0 + d, z1), (x0, y0 + d, z1)], "vidro")
-        m.caixa(x0, x1, y0 + d - 0.008, y0 + d + 0.008, JZ0, JZ0 + 0.04, caix)
-        m.caixa(x0, x1, y0 + d - 0.008, y0 + d + 0.008, JZ1 - 0.04, JZ1, caix)
-        m.caixa(x0, x0 + 0.03, y0 + d - 0.008, y0 + d + 0.008, JZ0, JZ1, caix)
-        m.caixa(x1 - 0.03, x1, y0 + d - 0.008, y0 + d + 0.008, JZ0, JZ1, caix)
-
-    def veneziana(x0, x1, d):
-        m.caixa(x0, x1, y0 + d - 0.01, y0 + d + 0.01, JZ0, JZ1, ven)
-        z = JZ0 + 0.08
-        while z < JZ1 - 0.06:
-            m.caixa(x0 + 0.03, x1 - 0.03, y0 + d + 0.01, y0 + d + 0.014, z, z + 0.025, f"{ven}_sombra")
-            z += 0.09
-
-    m.caixa(JA - 0.02, JB + 0.02, y0, y0 + 0.05, JZ0 - 0.03, JZ0, caix)          # marco
-    m.caixa(JA - 0.02, JB + 0.02, y0, y0 + 0.05, JZ1, JZ1 + 0.03, caix)
-    m.caixa(JA - 0.02, JA, y0, y0 + 0.05, JZ0, JZ1, caix)
-    m.caixa(JB, JB + 0.02, y0, y0 + 0.05, JZ0, JZ1, caix)
-    sv, qb = estado == "sem_vidro", estado == "quebrada"
-    if ven is None:
-        if estado == "aberta":
-            folha(JA, meio + 0.03, 0.01)
-            folha(JA + 0.01, meio + 0.04, 0.03)
-        else:
-            folha(JA, meio + 0.03, 0.01, not sv, qb)
-            folha(meio - 0.03, JB, 0.03, not sv, qb)
-    elif estado == "fechada":
-        folha(JA, meio + 0.03, 0.005)
-        folha(meio - 0.03, JB, 0.017)
-        veneziana(JA, meio + 0.03, 0.035)
-        veneziana(meio - 0.03, JB, 0.055)
-    else:
-        folha(JA, meio + 0.03, 0.005, not sv)
-        if qb:
-            folha(meio - 0.03, JB, 0.017, True, True)
-        veneziana(JA, meio + 0.03, 0.035)
-        veneziana(JA + 0.01, meio + 0.04, 0.055)
-    return m
-
-
-def para_oeste(n: Modelo) -> Modelo:
-    """A peça da parede N espelhada para a parede O (x <-> y): o lado aberto fica no mesmo u do desenho
-    (u cresce de oeste para leste na parede N e de norte para sul na O)."""
-    m = Modelo()
-    m.f = list(n.f)
-    m.v = [(y, x, z) for x, y, z in n.v]
-    return m
-
-
-def janelas() -> dict[str, Modelo]:
-    out = {}
-    for base in JANELA_TIPOS:
-        for desloc, estado in ((0, "fechada"), (2, "aberta"), (4, "quebrada"), (6, "sem_vidro")):
-            n = janela_n(base, estado)
-            out[f"rsb_janelas_casa_01_{base + desloc}"] = para_oeste(n)
-            out[f"rsb_janelas_casa_01_{base + desloc + 1}"] = n
-    return out
+# ---- janelas (kit_janelas_br.py, kit_ciep.janelas): SEM modelo no pacote. O Viewpoint monta as janelas
+# sozinho a partir da imagem (viewpoint.world.WindowGlass), como as do jogo, que não têm modelo em pacote
+# nenhum; o vidro semitransparente da imagem vira vidro transparente (K80). Um modelo nosso ficava fora
+# do plano do buraco da parede e com vidro opaco.
 
 
 # ---- CIEP (kit_ciep.py): mesmas medidas do desenho isométrico. Lá: x e y de 0 a 1 a partir do canto
@@ -421,40 +370,9 @@ def letreiro_n(parte: int) -> Modelo:
     return m
 
 
-def janela_larga_n(forma: int, estado: str) -> Modelo:
-    """Janela larga do CIEP (2 tiles; forma 1 = a de oeste) na parede N: vidro, caixilho de alumínio
-    com bandeira e montante. estado: inteira, quebrada (buraco no meio), sem_vidro."""
-    from kit_ciep import U_A
-    a, b = (U_A, 1.0) if forma == 1 else (0.0, 1 - U_A)
-    za, zb = 1.08 + 0.02, 2.10 - 0.02
-    m = Modelo()
-
-    def vidro(u0, u1, z0, z1):
-        m.quad([(u0 - 0.5, -0.5 + 0.005, _m(z0)), (u1 - 0.5, -0.5 + 0.005, _m(z0)),
-                (u1 - 0.5, -0.5 + 0.005, _m(z1)), (u0 - 0.5, -0.5 + 0.005, _m(z1))], "vidro")
-    if estado == "inteira":
-        vidro(a, b, za, zb)
-    elif estado == "quebrada":                     # sobra vidro só em volta do buraco
-        ua, ub = a + 0.3 * (b - a), b - 0.3 * (b - a)
-        zc0, zc1 = za + 0.3 * (zb - za), zb - 0.3 * (zb - za)
-        vidro(a, b, za, zc0)
-        vidro(a, b, zc1, zb)
-        vidro(a, ua, zc0, zc1)
-        vidro(ub, b, zc0, zc1)
-    _cx(m, a, 0.0, za - 0.02, b, 0.035, za + 0.025, "aluminio_claro", False)
-    _cx(m, a, 0.0, zb - 0.025, b, 0.035, zb + 0.02, "aluminio_claro", False)
-    zt = zb - 0.25 * (zb - za)
-    _cx(m, a, 0.0, zt - 0.012, b, 0.03, zt + 0.012, "aluminio_claro", False)        # bandeira
-    fora = a if forma == 1 else b - 0.03
-    _cx(m, fora, 0.0, za, fora + 0.03, 0.035, zb, "aluminio_claro")
-    meio = (a + b) / 2
-    _cx(m, meio - 0.01, 0.0, za, meio + 0.01, 0.03, zt, "aluminio_claro")
-    return m
-
-
 def ciep() -> dict[str, Modelo]:
     out = {}
-    o, j = "rsb_objetos_ciep_01", "rsb_janelas_ciep_01"
+    o = "rsb_objetos_ciep_01"
     c, b = carteira_s(), bebedouro_s()
     for i, q in enumerate((0, 3, 2, 1)):            # S, L, N, O
         out[f"{o}_{i}"] = c.girado(q)
@@ -464,12 +382,97 @@ def ciep() -> dict[str, Modelo]:
         out[f"{o}_{base + 1}"] = quadro_n(1).girado(parede)
         for p in range(3):
             out[f"{o}_{base + 2 + p}"] = letreiro_n(p).girado(parede)
-    for base, estado in ((0, "inteira"), (64, "quebrada"), (96, "sem_vidro")):
-        for forma in (1, 2):
-            n = janela_larga_n(forma, estado)
-            k = base + (forma - 1) * 2
-            out[f"{j}_{k}"] = para_oeste(n)        # face W
-            out[f"{j}_{k + 1}"] = n                 # face N
+    return out
+
+
+# ---- escadas maciças da favela (kit_favela.escadas): como as do jogo (fixtures_stairs_01), cada peça
+# sobe 1/3 de andar em 4 degraus; a de oeste sobe para o oeste (pé a leste), a de norte para o norte.
+# Maciças: cada degrau é um bloco desde o chão.
+def escada_w(trecho: int, cor: str) -> Modelo:
+    m = Modelo()
+    for s in range(4):
+        x0, x1 = 0.5 - 0.25 * (s + 1), 0.5 - 0.25 * s
+        m.caixa(x0, x1, -0.5, 0.5, 0.0, (trecho * 4 + s + 1) * ANDAR / 12, cor)
+    return m
+
+
+def escadas_favela() -> dict[str, Modelo]:
+    out = {}
+    e = "rsb_escadas_favela_01"
+    for base_w, base_n, cor in ((0, 8, "escada_cru"), (3, 11, "escada_vermelha")):
+        for t in range(3):                       # 0 = pé, 1 = meio, 2 = topo
+            w = escada_w(t, cor)
+            out[f"{e}_{base_w + t}"] = w
+            out[f"{e}_{base_n + t}"] = w.girado(1)       # sobe para o norte
+    return out
+
+
+# ---------------------------------------------------------------- portões (rsb_portoes_casa_01)
+# Mesmo desenho do isométrico (kit_casa_laje.portao_social / portao_garagem), na parede N; a peça
+# da parede O é o mesmo modelo girado. Fechado e aberto têm modelo: sem ele o Viewpoint não
+# desenha o portão aberto (K84).
+def _haste(m: Modelo, a, b, r, cor):
+    """Barra reta entre dois pontos que diferem em um só eixo."""
+    (x0, y0, z0), (x1, y1, z1) = a, b
+    m.caixa(min(x0, x1) - r, max(x0, x1) + r, min(y0, y1) - r, max(y0, y1) + r, min(z0, z1), max(z0, z1) + (r if z0 == z1 else 0), cor)
+
+
+def portao_social_n(estilo: str, aberto: bool) -> Modelo:
+    m = Modelo()
+    alt = 2.1
+    ferro = "verde_portao" if estilo == "grade_verde" else "preto"
+    # pontas do painel (coordenadas do isométrico, 0..1 a partir do canto noroeste)
+    (x0, y0), (x1, y1) = ((0.04, 0.02), (0.04, 0.98)) if aberto else ((0.02, 0.02), (0.98, 0.02))
+    x0, y0, x1, y1 = x0 - 0.5, y0 - 0.5, x1 - 0.5, y1 - 0.5
+    dx, dy = x1 - x0, y1 - y0
+    zb = 0.05
+    if estilo == "chapa_branca":
+        zb = alt * 0.7
+        if abs(dx) > abs(dy):
+            m.caixa(x0, x1, y0, y0 + 0.025, 0.05, zb, "chapa_branca", sem_baixo=False)
+        else:
+            m.caixa(x0, x0 + 0.025, y0, y1, 0.05, zb, "chapa_branca", sem_baixo=False)
+    for k in range(10):
+        t = 0.05 + k * 0.1
+        x, y = x0 + dx * t, y0 + dy * t
+        _haste(m, (x, y, zb), (x, y, alt), 0.012, ferro)
+    for z in sorted({0.05, zb, alt * 0.5 if estilo != "chapa_branca" else zb, alt}):
+        _haste(m, (x0, y0, z), (x1, y1, z), 0.014, ferro)
+    _haste(m, (x0, y0, 0.0), (x0, y0, alt + 0.05), 0.025, ferro)
+    _haste(m, (x1, y1, 0.0), (x1, y1, alt + 0.05), 0.025, ferro)
+    return m
+
+
+def portao_garagem_n(cor: str, pos: int, aberto: bool) -> Modelo:
+    """Portão de correr de chapa, 3 tiles; aberto: só o trilho e a guia (a chapa correu)."""
+    m = Modelo()
+    alt = 2.2
+    if not aberto:
+        m.caixa(-0.5, 0.5, -0.5, -0.465, 0.03, alt, cor, sem_baixo=False)
+        if pos == 1:
+            m.caixa(-0.04, 0.04, -0.465, -0.445, 1.0, 1.08, "perfil")
+    m.caixa(-0.5, 0.5, -0.51, -0.45, 0.0, 0.03, "perfil")
+    m.caixa(-0.5, 0.5, -0.51, -0.44, alt, alt + 0.05, "perfil")
+    if pos in (0, 2):
+        x = -0.5 if pos == 0 else 0.46
+        m.caixa(x, x + 0.04, -0.52, -0.43, 0.0, alt + 0.05, "perfil")
+    return m
+
+
+def portoes() -> dict[str, Modelo]:
+    """Numeração de kit_casa_laje.portoes: blocos de 4 (fechado O, fechado N, aberto O, aberto N)
+    para os sociais; garagem a partir de 16 e 32: fechado 0-5, aberto 8-13 (O 0-2, N 3-5)."""
+    out, nome = {}, "rsb_portoes_casa_01"
+    for b, estilo in ((0, "grade_preta"), (4, "chapa_branca"), (8, "grade_verde")):
+        for k, (aberto, lado) in enumerate(((False, "O"), (False, "N"), (True, "O"), (True, "N"))):
+            mod = portao_social_n(estilo, aberto)
+            out[f"{nome}_{b + k}"] = mod if lado == "N" else mod.girado(3)
+    for b, cor in ((16, "chapa_branca"), (32, "chapa_marrom")):
+        for aberto, off in ((False, 0), (True, 8)):
+            for lado, l0 in (("O", 0), ("N", 3)):
+                for pos in range(3):
+                    mod = portao_garagem_n(cor, pos, aberto)
+                    out[f"{nome}_{b + off + l0 + pos}"] = mod if lado == "N" else mod.girado(3)
     return out
 
 
@@ -493,8 +496,9 @@ def pecas() -> dict[str, Modelo]:
                 "rsb_objetos_laje_01_9": ant.girado(2), "rsb_objetos_laje_01_10": ant.girado(3),
                 "rsb_objetos_laje_01_11": varal_x(), "rsb_objetos_laje_01_12": varal_x().girado(1),
                 "rsb_objetos_laje_01_13": tijolos()})
-    out.update(janelas())
     out.update(ciep())
+    out.update(escadas_favela())
+    out.update(portoes())
     return {   # nome da peça do jogo -> modelo
         **out,
         "rsb_objetos_casa_01_0": t,                # frente S

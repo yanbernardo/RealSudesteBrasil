@@ -76,7 +76,7 @@ JOGO = {   # orient = lado das COSTAS (peças do catálogo do KnoxMap, knoxbuild
     "mesa_porteiro": {"W": {"0,0": "location_business_office_generic_01_001", "0,1": "location_business_office_generic_01_000"},
                       "N": {"0,0": "location_business_office_generic_01_005", "1,0": "location_business_office_generic_01_006"},
                       "E": {"0,0": "location_business_office_generic_01_014", "0,1": "location_business_office_generic_01_013"},
-                      "S": {"0,0": "location_business_office_generic_01_008", "1,0": "location_business_office_generic_01_009"}},
+                      "S": {"0,0": "location_business_office_generic_01_008", "1,0": "location_business_office_generic_01_010"}},   # 009 não existe no jogo
     "cadeira_escritorio": {"N": {"0,0": "furniture_seating_indoor_01_050"}, "S": {"0,0": "furniture_seating_indoor_01_051"},
                            "E": {"0,0": "furniture_seating_indoor_01_048"}, "W": {"0,0": "furniture_seating_indoor_01_049"}},
     "estante": {"W": {"0,0": "furniture_shelving_01_002"}, "N": {"0,0": "furniture_shelving_01_001"}, "E": {"0,0": "furniture_shelving_01_003"}, "S": {"0,0": "furniture_shelving_01_004"}},
@@ -222,14 +222,16 @@ def montar(andares: int, frente: str = "S") -> Predio:
              "bathroom": "15 66 251", "kitchen": "200 40 40", "laundry": "50 109 111", "storage": "254 236 60"}
     ids = {}
 
-    def comodo(nome, piso, parede):
-        chave = (nome, piso, parede)
+    def comodo(nome, piso, parede, qual=0):
+        # cômodos diferentes com o mesmo nome NÃO podem dividir o id: o BuildingEd os juntava numa sala
+        # só, sem parede entre eles (depósito + lixeira, porta solta no saguão; K81)
+        chave = (nome, piso, parede, qual)
         if chave not in ids:
             ids[chave] = p.comodo(nome, CORES[nome], parede, piso, forro)
         return ids[chave]
 
-    def sala(nivel, nome, x, y, w, h, piso, parede):
-        p.sala(nivel, comodo(nome, piso, parede), x, y, w, h)
+    def sala(nivel, nome, x, y, w, h, piso, parede, qual=0):
+        p.sala(nivel, comodo(nome, piso, parede, qual), x, y, w, h)
 
     def m(nivel, nome, x, y, o):
         p.mob(nivel, M[nome], x, y, o)
@@ -245,8 +247,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
         if nv == 0:
             p.porta(0, 1, H, "N", porta, moldura)               # entrada do prédio, na rua
             # ---- portaria na frente
-            sala(0, "lobby", 3, 6, 7, 5, ardosia, branco)
-            p.porta(0, 3, 8, "W", porta, moldura)
+            sala(0, "lobby", 3, 6, 7, 5, ardosia, branco)     # mesmo cômodo da circulação: saguão aberto
             for x in (4, 6, 8):
                 p.janela(0, x, H, "N", janela)
             m(0, "mesa_porteiro", 5, 9, "S")
@@ -268,7 +269,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
             m(0, "vaso", 9, 3, "N")
             m(0, "pia_banheiro", 7, 3, "N")
             m(0, "interruptor", 9, 4, "E")
-            sala(0, "storage", 7, 0, 3, 3, cimentado, branco)
+            sala(0, "storage", 7, 0, 3, 3, cimentado, branco, qual=1)   # lixeira: cômodo à parte da zeladoria
             p.porta(0, W, 1, "W", porta, moldura)               # porta de serviço (lixo), na lateral
             m(0, "lixeira", 7, 0, "N")
             m(0, "lixeira", 8, 0, "N")
