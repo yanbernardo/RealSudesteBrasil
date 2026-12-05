@@ -84,6 +84,15 @@ class Predio:
             ("cappedW", "false"), ("cappedN", "false"), ("cappedE", "false"), ("cappedS", "false"),
             ("CapTiles", cap), ("SlopeTiles", slope), ("TopTiles", topo), ("x", x), ("y", y)])))
 
+    def telhado(self, nivel, x, y, w, h, tipo, profundidade, cap, slope, topo, tampas=("W", "E")):
+        """Telhado inclinado do BuildingEd (ex.: "PeakWE", duas águas com a cumeeira de oeste a
+        leste), fechado (oitão) nos lados de `tampas`."""
+        self.niveis[nivel]["obj"].append(("roof", _a([
+            ("type", "roof"), ("width", w), ("height", h), ("RoofType", tipo), ("Depth", profundidade),
+            ("cappedW", str("W" in tampas).lower()), ("cappedN", str("N" in tampas).lower()),
+            ("cappedE", str("E" in tampas).lower()), ("cappedS", str("S" in tampas).lower()),
+            ("CapTiles", cap), ("SlopeTiles", slope), ("TopTiles", topo), ("x", x), ("y", y)])))
+
     def peca_parede(self, nivel, x, y, peca):
         self.niveis[nivel]["user"][(x, y)] = peca
 

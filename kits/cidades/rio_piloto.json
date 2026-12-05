@@ -135,6 +135,16 @@
     {"nome": "Azevedo Lima", "centro_tiles": [69618, 65827], "raio": 10}
   ],
   "casa_br": {"chance": 0.6, "variantes": ["a", "b", "c", "d"], "_leia": "casa térrea brasileira desenhada à mão (casa_br_tbx.py): muro, portão, garagem descoberta, laje; 8 x 10; chance de cada vaga de casa virar ela"},
+  "_classes": "pedido do usuário (04/12/2026): o mapa mostra as classes do Rio. Classe de cada bairro (nome do OSM mais perto; o que não está aqui é 'media'; dentro do círculo de favela é 'baixa'). casas_classe: chance de a vaga de casa virar casa desenhada; 'favela' = parte delas vira casinhas coladas de autoconstrução (favela_tbx.py); tentativas = [planta, variantes, largura, fundo, andares], da maior à menor; se nenhuma couber, sai a casa do KnoxMap",
+  "classes": {
+    "alta": ["Leblon", "Ipanema", "Arpoador", "Gávea", "Lagoa", "Jardim Botânico", "Horto", "Urca", "Humaitá", "Cosme Velho", "São Conrado", "Alto da Boa Vista"],
+    "baixa": ["Saúde", "Gamboa", "Santo Cristo", "Cidade Nova", "Estácio", "Catumbi", "Rio Comprido", "Bairro de Fátima", "Santa Marta", "Pico", "Segunda mina", "Primeira Mina", "Cocheira", "Vila Rica", "Estradinha", "Mangueirinha", "Barro", "Figueira", "Vidigal", "Rocinha"]
+  },
+  "casas_classe": {
+    "alta": {"chance": 0.8, "tentativas": [["casa_alta", ["a", "b"], 12, 14, 2], ["casa_alta", ["a12", "b12"], 12, 12, 2], ["casa_br", ["a", "c"], 8, 10, 1]]},
+    "media": {"chance": 0.6, "tentativas": [["casa_br", ["a", "b", "c"], 8, 10, 1]]},
+    "baixa": {"chance": 0.85, "favela": 0.45, "tentativas": [["casa_br", ["d"], 8, 10, 1]]}
+  },
   "predio_br": {"chance": 0.5, "andares": [5, 8, 11, 14]},
   "_clareiras": "U23: mata do KnoxMap já está no grau mais ralo e ainda é densa. 'fracao' da mata vira campo aberto em manchas de 'raio' tiles; 'fixas_tiles' = [x, y, raio] no mundo (Corcovado = onde fica o Cristo, D-28)",
   "clareiras": {

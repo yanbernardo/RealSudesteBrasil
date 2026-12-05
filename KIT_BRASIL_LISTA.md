@@ -95,6 +95,7 @@ Como cada peça é feita (coluna "Como"):
 | Sobrado geminado | Desenho |
 | Bar de esquina | **pronto** (Script) |
 | CIEP (fachada, janela larga de 2 tiles, sala de aula) | **pronto** (Script, `kit_ciep.py`; prédio em `ciep_tbx.py`) |
+| Janelas de correr (alumínio, alumínio branco, veneziana branca de quarto, madeira com veneziana) | **pronto** (Script, `kit_janelas_br.py`, folha `rsb_janelas_casa_01`; 3D no `kit_3d.py`) |
 | Padaria, lanchonete, açougue, quitanda | Desenho |
 | Placa de loja em português (letreiros sem marca) | Desenho |
 | Toldo de comércio | Desenho |

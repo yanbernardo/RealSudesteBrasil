@@ -1,6 +1,16 @@
 # Prompt para a próxima instância (atualizado em 04/12/2026)
 
-## ESTADO (04/12/2026, noite): trabalho autônomo no ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+## ESTADO (04/12/2026, fim da noite): classes sociais do Rio (D-53), favelas e janelas de correr; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+
+- Pedidos do usuário: "nossas janelas normalmente abrem para o lado" e "Tente fazer um mapa onde essas regiões mais abastadas e mais pobres sejam representadas. Faça barracos, casas de favela e também faça casas de classe média".
+- Janelas de correr (`scripts/gerador/kit_janelas_br.py`, folha `rsb_janelas_casa_01`: 4 tipos × 8 peças, mesmas propriedades da janela do jogo; 3D no `kit_3d.py`). Janela de 2 tiles ainda não (dá para fazer com o recorte largo do CIEP).
+- Casa térrea brasileira (`casa_br_tbx.py`, 4 cores) e sobrado de classe alta (`casa_alta_tbx.py`, 12 × 14 e 12 × 12, 2 andares + andar do telhado de quatro águas a 30°; `Predio.telhado` no `tbx_mao.py`, `Girado.telhado` no `predio_br_tbx.py`). Só 2 sobrados couberam: lote de 12 de frente é raro; uma versão de 10 de frente aumentaria.
+- Favelas: `favela_tbx.py` (96 plantas), círculos em `"favelas"` do kit, quadras no morro sem rua (`cidade.py`, depois de `lotes`). Classes: `"classes"` e `"casas_classe"` no kit, `classe_de` no `cidade.py`.
+- K73 (zonas de cópias vizinhas), K74 (quintal americano do KnoxMap fora das casas com quintal próprio: troca do `yards.paint_paths` no `knoxmap_pipeline.py`, contagem em `output/<mapa>/rsb_quintal_proprio.txt`, regra `quintal_proprio`), K75 (parede posta à mão com `InteriorTile` 0 some; `scripts/conferir_tbx.py`).
+- Teleporte: 5 pontos novos no grupo TESTE Rio piloto 2 (partes 5 a 8 do `TESTE_RIO_PILOTO.md`).
+- **Falta:** o usuário jogar `TESTE_RIO_PILOTO.md` (partes 4 a 8) e `TESTE_RELEVO_10.md`. Ideias: sobrado de 10 de frente; prédio de alto padrão para a orla rica (hoje os prédios da orla são do KnoxMap); janela larga de 2 tiles.
+
+## ESTADO ANTERIOR (04/12/2026, noite): trabalho autônomo no ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
 
 - U14: casas e prédios de apartamento sem porão (`"porao_casas": 0` no kit → `basement_share` do KnoxMap); o porão de apartamento virava lavanderia de moedas com até 9 máquinas. Regra `poroes_lavanderia` no conferidor (63 → 14 porões, só de prédios grandes).
 - D-49: reservas novas (Jardim Botânico, Parque Lage, Forte de São João, faixa do Aterro do Flamengo); folga de 2 tiles em volta de toda reserva (K71). Item novo e 2 teleportes no `TESTE_RIO_PILOTO.md`.

@@ -71,6 +71,32 @@ Teleporte: grupo `TESTE Rio piloto 2`, ponto "5. Casa brasileira (muro e portao)
 - [ ] Na laje: caixa d'água, antena e varal.
 - [ ] Parece casa brasileira de subúrbio (anote o que falta).
 - [ ] (Viewpoint) Tanque, botijão, cadeiras, caixa d'água, antena e varal aparecem em 3D.
+- [ ] As janelas são de correr (abrem para o lado, como as daqui): alumínio na sala e na cozinha, veneziana branca nos quartos. Abrem, fecham, quebram e dá para tirar o vidro.
+- [ ] Na frente da casa **não** aparecem caixa de correio americana, canteiro de flores nem cobertura de carro (K74).
+- [ ] (Viewpoint) As janelas de correr aparecem em 3D, abertas e fechadas.
+
+## 6. Sobrado de classe alta (D-53, novo em 04/12/2026)
+Teleporte: grupo `TESTE Rio piloto 2`, pontos "6. Sobrado de classe alta (Gavea)" e "(Laranjeiras)".
+- [ ] Sobrado de 2 andares com telhado de telha (quatro águas), muro, portão de garagem largo (2 carros) e portão social.
+- [ ] Térreo: sala de estar, sala de jantar com mesa e cadeiras, lavabo, cozinha, área de serviço com tanque, **quarto e banheiro de empregada**, sala de TV; a escada sobe pelo hall.
+- [ ] 1º andar: suíte com banheiro, mais 3 quartos e banheiro social; dá para andar no andar de cima sem buracos.
+- [ ] Jardim da frente com churrasqueira de tijolo, mesa e cadeiras de fio.
+- [ ] Parece casa de bairro nobre do Rio (anote o que falta).
+
+## 7. Favela no morro (D-53, novo em 04/12/2026)
+Teleporte: grupo `TESTE Rio piloto 2`, ponto "7. Favela no morro (Botafogo)". O mapa não tem nomes de favela.
+- [ ] Casas coladas de 1 a 3 andares, cada uma de uma cor (reboco, tijolo, bloco), com becos de 1 tile entre elas.
+- [ ] Barracos de madeira de 1 cômodo aqui e ali.
+- [ ] Toda casa tem porta para o beco ou para a rua; as escadas por dentro levam ao andar de cima.
+- [ ] Por dentro: cozinha com fogão, botijão, pia e geladeira; banheiro; quartos com cama.
+- [ ] Nas lajes: caixa d'água, varal, antena, churrasqueira, pilha de tijolos e ferro de espera.
+- [ ] Nenhuma parede solta, nenhuma casa com parede faltando (K75).
+- [ ] O morro em volta continua com mata; as favelas aparecem também na Rocinha, Vidigal, Cantagalo, Providência e outros morros.
+
+## 8. Bairro pobre (D-53, novo em 04/12/2026)
+Teleporte: grupo `TESTE Rio piloto 2`, ponto "8. Bairro pobre: casas simples e casinhas coladas" (Catumbi e Rio Comprido).
+- [ ] As casas são simples (casa térrea de tijolo, janela de madeira) e algumas quadras são de casinhas coladas, como em favela.
+- [ ] Dá para ver a diferença de classe entre um bairro rico (parte 6), um médio (parte 5) e este.
 
 ## Resultado do 1º teste (29/11/2026, resumo)
 Aprovados e fora do grupo TESTE: quartéis copiados, calçadão de Copacabana, praias de Flamengo, Botafogo e Vermelha, orla sem casas, Leblon emendado no Jardim de Alah, Rua Santa Clara e Túnel Zuzu Angel, prédios de Copacabana, mata do Corcovado. Problemas achados e corrigidos neste 2º teste: redes de vôlei nas calçadas (U45), faixas de pedestre fora do lugar (U46), lojas copiadas que não apareciam (U47), delegacias sem saída (U41), posto e prédio na beira do mar no Arpoador (U48), quadras cortadas pelo calçadão (U50). Opinião registrada: as casas do KnoxMap 1.8.7.2 parecem americanas e coladas; o estilo brasileiro vem do Kit Brasil e do BuildingEd.

@@ -769,5 +769,85 @@
       }
     ],
     "origem": "Gerada por regra (scripts/gerador/favela_tbx.py): quadra de favela com casas coladas, beco e barracos"
+  },
+  "casa_alta_a": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_alta_a_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_alta_a_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_alta_a_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_alta_a_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_alta_b": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_alta_b_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_alta_b_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_alta_b_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_alta_b_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_alta_a12": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_alta_a12_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_alta_a12_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_alta_a12_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_alta_a12_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casa_alta_b12": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/casa_alta_b12_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casa_alta_b12_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casa_alta_b12_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casa_alta_b12_W.tbx",
+        "frente": "W"
+      }
+    ]
   }
 }

@@ -1486,7 +1486,7 @@ class Quarteirao:
         return [(int(rs[i]), int(cs[i])) for i in ordem]
 
 
-def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=None):
+def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=None, classe_de=None):
     """Lotes encostados nas ruas, contornando cada quarteirão (frente para a rua
     de cima, de baixo e dos lados), com 1 tile de vão entre eles; o miolo fica
     de quintal. Serviços especiais primeiro, perto do lugar real."""
@@ -1743,7 +1743,22 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     # casa americana do KnoxMap. Sorteio à parte, como o do prédio.
                     cb = kit.get("casa_br")
                     sorte = random.Random(f"{base}:cb:{k}:{lado}:{r}:{c}")
-                    if cb and sorte.random() < cb.get("chance", 0.5):
+                    # Classes do Rio (pedido do usuário, 04/12/2026): a classe do bairro escolhe a
+                    # casa: sobrado com suíte e dependência de empregada no bairro rico, casa térrea
+                    # com muro no médio, casa simples e casinhas coladas de autoconstrução no pobre.
+                    cc = (kit.get("casas_classe") or {}).get(classe_de(q.centroid) if classe_de else "media")
+                    if cc:
+                        if sorte.random() < cc.get("chance", 0.6):
+                            if sorte.random() < cc.get("favela", 0.0):
+                                for fw, fh in ((10, 10), (8, 10)):
+                                    tentativas.append(("casa", None, "house",
+                                                       {"rsb_copia": f"favela_{fw}x{fh}_{sorte.randrange(6)}",
+                                                        "rsb_frente": lado, "rsb_favela": "1"}, fw, fh, 1))
+                            for nome_c, variantes, fw, fh, and_c in cc["tentativas"]:
+                                tentativas.append(("casa", None, "house",
+                                                   {"rsb_copia": f"{nome_c}_{sorte.choice(variantes)}",
+                                                    "rsb_frente": lado}, fw, fh, and_c))
+                    elif cb and sorte.random() < cb.get("chance", 0.5):
                         tentativas.append(("casa", None, "house",
                                            {"rsb_copia": f"casa_br_{sorte.choice(cb['variantes'])}",
                                             "rsb_frente": lado}, 8, 10, 1))
@@ -2054,8 +2069,17 @@ def main() -> int:
             return "favela"
         return tipo_de_nome.get(nomes_l[int(arv_b.nearest(p))], "misto")
 
+    classe_de_nome = {n: cl for cl, ns in (kit.get("classes") or {}).items() for n in ns}
+
+    def classe_de(p):
+        """Classe do bairro (alta, media, baixa) pelo nome do OSM mais perto; favela = baixa."""
+        if any(f.contains(p) for f in favelas):
+            return "baixa"
+        return classe_de_nome.get(nomes_l[int(arv_b.nearest(p))], "media")
+
     lojas, especiais = pontos_reais(dados, kit, recorte_ll)
-    lotes_, resumo = lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=faixa_orla)
+    lotes_, resumo = lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=faixa_orla,
+                          classe_de=classe_de)
 
     # Favelas no morro (04/12/2026): quase não há rua no OSM dentro delas, então quase não há
     # quarteirão. Dentro do círculo de cada favela, na terra livre (fora de rua, reserva, água e

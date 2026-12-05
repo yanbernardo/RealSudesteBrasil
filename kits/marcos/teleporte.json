@@ -197,6 +197,41 @@
             69338,
             66270
           ]
+        },
+        {
+          "nome": "5. Casa brasileira (muro e portao)",
+          "tile": [
+            69597,
+            65949
+          ]
+        },
+        {
+          "nome": "6. Sobrado de classe alta (Gavea)",
+          "tile": [
+            69419,
+            66263
+          ]
+        },
+        {
+          "nome": "6. Sobrado de classe alta (Laranjeiras)",
+          "tile": [
+            69622,
+            65868
+          ]
+        },
+        {
+          "nome": "7. Favela no morro (Botafogo)",
+          "tile": [
+            69675,
+            65995
+          ]
+        },
+        {
+          "nome": "8. Bairro pobre: casas simples e casinhas coladas",
+          "tile": [
+            69628,
+            65817
+          ]
         }
       ]
     }

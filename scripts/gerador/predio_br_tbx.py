@@ -151,6 +151,18 @@ class Girado:
         c, d = self.t(x + w - 1, y + h - 1)
         self.p.laje(nivel, min(a, c), min(b, d), abs(a - c) + 1, abs(b - d) + 1, topo, cap, slope)
 
+    def telhado(self, nivel, x, y, w, h, cap, slope, topo, profundidade="Three", tipo=None):
+        """Duas águas com a cumeeira ao longo de x na planta (oitões a oeste e a leste); girado um
+        quarto de volta, a cumeeira passa a correr em y."""
+        a, b = self.t(x, y)
+        c, d = self.t(x + w - 1, y + h - 1)
+        if tipo:                                   # ex.: "Peak30Quad" (quatro águas): não depende do giro
+            tampas = ()
+        else:
+            tipo, tampas = ("PeakWE", ("W", "E")) if self.k % 2 == 0 else ("PeakNS", ("N", "S"))
+        self.p.telhado(nivel, min(a, c), min(b, d), abs(a - c) + 1, abs(b - d) + 1, tipo, profundidade,
+                       cap, slope, topo, tampas)
+
     def mob(self, nivel, movel, x, y, orient):
         nome, _camada, orients = self.p.moveis[movel]
         pes = [tuple(map(int, k.split(","))) for k in orients[orient]]

@@ -61,10 +61,12 @@ def main() -> int:
         print("faixas de pedestre do KnoxMap: desligadas (U46)", flush=True)
 
     # K74 (04/12/2026): o KnoxMap enfeita toda casa com quintal americano (caminho, caixa de
-    # correio, lixeira, canteiro de flores, entrada de carro com cobertura). A casa brasileira
-    # (muro, portão e garagem próprios) e as quadras de favela (becos) já trazem o quintal delas:
-    # nessas, a casa vai ao `paint_paths` com outro tipo, fora da lista que recebe os enfeites.
-    # O build.py importa o paint_paths na hora de chamar, então a troca no módulo yards vale (K42).
+    # correio, lixeira, canteiro de flores, entrada de carro com cobertura), e o que não é casa
+    # ganha canteiros, bancos e entulho em volta. A casa brasileira (muro, portão e garagem
+    # próprios) e as quadras de favela (becos) já trazem o quintal delas: essas saem da lista que o
+    # `paint_paths` enfeita (o chão delas continua ocupado, nada é pintado por cima). O build.py
+    # importa o paint_paths na hora de chamar, então a troca no módulo yards vale (K42). A saída do
+    # build não chega ao log do pipeline: a contagem vai para output/<mapa>/rsb_quintal_proprio.txt.
     if cfg.get("quintaisProprios", True):
         from knoxbuild import yards as _yards
         _paint_original = _yards.paint_paths
@@ -78,10 +80,10 @@ def main() -> int:
                 except OSError:
                     txt = ""
                 if r.get("kind") == "house" and any(m in txt for m in _marcas):
-                    r = {**r, "kind": "rsb_quintal_proprio"}
                     n += 1
+                    continue
                 novos.append(r)
-            print(f"quintal americano do KnoxMap: fora de {n} casas com quintal próprio (K74)", flush=True)
+            Path(out_dir, "rsb_quintal_proprio.txt").write_text(str(n), encoding="utf-8")
             return _paint_original(out_dir, map_name, novos, *a, **kw)
 
         _yards.paint_paths = _paint_sem_quintal
