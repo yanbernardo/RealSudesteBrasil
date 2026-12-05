@@ -143,6 +143,16 @@ Precisa instalar o mapa de novo (jogo fechado) e começar **jogo novo**.
 - [ ] Candelária no Viewpoint (teleportes "6. ..."): os lustres ficam pendurados, sem encostar no chão. ______
 - [ ] Parede de fora com tijolo atrás no Viewpoint: ainda acontece? Se sim, diga a coordenada (ainda em estudo, K85). ______
 
+## 15. Cristo bonito de longe e interruptores (05/12)
+Antes: no Viewpoint, abra a página **Addons**, ligue **"Real Sudeste Brasil - marcos de longe"** e aceite (ele pede para desenhar na tela). É só uma vez.
+- [ ] O addon aparece na página Addons e liga sem erro. ______
+- [ ] 14-1 (casinha) ou 14-5 (base do Pão de Açúcar), olhando para o Corcovado: o Cristo aparece **com o modelo bom** (braços, rosto, pedestal), sem a coluna clara. ______
+- [ ] Indo até o Cristo e voltando: ele não some, não pisca e não troca de forma no caminho. ______
+- [ ] A cor e a luz do Cristo de longe combinam com a cena (nem brilhando demais, nem escuro). Se estiver estranho, mande um print. ______
+- [ ] Mexendo a câmera rápido: o Cristo de longe fica com rastro/borrão? ______
+- [ ] FPS olhando para o Cristo de longe (antes: ~106): ______
+- [ ] Casas: o interruptor fica na parede, perto da porta, sem ficar em cima do batente nem atravessado. ______
+
 ## Fora deste mapa (BuildingEd, outro dia)
 As peças do Kit Brasil abaixo não têm prédio no mapa; para testar, é preciso montar no BuildingEd:
 - CIEP (`kits\lojas\brasil\ciep_01_S.tbx`): janela larga quebra sem vidro, arcos passáveis, loot das salas.

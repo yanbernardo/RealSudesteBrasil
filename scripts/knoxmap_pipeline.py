@@ -249,6 +249,14 @@ def main() -> int:
         import marco_longe as _ml
         n = _ml.gravar(raiz / "kits" / "tiles", media / "relevo" / "rsb_longe.txt")
         print(f"viewpoint: {n} peças de marco com cor de longe -> {media / 'relevo' / 'rsb_longe.txt'}", flush=True)
+        # K87: o addon rsb-marcos do Viewpoint desenha o marco inteiro em qualquer distância
+        try:
+            sys.path.insert(0, str(raiz / "scripts"))
+            import addon_marcos as _am
+            n = _am.instalar(media, cfg.get("marcos") or [])
+            print(f"viewpoint: addon rsb-marcos com {n} marco(s) -> {media / 'viewpoint' / 'addons'}", flush=True)
+        except BaseException as e:  # o mapa não depende do addon
+            print(f"viewpoint: addon rsb-marcos não instalado ({e})", flush=True)
 
     def viewpoint_kit() -> None:
         """D-07 (usuário, 04/12/2026: toda peça nova com modelo 3D): modelos 3D dos objetos do

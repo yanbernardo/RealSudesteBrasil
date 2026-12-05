@@ -98,7 +98,7 @@ def montar(pasta: Path, textura_vp: Path, folha: str, pacote: str = "rsb_marcos"
     antigo = kit / f"{folha}.json"
     if antigo.exists():   # ajustes de longe (marco_longe.py) feitos à mão ficam
         velho = json.loads(antigo.read_text(encoding="utf-8"))
-        for k in ("cor_longe", "nucleo_longe", "bracos_longe"):
+        for k in ("cor_longe", "nucleo_longe", "bracos_longe", "longe"):
             if k in velho:
                 man[k] = velho[k]
     (kit / f"{folha}.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")

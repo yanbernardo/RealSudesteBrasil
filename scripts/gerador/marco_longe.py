@@ -73,6 +73,11 @@ def linhas(pasta_tiles: Path, elevar: dict | None = None) -> list[str]:
         d = json.loads(arq.read_text(encoding="utf-8"))
         if not d.get("marco") or not d.get("pecas") or d.get("longe") is False:
             continue
+        if d.get("longe") == "addon":
+            # o addon rsb-marcos do Viewpoint desenha o modelo inteiro de longe: aqui as peças só
+            # saem do mundo distante (coluna 2 = sem caixa e sem a figura em relevo)
+            saida += [f"{p['peca']} 2 1.0 0 0 0" for p in d["pecas"] if p.get("deslocamento")]
+            continue
         cor = tuple(int(c) for c in (d.get("cor_longe") or COR_PADRAO))
         nucleo = int(d.get("nucleo_longe", NUCLEO))
         extra = (elevar or {}).get(arq.stem) or {}
@@ -113,7 +118,7 @@ def area(pasta_tiles: Path, marcos: list[dict] | None) -> list[int] | None:
         if not m.get("modelo") or "centro_tiles" not in m or not arq.exists():
             continue
         d = json.loads(arq.read_text(encoding="utf-8"))
-        if d.get("longe") is False:
+        if d.get("longe") in (False, "addon"):
             continue
         pe = [p["deslocamento"] for p in d.get("pecas", []) if p.get("deslocamento") and p["deslocamento"][2] == 0]
         if not pe:
@@ -133,7 +138,7 @@ def braco(pasta_tiles: Path, marcos: list[dict] | None) -> list[float] | None:
         if not m.get("modelo") or "centro_tiles" not in m or not arq.exists():
             continue
         d = json.loads(arq.read_text(encoding="utf-8"))
-        if d.get("longe") is False:
+        if d.get("longe") in (False, "addon"):
             continue
         nucleo = int(d.get("nucleo_longe", NUCLEO))
         br = _bracos(d, nucleo)

@@ -160,6 +160,11 @@ public final class Longe {
                     return;
                 }
             }
+            if (v[0] == 2) {   // desenhado pelo addon rsb-marcos do Viewpoint: aqui, nada
+                fKind.setByte(tile, NONE);
+                fHeight.setFloat(tile, 0f);
+                return;
+            }
             fKind.setByte(tile, v[0] != 0 ? SOLID : NONE);
             fHeight.setFloat(tile, v[1]);
             fColour.setInt(tile, (int) v[2]);
