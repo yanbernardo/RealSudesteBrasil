@@ -1489,5 +1489,173 @@
         "frente": "W"
       }
     ]
+  },
+  "casinha_c01": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c01_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c01_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c01_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c01_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c02": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c02_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c02_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c02_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c02_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c03": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c03_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c03_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c03_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c03_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c04": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c04_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c04_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c04_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c04_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c05": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c05_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c05_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c05_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c05_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c06": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c06_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c06_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c06_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c06_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c07": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c07_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c07_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c07_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c07_W.tbx",
+        "frente": "W"
+      }
+    ]
+  },
+  "casinha_c08": {
+    "origem": "Desenhada à mão (scripts/gerador/casa_br_tbx.py, montar_casinha): casinha popular 7 x 8 com 2 quartos, muro e tanque no quintal, no lugar da casinha do KnoxMap sem cama (K81)",
+    "vanilla": [
+      {
+        "arquivo": "brasil/casinha_c08_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/casinha_c08_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/casinha_c08_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/casinha_c08_W.tbx",
+        "frente": "W"
+      }
+    ]
   }
 }

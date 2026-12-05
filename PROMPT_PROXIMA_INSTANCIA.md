@@ -1,6 +1,13 @@
-# Prompt para a próxima instância (atualizado em 04/12/2026)
+# Prompt para a próxima instância (atualizado em 05/12/2026)
 
-## ESTADO (04/12/2026, madrugada do dia 5): casas variadas, telhados e paredes sem fresta; checklist único TESTE_COMPLETO_0412; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
+## ESTADO (05/12/2026, manhã): correções do TESTE_COMPLETO_0412 (o usuário está jogando); ramo claude/autonomo-0412; Rio piloto gerado e APROVADO, NÃO instalado
+
+- Feito: escadas com o pé livre e 3D no Viewpoint (K79); janelas sem 3D próprio, vidro translúcido (K80); ambientes com sentido, regra fixa do usuário (K81; `conferir_tbx.py: _sentido`: porta bloqueada, peça de parede solta, quarto sem cama, casa sem cama); peças sem imagem = "?" vermelho (K82; `scripts/conferir_imagens.py`, regra `pecas_sem_imagem`); lustre da Candelária no chão do Viewpoint (K83, só `lustre_cuba`); portões com 3D aberto/fechado, botijão atravessável ao lado do fogão, grade de losango larga (K84).
+- Casinha popular 7 × 8 nossa (`casa_br_tbx.py: montar_casinha`, 8 tipos × 4 frentes, `kits/lojas/lojas.json`), no lugar da casa 7 × 8 do KnoxMap (que vinha sem cama). Casinhas coladas de favela só nos morros.
+- Checklist: parte 14 de `TESTE_COMPLETO_0412.md` (teleportes `14-1` a `14-5`). Instalar com o jogo fechado: `RSB.bat instalar rio_piloto`.
+- Abertos: K85 (parede de fora com tijolo atrás no Viewpoint), relevo em patamares na favela, janelas da Candelária (peça do jogo) planas no Viewpoint, muro invisível (sem coordenada), 9 casas do KnoxMap sem cama (lotes de 5–6), Cristo de longe com o modelo bom (pedido do usuário: estudar desenhar o modelo pelo addon a qualquer distância; plano B = silhueta detalhada), U49 (o usuário escolhe: addon ou teleporte sem debug).
+
+## ESTADO ANTERIOR (04/12/2026, madrugada do dia 5): casas variadas, telhados e paredes sem fresta; checklist único TESTE_COMPLETO_0412; ramo claude/autonomo-0412, Rio piloto instalado (sem teste em jogo)
 
 - Depois: modelos 3D do Viewpoint do CIEP (carteira, bebedouro, quadro verde, letreiro "CIEP 501", janela larga inteira/quebrada/sem vidro) em `kit_3d.py: ciep()`; pacote `kits/viewpoint/rsb_kit` com 100 peças. **Não instalado** (jogo aberto). O CIEP ainda não está no mapa do Rio piloto (só a planta `kits/lojas/brasil/ciep_01_S.tbx`). Falta 3D (o Viewpoint pode já montar sozinho): escadas da favela, portões e muros da casa; paredes e pisos o Viewpoint monta.
 - Casas de classe média em 24 tipos (m01–m24) e populares em 8 (p01–p08) em `casa_br_tbx.py` (térrea ou sobrado, espelhada, telha de quatro águas ou laje, cores, muros, quintais; sorteio por "baralho", K76). Lajes da favela sem detalhe repetido (K76, regra no `conferir_tbx.py`).

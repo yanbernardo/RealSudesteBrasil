@@ -234,6 +234,41 @@
       69628,
       65817
      ]
+    },
+    {
+     "nome": "14-1. Casinha popular 7 x 8 (cama, botijao do lado do fogao)",
+     "tile": [
+      69331,
+      66299
+     ]
+    },
+    {
+     "nome": "14-2. Casa de bairro medio (portao, botijao, grade)",
+     "tile": [
+      69439,
+      66194
+     ]
+    },
+    {
+     "nome": "14-3. Favela da Babilonia (escadas, morro)",
+     "tile": [
+      69862,
+      66092
+     ]
+    },
+    {
+     "nome": "14-4. Predio brasileiro (entrada e portaria)",
+     "tile": [
+      69834,
+      66103
+     ]
+    },
+    {
+     "nome": "14-5. Base do Pao de Acucar (chao sem ?)",
+     "tile": [
+      69935,
+      66026
+     ]
     }
    ]
   }

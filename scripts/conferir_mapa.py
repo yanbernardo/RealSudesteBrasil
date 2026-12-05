@@ -103,13 +103,25 @@ def plantas_usadas(knox: Path, nome: str) -> tuple[dict, dict]:
         f = knox / "presets" / "buildings" / f"{n}.tbx"
         if f.exists():
             alvo[n] = corpo(f.read_text(encoding="utf-8"))
-    usadas = collections.Counter()
+    # plantas que só mudam de cor (casinhas, casas de bairro médio) têm os mesmos cômodos: cada
+    # prédio feito conta uma vez só, repartido entre as plantas iguais na ordem dos pedidos
+    grupos = collections.defaultdict(list)
+    for n, a in alvo.items():
+        grupos[a].append(n)
+    feitos = collections.Counter()
     for f in glob.glob(str(knox / "output" / nome / "buildings" / "*.tbx")):
         c = corpo(Path(f).read_text(encoding="utf-8"))
-        for n, a in alvo.items():
-            if c == a:
-                usadas[n] += 1
-    return dict(pedidas), dict(usadas)
+        if c in grupos:
+            feitos[c] += 1
+    usadas = collections.Counter()
+    for a, ns in grupos.items():
+        resto = feitos[a]
+        for n in sorted(ns):
+            usadas[n] = min(pedidas[n], resto)
+            resto -= usadas[n]
+        if resto > 0:
+            usadas[sorted(ns)[0]] += resto
+    return dict(pedidas), {n: q for n, q in usadas.items() if q}
 
 
 def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
@@ -194,10 +206,13 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     # um vizinho que o KnoxMap empurrou para fora da calçada (_clear_of); ali sai uma casa ou prédio
     # comum do KnoxMap. Até 5% deles é aviso; lojas, serviços e marcos continuam sem tolerância.
     # As quadras de favela do morro (sem rua, coladas com 1 tile de beco) perdem mais: até 10% delas.
-    resid = re.compile(r"RSB Vanilla ((casa|predio)_br|casa_alta|favela)_")
+    resid = re.compile(r"RSB Vanilla ((casa|predio)_br|casa_alta|casinha|favela)_")
     so_resid = all(resid.match(n) for n in faltando)
     dentro = True
-    for grupo, teto in ((r"RSB Vanilla favela_", 0.10), (r"RSB Vanilla ((casa|predio)_br|casa_alta)_", 0.05)):
+    # A casinha 7 x 8 (K81) vai nos lotes mais apertados, que o KnoxMap mais empurra; a que não cabe
+    # volta a ser a casinha do KnoxMap (o que já saía antes dela): perda de casinha é só aviso.
+    for grupo, teto in ((r"RSB Vanilla favela_", 0.10), (r"RSB Vanilla ((casa|predio)_br|casa_alta)_", 0.05),
+                        (r"RSB Vanilla casinha_", 1.0)):
         g = re.compile(grupo)
         falta_g = sum(q - usadas.get(n, 0) for n, q in pedidas.items() if g.match(n) and usadas.get(n, 0) < q)
         pedidas_g = sum(q for n, q in pedidas.items() if g.match(n))
@@ -209,7 +224,7 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
               + (f"; faltam: {faltando}" if faltando else ""), por_planta=usadas)
 
     # K74: casas com quintal próprio (casa brasileira, favela) sem o quintal americano do KnoxMap
-    com_quintal = sum(q for n, q in usadas.items() if re.match(r"RSB Vanilla (casa_br|casa_alta|favela)_", n))
+    com_quintal = sum(q for n, q in usadas.items() if re.match(r"RSB Vanilla (casa_br|casa_alta|casinha|favela)_", n))
     if com_quintal:
         marca = knox / "output" / nome / "rsb_quintal_proprio.txt"
         achados = marca.exists()

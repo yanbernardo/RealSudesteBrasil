@@ -1749,7 +1749,10 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     cc = (kit.get("casas_classe") or {}).get(classe_de(q.centroid) if classe_de else "media")
                     if cc:
                         if sorte.random() < cc.get("chance", 0.6):
-                            if sorte.random() < cc.get("favela", 0.0):
+                            # casinhas coladas de favela só no morro (círculos de favela do kit), não
+                            # nos bairros pobres planos (usuário, 05/12/2026: "só colocar favelas onde
+                            # realmente tem relevo/morro"); ali sai a casa popular (casa_br p01..p08)
+                            if sorte.random() < cc.get("favela", 0.0) and bairro_de(q.centroid) == "favela":
                                 for fw, fh in ((10, 10), (8, 10)):
                                     tentativas.append(("casa", None, "house",
                                                        {"rsb_copia": f"favela_{fw}x{fh}_{sorte.randrange(6)}",
@@ -1762,8 +1765,14 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                         tentativas.append(("casa", None, "house",
                                            {"rsb_copia": f"casa_br_{sorte.choice(cb['variantes'])}",
                                             "rsb_frente": lado}, 8, 10, 1))
-                    tentativas.append(("casa", None, "house", None, rnd.randint(7, 9), rnd.randint(8, 10), andares_casa))
-                    tentativas.append(("casa", None, "house", None, 7, 8, andares_casa))
+                    # K81 (05/12/2026): casa sem cama não pode. Onde a casa de 8 x 10 não cabe, a
+                    # casinha popular de 7 x 8 (casa_br_tbx.montar_casinha) vem antes da casinha do
+                    # KnoxMap, que nesse tamanho muitas vezes saía sem quarto nem cama.
+                    if cc or cb:
+                        tentativas.append(("casa", None, "house",
+                                           {"rsb_copia": f"casinha_c{sorte.randrange(1, 9):02d}",
+                                            "rsb_frente": lado}, 7, 8, 1))
+                    tentativas.append(("casa", None, "house", None, rnd.randint(8, 9), rnd.randint(9, 10), andares_casa))
                 for tipo, idx, kind, tags, fr, fu, andares in tentativas:
                     ret = B.encaixe(lado, r, c, fr, fu)
                     if not ret:

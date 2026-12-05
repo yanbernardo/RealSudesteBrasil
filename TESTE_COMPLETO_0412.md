@@ -125,8 +125,23 @@ O mapa não tem nomes de favela.
 - [ ] O morro em volta continua com mata; as favelas aparecem também na Rocinha, Vidigal, Cantagalo, Providência e outros morros.
 
 ## 13. Bairro pobre (teleporte "13. Bairro pobre", Catumbi e Rio Comprido)
-- [ ] As casas são simples (8 tipos: térrea ou de 2 andares, tijolo, bloco ou reboco, janela de madeira) e algumas quadras são de casinhas coladas, como em favela.
+- [ ] As casas são simples (8 tipos: térrea ou de 2 andares, tijolo, bloco ou reboco, janela de madeira). **Mudou (05/12):** as casinhas coladas de favela agora só ficam nos morros (parte 12), não nos bairros planos.
 - [ ] Dá para ver a diferença de classe entre um bairro rico (parte 11), um médio (parte 10) e este.
+
+## 14. Correções do que você achou no teste (05/12; teleportes "14-...")
+Precisa instalar o mapa de novo (jogo fechado) e começar **jogo novo**.
+- [ ] 14-1. Casinha popular nova (7 × 8): 2 quartos com cama, banheiro, sala, cozinha; botijão **do lado** do fogão; tanque no quintal; muro e portão. Sai no lugar das casinhas americanas que vinham sem cama. ______
+- [ ] 14-2. Casa de bairro médio: o botijão fica do lado do fogão e **deixa passar** por cima. ______
+- [ ] 14-2. Portão social: abra e feche. Aparece aberto no isométrico **e** no Viewpoint? (agora tem modelo 3D aberto e fechado) ______
+- [ ] 14-2. Grade de losango na janela: dá para entender que é uma grade de ferro? (agora com poucos losangos largos) ______
+- [ ] 14-2. Janelas por dentro no Viewpoint: vidro transparente, sem o azul opaco, e encaixadas na parede. ______
+- [ ] Nenhum sofá, TV ou móvel na frente de porta; nenhuma pia ou prateleira solta no meio do cômodo. ______
+- [ ] 14-3. Favela: dá para subir as escadas andando (o 1º degrau tem um quadrado livre na frente). As escadas aparecem no Viewpoint. ______
+- [ ] 14-3. No Viewpoint, a favela continua plana no morro? (as casinhas coladas agora só ficam nos morros; o degrau de relevo entre casas ainda não foi feito) ______
+- [ ] 14-4. Prédio brasileiro: a porta da rua dá na portaria (mesa do porteiro), sem depósito com prateleiras na entrada; o balcão não está mais sem textura. ______
+- [ ] 14-5. Base do Pão de Açúcar, perto do bondinho: sem "?" vermelho no chão. ______
+- [ ] Candelária no Viewpoint (teleportes "6. ..."): os lustres ficam pendurados, sem encostar no chão. ______
+- [ ] Parede de fora com tijolo atrás no Viewpoint: ainda acontece? Se sim, diga a coordenada (ainda em estudo, K85). ______
 
 ## Fora deste mapa (BuildingEd, outro dia)
 As peças do Kit Brasil abaixo não têm prédio no mapa; para testar, é preciso montar no BuildingEd:

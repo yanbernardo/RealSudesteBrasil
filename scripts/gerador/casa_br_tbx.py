@@ -452,13 +452,156 @@ def _quintal(p, m, tipo, porta_quintal):
             m("espada", x, y, "N")
 
 
+# ---------------------------------------------------------------- casinha popular 7 x 8
+# Pedido do usuário (05/12/2026, K81): casa sem cama não pode. Nos lotes onde a casa de 8 x 10 não
+# cabe, o KnoxMap punha uma casinha americana (5 a 8 de largura), muitas sem quarto nem cama. No
+# lugar dela sai esta: a casa térrea popular sem a garagem e sem a área de serviço (o tanque vai
+# para o quintal, como se vê muito por aqui), com 2 quartos, banheiro, sala e cozinha, e um
+# quintalzinho na frente com muro e portão.
+W7, H8 = 7, 8
+def _casinhas(n: int) -> dict:
+    """n casinhas diferentes NO QUE A CASINHA USA (fachada, muro, portão, grade, chão, espelho,
+    quintal): casinhas iguais com nomes diferentes contavam dobrado na conferência."""
+    out, vistas = {}, set()
+    for v in _sortear("c", 64, popular=True).values():
+        chave = (v["fachada"], v["muro"], v["social"], v["grade"], v["chao_garagem"], v["espelho"], v["quintal"] == "varal")
+        if chave not in vistas:
+            vistas.add(chave)
+            out[f"c{len(out) + 1:02d}"] = v
+        if len(out) == n:
+            break
+    return out
+
+
+CASINHAS = _casinhas(8)
+
+
+def montar_casinha(variante: str, frente: str = "S") -> Predio:
+    """Frente para o SUL, 7 x 8: y 0..2 quarto de casal (x 0..2), banheiro (x 3..4, y 0..1), corredor
+    (x 3..4, y 2), quarto de solteiro (x 5..6); y 3..5 sala (x 0..3) e cozinha (x 4..6); y 6..7
+    quintal; muro na borda y = 8 com o portão social em x = 2, na frente da porta."""
+    v = CASINHAS[variante]
+    k = FRENTES[frente]
+    base = Predio(W7, H8, 2) if k % 2 == 0 else Predio(H8, W7, 2)
+    p = Casa(base, k, W7, H8, v["espelho"])
+    E = p.entrada
+    ext = E("exterior_walls", pecas8(*v["fachada"]))
+    branco = E("interior_walls", pecas8(PAREDES, 20))
+    azulejo = E("interior_walls", pecas8(PAREDES, 36))
+    porta = E("doors", {"West": "fixtures_doors_01_000", "North": "fixtures_doors_01_001",
+                        "WestOpen": "fixtures_doors_01_002", "NorthOpen": "fixtures_doors_01_003"})
+    moldura = E("door_frames", {"West": "fixtures_doors_frames_01_000", "North": "fixtures_doors_frames_01_001"})
+    JAN = "rsb_janelas_casa_01"
+    janela = E("windows", {"West": f"{JAN}_{v['janela']}", "North": f"{JAN}_{v['janela'] + 1}"})
+    ceramica = E("floors", {"Floor": f"{PISOS}_003"})
+    laje_topo = E("roof_tops", {k2: "rsb_lajes_01_000" for k2 in ("West1", "West2", "West3", "North1", "North2", "North3")})
+    cap = E("roof_caps", {"CapRiseE1": "walls_exterior_roofs_01_096", "CapRiseE2": "walls_exterior_roofs_01_097",
+                          "CapRiseE3": "walls_exterior_roofs_01_098", "CapFallE1": "walls_exterior_roofs_01_104",
+                          "CapFallE2": "walls_exterior_roofs_01_105", "CapFallE3": "walls_exterior_roofs_01_106",
+                          "CapRiseS1": "walls_exterior_roofs_01_109", "CapRiseS2": "walls_exterior_roofs_01_108",
+                          "CapRiseS3": "walls_exterior_roofs_01_107", "CapFallS1": "walls_exterior_roofs_01_101",
+                          "CapFallS2": "walls_exterior_roofs_01_100", "CapFallS3": "walls_exterior_roofs_01_099"})
+    slope = E("roof_slopes", {"SlopeS1": "roofs_01_000", "SlopeS2": "roofs_01_001", "SlopeS3": "roofs_01_002",
+                              "SlopeE1": "roofs_01_005", "SlopeE2": "roofs_01_004", "SlopeE3": "roofs_01_003"})
+    forro = E("ceiling", {"Ceiling": "ceilings_01_000"})
+    base.attrs = {"ExteriorWall": ext, "ExteriorWallTrim": 0, "Door": porta, "DoorFrame": moldura, "Window": janela,
+                  "Curtains": 0, "Shutters": 0, "Stairs": 0, "RoofCap": cap, "RoofSlope": slope, "RoofTop": laje_topo,
+                  "GrimeWall": 0}
+    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO}.items()}
+    M.update({n: p.movel(n, o, "WallFurniture") for n, o in DE_PAREDE.items()})
+    CORES = {"hall": "37 228 228", "livingroom": "233 112 19", "bedroom": "26 26 52",
+             "bathroom": "15 66 251", "kitchen": "200 40 40"}
+
+    def sala(nome, x, y, w, h, parede):
+        p.sala(0, p.comodo(nome, CORES[nome], parede, ceramica, forro), x, y, w, h)
+
+    def m(nome, x, y, o):
+        p.mob(0, M[nome], x, y, o)
+
+    sala("bedroom", 0, 0, 3, 3, branco)
+    sala("bathroom", 3, 0, 2, 2, azulejo)
+    sala("hall", 3, 2, 2, 1, branco)
+    sala("bedroom", 5, 0, 2, 3, branco)
+    sala("livingroom", 0, 3, 4, 3, branco)
+    sala("kitchen", 4, 3, 3, 3, azulejo)
+    for x, y, d in ((2, 6, "N"), (5, 6, "N"), (3, 3, "N"), (4, 2, "N"), (3, 2, "W"), (5, 2, "W"), (4, 5, "W")):
+        p.porta(0, x, y, d, porta, moldura)
+    frente_janelas = [(0, 6, "N"), (4, 6, "N")]
+    for x, y, d in [(1, 0, "N"), (0, 1, "W"), (6, 0, "N"), (W7, 1, "W"), (3, 0, "N"), (0, 4, "W"), (W7, 4, "W")] + frente_janelas:
+        p.janela(0, x, y, d, janela)
+    # quarto de casal
+    m("cama_casal", 0, 0, "N")
+    m("guarda_roupa", 2, 0, "E")
+    m("comoda", 0, 2, "W")
+    m("interruptor", 1, 2, "S")
+    # quarto de solteiro (porta em (5, 2) pelo oeste)
+    m("cama_solteiro", 5, 0, "N")
+    m("criado_mudo", 6, 0, "N")
+    m("guarda_roupa", 6, 1, "E")                  # 2 de fundo, encostado na parede leste
+    m("interruptor", 5, 2, "S")
+    # banheiro
+    m("box_chuveiro", 3, 0, "N")
+    m("pia_banheiro", 4, 0, "N")
+    m("vaso", 3, 1, "W")
+    m("interruptor", 4, 1, "E")
+    # sala (porta da rua em (2, 5) pelo sul; passagem para o corredor em (3, 3))
+    m("sofa", 0, 3, "W")
+    m("mesa_centro", 1, 3, "W")
+    m("tv", 3, 4, "E")                            # longe das portas (3, 3) e (4, 5)
+    m("interruptor", 1, 5, "S")
+    # cozinha: botijão no canto, do lado do fogão (K81)
+    m("botijao", 4, 3, "N")
+    m("fogao", 5, 3, "N")
+    m("pia_cozinha", 6, 3, "N")
+    m("armario_alto", 6, 3, "N")
+    m("geladeira", 6, 5, "E")
+    m("mesinha", 6, 4, "E")
+    m("interruptor", 4, 4, "W")
+    if v["grade"]:
+        gN, gW = v["grade"]
+        for x, y, d in frente_janelas:
+            p.borda_pintada(0, x, y, d, {"N": f"{OBJ}_{gN}", "W": f"{OBJ}_{gW}"}, "WallFurniture", um_lado=True)
+    # quintal: chão, tanque de lavar encostado na casa, varal ou cadeiras
+    for y in range(6, H8):
+        for x in range(W7):
+            p.peca_chao(0, x, y, f"{PISOS}_{v['chao_garagem']:03d}" if x < 4 else f"{PISOS}_000")
+    p.pintar_girado(0, 6, 6, {"S": f"{OBJ}_0", "E": f"{OBJ}_1", "N": f"{OBJ}_2", "W": f"{OBJ}_3"})
+    if v["quintal"] == "varal":
+        p.pintar_girado(0, 5, 7, {"S": f"{LAJE}_11", "E": f"{LAJE}_12"})
+        p.pintar_girado(0, 6, 7, {"S": f"{LAJE}_11", "E": f"{LAJE}_12"})
+    else:
+        m("cadeira_fio", 0, 6, "W")
+        m("cadeira_fio_azul", 0, 7, "W")
+    m("espada", 4, 7, "N")
+    # muro: lados do quintal e frente, portão social na frente da porta
+    muro = {"N": f"{MUROS}_{v['muro']}", "W": f"{MUROS}_{v['muro'] + 1}"}
+    for y in range(6, H8):
+        p.borda_pintada(0, 0, y, "W", muro)
+        p.borda_pintada(0, W7, y, "W", muro)
+    for x in (0, 1, 3, 4, 5, 6):
+        p.borda_pintada(0, x, H8, "N", muro)
+    so = v["social"]
+    p.borda_pintada(0, 2, H8, "N", {"N": f"{PORTOES}_{so + 1}", "W": f"{PORTOES}_{so}"})
+    p.borda_pintada(0, 3, H8, "N", {"N": f"{OBJ}_19", "W": f"{OBJ}_23"}, "WallFurniture", um_lado=True)
+    p.borda_pintada(0, 1, H8, "N", {"N": f"{OBJ}_18", "W": f"{OBJ}_22"}, "WallFurniture", um_lado=True)
+    # laje com caixa d'água e antena
+    p.laje(0, 0, 0, W7, 6, laje_topo, cap, slope)
+    p.pintar(1, 6, 1, f"{LAJE}_1")
+    p.pintar(1, 0, 0, f"{LAJE}_{7 + (1 + k) % 4}")
+    return base
+
+
 def main() -> int:
     pasta = Path(sys.argv[1])
     pasta.mkdir(parents=True, exist_ok=True)
     for var in VARIANTES:
         for f in FRENTES:
             (pasta / f"casa_br_{var}_{f}.tbx").write_text(montar(var, f).texto(), encoding="utf-8")
-    print(f"{len(VARIANTES) * 4} plantas em {pasta}: {len(VARIANTES)} variantes, frentes {list(FRENTES)}")
+    for var in CASINHAS:
+        for f in FRENTES:
+            (pasta / f"casinha_{var}_{f}.tbx").write_text(montar_casinha(var, f).texto(), encoding="utf-8")
+    print(f"{len(VARIANTES) * 4} plantas em {pasta}: {len(VARIANTES)} variantes, frentes {list(FRENTES)}; "
+          f"{len(CASINHAS) * 4} casinhas 7 x 8")
     return 0
 
 
