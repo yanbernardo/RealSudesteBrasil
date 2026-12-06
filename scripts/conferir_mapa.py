@@ -274,12 +274,12 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     # um vizinho que o KnoxMap empurrou para fora da calçada (_clear_of); ali sai uma casa ou prédio
     # comum do KnoxMap. Até 5% deles é aviso; lojas, serviços e marcos continuam sem tolerância.
     # As quadras de favela do morro (sem rua, coladas com 1 tile de beco) perdem mais: até 10% delas.
-    resid = re.compile(r"RSB Vanilla ((casa|predio)_br|casa_alta|casinha|favela)_")
+    resid = re.compile(r"RSB Vanilla ((casa|predio|palito)_br|casa_alta|casinha|favela)_")
     so_resid = all(resid.match(n) for n in faltando)
     dentro = True
     # A casinha 7 x 8 (K81) vai nos lotes mais apertados, que o KnoxMap mais empurra; a que não cabe
     # volta a ser a casinha do KnoxMap (o que já saía antes dela): perda de casinha é só aviso.
-    for grupo, teto in ((r"RSB Vanilla favela_", 0.10), (r"RSB Vanilla ((casa|predio)_br|casa_alta)_", 0.05),
+    for grupo, teto in ((r"RSB Vanilla favela_", 0.10), (r"RSB Vanilla ((casa|predio|palito)_br|casa_alta)_", 0.05),
                         (r"RSB Vanilla casinha_", 1.0)):
         g = re.compile(grupo)
         falta_g = sum(q - usadas.get(n, 0) for n, q in pedidas.items() if g.match(n) and usadas.get(n, 0) < q)

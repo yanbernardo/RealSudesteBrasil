@@ -1657,5 +1657,89 @@
         "frente": "W"
       }
     ]
+  },
+  "palito_br_4": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/palito_br_4_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/palito_br_4_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/palito_br_4_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/palito_br_4_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/palito_br_tbx.py): palito de Copacabana 8 x 9, 1 apartamento de quarto e sala por andar, no lugar do prédio estreito do KnoxMap sem cama (U4/U37)"
+  },
+  "palito_br_6": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/palito_br_6_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/palito_br_6_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/palito_br_6_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/palito_br_6_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/palito_br_tbx.py): palito de Copacabana 8 x 9, 1 apartamento de quarto e sala por andar, no lugar do prédio estreito do KnoxMap sem cama (U4/U37)"
+  },
+  "palito_br_8": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/palito_br_8_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/palito_br_8_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/palito_br_8_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/palito_br_8_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/palito_br_tbx.py): palito de Copacabana 8 x 9, 1 apartamento de quarto e sala por andar, no lugar do prédio estreito do KnoxMap sem cama (U4/U37)"
+  },
+  "palito_br_10": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/palito_br_10_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/palito_br_10_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/palito_br_10_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/palito_br_10_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/palito_br_tbx.py): palito de Copacabana 8 x 9, 1 apartamento de quarto e sala por andar, no lugar do prédio estreito do KnoxMap sem cama (U4/U37)"
   }
 }

@@ -145,6 +145,7 @@
     "baixa": {"chance": 0.85, "favela": 0.45, "tentativas": [["casa_br", ["d", "p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08"], 8, 10, 1]]}
   },
   "predio_br": {"chance": 0.5, "andares": [5, 8, 11, 14]},
+  "palito_br": {"andares": [4, 6, 8, 10]},
   "_clareiras": "U23: mata do KnoxMap já está no grau mais ralo e ainda é densa. 'fracao' da mata vira campo aberto em manchas de 'raio' tiles; 'fixas_tiles' = [x, y, raio] no mundo (Corcovado = onde fica o Cristo, D-28)",
   "clareiras": {
     "fracao": 0.5,

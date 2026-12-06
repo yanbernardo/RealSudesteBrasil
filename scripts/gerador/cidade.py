@@ -1750,7 +1750,16 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                                       {"rsb_copia": f"apto_br_{a_br}", "rsb_frente": lado}, 10, 11, a_br)
                     rnd.shuffle(pequeno)
                     tentativas += pequeno
-                    tentativas.append(("predio", None, "apartments", None, 8, 9, rnd.randint(3, 5)))
+                    a_pal = rnd.randint(3, 5)
+                    pal = kit.get("palito_br")
+                    if pal:
+                        # U4/U37 (06/12/2026): o prédio estreito do KnoxMap (8 x 9) saía muitas vezes sem
+                        # quarto nem cama; sai o palito brasileiro (palito_br_tbx.py), 1 quarto e sala por andar
+                        a_p = max([a for a in pal["andares"] if a <= a_pal] or [min(pal["andares"])])
+                        tentativas.append(("predio", None, "apartments",
+                                           {"rsb_copia": f"palito_br_{a_p}", "rsb_frente": lado}, 8, 9, a_p))
+                    else:
+                        tentativas.append(("predio", None, "apartments", None, 8, 9, a_pal))
                     tentativas.append(("loja", None, "restaurant", None, 7, 8, 1))
                 elif passada == 2:
                     andares_casa = rnd.choice((1, 1, 2))
@@ -1812,15 +1821,24 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                 for r, c in B.frentes(lado):
                     if B.occ[r, c]:
                         continue
-                    for fr, fu, tipo, kind, andares in (
-                            (7, 8, "predio", "apartments", rnd.randint(*mix["andares"])),
-                            (6, 7, "predio", "apartments", rnd.randint(6, 10)),
-                            (6, 6, "loja", rnd.choice(("cafe", "restaurant", "shop")), 1),
-                            (5, 5, "loja", "cafe", 1)):
+                    opcoes = [(7, 8, "predio", "apartments", rnd.randint(*mix["andares"])),
+                              (6, 7, "predio", "apartments", rnd.randint(6, 10)),
+                              (6, 6, "loja", rnd.choice(("cafe", "restaurant", "shop")), 1),
+                              (5, 5, "loja", "cafe", 1)]
+                    pal = kit.get("palito_br")
+                    if pal:
+                        # U4/U37 (06/12/2026): o palito brasileiro de 8 x 9 (com quarto e cama) antes do
+                        # prédio estreito do KnoxMap; os sorteios do rnd ficam iguais
+                        a_p = max([a for a in pal["andares"] if a <= opcoes[0][4]] or [min(pal["andares"])])
+                        opcoes.insert(0, (8, 9, "palito", "apartments", a_p))
+                    for fr, fu, tipo, kind, andares in opcoes:
                         ret = B.encaixe(lado, r, c, fr, fu)
                         if ret:
-                            B.ocupar(*ret)
-                            registrar(kind, B.caixa(*ret), None, andares,
+                            tags = None
+                            if tipo == "palito":
+                                tags, tipo = {"rsb_copia": f"palito_br_{andares}", "rsb_frente": lado}, "predio"
+                            B.ocupar(*ret, vao=2 if tags else 1)
+                            registrar(kind, B.caixa(*ret), tags, andares,
                                       {"predio": "predios", "loja": "lojas"}[tipo])
                             resumo["orla_3a_passada"] = resumo.get("orla_3a_passada", 0) + 1
                             break

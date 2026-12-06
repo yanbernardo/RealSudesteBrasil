@@ -155,6 +155,12 @@ Antes: no Viewpoint, abra a página **Addons**, ligue **"Real Sudeste Brasil - m
 - [ ] FPS olhando para o Cristo de longe (antes: ~106): ______
 - [ ] Casas: o interruptor fica na parede, perto da porta, sem ficar em cima do batente nem atravessado. ______
 
+## 16. Prédios pequenos com quarto e cama (06/12; teleportes "16-...")
+- [ ] 16-1. Palito brasileiro (8 × 9, prédio estreito de 4 andares): portaria no térreo; em cada andar, sala na frente, banheiro, cozinha estreita (fogão, pia e geladeira encostados) e quarto de casal **com cama** no fundo. ______
+- [ ] 16-1. A escada sobe até o último andar sem prender o personagem, e o pé da escada fica livre. ______
+- [ ] 16-2. Prédio brasileiro de 10 × 11 onde antes havia uma torre do KnoxMap com quitinete sem cama: apartamento com quarto e cama. ______
+- [ ] Os dois no Viewpoint: fachada, janelas e caixa d'água na laje inteiras, sem buraco. ______
+
 ## Fora deste mapa (BuildingEd, outro dia)
 As peças do Kit Brasil abaixo não têm prédio no mapa; para testar, é preciso montar no BuildingEd:
 - CIEP (`kits\lojas\brasil\ciep_01_S.tbx`): janela larga quebra sem vidro, arcos passáveis, loot das salas.
