@@ -94,6 +94,53 @@ DE_PAREDE = {
 }
 SEM_GIRO_SOME = {"quadro", "espelho"}    # só existem para parede oeste/norte: na parede leste/sul saem
 
+# Decoração como nos apartamentos do jogo base (comparados em 06/12/2026: tapete, quadro, relógio,
+# abajur no criado-mudo, TV em cima do rack, cafeteira na bancada, lixeira na cozinha). Peças do
+# catálogo do KnoxMap (knoxbuild/catalog.py) e do mapa original; orient = lado das COSTAS.
+TAPETES = {   # camada FloorFurniture: fica embaixo dos móveis
+    "tapete": {"N": {"0,0": "floors_rugs_01_014", "0,1": "floors_rugs_01_008", "1,0": "floors_rugs_01_015", "1,1": "floors_rugs_01_009"},
+               "W": {"0,0": "floors_rugs_01_006", "0,1": "floors_rugs_01_000", "1,0": "floors_rugs_01_007", "1,1": "floors_rugs_01_001"}},
+    "tapete_largo": {"W": {"0,0": "floors_rugs_01_119", "0,1": "floors_rugs_01_118", "1,0": "floors_rugs_01_127", "1,1": "floors_rugs_01_126", "2,0": "floors_rugs_01_135", "2,1": "floors_rugs_01_134"},
+                     "N": {"0,0": "floors_rugs_01_027", "0,1": "floors_rugs_01_026", "1,0": "floors_rugs_01_035", "1,1": "floors_rugs_01_034", "2,0": "floors_rugs_01_043", "2,1": "floors_rugs_01_042"}},
+    "capacho": {"W": {"0,0": "floors_rugs_01_059", "0,1": "floors_rugs_01_058"}, "N": {"0,0": "floors_rugs_01_056", "1,0": "floors_rugs_01_057"}},
+    "tapete_banho": {"W": {"0,0": "floors_rugs_01_051", "0,1": "floors_rugs_01_050"}, "N": {"0,0": "floors_rugs_01_048", "1,0": "floors_rugs_01_049"}},
+    "tapete_cama": {"W": {"0,0": "floors_rugs_01_051", "0,1": "floors_rugs_01_050"}, "N": {"0,0": "floors_rugs_01_048", "1,0": "floors_rugs_01_049"}},
+}
+DECOR = {
+    "criado_mudo": {"N": {"0,0": "furniture_storage_01_048"}, "W": {"0,0": "furniture_storage_01_049"},
+                    "E": {"0,0": "furniture_storage_01_050"}, "S": {"0,0": "furniture_storage_01_051"}},
+    # rack de TV: o jogo só tem 2 peças (012/013; 014/015 são as metades da mesa de centro comprida)
+    "rack": {"W": {"0,0": "furniture_tables_low_01_012"}, "N": {"0,0": "furniture_tables_low_01_013"},
+             "E": {"0,0": "furniture_tables_low_01_012"}, "S": {"0,0": "furniture_tables_low_01_013"}},
+    "caixa": {"N": {"0,0": "trashcontainers_01_024"}, "W": {"0,0": "trashcontainers_01_025"}},
+    "caixa_velha": {"N": {"0,0": "trashcontainers_01_026"}, "W": {"0,0": "trashcontainers_01_027"}},
+    "cesto_roupa": {"S": {"0,0": "appliances_laundry_01_024"}, "E": {"0,0": "appliances_laundry_01_025"},
+                    "N": {"0,0": "appliances_laundry_01_024"}, "W": {"0,0": "appliances_laundry_01_025"}},
+}
+SEM_GIRO_SOME.update({"relogio", "espelho_peq"})   # só existem para parede oeste/norte
+EM_CIMA = {   # em cima de outro móvel no mesmo quadrado (como o micro-ondas do catálogo)
+    "tv_rack": {"W": {"0,0": "appliances_television_01_004"}, "N": {"0,0": "appliances_television_01_005"},
+                "E": {"0,0": "appliances_television_01_006"}, "S": {"0,0": "appliances_television_01_007"}},
+    "abajur": {"W": {"0,0": "lighting_indoor_02_016"}, "N": {"0,0": "lighting_indoor_02_017"},
+               "E": {"0,0": "lighting_indoor_02_018"}, "S": {"0,0": "lighting_indoor_02_019"}},
+    "cafeteira": {"N": {"0,0": "appliances_cooking_01_056"}, "W": {"0,0": "appliances_cooking_01_057"},
+                  "E": {"0,0": "appliances_cooking_01_058"}, "S": {"0,0": "appliances_cooking_01_059"}},
+    "telefone": {"W": {"0,0": "location_business_office_generic_02_000"}, "N": {"0,0": "location_business_office_generic_02_001"},
+                 "E": {"0,0": "location_business_office_generic_02_002"}, "S": {"0,0": "location_business_office_generic_02_003"}},
+    "relogio": {"W": {"0,0": "walls_decoration_01_104"}, "N": {"0,0": "walls_decoration_01_105"}},
+    "espelho_peq": {"N": {"0,0": "walls_decoration_01_010"}, "W": {"0,0": "walls_decoration_01_011"}},
+}
+
+
+def todos_moveis(p) -> dict:
+    """Todos os móveis e enfeites acima, já registrados na planta `p` (Girado), com a camada certa."""
+    M = {n: p.movel(n, v) for n, v in JOGO.items()}
+    M.update({n: p.movel(n, v, "WallFurniture") for n, v in DE_PAREDE.items()})
+    M.update({n: p.movel(n, v, "FloorFurniture") for n, v in TAPETES.items()})
+    M.update({n: p.movel(n, v) for n, v in DECOR.items()})
+    M.update({n: p.movel(n, v, "WallFurniture") for n, v in EM_CIMA.items()})
+    return M
+
 
 class Girado:
     """Tudo nas coordenadas da planta com a frente ao sul (W x H), gravado girado k quartos de volta
@@ -216,8 +263,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
     base.attrs = {"ExteriorWall": ext, "ExteriorWallTrim": 0, "Door": porta, "DoorFrame": moldura, "Window": janela,
                   "Curtains": 0, "Shutters": 0, "Stairs": escada, "RoofCap": cap, "RoofSlope": slope, "RoofTop": topo,
                   "GrimeWall": 0}
-    M = {n: p.movel(n, v) for n, v in JOGO.items()}
-    M.update({n: p.movel(n, v, "WallFurniture") for n, v in DE_PAREDE.items()})
+    M = todos_moveis(p)
     CORES = {"hall": "37 228 228", "lobby": "120 200 220", "livingroom": "233 112 19", "bedroom": "26 26 52",
              "bathroom": "15 66 251", "kitchen": "200 40 40", "laundry": "50 109 111", "storage": "254 236 60"}
     ids = {}
@@ -250,13 +296,18 @@ def montar(andares: int, frente: str = "S") -> Predio:
             sala(0, "lobby", 3, 6, 7, 5, ardosia, branco)     # mesmo cômodo da circulação: saguão aberto
             for x in (4, 6, 8):
                 p.janela(0, x, H, "N", janela)
+            m(0, "capacho", 1, 10, "N")                         # na porta da rua
             m(0, "mesa_porteiro", 5, 9, "S")
+            m(0, "telefone", 6, 9, "S")
             m(0, "cadeira_escritorio", 5, 8, "N")
-            m(0, "sofa", 9, 7, "E")
+            m(0, "sofa", 9, 7, "E")                              # sofá de espera, de frente para a portaria
+            m(0, "tapete", 7, 7, "W")
             m(0, "planta", 3, 10, "S")
             m(0, "planta", 9, 10, "S")
+            m(0, "planta", 9, 6, "N")
             m(0, "interruptor", 3, 6, "N")
             m(0, "quadro", 3, 7, "W")
+            m(0, "relogio", 4, 6, "N")
             # ---- zeladoria (depósito), banheiro de serviço, lixeira
             sala(0, "storage", 3, 0, 4, 6, cimentado, branco)
             p.porta(0, 3, 2, "W", porta, moldura)
@@ -268,11 +319,12 @@ def montar(andares: int, frente: str = "S") -> Predio:
             p.porta(0, 8, 6, "N", porta, moldura)
             m(0, "vaso", 9, 3, "N")
             m(0, "pia_banheiro", 7, 3, "N")
+            m(0, "espelho_peq", 7, 3, "N")
             m(0, "interruptor", 9, 4, "E")
             sala(0, "storage", 7, 0, 3, 3, cimentado, branco, qual=1)   # lixeira: cômodo à parte da zeladoria
             p.porta(0, W, 1, "W", porta, moldura)               # porta de serviço (lixo), na lateral
-            m(0, "lixeira", 7, 0, "N")
-            m(0, "lixeira", 8, 0, "N")
+            m(0, "lixeira", 7, 0, "N")                          # lixeira do prédio: latão e caixas
+            m(0, "caixa_velha", 8, 0, "N")
             m(0, "interruptor", 9, 2, "E")
             continue
         # ---- apartamento (x 3..9): sala na frente
@@ -281,16 +333,25 @@ def montar(andares: int, frente: str = "S") -> Predio:
         for x in (4, 6, 8):
             p.janela(nv, x, H, "N", janela)
         p.janela(nv, W, 8, "W", janela)
+        # estar: sofá de costas para o quarto, tapete livre na frente, TV no rack junto da janela;
+        # poltrona de lado; nada colado na frente de móvel que se usa (K90)
+        m(nv, "capacho", 2, 8, "W")                              # na porta do apartamento, no hall
         m(nv, "sofa", 6, 6, "N")
-        m(nv, "mesa_centro", 6, 8, "N")
-        m(nv, "tv", 6, 10, "S")
-        m(nv, "poltrona", 9, 7, "E")
+        m(nv, "tapete", 6, 7, "N")
+        m(nv, "rack", 7, 10, "S")
+        m(nv, "tv_rack", 7, 10, "S")
+        m(nv, "poltrona", 9, 8, "E")
+        m(nv, "criado_mudo", 9, 7, "E")                          # mesinha de canto com abajur
+        m(nv, "abajur", 9, 7, "E")
+        m(nv, "planta", 9, 10, "S")
+        m(nv, "estante", 3, 6, "N")
+        # jantar perto da cozinha não dá (porta): mesa na janela da frente, a oeste
         m(nv, "mesa_jantar", 4, 10, "W")          # W = deitada em x (4..5)
         m(nv, "cadeira", 4, 9, "N")
         m(nv, "cadeira", 5, 9, "N")
-        m(nv, "planta", 9, 10, "S")
         m(nv, "interruptor", 3, 7, "W")
         m(nv, "quadro", 3, 9, "W")
+        m(nv, "relogio", 7, 6, "N")
         # corredorzinho (x 5, y 3..5)
         sala(nv, "hall", 5, 3, 1, 3, tacos, branco)
         p.porta(nv, 5, 6, "N", porta, moldura)
@@ -300,29 +361,38 @@ def montar(andares: int, frente: str = "S") -> Predio:
         for x in (4, 5):                                        # janela larga do quarto (fundo)
             p.janela(nv, x, 0, "N", janela_quarto)
         m(nv, "cama_casal", 3, 0, "N")
-        m(nv, "comoda", 5, 0, "N")
-        m(nv, "guarda_roupa", 6, 0, "E")
+        m(nv, "tapete_cama", 3, 2, "N")
+        m(nv, "criado_mudo", 5, 0, "N")
+        m(nv, "abajur", 5, 0, "N")
+        m(nv, "guarda_roupa", 6, 0, "E")                         # porta para o oeste, livre em (5, 1)
+        m(nv, "comoda", 6, 2, "E")
+        m(nv, "quadro", 3, 1, "W")
         m(nv, "interruptor", 3, 2, "W")
         # banheiro (x 3..4, y 3..5): box com chuveiro, vaso, pia
         sala(nv, "bathroom", 3, 3, 2, 3, ceramica, azulejo)
         p.porta(nv, 5, 4, "W", porta, moldura)
         m(nv, "box_chuveiro", 3, 3, "N")
         m(nv, "pia_banheiro", 4, 3, "N")
+        m(nv, "espelho_peq", 4, 3, "N")
         m(nv, "vaso", 3, 5, "S")
+        m(nv, "tapete_banho", 3, 4, "N")
         m(nv, "interruptor", 3, 4, "W")
         # cozinha (x 6..9, y 3..5)
         sala(nv, "kitchen", 6, 3, 4, 3, ceramica, azulejo)
         p.porta(nv, 8, 6, "N", porta, moldura)
         p.janela(nv, W, 4, "W", janela)
-        m(nv, "geladeira", 6, 3, "W")
-        m(nv, "fogao", 6, 4, "W")
-        m(nv, "pia_cozinha", 6, 5, "W")
-        m(nv, "bancada", 7, 5, "S")
-        m(nv, "bancada", 9, 5, "S")
-        m(nv, "armario_alto", 7, 5, "S")
-        m(nv, "mesinha", 9, 3, "N")
-        m(nv, "cadeira", 9, 4, "E")
-        m(nv, "interruptor", 7, 3, "N")
+        # geladeira, pia (embaixo da janela) e fogão encostados na parede leste; bancadas a oeste;
+        # o meio (x 7..8) fica livre para usar tudo e passar da sala para a área (K81, K90)
+        m(nv, "geladeira", 9, 3, "E")
+        m(nv, "pia_cozinha", 9, 4, "E")
+        m(nv, "armario_alto", 9, 4, "E")
+        m(nv, "fogao", 9, 5, "E")
+        m(nv, "bancada", 6, 3, "W")
+        m(nv, "cafeteira", 6, 3, "W")
+        m(nv, "bancada", 6, 4, "W")
+        m(nv, "armario_alto", 6, 4, "W")
+        m(nv, "lixeira", 6, 5, "W")
+        m(nv, "interruptor", 7, 5, "S")
         # área de serviço (x 7..9, y 0..2): máquina de lavar e tanque
         sala(nv, "laundry", 7, 0, 3, 3, ceramica, azulejo)
         p.porta(nv, 8, 3, "N", porta, moldura)

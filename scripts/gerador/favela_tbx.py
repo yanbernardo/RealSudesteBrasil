@@ -94,7 +94,10 @@ def montar(W, H, semente, frente="S") -> Predio:
         barracos.append(barraco)
         # escada do jogo: 3 tiles e uma ponta livre de cada lado, então só cabe com 5 de fundo ou de largura
         cabe = max(w, h) >= 5 and min(w, h) >= 2
-        andares.append(1 if barraco or not cabe else rnd.choices((1, 2, 3), (2, 5, 3))[0])
+        a_ = 1 if barraco or not cabe else rnd.choices((1, 2, 3), (2, 5, 3))[0]
+        # casa de 2 de largura: a escada toma uma coluna e a outra é o corredor; com 3 andares o pé da
+        # 2ª escada fica do outro lado do buraco e o andar do meio não pode ter móvel nenhum (K90)
+        andares.append(min(a_, 2) if min(w, h) < 3 else a_)
     maxa = max(andares)
     k = FRENTES[frente]
     base = Predio(W, H, maxa) if k % 2 == 0 else Predio(H, W, maxa)
@@ -188,6 +191,9 @@ def montar(W, H, semente, frente="S") -> Predio:
                 livres.append(((x1 + 1, y, "W"), (x1, y)))
         if not livres:
             continue                                           # (não acontece: toda casa encosta no beco ou na rua)
+        # porta da rua na metade da frente (sala-cozinha), não no quarto do fundo: no quartinho de
+        # 2 x 2 com mais 2 portas não sobrava lugar para a cama (K81)
+        livres = [lv for lv in livres if lv[1][1] >= y0 + h // 2] or livres
         (dx, dy, dd), dentro = rnd.choice(livres)
         p.porta(0, dx, dy, dd, porta, moldura)
         reserva = {(0, *dentro)}
@@ -210,9 +216,39 @@ def montar(W, H, semente, frente="S") -> Predio:
                 p.janela(nv, *c, janela)
 
         livre = {(nv, x, y) for nv in range(a) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)} - reserva
+        # K90: todo móvel que se usa precisa de um quadrado livre e alcançável (na frente dele; cama,
+        # mesa, cadeira e box por qualquer lado). Cada lugar sorteado só vale se, com o móvel ali, todos
+        # os da casa continuam assim; senão, o sorteio tenta o próximo lugar.
+        ocup = set()                       # (nv, x, y) com móvel ou degrau de escada
+        precisa = []                       # (nv, {quadrados de onde se usa o móvel})
+        entradas = {0: {(0, *dentro)}}     # de onde o jogador chega em cada andar
+        sala_de = {}                       # (nv, x, y) -> cômodo; passagens: bordas com porta
+        passagens = set()
+
+        def alcanca(nv):
+            casa = {(nv, x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+            visto = {q for q in entradas.get(nv, ()) if q not in ocup}
+            fila = list(visto)
+            while fila:
+                _n, x, y = fila.pop()
+                for dx_, dy_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    b = (nv, x + dx_, y + dy_)
+                    if b in visto or b not in casa or b in ocup:
+                        continue
+                    borda = (nv, max(x, b[1]), y, "W") if dx_ else (nv, x, max(y, b[2]), "N")
+                    if sala_de.get((nv, x, y)) == sala_de.get(b) or borda in passagens:
+                        visto.add(b)
+                        fila.append(b)
+            return visto
+
+        def tudo_alcanca(nv):
+            visto = alcanca(nv)
+            return all(any(q in visto for q in qs) for n_, qs in precisa if n_ == nv)
+
+        QUALQUER = ("cama_casal", "cama_solteiro", "mesinha", "cadeira_fio", "box_chuveiro")
 
         def por(nv, nome, rect, ordem=("N", "W", "E", "S")):
-            """Encosta o móvel numa parede do cômodo, num lugar livre."""
+            """Encosta o móvel numa parede do cômodo, num lugar livre de onde ele e os outros se usam."""
             rx0, ry0, rx1, ry1 = rect
             ori = JOGO.get(nome) or KIT.get(nome) or CATALOGO.get(nome)
             for o in ordem:
@@ -231,10 +267,21 @@ def montar(W, H, semente, frente="S") -> Predio:
                 rnd.shuffle(pos)
                 for x, y in pos:
                     t = {(nv, x + a_, y + b) for a_, b in pes}
-                    if t <= livre:
+                    if not t <= livre:
+                        continue
+                    lados = ((1, 0), (-1, 0), (0, 1), (0, -1)) if nome in QUALQUER else \
+                        ({"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}[o],)
+                    qs = {(nv, q[1] + dx_, q[2] + dy_) for q in t for dx_, dy_ in lados} - t
+                    # da frente se usa só dentro do mesmo cômodo
+                    qs = {q for q in qs if sala_de.get(q) is not None and sala_de.get(q) == sala_de.get((nv, x, y))}
+                    ocup.update(t)
+                    precisa.append((nv, qs))
+                    if qs and tudo_alcanca(nv):
                         livre.difference_update(t)
                         p.mob(nv, M[nome], x, y, o)
                         return (x, y, o)
+                    ocup.difference_update(t)
+                    precisa.pop()
             return False
 
         def fogao_e_botijao(nv, rect):
@@ -246,12 +293,17 @@ def montar(W, H, semente, frente="S") -> Predio:
             lados = ((fx - 1, fy), (fx + 1, fy)) if o in ("N", "S") else ((fx, fy - 1), (fx, fy + 1))
             for x, y in lados:
                 if (nv, x, y) in livre and rect[0] <= x <= rect[2] and rect[1] <= y <= rect[3]:
+                    ocup.add((nv, x, y))
+                    if not tudo_alcanca(nv):
+                        ocup.discard((nv, x, y))
+                        continue
                     livre.discard((nv, x, y))
                     p.mob(nv, M["botijao"], x, y, o)
                     return
 
         if barraco:
             p.sala(0, comodo("bedroom", piso), x0, y0, w, h)
+            sala_de.update({(0, x, y): "q" for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)})
             por(0, "cama_solteiro", (x0, y0, x1, y1))
             fogao_e_botijao(0, (x0, y0, x1, y1))
             for nome in ("mesinha", "cadeira_fio"):
@@ -269,15 +321,21 @@ def montar(W, H, semente, frente="S") -> Predio:
                     p.escada2(nv, ex, ey, d_e, escada)
                     for lv in (nv, nv + 1):
                         livre.difference_update({(lv, *q) for q in pts})
+                    ocup.update({(nv, *q) for q in pts[1:4]})          # degraus
+                    ocup.update({(nv + 1, *q) for q in pts[1:4]})      # buraco da escada em cima
+                    entradas.setdefault(nv + 1, set()).add((nv + 1, *pts[0]))
+                    precisa.append((nv, {(nv, *pts[4])}))              # pé da escada alcançável
             ban = None
             if w >= 3 and h >= 3 and w * h >= 12 and not (esc and (x1 <= x0 + 1 or (not h >= 5 and True))):
-                ban = (x1, y0, x1, y0 + 1)                     # banheiro 1 x 2 no canto de trás
+                # banheiro no canto de trás: 2 x 2 (vaso e chuveiro) nas casas largas; 1 x 2 (só vaso)
+                # nas estreitas, onde box e vaso não cabem os dois com lugar livre na frente (K90)
+                ban = (x1 - 1, y0, x1, y0 + 1) if w >= 5 else (x1, y0, x1, y0 + 1)
             if a == 1 and w * h >= 12 and h >= 4:              # térrea: quarto no fundo, sala-cozinha na frente
                 qy1 = y0 + h // 2 - 1
-                quarto = (x0, y0, x1 - (1 if ban else 0), qy1)
+                quarto = (x0, y0, (ban[0] - 1) if ban else x1, qy1)
                 cozinha = (x0, qy1 + 1, x1, y1)
                 if ban and ban[3] > qy1:
-                    ban = (x1, y0, x1, qy1)
+                    ban = (ban[0], y0, x1, qy1)
             else:
                 quarto, cozinha = None, (x0, y0, x1, y1)
             # cômodos (a sala-cozinha pega o resto do térreo)
@@ -292,23 +350,31 @@ def montar(W, H, semente, frente="S") -> Predio:
                 for x in range(x0, x1 + 1):
                     c = comodo("bathroom", piso) if (x, y) in tiles_b else comodo("bedroom", piso) if (x, y) in tiles_q else c_coz
                     p.sala(0, c, x, y, 1, 1)
-            # portas de dentro
+                    sala_de[(0, x, y)] = "b" if (x, y) in tiles_b else "q" if (x, y) in tiles_q else "c"
+            for nv in range(1, a):
+                sala_de.update({(nv, x, y): "q" for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)})
+            # portas de dentro (todas antes dos móveis: o acesso a eles passa por elas)
+            if quarto:
+                xq = min(quarto[2], quarto[0] + 1)
+                p.porta(0, xq, quarto[3] + 1, "N", porta, moldura)
+                passagens.add((0, xq, quarto[3] + 1, "N"))
+                livre.discard((0, xq, quarto[3]))
+                livre.discard((0, xq, quarto[3] + 1))
             if ban:
                 bx_, by_ = ban[0], ban[3]
                 if quarto and by_ <= quarto[3]:
                     p.porta(0, bx_, by_, "W", porta, moldura)       # banheiro abre para o quarto
                     livre.discard((0, bx_ - 1, by_))
+                    passagens.add((0, bx_, by_, "W"))
                 else:
                     p.porta(0, bx_, by_ + 1, "N", porta, moldura)   # abre para a sala-cozinha
                     livre.discard((0, bx_, by_ + 1))
+                    passagens.add((0, bx_, by_ + 1, "N"))
                 livre.discard((0, bx_, by_))
-                por(0, "box_chuveiro", ban, ("N",))
-                por(0, "vaso", ban, ("E", "S", "W"))
+                por(0, "vaso", ban, ("N", "E", "S", "W"))
+                if ban[0] < ban[2]:
+                    por(0, "box_chuveiro", ban, ("N", "E"))
             if quarto:
-                xq = min(quarto[2], quarto[0] + 1)
-                p.porta(0, xq, quarto[3] + 1, "N", porta, moldura)
-                livre.discard((0, xq, quarto[3]))
-                livre.discard((0, xq, quarto[3] + 1))
                 por(0, "cama_casal", quarto) or por(0, "cama_solteiro", quarto)
                 por(0, "guarda_roupa", quarto) or por(0, "comoda", quarto)
                 p.mob(0, M["interruptor"], quarto[0], quarto[1], "N")

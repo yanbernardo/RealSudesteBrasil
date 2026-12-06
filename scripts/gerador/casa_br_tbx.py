@@ -41,7 +41,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from tbx_mao import Predio, pecas_telhado30  # noqa: E402
-from predio_br_tbx import DE_PAREDE, FRENTES, JOGO, Girado, pecas8  # noqa: E402
+from predio_br_tbx import DE_PAREDE, DECOR, EM_CIMA, FRENTES, JOGO, TAPETES, Girado, pecas8  # noqa: E402
 
 W, H = 8, 10
 PAREDES = "rsb_paredes_casa_01"
@@ -138,6 +138,14 @@ CATALOGO = {   # do catálogo do KnoxMap (knoxbuild/catalog.py)
 }
 _ESPELHO = {"E": "W", "W": "E"}
 _SIMETRICO = {"E": "W", "W": "E", "S": "N", "N": "S"}
+
+
+def _moveis(p) -> dict:
+    """Móveis do jogo, do Kit Brasil e os enfeites (tapete, abajur, TV no rack...; predio_br_tbx)."""
+    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO, **DECOR}.items()}
+    M.update({n: p.movel(n, o, "WallFurniture") for n, o in {**DE_PAREDE, **EM_CIMA}.items()})
+    M.update({n: p.movel(n, o, "FloorFurniture") for n, o in TAPETES.items()})
+    return M
 
 
 class Casa(Girado):
@@ -245,8 +253,7 @@ def montar(variante: str, frente: str = "S") -> Predio:
     base.attrs = {"ExteriorWall": ext, "ExteriorWallTrim": 0, "Door": porta, "DoorFrame": moldura, "Window": janela,
                   "Curtains": 0, "Shutters": 0, "Stairs": escada, "RoofCap": cap, "RoofSlope": slope, "RoofTop": laje_topo,
                   "GrimeWall": 0}
-    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO}.items()}
-    M.update({n: p.movel(n, o, "WallFurniture") for n, o in DE_PAREDE.items()})
+    M = _moveis(p)
     CORES = {"hall": "37 228 228", "livingroom": "233 112 19", "bedroom": "26 26 52",
              "bathroom": "15 66 251", "kitchen": "200 40 40", "laundry": "50 109 111"}
     ids = {}
@@ -316,50 +323,58 @@ def montar(variante: str, frente: str = "S") -> Predio:
 
 
 def _terrea(p, sala, m, porta, moldura, janela, janela_quarto, piso_quarto, ceramica, branco, azulejo):
-    """Casa térrea de 2 quartos (a planta das casas a..d). Devolve as janelas da frente."""
+    """Casa térrea de 2 quartos (a planta das casas a..d). Devolve as janelas da frente.
+    Banheiro de 3 x 2: no de 2 x 2 o box, a pia e o vaso não cabiam com um quadrado livre na frente
+    de cada um (K90); o quarto do filho ficou com 2 x 3."""
     sala("bedroom", 0, 0, 3, 3, piso_quarto, branco)       # quarto de casal
-    sala("bathroom", 3, 0, 2, 2, ceramica, azulejo)
-    sala("hall", 3, 2, 2, 1, piso_quarto, branco)
-    sala("bedroom", 5, 0, 3, 3, piso_quarto, branco)       # quarto das crianças
+    sala("bathroom", 3, 0, 3, 2, ceramica, azulejo)
+    sala("hall", 3, 2, 3, 1, piso_quarto, branco)
+    sala("bedroom", 6, 0, 2, 3, piso_quarto, branco)       # quarto do filho
     sala("livingroom", 0, 3, 4, 3, piso_quarto, branco)
     sala("kitchen", 4, 3, 3, 3, ceramica, azulejo)
     sala("laundry", 7, 3, 1, 3, ceramica, azulejo)
-    for x, y, d in ((2, 6, "N"), (5, 6, "N"), (3, 3, "N"), (4, 2, "N"), (3, 2, "W"), (5, 2, "W"),
+    for x, y, d in ((2, 6, "N"), (5, 6, "N"), (3, 3, "N"), (4, 2, "N"), (3, 2, "W"), (6, 2, "W"),
                     (4, 5, "W"), (7, 4, "W")):
         p.porta(0, x, y, d, porta, moldura)
     frente_janelas = [(0, 6, "N"), (1, 6, "N"), (4, 6, "N"), (6, 6, "N")]
-    for x, y, d in [(1, 0, "N"), (0, 1, "W"), (6, 0, "N"), (W, 1, "W")]:          # quartos: veneziana
+    for x, y, d in [(1, 0, "N"), (0, 0, "W"), (7, 0, "N"), (W, 1, "W")]:          # quartos: veneziana
         p.janela(0, x, y, d, janela_quarto)
-    for x, y, d in [(3, 0, "N"), (0, 4, "W"), (W, 4, "W")] + frente_janelas:
+    for x, y, d in [(4, 0, "N"), (0, 4, "W"), (W, 4, "W")] + frente_janelas:
         p.janela(0, x, y, d, janela)
-    # quarto de casal
-    m("cama_casal", 0, 0, "N")
-    m("guarda_roupa", 2, 0, "E")
-    m("comoda", 0, 2, "W")
-    m("interruptor", 1, 2, "S")
-    # quarto das crianças: duas camas de solteiro e criado-mudo no meio
-    m("cama_solteiro", 5, 0, "N")
+    # quarto de casal (porta em (2, 2) pelo leste): guarda-roupa abrindo para o quadrado livre (1, 2)
+    m("cama_casal", 1, 0, "N")
+    m("guarda_roupa", 0, 1, "W")
+    m("tapete_cama", 1, 2, "N")
+    m("interruptor", 2, 2, "S")
+    # quarto do filho (porta em (6, 2) pelo oeste)
     m("cama_solteiro", 7, 0, "N")
     m("criado_mudo", 6, 0, "N")
-    m("guarda_roupa", 6, 2, "S")
-    m("interruptor", 5, 2, "S")
-    # banheiro: box com chuveiro, pia, vaso
+    m("abajur", 6, 0, "N")
+    m("comoda", 7, 2, "E")
+    m("interruptor", 6, 1, "W")
+    # banheiro: box com chuveiro, pia com espelho, vaso; livre na frente de cada um
     m("box_chuveiro", 3, 0, "N")
     m("pia_banheiro", 4, 0, "N")
-    m("vaso", 3, 1, "W")
-    m("interruptor", 4, 1, "E")
-    # sala
+    m("espelho_peq", 4, 0, "N")
+    m("vaso", 5, 0, "N")
+    m("tapete_banho", 4, 1, "N")
+    m("interruptor", 3, 1, "W")
+    # sala: sofá de frente para a TV no rack, tapete livre no meio, poltrona de lado
     m("sofa", 0, 3, "W")
-    m("mesa_centro", 1, 3, "W")
-    m("tv", 3, 4, "E")
-    m("poltrona", 0, 5, "S")
+    m("tapete", 1, 3, "W")
+    m("rack", 3, 4, "E")
+    m("tv_rack", 3, 4, "E")
+    m("poltrona", 0, 5, "W")
     m("quadro", 0, 3, "W")
+    m("relogio", 1, 3, "N")
     m("interruptor", 2, 5, "S")
-    # cozinha: fogão com botijão do lado, pia, bancada com armário em cima, geladeira
+    # cozinha: fogão com botijão do lado, pia, bancada com cafeteira, geladeira; meio livre
     m("botijao", 4, 3, "N")                       # no canto, do lado do fogão (nunca na frente)
     m("fogao", 5, 3, "N")
     m("pia_cozinha", 6, 3, "N")
     m("armario_alto", 6, 3, "N")
+    m("bancada", 4, 4, "W")
+    m("cafeteira", 4, 4, "W")
     m("geladeira", 6, 5, "E")
     m("interruptor", 4, 5, "S")
     # área de serviço: tanque de cimento (com água) e máquina de lavar
@@ -380,19 +395,27 @@ def _sobrado(p, sala, m, porta, moldura, janela, janela_quarto, piso_quarto, cer
     frente_janelas = [(1, 6, "N"), (3, 6, "N"), (7, 6, "N")]
     for x, y, d in frente_janelas + [(0, 5, "W"), (3, 0, "N"), (6, 0, "N"), (W, 2, "W")]:
         p.janela(0, x, y, d, janela)
-    m("tv", 2, 0, "N")
-    m("mesa_centro", 1, 3, "N")
-    m("sofa", 3, 5, "S")                          # longe da porta da rua (2, 6) (K81)
-    m("poltrona", 4, 4, "E")
+    # estar: TV no rack embaixo da janela do fundo, sofá de frente (longe da porta da rua, K81),
+    # tapete livre no meio; jantar ao lado da escada (pé da escada em (0, 4) livre)
+    m("rack", 3, 0, "N")
+    m("tv_rack", 3, 0, "N")
+    m("sofa", 3, 5, "S")
+    m("tapete", 3, 3, "N")
+    m("mesa_jantar", 1, 1, "N")                   # N = em pé em y (1..2)
+    m("cadeira", 2, 1, "E")
+    m("cadeira", 2, 2, "E")
+    m("planta", 4, 0, "N")
     m("quadro", 1, 0, "N")
+    m("relogio", 2, 0, "N")
     m("interruptor", 4, 5, "E")
     m("botijao", 5, 0, "N")                       # no canto, do lado do fogão (nunca na frente)
     m("fogao", 6, 0, "N")
     m("pia_cozinha", 7, 0, "N")
     m("armario_alto", 7, 0, "N")
+    m("bancada", 7, 2, "E")
+    m("cafeteira", 7, 2, "E")
     m("geladeira", 7, 3, "E")
-    m("mesinha", 6, 2, "N")
-    m("cadeira", 6, 1, "N")
+    m("lixeira", 5, 3, "W")
     m("interruptor", 5, 3, "W")
     m("tanque", 7, 4, "E")
     m("maquina_lavar", 7, 5, "E")
@@ -409,18 +432,23 @@ def _sobrado(p, sala, m, porta, moldura, janela, janela_quarto, piso_quarto, cer
         p.janela(1, x, y, d, janela_quarto)
     for x, y, d in ((7, 0, "N"), (W, 1, "W")):
         p.janela(1, x, y, d, janela)
+    # casal (porta em (2, 1) pelo oeste): fileira y 2 livre para chegar à cômoda
     m("cama_casal", 3, 0, "N", 1)
-    m("criado_mudo", 5, 0, "N", 1)
-    m("guarda_roupa", 4, 2, "S", 1)
-    m("comoda", 2, 0, "W", 1)
+    m("criado_mudo", 2, 0, "N", 1)
+    m("abajur", 2, 0, "N", 1)
+    m("comoda", 5, 0, "N", 1)
+    m("tapete_cama", 3, 2, "N", 1)
     m("vaso", 6, 0, "N", 1)
     m("box_chuveiro", 7, 0, "N", 1)
     m("pia_banheiro", 7, 2, "E", 1)
+    m("tapete_banho", 6, 1, "W", 1)
     m("cama_solteiro", 0, 4, "W", 1)
+    m("criado_mudo", 0, 5, "W", 1)
     m("guarda_roupa", 3, 4, "E", 1)
     m("cama_solteiro", 6, 4, "E", 1)
     m("guarda_roupa", 4, 4, "W", 1)
     m("criado_mudo", 7, 5, "E", 1)
+    m("abajur", 7, 5, "E", 1)
     return frente_janelas
 
 
@@ -477,9 +505,10 @@ CASINHAS = _casinhas(8)
 
 
 def montar_casinha(variante: str, frente: str = "S") -> Predio:
-    """Frente para o SUL, 7 x 8: y 0..2 quarto de casal (x 0..2), banheiro (x 3..4, y 0..1), corredor
-    (x 3..4, y 2), quarto de solteiro (x 5..6); y 3..5 sala (x 0..3) e cozinha (x 4..6); y 6..7
-    quintal; muro na borda y = 8 com o portão social em x = 2, na frente da porta."""
+    """Frente para o SUL, 7 x 8: y 0..2 quarto de casal (x 0..2) e quarto de solteiro (x 3..4), os
+    dois abrindo para a sala, e banheiro de 2 x 3 (x 5..6) abrindo para a cozinha, como em muita casa
+    popular daqui (no de 2 x 2 não cabia box, pia e vaso com lugar livre na frente, K90); y 3..5 sala
+    (x 0..3) e cozinha (x 4..6); y 6..7 quintal; muro na borda y = 8 com o portão social em x = 2."""
     v = CASINHAS[variante]
     k = FRENTES[frente]
     base = Predio(W7, H8, 2) if k % 2 == 0 else Predio(H8, W7, 2)
@@ -507,8 +536,7 @@ def montar_casinha(variante: str, frente: str = "S") -> Predio:
     base.attrs = {"ExteriorWall": ext, "ExteriorWallTrim": 0, "Door": porta, "DoorFrame": moldura, "Window": janela,
                   "Curtains": 0, "Shutters": 0, "Stairs": 0, "RoofCap": cap, "RoofSlope": slope, "RoofTop": laje_topo,
                   "GrimeWall": 0}
-    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO}.items()}
-    M.update({n: p.movel(n, o, "WallFurniture") for n, o in DE_PAREDE.items()})
+    M = _moveis(p)
     CORES = {"hall": "37 228 228", "livingroom": "233 112 19", "bedroom": "26 26 52",
              "bathroom": "15 66 251", "kitchen": "200 40 40"}
 
@@ -519,44 +547,50 @@ def montar_casinha(variante: str, frente: str = "S") -> Predio:
         p.mob(0, M[nome], x, y, o)
 
     sala("bedroom", 0, 0, 3, 3, branco)
-    sala("bathroom", 3, 0, 2, 2, azulejo)
-    sala("hall", 3, 2, 2, 1, branco)
-    sala("bedroom", 5, 0, 2, 3, branco)
+    sala("bedroom", 3, 0, 2, 3, branco)
+    sala("bathroom", 5, 0, 2, 3, azulejo)
     sala("livingroom", 0, 3, 4, 3, branco)
     sala("kitchen", 4, 3, 3, 3, azulejo)
-    for x, y, d in ((2, 6, "N"), (5, 6, "N"), (3, 3, "N"), (4, 2, "N"), (3, 2, "W"), (5, 2, "W"), (4, 5, "W")):
+    for x, y, d in ((2, 6, "N"), (5, 6, "N"), (1, 3, "N"), (3, 3, "N"), (5, 3, "N"), (4, 5, "W")):
         p.porta(0, x, y, d, porta, moldura)
     frente_janelas = [(0, 6, "N"), (4, 6, "N")]
-    for x, y, d in [(1, 0, "N"), (0, 1, "W"), (6, 0, "N"), (W7, 1, "W"), (3, 0, "N"), (0, 4, "W"), (W7, 4, "W")] + frente_janelas:
+    for x, y, d in [(2, 0, "N"), (0, 0, "W"), (6, 0, "N"), (W7, 1, "W"), (3, 0, "N"), (0, 4, "W"), (W7, 4, "W")] + frente_janelas:
         p.janela(0, x, y, d, janela)
-    # quarto de casal
-    m("cama_casal", 0, 0, "N")
-    m("guarda_roupa", 2, 0, "E")
-    m("comoda", 0, 2, "W")
-    m("interruptor", 1, 2, "S")
-    # quarto de solteiro (porta em (5, 2) pelo oeste)
-    m("cama_solteiro", 5, 0, "N")
-    m("criado_mudo", 6, 0, "N")
-    m("guarda_roupa", 6, 1, "E")                  # 2 de fundo, encostado na parede leste
-    m("interruptor", 5, 2, "S")
-    # banheiro
-    m("box_chuveiro", 3, 0, "N")
-    m("pia_banheiro", 4, 0, "N")
-    m("vaso", 3, 1, "W")
-    m("interruptor", 4, 1, "E")
-    # sala (porta da rua em (2, 5) pelo sul; passagem para o corredor em (3, 3))
-    m("sofa", 0, 3, "W")
-    m("mesa_centro", 1, 3, "W")
-    m("tv", 3, 4, "E")                            # longe das portas (3, 3) e (4, 5)
+    # quarto de casal (porta em (1, 2) pelo sul): guarda-roupa abrindo para o quadrado livre (1, 2)
+    m("cama_casal", 1, 0, "N")
+    m("guarda_roupa", 0, 1, "W")
+    m("comoda", 2, 2, "E")
+    m("abajur", 2, 2, "E")
+    m("interruptor", 0, 2, "S")
+    # quarto de solteiro (porta em (3, 2) pelo sul)
+    m("cama_solteiro", 4, 0, "N")
+    m("criado_mudo", 3, 0, "N")
+    m("comoda", 4, 2, "E")
+    m("interruptor", 4, 2, "S")
+    # banheiro (porta em (5, 2) pelo sul, da cozinha)
+    m("pia_banheiro", 5, 0, "N")
+    m("espelho_peq", 5, 0, "N")
+    m("box_chuveiro", 6, 0, "N")
+    m("vaso", 6, 2, "E")
+    m("tapete_banho", 5, 1, "W")
+    m("interruptor", 6, 1, "E")
+    # sala (porta da rua em (2, 5) pelo sul): sofá de frente para a TV no rack, tapete livre
+    m("sofa", 0, 4, "W")
+    m("tapete", 1, 4, "W")
+    m("rack", 3, 4, "E")
+    m("tv_rack", 3, 4, "E")
+    m("quadro", 0, 5, "W")
     m("interruptor", 1, 5, "S")
-    # cozinha: botijão no canto, do lado do fogão (K81)
-    m("botijao", 4, 3, "N")
-    m("fogao", 5, 3, "N")
-    m("pia_cozinha", 6, 3, "N")
-    m("armario_alto", 6, 3, "N")
-    m("geladeira", 6, 5, "E")
-    m("mesinha", 6, 4, "E")
-    m("interruptor", 4, 4, "W")
+    # cozinha: geladeira e bancada na parede da sala; botijão no canto, do lado do fogão (K81);
+    # pia embaixo da janela; o meio (5, 4) livre liga as três portas
+    m("geladeira", 4, 3, "W")
+    m("bancada", 4, 4, "W")
+    m("cafeteira", 4, 4, "W")
+    m("botijao", 6, 3, "N")
+    m("fogao", 6, 4, "E")
+    m("pia_cozinha", 6, 5, "E")
+    m("armario_alto", 6, 5, "E")
+    m("interruptor", 4, 5, "S")
     if v["grade"]:
         gN, gW = v["grade"]
         for x, y, d in frente_janelas:

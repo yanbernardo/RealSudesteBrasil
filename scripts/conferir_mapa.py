@@ -326,7 +326,9 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     # Parede "solta" é só aviso: a nave e as torres da Candelária e o CIEP têm parede alta de propósito.
     import conferir_tbx as CT
     graves, avisos_t = {}, 0
-    plantas = sorted((RAIZ / "kits" / "lojas" / "brasil").glob("*.tbx")) + [RAIZ / "kits" / "marcos" / "candelaria_E.tbx"]
+    plantas = [a for a in sorted((RAIZ / "kits" / "lojas" / "brasil").glob("*.tbx"))
+               if a.stem != "casa_laje_exemplo"]      # só exemplo para o BuildingEd, não vai ao mapa
+    plantas.append(RAIZ / "kits" / "marcos" / "candelaria_E.tbx")
     for arq in plantas:
         pr = CT.conferir(arq)
         g = [p for p in pr if " solta em " not in p]

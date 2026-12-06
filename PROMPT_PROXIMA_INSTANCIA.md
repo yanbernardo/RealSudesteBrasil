@@ -1,6 +1,13 @@
 # Prompt para a próxima instância (atualizado em 06/12/2026)
 
-## ESTADO (06/12/2026): prédios sem cama (U4/K81); ramo claude/autonomo-0412; Rio piloto instalado (sem teste em jogo)
+## ESTADO (06/12/2026, noite): móveis com lugar para usar (K90) e decoração em todas as plantas (K89); ramo claude/autonomo-0412
+
+- Usuário: "o sofá tá colado na mesa que está colado na TV... o player não consegue interagir quando outros do tipo estão na frente". Regra nova no `scripts/conferir_tbx.py` (`_acesso`, K90): todo móvel que se usa precisa de um quadrado livre e alcançável pelas portas (na frente; cama, mesa, cadeira, lixeira, box e tanque por qualquer lado). Antes, 0 de 323 plantas passavam; agora todas as do mapa passam (o CIEP só tem os avisos de parede alta; `casa_laje_exemplo` saiu da regra do mapa, não vai ao mapa).
+- Plantas refeitas e decoradas como o jogo base (tapete, abajur, TV no rack, cafeteira, relógio, quadro, capacho, espelho): palito, prédio 10 × 11, casa térrea (banheiro 3 × 2), sobrado, casinha (banheiro 2 × 3 abrindo para a cozinha), casa de classe alta (lavabo, banheiro social, sala de TV), favela (sorteio `por` com conferência de acesso; casa de 2 de largura com até 2 andares; banheiro 2 × 2 com vaso e chuveiro), CIEP. Dicionários de enfeites no `predio_br_tbx.py` (`todos_moveis`).
+- `scripts/planta_png.py <tbx> <png> [andares]`: planta vista de cima com os móveis acusados em vermelho e os degraus da escada. Figuras em `saida/rio_piloto/plantas_k90/`.
+- Pendente: decoração na favela é mínima de propósito (casa pobre); conferir em jogo.
+
+## ESTADO ANTERIOR (06/12/2026): prédios sem cama (U4/K81); ramo claude/autonomo-0412; Rio piloto instalado (sem teste em jogo)
 
 - Medição no compilado (todos os andares, mapa inteiro): nenhuma casa sem cama. A "pendência das 9 casas sem cama" era erro de medição (casinha na divisa de células).
 - Torres do KnoxMap de 11 ou menos de largura = quitinete sem cama (mesmo com loja embaixo). `cidade.py` põe o prédio brasileiro 10 × 11 (`apto_br_*`) onde só caberia essa torre, também nos prédios pequenos da orla. Prédios brasileiros: 48 → 70.

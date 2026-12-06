@@ -29,8 +29,8 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
-from casa_br_tbx import CATALOGO, KIT, LAJE, MUROS, OBJ, PAREDES, PISOS, Casa  # noqa: E402
-from predio_br_tbx import DE_PAREDE, FRENTES, JOGO, pecas8  # noqa: E402
+from casa_br_tbx import LAJE, MUROS, OBJ, PAREDES, PISOS, Casa, _moveis  # noqa: E402
+from predio_br_tbx import FRENTES, pecas8  # noqa: E402
 from tbx_mao import Predio, pecas_telhado30  # noqa: E402
 
 W, H = 12, 14
@@ -85,8 +85,7 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     base.attrs = {"ExteriorWall": ext, "ExteriorWallTrim": 0, "Door": porta, "DoorFrame": moldura, "Window": janela,
                   "Curtains": 0, "Shutters": 0, "Stairs": escada, "RoofCap": cap, "RoofSlope": slope, "RoofTop": topo,
                   "GrimeWall": 0}
-    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO}.items()}
-    M.update({n: p.movel(n, o, "WallFurniture") for n, o in DE_PAREDE.items()})
+    M = _moveis(p)
     CORES = {"hall": "37 228 228", "livingroom": "233 112 19", "diningroom": "201 145 72", "bedroom": "26 26 52",
              "bathroom": "15 66 251", "kitchen": "200 40 40", "laundry": "50 109 111"}
     ids = {}
@@ -127,27 +126,36 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
         m("cadeira", x, 0, "N")
         m("cadeira", x, 2, "S")
     m("estante", 4, 0, "N")
+    m("planta", 4, 3, "S")
     m("quadro", 0, 2, "W")
+    m("relogio", 3, 0, "N")
     m("interruptor", 4, 3, "E")
-    # estar
+    # estar: sofá de frente para a TV no rack, tapete livre no meio (K90), poltrona e abajur
     m("sofa", 0, 5, "W")
-    m("mesa_centro", 1, 5, "W")
-    m("tv", 4, 5, "E")                          # longe da porta do hall (5, 6) (K81)
+    m("tapete", 1, 5, "W")
+    m("rack", 4, 5, "E")                        # longe da porta do hall (5, 6) (K81)
+    m("tv_rack", 4, 5, "E")
     m("poltrona", 2, 7, "S")
+    m("criado_mudo", 0, 7, "W")
+    m("abajur", 0, 7, "W")
     m("planta", 4, 7, "S")
+    m("quadro", 0, 4, "W")
     m("interruptor", 0, 7, "W")
     # hall
     m("planta", 6, 0, "N")
+    m("capacho", 6, 6, "W")                     # na porta da rua (6, 8)
     m("interruptor", 6, 7, "E")
-    # cozinha: fogão, pia e bancada com armários em cima; geladeira; mesinha com cadeiras
+    # cozinha: fogão, pia e bancada com armários em cima; geladeira; mesinha com cadeira; lixeira
     m("fogao", 7, 0, "N")
     m("pia_cozinha", 8, 0, "N")
     m("bancada", 9, 0, "N")
+    m("cafeteira", 9, 0, "N")
     m("armario_alto", 8, 0, "N")
     m("armario_alto", 9, 0, "N")
     m("geladeira", 9, 3, "E")
-    m("mesinha", 8, 2, "N")
-    m("cadeira", 8, 3, "S")
+    m("mesinha", 7, 3, "N")                     # mesinha de canto; o meio (8, 1..3) livre até a geladeira
+    m("cadeira", 7, 2, "N")
+    m("lixeira", 9, 2, "E")
     m("interruptor", 7, 3, "W")
     # serviço: tanque de cimento (com água) e máquina de lavar
     m("tanque", 11, 0, "N")
@@ -157,25 +165,26 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     m("box_chuveiro", 11, 5, "E")
     m("pia_banheiro", 11, 4, "E")
     m("vaso", 9, 4, "W")
-    # lavabo
-    m("vaso", 8, 4, "N")
-    m("pia_banheiro", 7, 5, "S")
-    # sala de TV
-    m("sofa", 9, 6, "N")
-    m("tv", 9, 7, "S")
-    m("estante", 11, 7, "E")
+    # lavabo (2 x 2, porta em (7, 4)): vaso e pia na parede leste, os dois com a frente livre
+    m("vaso", 8, 4, "E")
+    m("pia_banheiro", 8, 5, "E")
+    # sala de TV (5 x 2): sofá na parede leste, TV no rack na oeste, tapete no meio
+    m("sofa", 11, 6, "E")
+    m("tapete", 9, 6, "W")
+    m("rack", 7, 7, "W")
+    m("tv_rack", 7, 7, "W")
 
     # ================= 1º andar
     sala(1, "bedroom", 0, 0, 5, 5, tacos, branco)                  # suíte
     sala(1, "bathroom", 0, 5, 2, 3, porcelanato, azulejo)          # banheiro da suíte
     sala(1, "bedroom", 2, 5, 3, 3, tacos, branco)
     sala(1, "hall", 5, 0, 2, 8, tacos, branco, chave="hall1")
-    sala(1, "hall", 7, 6, 2, 2, tacos, branco, chave="hall1")
+    sala(1, "hall", 7, 7, 2, 1, tacos, branco, chave="hall1")
     sala(1, "bedroom", 7, 0, 5, 4, tacos, branco)
-    sala(1, "bathroom", 7, 4, 2, 2, porcelanato, azulejo)          # banheiro social
+    sala(1, "bathroom", 7, 4, 2, 3, porcelanato, azulejo)          # banheiro social (2 x 3, K90)
     sala(1, "bedroom", 9, 4, 3, 4, tacos, branco)                  # quarto de duas camas
 
-    for x, y, d in ((5, 0, "W"), (1, 5, "N"), (5, 6, "W"), (7, 1, "W"), (7, 4, "W"), (9, 6, "W")):
+    for x, y, d in ((5, 0, "W"), (1, 5, "N"), (5, 6, "W"), (7, 1, "W"), (7, 4, "W"), (9, 7, "W")):
         p.porta(1, x, y, d, porta, moldura)
     for x, y, d in ((2, 0, "N"), (0, 2, "W"), (9, 0, "N"), (W, 1, "W"), (W, 5, "W"), (3, 8, "N"), (10, 8, "N")):
         p.janela(1, x, y, d, janela_quarto)
@@ -187,31 +196,41 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     m("criado_mudo", 0, 0, "N", 1)
     m("criado_mudo", 3, 0, "N", 1)
     m("guarda_roupa", 4, 2, "E", 1)
+    m("abajur", 0, 0, "N", 1)
+    m("abajur", 3, 0, "N", 1)
+    m("tapete_cama", 1, 2, "N", 1)
     m("comoda", 0, 4, "W", 1)
     m("poltrona", 3, 4, "S", 1)
+    m("quadro", 0, 3, "W", 1)
     m("interruptor", 4, 1, "E", 1)
     # banheiro da suíte
     m("pia_banheiro", 0, 5, "W", 1)
     m("box_chuveiro", 0, 7, "W", 1)
     m("vaso", 1, 7, "S", 1)
+    m("tapete_banho", 0, 6, "N", 1)
     # quarto (frente)
     m("cama_solteiro", 2, 5, "W", 1)
+    m("criado_mudo", 2, 6, "W", 1)
+    m("abajur", 2, 6, "W", 1)
     m("guarda_roupa", 2, 7, "S", 1)
-    m("comoda", 4, 5, "E", 1)
-    # quarto dos fundos
+    m("comoda", 4, 7, "S", 1)
+    # quarto dos fundos (porta em (7, 1)): guarda-roupa embaixo, o canto (11, 1) livre para o criado
     m("cama_casal", 9, 0, "N", 1)
     m("criado_mudo", 8, 0, "N", 1)
     m("criado_mudo", 11, 0, "N", 1)
-    m("guarda_roupa", 11, 2, "E", 1)
+    m("abajur", 8, 0, "N", 1)
+    m("tapete_cama", 9, 2, "N", 1)
+    m("guarda_roupa", 10, 3, "S", 1)
     m("comoda", 8, 3, "S", 1)
-    # banheiro social
-    m("box_chuveiro", 8, 4, "N", 1)
-    m("vaso", 8, 5, "S", 1)
-    m("pia_banheiro", 7, 5, "S", 1)
-    # quarto de duas camas
+    # banheiro social (2 x 3, porta em (7, 4) pelo oeste)
+    m("pia_banheiro", 8, 4, "E", 1)
+    m("vaso", 7, 6, "S", 1)
+    m("box_chuveiro", 8, 6, "E", 1)
+    # quarto de duas camas (porta em (9, 7) pelo oeste)
     m("cama_solteiro", 9, 4, "N", 1)
     m("cama_solteiro", 11, 4, "N", 1)
     m("criado_mudo", 10, 4, "N", 1)
+    m("abajur", 10, 4, "N", 1)
     m("guarda_roupa", 10, 7, "S", 1)
     # hall de cima
     m("planta", 6, 7, "S", 1)
@@ -232,9 +251,10 @@ def montar(variante: str, frente: str = "S", H: int = H) -> Predio:
     p.pintar(0, 10, 8, f"{LAJE}_{4 if k % 2 else 3}")                # churrasqueira de tijolo
     m("mesa_jantar", 9, 10, "W")
     m("cadeira_fio", 9, 11, "S")
-    m("cadeira_fio_azul", 10, 11, "S")
+    m("cadeira_fio_azul", 11, 10, "E")
     m("cadeira_fio", 9, 9, "N")
-    for x, y in ((7, H - 1), (11, H - 1), (7, 9), (8, H - 2)):
+    # no jardim raso (H 12) a espada do meio fechava a volta da mesa (K90)
+    for x, y in ((7, H - 1), (11, H - 1), (7, 9)) + (((8, H - 2),) if H > 12 else ()):
         m("espada", x, y, "N")
 
     muro = {"N": f"{MUROS}_{v['muro']}", "W": f"{MUROS}_{v['muro'] + 1}"}

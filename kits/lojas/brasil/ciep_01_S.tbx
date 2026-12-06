@@ -502,7 +502,7 @@
   <object type="furniture" FurnitureTiles="3" orient="N" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="5" orient="N" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="4" orient="N" x="7" y="0"/>
-  <object type="furniture" FurnitureTiles="4" orient="E" x="7" y="1"/>
+  <object type="furniture" FurnitureTiles="4" orient="E" x="7" y="2"/>
   <object type="furniture" FurnitureTiles="10" orient="W" x="9" y="1"/>
   <object type="furniture" FurnitureTiles="11" orient="N" x="9" y="0"/>
   <object type="furniture" FurnitureTiles="11" orient="N" x="10" y="0"/>

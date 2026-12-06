@@ -11,6 +11,9 @@ Acha, andar por andar:
 - ambiente sem sentido (K81, regra do usuário): móvel na frente de porta (dos dois lados); móvel de
   encostar (pia, bancada, fogão, geladeira, prateleira, armário, botijão...) solto no meio do
   cômodo; quarto sem cama; casa (casa_, favela_, predio_) sem nenhuma cama;
+- móvel sem lugar para usar (K90): todo móvel que se usa precisa de um quadrado livre e alcançável
+  (pelas portas, sem atravessar parede nem móvel) na frente dele, ou em volta (cama, mesa, cadeira,
+  lixeira, box, tanque);
 - peça do jogo sem imagem (vira "?" vermelho; K82) e peça do jogo proibida (K83: lustre cascata
   lighting_indoor_03_2, que o pacote 3D do Viewpoint põe no chão).
 
@@ -176,6 +179,7 @@ def _pecas(raiz) -> list[str]:
 def _sentido(arq: Path, raiz, W) -> list[str]:
     """K81: porta bloqueada, móvel de encostar solto, quarto e casa sem cama."""
     furn, rooms = raiz.findall("furniture"), raiz.findall("room")
+    H = int(raiz.get("height"))
     nomes = {}
     for i, fu in enumerate(furn):
         for en in fu.findall("entry"):
@@ -259,8 +263,79 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                     probs.append(f"andar {nv}: interruptor em ({x},{y},{lado}) na mesma parede de uma porta/janela (K86)")
                 elif perto in vaos:
                     probs.append(f"andar {nv}: interruptor em ({x},{y},{lado}) na ponta do batente da porta/janela vizinha (K86)")
+        probs += _acesso(nv, fl, g, bordas, portas, ocup, objs, W, H)
     if (arq.name.startswith(("casa", "favela", "predio")) or tem_quarto) and not tem_cama and len(rooms) > 1:
         probs.append("moradia sem nenhuma cama (K81)")
+    return probs
+
+
+# K90 (usuário, 06/12/2026): o jogador só usa um móvel (sentar no sofá, ligar a TV, abrir a geladeira)
+# de um quadrado livre ao lado dele; móvel não é atravessável. Estes valem por qualquer lado; o resto
+# precisa de um quadrado livre NA FRENTE (o lado oposto ao `orient`, que é o das costas).
+QUALQUER_LADO = ("furniture_tables_high", "furniture_seating_indoor_02", "furniture_bedding",
+                 "trashcontainers", "furniture_seating_indoor_01_04", "furniture_seating_indoor_01_05",
+                 *(f"furniture_tables_low_01_{i:03d}" for i in (*range(12), 14, 15, *range(16, 24))),   # 012/013 = rack: frente
+                 "location_community_church", "rsb_objetos_casa_01_0", "rsb_objetos_casa_01_1",
+                 "rsb_objetos_casa_01_2", "rsb_objetos_casa_01_3", "rsb_objetos_laje", "rsb_kit_",
+                 *(f"rsb_objetos_casa_01_{i}" for i in range(6, 10)),   # cadeiras de fio (10..17 já entram acima)
+                 "rooftop_furniture",
+                 "location_community_school", "fixtures_bathroom_01_03", "rsb_botijao", "rsb_ciep",
+                 "furniture_seating_outdoor", "location_business_office_generic_02")
+FRENTE = {"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}
+# enfeite que ninguém usa ou que se atravessa (planta, botijão, espada-de-são-jorge do Kit Brasil)
+SEM_USO = ("vegetation_indoor", "rsb_objetos_casa_01_4", "rsb_objetos_casa_01_5", "rsb_objetos_laje",
+           "fixtures_railings")   # guarda-corpo é barreira, não se usa
+
+
+def _acesso(nv, fl, g, bordas, portas, ocup, objs, W, H) -> list[str]:
+    fora = {(x, y) for x in range(W) for y in range(H)} - {p for p, r in g.items() if r}
+
+    def passa(a, b):
+        """Anda de a para b (vizinhos) sem atravessar parede, janela ou móvel; fora dos cômodos (quintal,
+        área de laje) também se anda, mas só se entra num cômodo pela porta."""
+        if b in ocup or not (g.get(b, 0) or b in fora):
+            return False
+        if a[0] != b[0]:
+            borda = ("O", max(a[0], b[0]), a[1])
+        else:
+            borda = ("N", a[0], max(a[1], b[1]))
+        porta = (borda[1], borda[2], "W" if borda[0] == "O" else "N") in set(portas)
+        if porta:
+            return True
+        return g.get(a, 0) == g.get(b, 0) and borda not in bordas
+
+    # de onde o jogador chega: os dois lados de cada porta e o chão de cada cômodo sem porta (escada)
+    ini = set()
+    for x, y, d in portas:
+        for p in ((x, y), (x, y - 1) if d == "N" else (x - 1, y)):
+            if (g.get(p, 0) or p in fora) and p not in ocup:
+                ini.add(p)
+    com_porta = {g.get(p, 0) for p in ini}
+    ini |= {p for p, r in g.items() if r and r not in com_porta and p not in ocup}
+    if not portas and not any(g.values()):
+        ini = fora - set(ocup)            # laje sem cômodo: chega-se pela escada, anda-se em toda ela
+    visto, fila = set(ini), list(ini)
+    while fila:
+        a = fila.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            b = (a[0] + dx, a[1] + dy)
+            if b not in visto and passa(a, b):
+                visto.add(b)
+                fila.append(b)
+    probs = []
+    for fx, fy, ori, ts in objs:
+        if not ts:
+            continue
+        pes = {(fx + ax, fy + ay) for ax, ay, _nm in ts}
+        nm = ts[0][2]
+        if nm.startswith(SEM_USO):
+            continue
+        lados = [(1, 0), (-1, 0), (0, 1), (0, -1)] if nm.startswith(QUALQUER_LADO) else [FRENTE.get(ori, (0, 1))]
+        ok = any((x + dx, y + dy) in visto and (x + dx, y + dy) not in pes and passa((x, y), (x + dx, y + dy))
+                 for x, y in pes for dx, dy in lados)
+        if not ok:
+            onde = "na frente" if len(lados) == 1 else "em volta"
+            probs.append(f"andar {nv}: {nm} em ({fx},{fy}) sem quadrado livre {onde} para usar (K90)")
     return probs
 
 

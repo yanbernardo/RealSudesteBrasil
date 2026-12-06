@@ -27,48 +27,12 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
-from predio_br_tbx import (CORES_FACHADA, DE_PAREDE, FRENTES, JOGO, PAREDES, PISOS,  # noqa: E402
-                           SEM_GIRO_SOME, Girado, pecas8)
+from predio_br_tbx import (CORES_FACHADA, FRENTES, PAREDES, PISOS, Girado, pecas8,  # noqa: E402
+                           todos_moveis)
 from tbx_mao import Predio  # noqa: E402
 
 W, H = 8, 9
 ANDARES = [4, 6, 8, 10]
-
-# Decoração como nos apartamentos do jogo base (comparados em 06/12/2026: tapete, quadro, relógio,
-# abajur no criado-mudo, TV em cima do rack, cafeteira na bancada, lixeira na cozinha). Peças do
-# catálogo do KnoxMap (knoxbuild/catalog.py) e do mapa original; orient = lado das COSTAS.
-TAPETES = {   # camada FloorFurniture: fica embaixo dos móveis
-    "tapete": {"N": {"0,0": "floors_rugs_01_014", "0,1": "floors_rugs_01_008", "1,0": "floors_rugs_01_015", "1,1": "floors_rugs_01_009"},
-               "W": {"0,0": "floors_rugs_01_006", "0,1": "floors_rugs_01_000", "1,0": "floors_rugs_01_007", "1,1": "floors_rugs_01_001"}},
-    "tapete_largo": {"W": {"0,0": "floors_rugs_01_119", "0,1": "floors_rugs_01_118", "1,0": "floors_rugs_01_127", "1,1": "floors_rugs_01_126", "2,0": "floors_rugs_01_135", "2,1": "floors_rugs_01_134"},
-                     "N": {"0,0": "floors_rugs_01_027", "0,1": "floors_rugs_01_026", "1,0": "floors_rugs_01_035", "1,1": "floors_rugs_01_034", "2,0": "floors_rugs_01_043", "2,1": "floors_rugs_01_042"}},
-    "capacho": {"W": {"0,0": "floors_rugs_01_059", "0,1": "floors_rugs_01_058"}, "N": {"0,0": "floors_rugs_01_056", "1,0": "floors_rugs_01_057"}},
-    "tapete_banho": {"W": {"0,0": "floors_rugs_01_051", "0,1": "floors_rugs_01_050"}, "N": {"0,0": "floors_rugs_01_048", "1,0": "floors_rugs_01_049"}},
-    "tapete_cama": {"W": {"0,0": "floors_rugs_01_051", "0,1": "floors_rugs_01_050"}, "N": {"0,0": "floors_rugs_01_048", "1,0": "floors_rugs_01_049"}},
-}
-DECOR = {
-    "criado_mudo": {"N": {"0,0": "furniture_storage_01_048"}, "W": {"0,0": "furniture_storage_01_049"},
-                    "E": {"0,0": "furniture_storage_01_050"}, "S": {"0,0": "furniture_storage_01_051"}},
-    "rack": {"W": {"0,0": "furniture_tables_low_01_012"}, "N": {"0,0": "furniture_tables_low_01_013"},
-             "E": {"0,0": "furniture_tables_low_01_014"}, "S": {"0,0": "furniture_tables_low_01_015"}},
-    "caixa": {"N": {"0,0": "trashcontainers_01_024"}, "W": {"0,0": "trashcontainers_01_025"}},
-    "caixa_velha": {"N": {"0,0": "trashcontainers_01_026"}, "W": {"0,0": "trashcontainers_01_027"}},
-    "cesto_roupa": {"S": {"0,0": "appliances_laundry_01_024"}, "E": {"0,0": "appliances_laundry_01_025"},
-                    "N": {"0,0": "appliances_laundry_01_024"}, "W": {"0,0": "appliances_laundry_01_025"}},
-}
-SEM_GIRO_SOME.update({"relogio", "espelho_peq"})   # só existem para parede oeste/norte
-EM_CIMA = {   # em cima de outro móvel no mesmo quadrado (como o micro-ondas do catálogo)
-    "tv_rack": {"W": {"0,0": "appliances_television_01_004"}, "N": {"0,0": "appliances_television_01_005"},
-                "E": {"0,0": "appliances_television_01_006"}, "S": {"0,0": "appliances_television_01_007"}},
-    "abajur": {"W": {"0,0": "lighting_indoor_02_016"}, "N": {"0,0": "lighting_indoor_02_017"},
-               "E": {"0,0": "lighting_indoor_02_018"}, "S": {"0,0": "lighting_indoor_02_019"}},
-    "cafeteira": {"N": {"0,0": "appliances_cooking_01_056"}, "W": {"0,0": "appliances_cooking_01_057"},
-                  "E": {"0,0": "appliances_cooking_01_058"}, "S": {"0,0": "appliances_cooking_01_059"}},
-    "telefone": {"W": {"0,0": "location_business_office_generic_02_000"}, "N": {"0,0": "location_business_office_generic_02_001"},
-                 "E": {"0,0": "location_business_office_generic_02_002"}, "S": {"0,0": "location_business_office_generic_02_003"}},
-    "relogio": {"W": {"0,0": "walls_decoration_01_104"}, "N": {"0,0": "walls_decoration_01_105"}},
-    "espelho_peq": {"N": {"0,0": "walls_decoration_01_010"}, "W": {"0,0": "walls_decoration_01_011"}},
-}
 
 
 def montar(andares: int, frente: str = "S") -> Predio:
@@ -106,11 +70,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
     base.attrs = {"ExteriorWall": ext, "ExteriorWallTrim": 0, "Door": porta, "DoorFrame": moldura, "Window": janela,
                   "Curtains": 0, "Shutters": 0, "Stairs": escada, "RoofCap": cap, "RoofSlope": slope, "RoofTop": topo,
                   "GrimeWall": 0}
-    M = {n: p.movel(n, v) for n, v in JOGO.items()}
-    M.update({n: p.movel(n, v, "WallFurniture") for n, v in DE_PAREDE.items()})
-    M.update({n: p.movel(n, v, "FloorFurniture") for n, v in TAPETES.items()})
-    M.update({n: p.movel(n, v) for n, v in DECOR.items()})
-    M.update({n: p.movel(n, v, "WallFurniture") for n, v in EM_CIMA.items()})
+    M = todos_moveis(p)
     CORES = {"hall": "37 228 228", "lobby": "120 200 220", "livingroom": "233 112 19", "bedroom": "26 26 52",
              "bathroom": "15 66 251", "kitchen": "200 40 40", "storage": "254 236 60"}
     ids = {}
@@ -179,8 +139,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
         p.janela(nv, W, 7, "W", janela)
         m(nv, "sofa", 6, 6, "N")                                 # sofá encostado na parede da cozinha
         m(nv, "quadro", 6, 6, "N")                               # quadro em cima do sofá
-        m(nv, "tapete", 6, 7, "N")                               # tapete na frente do sofá
-        m(nv, "mesa_centro", 6, 7, "N")
+        m(nv, "tapete", 6, 7, "N")                               # tapete na frente do sofá, livre para sentar (K90)
         m(nv, "rack", 7, 8, "S")                                 # rack com a TV virada para o sofá
         m(nv, "tv_rack", 7, 8, "S")
         m(nv, "planta", 6, 8, "S")
@@ -199,21 +158,22 @@ def montar(andares: int, frente: str = "S") -> Predio:
         m(nv, "box_chuveiro", 3, 3, "N")
         m(nv, "pia_banheiro", 4, 3, "N")
         m(nv, "espelho_peq", 4, 3, "N")
-        m(nv, "vaso", 3, 5, "W")
+        m(nv, "vaso", 4, 5, "S")
+        m(nv, "lixeira", 3, 5, "S")                              # lixinho do lado do vaso
         m(nv, "tapete_banho", 3, 4, "N")                         # tapete na saída do box
         m(nv, "interruptor", 3, 4, "W")
         # cozinha (x 6..7, y 3..5): fogão, pia e bancada em linha, geladeira, lixeira
         sala(nv, "kitchen", 6, 3, 2, 3, ceramica, azulejo)
         p.porta(nv, 6, 4, "W", porta, moldura)
         p.janela(nv, W, 4, "W", janela)
+        # fogão e pia no fundo, geladeira e bancada na parede da sala; o meio (y 4) fica livre (K90)
         m(nv, "fogao", 6, 3, "N")
         m(nv, "pia_cozinha", 7, 3, "N")
         m(nv, "armario_alto", 7, 3, "N")
-        m(nv, "bancada", 7, 4, "E")
-        m(nv, "cafeteira", 7, 4, "E")
-        m(nv, "geladeira", 7, 5, "E")
-        m(nv, "lixeira", 6, 5, "S")
-        m(nv, "interruptor", 6, 5, "S")
+        m(nv, "geladeira", 6, 5, "S")
+        m(nv, "bancada", 7, 5, "S")
+        m(nv, "cafeteira", 7, 5, "S")
+        m(nv, "interruptor", 7, 4, "E")
         # quarto de casal (x 3..7, y 0..2)
         sala(nv, "bedroom", 3, 0, 5, 3, tacos, branco)
         p.porta(nv, 5, 3, "N", porta, moldura)

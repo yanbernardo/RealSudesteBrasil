@@ -175,7 +175,7 @@ def montar() -> Predio:
     for x in range(4, 7):
         p.mob(0, M["balcao"], x, 0, "N")
     p.mob(0, M["fogao"], 2, 0, "N"); p.mob(0, M["fogao"], 3, 0, "N")
-    p.mob(0, M["pia_cozinha"], 5, 0, "N"); p.mob(0, M["geladeira"], 7, 0, "N"); p.mob(0, M["geladeira"], 7, 1, "E")
+    p.mob(0, M["pia_cozinha"], 5, 0, "N"); p.mob(0, M["geladeira"], 7, 0, "N"); p.mob(0, M["geladeira"], 7, 2, "E")   # (7, 1) livre: frente da outra (K90)
     # refeitório
     for x in (9, 12, 15):
         for y in (1, 3):

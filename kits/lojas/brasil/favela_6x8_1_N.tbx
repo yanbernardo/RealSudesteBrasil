@@ -107,38 +107,30 @@
   <tile enum="Floor" tile="rsb_pisos_favela_01_007"/>
  </tile_entry>
  <tile_entry category="exterior_walls">
-  <tile enum="West" tile="rsb_paredes_favela_01_016"/>
-  <tile enum="North" tile="rsb_paredes_favela_01_017"/>
-  <tile enum="NorthWest" tile="rsb_paredes_favela_01_018"/>
-  <tile enum="SouthEast" tile="rsb_paredes_favela_01_019"/>
-  <tile enum="WestWindow" tile="rsb_paredes_favela_01_024"/>
-  <tile enum="NorthWindow" tile="rsb_paredes_favela_01_025"/>
-  <tile enum="WestDoor" tile="rsb_paredes_favela_01_026"/>
-  <tile enum="NorthDoor" tile="rsb_paredes_favela_01_027"/>
+  <tile enum="West" tile="rsb_paredes_favela_01_064"/>
+  <tile enum="North" tile="rsb_paredes_favela_01_065"/>
+  <tile enum="NorthWest" tile="rsb_paredes_favela_01_066"/>
+  <tile enum="SouthEast" tile="rsb_paredes_favela_01_067"/>
+  <tile enum="WestWindow" tile="rsb_paredes_favela_01_072"/>
+  <tile enum="NorthWindow" tile="rsb_paredes_favela_01_073"/>
+  <tile enum="WestDoor" tile="rsb_paredes_favela_01_074"/>
+  <tile enum="NorthDoor" tile="rsb_paredes_favela_01_075"/>
  </tile_entry>
  <tile_entry category="interior_walls">
-  <tile enum="West" tile="rsb_paredes_favela_01_020"/>
-  <tile enum="North" tile="rsb_paredes_favela_01_021"/>
-  <tile enum="NorthWest" tile="rsb_paredes_favela_01_022"/>
-  <tile enum="SouthEast" tile="rsb_paredes_favela_01_023"/>
-  <tile enum="WestWindow" tile="rsb_paredes_favela_01_028"/>
-  <tile enum="NorthWindow" tile="rsb_paredes_favela_01_029"/>
-  <tile enum="WestDoor" tile="rsb_paredes_favela_01_030"/>
-  <tile enum="NorthDoor" tile="rsb_paredes_favela_01_031"/>
- </tile_entry>
- <tile_entry category="floors">
-  <tile enum="Floor" tile="rsb_pisos_favela_01_002"/>
- </tile_entry>
- <tile_entry category="roof_tops">
-  <tile enum="West1" tile="rsb_lajes_01_000"/>
-  <tile enum="West2" tile="rsb_lajes_01_000"/>
-  <tile enum="West3" tile="rsb_lajes_01_005"/>
-  <tile enum="North1" tile="rsb_lajes_01_000"/>
-  <tile enum="North2" tile="rsb_lajes_01_000"/>
-  <tile enum="North3" tile="rsb_lajes_01_004"/>
+  <tile enum="West" tile="rsb_paredes_favela_01_064"/>
+  <tile enum="North" tile="rsb_paredes_favela_01_065"/>
+  <tile enum="NorthWest" tile="rsb_paredes_favela_01_066"/>
+  <tile enum="SouthEast" tile="rsb_paredes_favela_01_067"/>
+  <tile enum="WestWindow" tile="rsb_paredes_favela_01_072"/>
+  <tile enum="NorthWindow" tile="rsb_paredes_favela_01_073"/>
+  <tile enum="WestDoor" tile="rsb_paredes_favela_01_074"/>
+  <tile enum="NorthDoor" tile="rsb_paredes_favela_01_075"/>
  </tile_entry>
  <tile_entry category="floors">
   <tile enum="Floor" tile="rsb_pisos_favela_01_001"/>
+ </tile_entry>
+ <tile_entry category="floors">
+  <tile enum="Floor" tile="rsb_pisos_favela_01_002"/>
  </tile_entry>
  <furniture>
   <entry orient="W">
@@ -629,27 +621,26 @@
   </entry>
  </furniture>
  <user_tiles>
-  <tile tile="rsb_objetos_laje_01_11"/>
-  <tile tile="rsb_objetos_laje_01_12"/>
-  <tile tile="rsb_objetos_laje_01_2"/>
+  <tile tile="rsb_objetos_laje_01_0"/>
+  <tile tile="rsb_objetos_laje_01_5"/>
   <tile tile="rsb_objetos_laje_01_6"/>
   <tile tile="rsb_pisos_favela_01_000"/>
   <tile tile="rsb_pisos_favela_01_001"/>
  </user_tiles>
- <used_tiles>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21</used_tiles>
+ <used_tiles>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20</used_tiles>
  <used_furniture>0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34</used_furniture>
  <room Name="bedroom" InternalName="bedroom" Color="26 26 52" InteriorWall="12" InteriorWallTrim="0" Floor="13" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
  <room Name="bedroom" InternalName="bedroom" Color="26 26 52" InteriorWall="12" InteriorWallTrim="0" Floor="13" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
- <room Name="kitchen" InternalName="kitchen" Color="200 40 40" InteriorWall="18" InteriorWallTrim="0" Floor="16" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
- <room Name="bathroom" InternalName="bathroom" Color="15 66 251" InteriorWall="18" InteriorWallTrim="0" Floor="16" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
- <room Name="bedroom" InternalName="bedroom" Color="26 26 52" InteriorWall="18" InteriorWallTrim="0" Floor="19" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
- <room Name="bedroom" InternalName="bedroom" Color="26 26 52" InteriorWall="12" InteriorWallTrim="0" Floor="21" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
+ <room Name="kitchen" InternalName="kitchen" Color="200 40 40" InteriorWall="18" InteriorWallTrim="0" Floor="19" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
+ <room Name="bathroom" InternalName="bathroom" Color="15 66 251" InteriorWall="18" InteriorWallTrim="0" Floor="19" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
+ <room Name="bedroom" InternalName="bedroom" Color="26 26 52" InteriorWall="18" InteriorWallTrim="0" Floor="14" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
+ <room Name="bedroom" InternalName="bedroom" Color="26 26 52" InteriorWall="12" InteriorWallTrim="0" Floor="13" GrimeFloor="0" GrimeWall="0" Ceiling="8"/>
  <floor>
   <object type="door" FrameTile="2" x="4" y="3" dir="W" Tile="1"/>
-  <object type="door" FrameTile="2" x="4" y="2" dir="W" Tile="1"/>
-  <object type="door" FrameTile="2" x="3" y="6" dir="W" Tile="1"/>
+  <object type="door" FrameTile="2" x="4" y="1" dir="W" Tile="1"/>
+  <object type="door" FrameTile="2" x="3" y="3" dir="W" Tile="1"/>
   <object type="door" FrameTile="2" x="0" y="6" dir="N" Tile="1"/>
-  <object type="door" FrameTile="2" x="3" y="0" dir="W" Tile="1"/>
+  <object type="door" FrameTile="2" x="2" y="0" dir="N" Tile="1"/>
   <object type="wall" length="1" InteriorTile="12" ExteriorTrim="0" InteriorTrim="0" x="5" y="8" dir="W" Tile="11"/>
   <object type="wall" length="1" InteriorTile="12" ExteriorTrim="0" InteriorTrim="0" x="4" y="8" dir="W" Tile="11"/>
   <object type="wall" length="1" InteriorTile="12" ExteriorTrim="0" InteriorTrim="0" x="6" y="7" dir="N" Tile="11"/>
@@ -692,33 +683,29 @@
   <object type="wall" length="1" InteriorTile="12" ExteriorTrim="0" InteriorTrim="0" x="0" y="1" dir="N" Tile="11"/>
   <object type="wall" length="1" InteriorTile="12" ExteriorTrim="0" InteriorTrim="0" x="3" y="0" dir="N" Tile="11"/>
   <object type="wall" length="1" InteriorTile="12" ExteriorTrim="0" InteriorTrim="0" x="0" y="0" dir="N" Tile="11"/>
-  <object type="window" CurtainsTile="0" ShuttersTile="0" x="6" y="5" dir="W" Tile="3"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="6" y="4" dir="W" Tile="3"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="4" y="0" dir="W" Tile="3"/>
-  <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="8" dir="N" Tile="4"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="8" dir="N" Tile="4"/>
-  <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="0" dir="W" Tile="3"/>
-  <object type="furniture" FurnitureTiles="29" orient="S" x="4" y="6"/>
-  <object type="furniture" FurnitureTiles="11" orient="S" x="5" y="7"/>
-  <object type="furniture" FurnitureTiles="8" orient="E" x="5" y="6"/>
-  <object type="furniture" FurnitureTiles="24" orient="E" x="5" y="3"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="3" dir="W" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="0" dir="N" Tile="3"/>
+  <object type="furniture" FurnitureTiles="29" orient="S" x="5" y="6"/>
+  <object type="furniture" FurnitureTiles="11" orient="S" x="4" y="7"/>
+  <object type="furniture" FurnitureTiles="8" orient="E" x="5" y="4"/>
+  <object type="furniture" FurnitureTiles="24" orient="E" x="5" y="5"/>
   <object type="furniture" FurnitureTiles="31" orient="S" x="5" y="7"/>
   <object type="furniture" FurnitureTiles="29" orient="S" x="5" y="1"/>
-  <object type="furniture" FurnitureTiles="11" orient="E" x="5" y="0"/>
-  <object type="furniture" FurnitureTiles="8" orient="W" x="4" y="0"/>
-  <object type="furniture" FurnitureTiles="24" orient="W" x="4" y="1"/>
+  <object type="furniture" FurnitureTiles="11" orient="S" x="4" y="2"/>
+  <object type="furniture" FurnitureTiles="8" orient="E" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="31" orient="S" x="5" y="2"/>
-  <object type="furniture" FurnitureTiles="18" orient="S" x="0" y="7"/>
+  <object type="furniture" FurnitureTiles="16" orient="S" x="0" y="7"/>
   <object type="furniture" FurnitureTiles="11" orient="S" x="1" y="7"/>
-  <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="3"/>
-  <object type="furniture" FurnitureTiles="10" orient="W" x="0" y="4"/>
-  <object type="furniture" FurnitureTiles="8" orient="N" x="1" y="3"/>
-  <object type="furniture" FurnitureTiles="31" orient="E" x="2" y="3"/>
-  <object type="furniture" FurnitureTiles="29" orient="S" x="0" y="1"/>
-  <object type="furniture" FurnitureTiles="11" orient="S" x="1" y="2"/>
-  <object type="furniture" FurnitureTiles="27" orient="S" x="2" y="2"/>
-  <object type="furniture" FurnitureTiles="8" orient="E" x="2" y="1"/>
-  <object type="furniture" FurnitureTiles="24" orient="W" x="0" y="0"/>
-  <object type="furniture" FurnitureTiles="31" orient="S" x="2" y="2"/>
+  <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="4"/>
+  <object type="furniture" FurnitureTiles="10" orient="W" x="0" y="3"/>
+  <object type="furniture" FurnitureTiles="31" orient="N" x="2" y="3"/>
+  <object type="furniture" FurnitureTiles="29" orient="S" x="1" y="1"/>
+  <object type="furniture" FurnitureTiles="11" orient="S" x="2" y="2"/>
+  <object type="furniture" FurnitureTiles="8" orient="S" x="0" y="2"/>
+  <object type="furniture" FurnitureTiles="31" orient="E" x="2" y="2"/>
   <object type="stairs" x="2" y="3" dir="N" Tile="5"/>
   <object type="roof" width="2" height="5" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="15" x="4" y="3"/>
   <object type="roof" width="2" height="3" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="15" x="4" y="0"/>
@@ -734,14 +721,14 @@
 4,3,3,0,1,1
 </rooms>
   <tiles layer="Floor">
+0,0,0,4,0,0,0,
+0,0,0,4,0,0,0,
+0,0,0,4,0,0,0,
+0,0,0,4,0,0,0,
 0,0,0,5,0,0,0,
+0,0,0,4,0,0,0,
 0,0,0,5,0,0,0,
-0,0,0,5,0,0,0,
-0,0,0,5,0,0,0,
-0,0,0,6,0,0,0,
-0,0,0,5,0,0,0,
-0,0,0,6,0,0,0,
-0,0,0,5,0,0,0,
+0,0,0,4,0,0,0,
 0,0,0,0,0,0,0
 </tiles>
  </floor>
@@ -762,13 +749,11 @@
   <object type="wall" length="1" InteriorTile="18" ExteriorTrim="0" InteriorTrim="0" x="0" y="4" dir="N" Tile="17"/>
   <object type="wall" length="1" InteriorTile="18" ExteriorTrim="0" InteriorTrim="0" x="3" y="3" dir="N" Tile="17"/>
   <object type="wall" length="1" InteriorTile="18" ExteriorTrim="0" InteriorTrim="0" x="0" y="3" dir="N" Tile="17"/>
-  <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="8" dir="N" Tile="4"/>
-  <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="6" dir="W" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="3" y="5" dir="W" Tile="4"/>
+  <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="5" dir="W" Tile="4"/>
   <object type="furniture" FurnitureTiles="0" orient="N" x="0" y="6"/>
-  <object type="furniture" FurnitureTiles="29" orient="W" x="0" y="3"/>
-  <object type="furniture" FurnitureTiles="1" orient="W" x="0" y="4"/>
   <object type="furniture" FurnitureTiles="31" orient="E" x="2" y="3"/>
-  <object type="roof" width="3" height="5" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="20" x="0" y="3"/>
+  <object type="roof" width="3" height="5" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="10" x="0" y="3"/>
   <rooms>
 0,0,0,0,0,0,
 0,0,0,0,0,0,
@@ -780,14 +765,14 @@
 5,5,5,0,0,0
 </rooms>
   <tiles layer="Furniture">
-0,0,0,0,1,0,0,
-0,0,0,0,0,0,0,
+0,0,0,0,3,0,0,
 0,0,2,0,0,0,0,
 0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
-0,0,0,0,0,4,0,
+0,0,0,0,0,0,0,
+0,0,0,0,0,3,0,
 0,0,0,0,0,0,0
 </tiles>
  </floor>
@@ -807,10 +792,10 @@
 0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
-4,0,0,0,0,0,0,
-3,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,
+0,1,0,0,0,0,0,
+0,0,3,0,0,0,0,
 0,0,0,0,0,0,0
 </tiles>
  </floor>
