@@ -1,4 +1,11 @@
-# Prompt para a próxima instância (atualizado em 05/12/2026)
+# Prompt para a próxima instância (atualizado em 06/12/2026)
+
+## ESTADO (06/12/2026): prédios sem cama (U4/K81); ramo claude/autonomo-0412; Rio piloto instalado (sem teste em jogo)
+
+- Medição no compilado (todos os andares, mapa inteiro): nenhuma casa sem cama. A "pendência das 9 casas sem cama" era erro de medição (casinha na divisa de células).
+- Torres do KnoxMap de 11 ou menos de largura = quitinete sem cama (mesmo com loja embaixo). `cidade.py` põe o prédio brasileiro 10 × 11 (`apto_br_*`) onde só caberia essa torre, também nos prédios pequenos da orla. Prédios brasileiros: 48 → 70.
+- Regra `moradias_sem_cama` (aviso) no `conferir_mapa.py`. Restam 4: 2 prédios grandes mistos de loja (27 × 21, 35 × 19), 1 prédio 9 × 8 com loja de conveniência, 1 casa 10 × 6 do KnoxMap (69644, 66041). Ideia: planta brasileira de "palito" 8 × 9 para a orla (U37).
+- Abertos de antes: K85, relevo em patamares na favela, janelas da Candelária planas no Viewpoint, muro invisível, U49.
 
 ## ESTADO (05/12/2026, manhã): correções do TESTE_COMPLETO_0412 (o usuário está jogando); ramo claude/autonomo-0412; Rio piloto instalado (05/12, sem teste em jogo)
 

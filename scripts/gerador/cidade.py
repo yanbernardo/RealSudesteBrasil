@@ -1710,11 +1710,20 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     # torre pequena do KnoxMap, que só tinha quitinete sem cama. Sorteio à parte,
                     # para não mexer no resto do quarteirão.
                     br = kit.get("predio_br")
+                    a_br = max([a for a in br["andares"] if a <= andares] or [min(br["andares"])]) if br else 0
+                    apto_br = ("predio", None, "apartments",
+                               {"rsb_copia": f"apto_br_{a_br}", "rsb_frente": lado}, 10, 11, a_br)
                     if br and random.Random(f"{base}:br:{k}:{lado}:{r}:{c}").random() < br.get("chance", 0.5):
-                        a_br = max([a for a in br["andares"] if a <= andares] or [min(br["andares"])])
-                        tentativas.append(("predio", None, "apartments",
-                                           {"rsb_copia": f"apto_br_{a_br}", "rsb_frente": lado}, 10, 11, a_br))
+                        tentativas.append(apto_br)
+                    # U4 (06/12/2026): a torre do KnoxMap de 11 ou menos de largura (10 x 11, 10 x 14,
+                    # 11 x 10) só tem quitinete, sem quarto nem cama, mesmo com loja embaixo; de 12 para
+                    # cima (ou 11 x 14) já vem com quarto. Onde só caberia a pequena, sai o prédio
+                    # brasileiro de 10 x 11, que tem quarto com cama.
                     for f, fu in ((fr, fu_max), (fr, 12), (min(fr, 14), 12), (10, 11)):
+                        if br and not (f >= 12 or (f >= 11 and fu >= 14)):
+                            if apto_br not in tentativas:
+                                tentativas.append(apto_br)
+                            continue
                         tentativas.append(("predio", None, "apartments", None, f, fu, andares))
                 # casa (só na 2ª passada): se a sorteada não couber, a menor
                 # casa (7 x 8) ainda tenta no mesmo lugar
@@ -1732,6 +1741,13 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     fr, fu = rnd.randint(9, 12), rnd.randint(10, 12)
                     pequeno = [("predio", None, "apartments", None, fr, fu, rnd.randint(*mix.get("andares_pequeno", [4, 8]))),
                                ("loja", None, rnd.choice(("restaurant", "cafe", "shop")), None, rnd.randint(8, 10), 10, 1)]
+                    br = kit.get("predio_br")
+                    if br and fr < 12:
+                        # U4 (06/12/2026): torre do KnoxMap estreita = quitinete sem cama; sai o prédio
+                        # brasileiro de 10 x 11 (mesmos sorteios do rnd, para o resto não mudar)
+                        a_br = max([a for a in br["andares"] if a <= pequeno[0][6]] or [min(br["andares"])])
+                        pequeno[0] = ("predio", None, "apartments",
+                                      {"rsb_copia": f"apto_br_{a_br}", "rsb_frente": lado}, 10, 11, a_br)
                     rnd.shuffle(pequeno)
                     tentativas += pequeno
                     tentativas.append(("predio", None, "apartments", None, 8, 9, rnd.randint(3, 5)))

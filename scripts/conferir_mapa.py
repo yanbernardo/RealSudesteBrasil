@@ -22,6 +22,7 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   pecas_sem_imagem    toda peça usada tem imagem nos pacotes do jogo ou do Kit Brasil (K82)
   plantas_desenhadas  plantas do Kit Brasil e da Candelária: pé de escada livre, nada na frente de porta,
                       pia/fogão encostados, quarto com cama, peça proibida ou sem imagem (K79, K81, K83)
+  moradias_sem_cama   prédio com quarto ou sala sem nenhuma cama (U4, K81; aviso)
   teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
   minimos             contagens mínimas do arquivo do mapa
   variacao            contagens que caíram muito desde a última conferência (aviso)
@@ -69,6 +70,73 @@ class Relatorio:
 
 def _dentro(x, y, caixa):
     return caixa[0] <= x <= caixa[2] and caixa[1] <= y <= caixa[3]
+
+
+def _moradias_sem_cama(lots: Path) -> tuple[int, list]:
+    """U4/K81: prédios onde se mora (quarto ou sala) sem nenhuma cama em andar nenhum.
+
+    Lê a área de cada cômodo no cabeçalho e as peças de cama de todos os andares no mapa inteiro
+    (um prédio na divisa de duas células tem a cama na célula vizinha)."""
+    import struct
+    import zonas_historias as zh
+    camas, predios = set(), []
+    for cab in sorted(lots.glob("*.lotheader")):
+        cx, cy = (int(v) for v in cab.stem.split("_"))
+        ox, oy = cx * zh.CELL, cy * zh.CELL
+        data = cab.read_bytes()
+        pos = 8 if data[:4] == b"LOTH" else 4
+        (n,) = struct.unpack_from("<i", data, pos); pos += 4
+        nomes = []
+        for _ in range(n):
+            s, pos = zh._linha(data, pos)
+            nomes.append(s)
+        _cw, _ch, lo, hi = struct.unpack_from("<4i", data, pos); pos += 16
+        (nr,) = struct.unpack_from("<i", data, pos); pos += 4
+        comodos = []
+        for _ in range(nr):
+            nome, pos = zh._linha(data, pos)
+            nivel, nrect = struct.unpack_from("<2i", data, pos); pos += 8
+            comodos.append((nome, nivel, [struct.unpack_from("<4i", data, pos + 16 * i) for i in range(nrect)]))
+            pos += 16 * nrect
+            (nobj,) = struct.unpack_from("<i", data, pos); pos += 4 + 12 * nobj
+        (nb,) = struct.unpack_from("<i", data, pos); pos += 4
+        for _ in range(nb):
+            (k,) = struct.unpack_from("<i", data, pos); pos += 4
+            ids = struct.unpack_from(f"<{k}i", data, pos); pos += 4 * k
+            cs = [comodos[i] for i in ids if 0 <= i < len(comodos)]
+            if {c[0] for c in cs} & {"bedroom", "kidsbedroom", "livingroom"}:
+                predios.append([(c[1], ox + x, oy + y, w, h) for c in cs for (x, y, w, h) in c[2]])
+        cama = {i for i, s in enumerate(nomes) if s.startswith("furniture_bedding")}
+        pack = (lots / f"world_{cx}_{cy}.lotpack").read_bytes()
+        p = 8 if pack[:4] == b"LOTP" else 4
+        (n,) = struct.unpack_from("<i", pack, p); p += 4
+        offs = struct.unpack_from(f"<{n}q", pack, p)
+        for kx in range(zh.CHUNKS):
+            for ky in range(zh.CHUNKS):
+                p = offs[kx * zh.CHUNKS + ky]
+                if p < 0:
+                    continue
+                pular = 0
+                for z in range(lo, hi + 1):
+                    for x in range(zh.CHUNK):
+                        for y in range(zh.CHUNK):
+                            if pular > 0:
+                                pular -= 1
+                                continue
+                            (c,) = struct.unpack_from("<i", pack, p); p += 4
+                            if c == -1:
+                                (pular,) = struct.unpack_from("<i", pack, p); p += 4
+                                pular -= 1
+                                continue
+                            ids = struct.unpack_from(f"<{c - 1}i", pack, p + 4); p += 4 * c
+                            if cama.intersection(ids):
+                                camas.add((ox + kx * zh.CHUNK + x, oy + ky * zh.CHUNK + y, z))
+    sem = []
+    for rects in predios:
+        if not any((x, y, z) in camas for z, rx, ry, w, h in rects
+                   for x in range(rx, rx + w) for y in range(ry, ry + h)):
+            sem.append((min(r[1] for r in rects), min(r[2] for r in rects)))
+    return len(predios), sorted(sem)
 
 
 def _lavadoras_moeda(tbx: Path) -> int:
@@ -310,6 +378,13 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
           f"{len(agulhas)} agulhas de igreja do KnoxMap; " + ("nenhuma colada em prédio desenhado" if not coladas
                                                                else f"{len(coladas)} coladas em prédio desenhado"),
           exemplos=coladas[:5])
+
+    # U4/K81: onde se mora tem cama. Restam só prédios estreitos do KnoxMap (palitos da orla,
+    # quiosque): aviso, para não travar a instalação; a contagem entra na variação.
+    n_mor, sem_cama = _moradias_sem_cama(lots)
+    cont["moradias_sem_cama"] = len(sem_cama)
+    R.add("moradias_sem_cama", "ok" if not sem_cama else "aviso",
+          f"{n_mor} prédios com quarto ou sala; {len(sem_cama)} sem nenhuma cama", exemplos=sem_cama[:10])
 
     # U14: porão de casa/apartamento com lavanderia de moedas (fileiras de máquinas)
     poroes, moedas = 0, {}
