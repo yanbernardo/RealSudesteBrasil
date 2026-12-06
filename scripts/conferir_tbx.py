@@ -45,6 +45,41 @@ def _nome(t: str) -> str:
     return f"{base}_{int(n)}" if n.isdigit() else t
 
 
+# K91: lado de cada peça do jogo como o próprio BuildingEd define (orient = lado das COSTAS). A TV
+# pequena estava trocada aos pares e virava a tela para longe do sofá. Planta e lixo têm uma peça só
+# para qualquer lado; a cômoda serve de rack de costas S/L (o rack do jogo só tem O e N).
+_OFICIAL: dict[str, set[str]] | None = None
+_ORIENT_LIVRE = ("vegetation_indoor", "trashcontainers")
+
+
+def _oficial() -> dict[str, set[str]]:
+    global _OFICIAL
+    if _OFICIAL is None:
+        _OFICIAL = {}
+        arq = (Path(__file__).resolve().parent.parent / "ferramentas" / "knoxmap-1.8.7.2" / "vendor" / "PZMappingTools"
+               / "config" / "BuildingFurniture.txt")
+        if arq.exists():
+            txt = arq.read_text(encoding="utf-8", errors="replace")
+            for ent in re.finditer(r"entry\s*\{([^}]*)\}", txt):
+                o = re.search(r"orient\s*=\s*(\w+)", ent.group(1))
+                if o:
+                    for n in re.findall(r"-?\d+,-?\d+\s*=\s*(\S+)", ent.group(1)):
+                        _OFICIAL.setdefault(n, set()).add(o.group(1))
+    return _OFICIAL
+
+
+def _orientacoes(raiz) -> list[str]:
+    of, probs = _oficial(), []
+    for fu in raiz.findall("furniture"):
+        for en in fu.findall("entry"):
+            o = en.get("orient")
+            for t in en.findall("tile"):
+                n = t.get("name") or ""
+                if n in of and o not in of[n] and not n.startswith(_ORIENT_LIVRE):
+                    probs.append(f"{n} de costas {o}, mas no jogo é de costas {'/'.join(sorted(of[n]))} (K91)")
+    return sorted(set(probs))
+
+
 def conferir(arq: Path) -> list[str]:
     raiz = ET.parse(arq).getroot()
     W, H = int(raiz.get("width")), int(raiz.get("height"))
@@ -70,6 +105,7 @@ def conferir(arq: Path) -> list[str]:
     probs += _escadas(raiz, W)
     probs += _sentido(arq, raiz, W)
     probs += _pecas(raiz)
+    probs += _orientacoes(raiz)
     for nv, fl in enumerate(raiz.findall("floor")):
         txt = (fl.findtext("rooms") or "").replace("\n", "")
         vals = [int(v) for v in re.split(r"\s*,\s*", txt.strip()) if v != ""]

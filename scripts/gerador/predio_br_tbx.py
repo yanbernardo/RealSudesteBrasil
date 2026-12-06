@@ -109,20 +109,21 @@ TAPETES = {   # camada FloorFurniture: fica embaixo dos móveis
 DECOR = {
     "criado_mudo": {"N": {"0,0": "furniture_storage_01_048"}, "W": {"0,0": "furniture_storage_01_049"},
                     "E": {"0,0": "furniture_storage_01_050"}, "S": {"0,0": "furniture_storage_01_051"}},
-    # rack de TV: o jogo só tem 2 peças (012/013; 014/015 são as metades da mesa de centro comprida)
+    # rack de TV: o jogo só tem o de costas O e N (012/013; BuildingFurniture.txt). De costas S e L
+    # (casas giradas) vai a cômoda baixa, que tem os 4 lados: TV em cima da cômoda, como se vê aqui
     "rack": {"W": {"0,0": "furniture_tables_low_01_012"}, "N": {"0,0": "furniture_tables_low_01_013"},
-             "E": {"0,0": "furniture_tables_low_01_012"}, "S": {"0,0": "furniture_tables_low_01_013"}},
+             "E": {"0,0": "furniture_storage_01_010"}, "S": {"0,0": "furniture_storage_01_011"}},
     "caixa": {"N": {"0,0": "trashcontainers_01_024"}, "W": {"0,0": "trashcontainers_01_025"}},
     "caixa_velha": {"N": {"0,0": "trashcontainers_01_026"}, "W": {"0,0": "trashcontainers_01_027"}},
-    "cesto_roupa": {"S": {"0,0": "appliances_laundry_01_024"}, "E": {"0,0": "appliances_laundry_01_025"},
-                    "N": {"0,0": "appliances_laundry_01_024"}, "W": {"0,0": "appliances_laundry_01_025"}},
 }
 SEM_GIRO_SOME.update({"relogio", "espelho_peq"})   # só existem para parede oeste/norte
 EM_CIMA = {   # em cima de outro móvel no mesmo quadrado (como o micro-ondas do catálogo)
-    "tv_rack": {"W": {"0,0": "appliances_television_01_004"}, "N": {"0,0": "appliances_television_01_005"},
-                "E": {"0,0": "appliances_television_01_006"}, "S": {"0,0": "appliances_television_01_007"}},
-    "abajur": {"W": {"0,0": "lighting_indoor_02_016"}, "N": {"0,0": "lighting_indoor_02_017"},
-               "E": {"0,0": "lighting_indoor_02_018"}, "S": {"0,0": "lighting_indoor_02_019"}},
+    # orientações da lista oficial do BuildingEd (vendor/PZMappingTools/config/BuildingFurniture.txt);
+    # a 1ª versão tinha a TV pequena trocada aos pares e virava a tela para longe do sofá (K91)
+    "tv_rack": {"N": {"0,0": "appliances_television_01_004"}, "W": {"0,0": "appliances_television_01_005"},
+                "S": {"0,0": "appliances_television_01_006"}, "E": {"0,0": "appliances_television_01_007"}},
+    "abajur": {"S": {"0,0": "lighting_indoor_02_016"}, "E": {"0,0": "lighting_indoor_02_017"},
+               "W": {"0,0": "lighting_indoor_02_018"}, "N": {"0,0": "lighting_indoor_02_019"}},
     "cafeteira": {"N": {"0,0": "appliances_cooking_01_056"}, "W": {"0,0": "appliances_cooking_01_057"},
                   "E": {"0,0": "appliances_cooking_01_058"}, "S": {"0,0": "appliances_cooking_01_059"}},
     "telefone": {"W": {"0,0": "location_business_office_generic_02_000"}, "N": {"0,0": "location_business_office_generic_02_001"},
