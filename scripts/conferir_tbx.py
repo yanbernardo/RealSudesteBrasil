@@ -47,9 +47,11 @@ def _nome(t: str) -> str:
 
 # K91: lado de cada peça do jogo como o próprio BuildingEd define (orient = lado das COSTAS). A TV
 # pequena estava trocada aos pares e virava a tela para longe do sofá. Planta e lixo têm uma peça só
-# para qualquer lado; a cômoda serve de rack de costas S/L (o rack do jogo só tem O e N).
+# para qualquer lado; peça simétrica (o rack de TV) serve também para o lado oposto.
 _OFICIAL: dict[str, set[str]] | None = None
 _ORIENT_LIVRE = ("vegetation_indoor", "trashcontainers")
+_SIMETRICAS = {"furniture_tables_low_01_012", "furniture_tables_low_01_013"}
+_OPOSTO = {"N": "S", "S": "N", "W": "E", "E": "W"}
 
 
 def _oficial() -> dict[str, set[str]]:
@@ -75,7 +77,8 @@ def _orientacoes(raiz) -> list[str]:
             o = en.get("orient")
             for t in en.findall("tile"):
                 n = t.get("name") or ""
-                if n in of and o not in of[n] and not n.startswith(_ORIENT_LIVRE):
+                lados = of.get(n, set()) | ({_OPOSTO[x] for x in of.get(n, ())} if n in _SIMETRICAS else set())
+                if n in of and o not in lados and not n.startswith(_ORIENT_LIVRE):
                     probs.append(f"{n} de costas {o}, mas no jogo é de costas {'/'.join(sorted(of[n]))} (K91)")
     return sorted(set(probs))
 

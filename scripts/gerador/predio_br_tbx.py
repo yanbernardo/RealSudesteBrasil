@@ -109,10 +109,10 @@ TAPETES = {   # camada FloorFurniture: fica embaixo dos móveis
 DECOR = {
     "criado_mudo": {"N": {"0,0": "furniture_storage_01_048"}, "W": {"0,0": "furniture_storage_01_049"},
                     "E": {"0,0": "furniture_storage_01_050"}, "S": {"0,0": "furniture_storage_01_051"}},
-    # rack de TV: o jogo só tem o de costas O e N (012/013; BuildingFurniture.txt). De costas S e L
-    # (casas giradas) vai a cômoda baixa, que tem os 4 lados: TV em cima da cômoda, como se vê aqui
+    # rack de TV: simétrico, o jogo só tem 2 peças (012 para O e L, 013 para N e S; BuildingFurniture.txt
+    # lista só O e N). 014/015 são as metades da mesa de centro comprida
     "rack": {"W": {"0,0": "furniture_tables_low_01_012"}, "N": {"0,0": "furniture_tables_low_01_013"},
-             "E": {"0,0": "furniture_storage_01_010"}, "S": {"0,0": "furniture_storage_01_011"}},
+             "E": {"0,0": "furniture_tables_low_01_012"}, "S": {"0,0": "furniture_tables_low_01_013"}},
     "caixa": {"N": {"0,0": "trashcontainers_01_024"}, "W": {"0,0": "trashcontainers_01_025"}},
     "caixa_velha": {"N": {"0,0": "trashcontainers_01_026"}, "W": {"0,0": "trashcontainers_01_027"}},
 }

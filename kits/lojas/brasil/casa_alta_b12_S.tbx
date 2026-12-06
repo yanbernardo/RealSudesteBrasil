@@ -647,10 +647,10 @@
    <tile x="0" y="0" name="furniture_tables_low_01_013"/>
   </entry>
   <entry orient="E">
-   <tile x="0" y="0" name="furniture_storage_01_010"/>
+   <tile x="0" y="0" name="furniture_tables_low_01_012"/>
   </entry>
   <entry orient="S">
-   <tile x="0" y="0" name="furniture_storage_01_011"/>
+   <tile x="0" y="0" name="furniture_tables_low_01_013"/>
   </entry>
  </furniture>
  <furniture>
