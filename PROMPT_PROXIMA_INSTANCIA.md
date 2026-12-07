@@ -6,6 +6,7 @@
 - Plantas refeitas e decoradas como o jogo base (tapete, abajur, TV no rack, cafeteira, relógio, quadro, capacho, espelho): palito, prédio 10 × 11, casa térrea (banheiro 3 × 2), sobrado, casinha (banheiro 2 × 3 abrindo para a cozinha), casa de classe alta (lavabo, banheiro social, sala de TV), favela (sorteio `por` com conferência de acesso; casa de 2 de largura com até 2 andares; banheiro 2 × 2 com vaso e chuveiro), CIEP. Dicionários de enfeites no `predio_br_tbx.py` (`todos_moveis`).
 - `scripts/planta_png.py <tbx> <png> [andares]`: planta vista de cima com os móveis acusados em vermelho e os degraus da escada. Figuras em `saida/rio_piloto/plantas_k90/`.
 - K91 (usuário viu a TV virada para longe do sofá): TV pequena e abajur estavam com os lados trocados; lados agora pela lista oficial do BuildingEd (`vendor/PZMappingTools/config/BuildingFurniture.txt`), regra `_orientacoes` no `conferir_tbx.py`; o rack é simétrico (012 serve O e L, 013 serve N e S), sem cômoda no lugar (pedido do usuário). Mapa reinstalado.
+- K92 (usuário: tanque destoando da arte do jogo): tanque de granilite com coluna, costas na parede, cuba funda, esfregador, torneira cromada; luz `kit_casa_laje.LUZ_OBJETO` (faces visíveis claras, como as do jogo); 3D com as mesmas medidas (`kit_3d.tanque_s`). Mapa reinstalado (sem teste em jogo).
 - Pendente: decoração na favela é mínima de propósito (casa pobre); conferir em jogo.
 
 ## ESTADO ANTERIOR (06/12/2026): prédios sem cama (U4/K81); ramo claude/autonomo-0412; Rio piloto instalado (sem teste em jogo)

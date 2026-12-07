@@ -6,8 +6,8 @@ X para leste, Y para o sul, Z para cima, 1.0 = 1 tile, origem no centro do tile,
 um andar tem sqrt(6) tiles de altura. Cor por uma paleta pequena (rsb_kit.png), um pixel por cor.
 
 Peças (as mesmas do isométrico, com a função do jogo já na folha `kits/tiles/*.json`):
-- rsb_objetos_casa_01_0..3: tanque de lavar roupa de cimento (frente S, L, N, O), com a coluna, a
-  cuba, a borda e a "tábua" de esfregar inclinada; encostado na parede de trás;
+- rsb_objetos_casa_01_0..3: tanque de lavar roupa de granilite (frente S, L, N, O), com a coluna, a
+  cuba, a borda, o esfregador de estrias e a torneira; encostado na parede de trás;
 - rsb_objetos_laje_01_0 / _1: caixa d'água azul de 1000 L e 500 L (cilindro com tampa).
 
 Grava kits/viewpoint/rsb_kit/ (pack.properties, rsb_kit.mtl, rsb_kit.png, um .obj por peça); o
@@ -40,7 +40,9 @@ PALETA = {"cimento": (168, 166, 160), "cimento_escuro": (120, 118, 112), "agua":
           "escada_cru": (158, 154, 146), "escada_vermelha": (128, 54, 46),
           # portões da casa (kit_casa_laje.portoes)
           "verde_portao": (40, 92, 60), "chapa_branca": (240, 240, 236), "chapa_marrom": (120, 76, 52),
-          "perfil": (70, 70, 74)}
+          "perfil": (70, 70, 74),
+          # tanque de granilite (kit_casa_laje.tanque, 06/12/2026)
+          "granilite": (226, 223, 214), "granilite_sombra": (190, 187, 180)}
 CORES = list(PALETA)
 G = 8                                    # textura: grade de G x G cores
 
@@ -109,16 +111,27 @@ class Modelo:
 
 
 def tanque_s() -> Modelo:
-    """Tanque de cimento com a frente para o sul, encostado na parede norte (y = -0.5)."""
+    """Tanque de granilite com coluna, frente para o sul, encostado na parede norte (y = -0.5).
+    Mesmas medidas do isométrico (kit_casa_laje.tanque, x e y do tile menos 0,5): cuba à esquerda,
+    esfregador de estrias à direita, torneira cromada saindo da parede, sabão em barra."""
     m = Modelo()
-    m.caixa(-0.12, 0.12, -0.45, -0.2, 0.0, 0.62, "cimento_escuro")                 # coluna
-    m.caixa(-0.32, 0.32, -0.48, 0.12, 0.62, 0.66, "cimento", sem_baixo=False)      # fundo da cuba
-    for x0, x1, y0, y1 in ((-0.32, 0.32, -0.48, -0.42), (-0.32, -0.26, -0.48, 0.12),
-                           (0.26, 0.32, -0.48, 0.12), (-0.32, 0.32, 0.06, 0.12)):
-        m.caixa(x0, x1, y0, y1, 0.66, 0.88, "cimento")                             # bordas
-    m.quad([(-0.26, -0.15, 0.68), (-0.26, 0.06, 0.84), (0.0, 0.06, 0.84), (0.0, -0.15, 0.68)], "cimento_escuro")  # tábua
-    m.caixa(-0.26, 0.0, -0.42, -0.15, 0.66, 0.7, "agua")                           # água no fundo
-    m.caixa(0.1, 0.14, -0.5, -0.44, 0.88, 1.05, "cano")                            # torneira
+    X0, X1, Y0, Y1, ZT, XC, e, ZF = -0.4, 0.4, -0.46, 0.16, 0.92, 0.03, 0.05, 0.6
+    m.caixa(-0.14, 0.14, -0.38, 0.0, 0.0, 0.04, "granilite_sombra")                  # pé da coluna
+    m.caixa(-0.11, 0.11, -0.36, -0.04, 0.04, ZF - 0.04, "granilite")                 # coluna
+    m.caixa(X0, X1, Y0, Y1, ZF - 0.04, ZF, "granilite", sem_baixo=False)              # base da cuba
+    m.caixa(X0 + e, XC, Y0 + e, Y1 - e, ZF, ZF + 0.005, "granilite_sombra")          # fundo da cuba
+    for x0, x1, y0, y1 in ((X0, XC, Y0, Y0 + e), (X0, XC, Y1 - e, Y1), (X0, X0 + e, Y0, Y1)):
+        m.caixa(x0, x1, y0, y1, ZF, ZT, "granilite")                                  # bordas da cuba
+    m.caixa(XC, X1, Y0, Y1, ZF, ZT - 0.03, "granilite")                               # esfregador
+    for x0, x1, y0, y1 in ((XC, XC + e, Y0, Y1), (X1 - e, X1, Y0, Y1), (XC, X1, Y0, Y0 + e), (XC, X1, Y1 - e, Y1)):
+        m.caixa(x0, x1, y0, y1, ZT - 0.03, ZT, "granilite")
+    for k in range(7):
+        y = Y0 + e + 0.03 + k * 0.068
+        m.caixa(XC + e, X1 - e, y, y + 0.03, ZT - 0.03, ZT - 0.012, "granilite_sombra")  # estrias
+    m.caixa(-0.3, -0.26, -0.5, -0.28, 1.1, 1.14, "inox")                              # torneira (cano)
+    m.caixa(-0.3, -0.26, -0.3, -0.26, 1.02, 1.12, "inox")                             # bica
+    m.caixa(-0.34, -0.22, -0.43, -0.41, 1.19, 1.21, "inox")                           # cruzeta
+    m.caixa(0.23, 0.33, -0.4, -0.31, ZT - 0.012, ZT + 0.035, "fio_azul")              # sabão em barra
     return m
 
 

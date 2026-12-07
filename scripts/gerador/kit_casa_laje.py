@@ -438,24 +438,67 @@ def pisos(tiles2x: Path, saida: Path) -> dict:
 
 
 # ================================================================ objetos
+# luz dos objetos do jogo: as duas faces que a câmera vê ficam claras (a da esquerda mais), o topo é o
+# mais claro e o lado de dentro (cuba) fica na meia-luz. A luz padrão da Cena vem de trás e deixava as
+# faces visíveis a 50% (tanque escuro e "de mod", pedido do usuário, 06/12/2026)
+LUZ_OBJETO = np.array([0.35, 0.75, 0.9]) / np.linalg.norm([0.35, 0.75, 0.9])
+
+
 def tanque(lado, seed=121):
-    """Tanque de lavar roupa de concreto/granilite com esfregador, torneira e pé."""
+    """Tanque de lavar roupa brasileiro, de granilite claro, com coluna: cuba funda à esquerda,
+    esfregador de estrias à direita, torneira cromada saindo da parede, sabão em barra.
+    Desenho com a frente para o sul e as costas encostadas na parede norte (y = 0), no tamanho e na
+    luz das peças do jogo (pia industrial `fixtures_sinks_01` 32-35, máquina de lavar)."""
     c = kl.Cena()
-    gran = kb.granito(seed)
-    cinza = lambda u, v, face: np.broadcast_to(np.array([176, 172, 164.0]), np.shape(u) + (3,)) * (
-        0.9 + 0.15 * tf.vn(u % 1, v % 1, 40, 40, seed))[..., None]
-    for x in (0.2, 0.74):                                    # pés
-        c.caixa(x, 0.5, 0.0, x + 0.08, 0.6, 0.7, None, cinza)
-    c.caixa(0.14, 0.42, 0.7, 0.88, 0.92, 0.9, None, cinza)   # cuba
-    c.caixa(0.18, 0.46, 0.86, 0.54, 0.88, 0.901, np.array([110, 108, 104.0]), faces=("topo",))
-    for k in range(9):                                       # esfregador (estrias)
-        y = 0.47 + k * 0.045
-        c.caixa(0.56, y, 0.88, 0.84, y + 0.02, 0.905, np.array([196, 192, 184.0]), faces=("topo", "y1"))
-    c.haste((0.36, 0.42, 1.2), (0.36, 0.42, 0.98), 0.012, np.array([180, 180, 184.0]), 0.8)      # cano
-    c.haste((0.36, 0.42, 0.98), (0.36, 0.52, 0.98), 0.012, np.array([180, 180, 184.0]), 0.8)     # torneira
-    c.caixa(0.33, 0.39, 0.99, 0.39, 0.45, 1.03, np.array([200, 40, 40.0]), brilho=0.5)
-    c.caixa(0.6, 0.62, 0.905, 0.72, 0.7, 0.95, np.array([60, 140, 210.0]), brilho=0.4)         # sabão em barra azul
-    return kb.girar(c, lado).render()
+    base = np.array([230, 227, 218.0])
+
+    def gran(escuro=1.0):
+        def f(u, v, face):
+            u, v = np.asarray(u) % 1, np.asarray(v) % 1
+            p, _ = tf.pontos(u, v, 90, 90, 0.35, 0.25, seed)
+            q, _ = tf.pontos(u, v, 70, 70, 0.3, 0.12, seed + 7)
+            cor = base * escuro * (0.97 + 0.05 * tf.vn(u, v, 12, 12, seed + 3))[..., None]
+            cor = tf.mistura(cor, np.array([150, 146, 140.0]) * escuro, p * 0.35)
+            return tf.mistura(cor, np.array([245, 243, 236.0]) * escuro, q * 0.4)
+        return f
+
+    X0, X1, Y0, Y1, ZT = 0.1, 0.9, 0.04, 0.66, 0.92        # tampo
+    XC = 0.53                                                 # divisa cuba | esfregador
+    e = 0.05                                                  # espessura da borda
+    ZF = 0.6                                                  # fundo da cuba
+    # coluna (afina de baixo para cima, como a de louça) e a base da cuba
+    c.caixa(0.36, 0.12, 0.0, 0.64, 0.5, 0.04, None, gran(0.9))
+    c.caixa(0.39, 0.14, 0.04, 0.61, 0.46, ZF - 0.04, None, gran(0.97))
+    c.caixa(X0, Y0, ZF - 0.04, X1, Y1, ZF, None, gran())
+    # cuba: quatro bordas grossas em volta do fundo
+    c.caixa(X0 + e, Y0 + e, ZF, XC, Y1 - e, ZF + 0.005, None, gran(0.82), faces=("topo",))
+    c.disco(X0 + 0.22, Y0 + 0.36, 0.035, lambda R, T: np.full_like(R, ZF + 0.008), np.array([90, 90, 92.0]))  # ralo
+    for bx0, by0, bx1, by1 in ((X0, Y0, XC, Y0 + e), (X0, Y1 - e, XC, Y1), (X0, Y0, X0 + e, Y1)):
+        c.caixa(bx0, by0, ZF, bx1, by1, ZT, None, gran())
+    # esfregador: bloco cheio com a parede da cuba, topo um pouco abaixo da borda, estrias de frente
+    c.caixa(XC, Y0, ZF, X1, Y1, ZT - 0.03, None, gran())
+    c.caixa(XC, Y0, ZT - 0.03, XC + e, Y1, ZT, None, gran())                   # borda entre os dois
+    c.caixa(X1 - e, Y0, ZT - 0.03, X1, Y1, ZT, None, gran())
+    c.caixa(XC, Y0, ZT - 0.03, X1, Y0 + e, ZT, None, gran())
+    c.caixa(XC, Y1 - e, ZT - 0.03, X1, Y1, ZT, None, gran())
+    for k in range(7):
+        y = Y0 + e + 0.03 + k * 0.068
+        c.caixa(XC + e, y, ZT - 0.03, X1 - e, y + 0.03, ZT - 0.012, None, gran(1.04), faces=("topo", "y1", "y0"))
+    # torneira de parede cromada sobre a cuba, com a cruzeta
+    cromo = np.array([206, 208, 212.0])
+    c.haste((X0 + 0.22, 0.0, 1.12), (X0 + 0.22, 0.2, 1.12), 0.022, cromo, 0.9)
+    c.haste((X0 + 0.22, 0.2, 1.12), (X0 + 0.22, 0.24, 1.04), 0.018, cromo, 0.9)
+    c.haste((X0 + 0.22, 0.08, 1.12), (X0 + 0.22, 0.08, 1.2), 0.012, cromo, 0.9)
+    c.haste((X0 + 0.16, 0.08, 1.2), (X0 + 0.28, 0.08, 1.2), 0.012, cromo, 0.9)
+    c.caixa(X0 + 0.19, 0.0, 1.07, X0 + 0.25, 0.012, 1.17, cromo * 0.9, brilho=0.6)       # canopla
+    # sabão em barra (azul) no canto do esfregador
+    c.caixa(X1 - 0.17, Y0 + 0.06, ZT - 0.012, X1 - 0.07, Y0 + 0.15, ZT + 0.035, np.array([70, 130, 200.0]), brilho=0.3)
+    luz = kl.LUZ
+    kl.LUZ = LUZ_OBJETO
+    try:
+        return kb.girar(c, lado).render(sombra=0.16)
+    finally:
+        kl.LUZ = luz
 
 
 def botijao(seed=122):
