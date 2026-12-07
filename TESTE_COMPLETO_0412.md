@@ -1,7 +1,7 @@
 # Teste em jogo: tudo o que mudou desde o 9º teste do relevo (04/12/2026)
 
 Junta num só os dois checklists ainda não jogados (`TESTE_RELEVO_10` e `TESTE_RIO_PILOTO`, 2º teste) e o que foi feito depois deles: casas de classe média variadas, telhados de quatro águas com as quinas certas, paredes sem frestas e lajes da favela sem a mancha repetida.
-Mapa: `rsb_rio_piloto` (KnoxMap 1.8.7.2), gerado e instalado em 04/12/2026, noite. Jogo 42.22.
+Mapa: `rsb_rio_piloto` (KnoxMap 1.8.7.2), gerado em 04/12/2026 e instalado de novo em 06/12/2026, noite (com tudo das partes 14 a 16). Jogo 42.22. **Comece um jogo novo.**
 Marque o que der certo e anote o que der errado (o que viu, onde, print se puder). Não precisa fazer tudo num dia só: a página guarda as marcações.
 Ao terminar, clique em **Copiar resultado**, cole na conversa e **feche o jogo**: o Claude lê o `console.txt`.
 
@@ -160,6 +160,13 @@ Antes: no Viewpoint, abra a página **Addons**, ligue **"Real Sudeste Brasil - m
 - [ ] 16-1. A escada sobe até o último andar sem prender o personagem, e o pé da escada fica livre. ______
 - [ ] 16-2. Prédio brasileiro de 10 × 11 onde antes havia uma torre do KnoxMap com quitinete sem cama: apartamento com quarto e cama. ______
 - [ ] Os dois no Viewpoint: fachada, janelas e caixa d'água na laje inteiras, sem buraco. ______
+
+## 17. Móveis com lógica e tanque novo (06/12; teleportes "16-1", "16-2", "14-2" e "14-3")
+- [ ] 16-1 e 16-2: a TV fica **de frente** para o sofá. A sala tem tapete, quadro, planta, abajur e TV no rack. ______
+- [ ] Dá para usar cada móvel (abrir a geladeira, sentar no sofá, deitar na cama, usar a pia) sem outro móvel na frente. Anote qualquer um que não der. ______
+- [ ] 14-2 (casa de bairro médio) e 16-2: o **tanque novo** (claro, com coluna, encostado na parede) combina com os móveis do jogo e **dá água**. ______
+- [ ] No Viewpoint, o tanque aparece em 3D com a mesma forma (coluna, cuba e esfregador). ______
+- [ ] 14-3 (favela): cada casa tem a cozinha e o banheiro embaixo e os quartos em cima ou no fundo, com cama; fogão, pia e geladeira de costas para a parede. ______
 
 ## Fora deste mapa (BuildingEd, outro dia)
 As peças do Kit Brasil abaixo não têm prédio no mapa; para testar, é preciso montar no BuildingEd:
