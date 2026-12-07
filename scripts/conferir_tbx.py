@@ -242,7 +242,7 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                     bordas.add(("O", x, y) if d == "W" else ("N", x, y))
             if t == "door":
                 portas.append((x, y, d))
-        ocup, camas, objs = {}, {}, []
+        ocup, camas, objs, vasos = {}, {}, [], set()
         for o in fl.findall("object"):
             if o.get("type") != "furniture":
                 continue
@@ -253,6 +253,8 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
             ts = [(ax, ay, nm) for ax, ay, nm in nomes.get((k, ori), []) if not nm.startswith("floors_rugs")]
             for ax, ay, nm in ts:
                 ocup[(fx + ax, fy + ay)] = nm
+                if nm.startswith("fixtures_bathroom_01_00"):        # vaso sanitário (000..003)
+                    vasos.add(g.get((fx + ax, fy + ay), 0))
                 if "bed" in nm and "bedside" not in nm:
                     sala = g.get((fx + ax, fy + ay), 0)
                     camas[sala] = camas.get(sala, 0) + 1
@@ -275,6 +277,8 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                     probs.append(f"andar {nv}: {nm} solto no meio do cômodo em ({x},{y}) (K81)")
         for ri in set(g.values()) - {0}:
             rm = rooms[ri - 1] if ri - 1 < len(rooms) else None
+            if rm is not None and rm.get("Name") == "bathroom" and ri not in vasos                     and arq.name.startswith(("casa", "favela", "predio", "palito")):
+                probs.append(f"andar {nv}: banheiro (cômodo {ri}) sem vaso (K93)")
             if rm is not None and rm.get("Name") == "bedroom":
                 tem_quarto = True
                 if not camas.get(ri):
@@ -303,6 +307,7 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                 elif perto in vaos:
                     probs.append(f"andar {nv}: interruptor em ({x},{y},{lado}) na ponta do batente da porta/janela vizinha (K86)")
         probs += _acesso(nv, fl, g, bordas, portas, ocup, objs, W, H)
+        probs += _tv_de_frente(nv, fl, g, nomes)
     if (arq.name.startswith(("casa", "favela", "predio")) or tem_quarto) and not tem_cama and len(rooms) > 1:
         probs.append("moradia sem nenhuma cama (K81)")
     return probs
@@ -324,6 +329,48 @@ FRENTE = {"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}
 # enfeite que ninguém usa ou que se atravessa (planta, botijão, espada-de-são-jorge do Kit Brasil)
 SEM_USO = ("vegetation_indoor", "rsb_objetos_casa_01_4", "rsb_objetos_casa_01_5", "rsb_objetos_laje",
            "fixtures_railings")   # guarda-corpo é barreira, não se usa
+
+
+ASSENTO = ("furniture_seating_indoor", "furniture_seating_outdoor")
+CADEIRAS_FIO = {f"rsb_objetos_casa_01_{i}" for i in range(6, 18)}
+CAMA = "furniture_bedding"
+
+
+def _tv_de_frente(nv, fl, g, nomes) -> list[str]:
+    """K93 (usuário, 06/12/2026, depois do K91): TV de frente para quem assiste. Na faixa de 3 de largura
+    na frente da tela, no mesmo cômodo, precisa haver uma cama, ou um sofá/poltrona/cadeira virado para
+    a TV (o assento também olha para a frente, o lado oposto ao `orient`)."""
+    pecas = []
+    for o in fl.findall("object"):
+        if o.get("type") != "furniture":
+            continue
+        k, ori = int(o.get("FurnitureTiles")), o.get("orient")
+        fx, fy = int(o.get("x")), int(o.get("y"))
+        for ax, ay, nm in nomes.get((k, ori), []):
+            pecas.append((fx + ax, fy + ay, ori, nm))
+    probs = []
+    for tx, ty, ori, nm in pecas:
+        if not nm.startswith("appliances_television") or ori not in FRENTE:
+            continue
+        fx_, fy_ = FRENTE[ori]
+        sala = g.get((tx, ty), 0)
+        ok = False
+        for sx, sy, so, sn in pecas:
+            if g.get((sx, sy), 0) != sala or (sx, sy) == (tx, ty):
+                continue
+            dx, dy = sx - tx, sy - ty
+            frente, lado = dx * fx_ + dy * fy_, abs(dx * fy_ - dy * fx_)
+            if frente <= 0 or lado > 1:
+                continue
+            if sn.startswith(CAMA) and "bedside" not in sn:
+                ok = True
+            elif (sn.startswith(ASSENTO) or sn in CADEIRAS_FIO) and so in FRENTE:
+                ok = ok or (FRENTE[so][0] * -dx + FRENTE[so][1] * -dy) > 0
+            if ok:
+                break
+        if not ok:
+            probs.append(f"andar {nv}: {nm} em ({tx},{ty}) sem sofá, poltrona ou cama na frente da tela (K93)")
+    return probs
 
 
 def _acesso(nv, fl, g, bordas, portas, ocup, objs, W, H) -> list[str]:

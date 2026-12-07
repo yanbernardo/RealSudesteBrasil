@@ -712,15 +712,13 @@
   <object type="furniture" FurnitureTiles="8" orient="S" x="7" y="5"/>
   <object type="furniture" FurnitureTiles="31" orient="W" x="5" y="5"/>
   <object type="furniture" FurnitureTiles="16" orient="W" x="0" y="0"/>
-  <object type="furniture" FurnitureTiles="11" orient="W" x="0" y="1"/>
-  <object type="furniture" FurnitureTiles="12" orient="N" x="3" y="0"/>
-  <object type="furniture" FurnitureTiles="10" orient="N" x="4" y="0"/>
+  <object type="furniture" FurnitureTiles="11" orient="W" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="31" orient="E" x="4" y="2"/>
   <object type="furniture" FurnitureTiles="29" orient="W" x="5" y="1"/>
   <object type="furniture" FurnitureTiles="11" orient="W" x="5" y="2"/>
   <object type="furniture" FurnitureTiles="8" orient="W" x="5" y="0"/>
   <object type="furniture" FurnitureTiles="35" orient="S" x="5" y="2"/>
-  <object type="stairs" x="0" y="2" dir="W" Tile="5"/>
+  <object type="stairs" x="0" y="1" dir="W" Tile="5"/>
   <object type="roof" width="5" height="2" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="15" x="0" y="4"/>
   <object type="roof" width="3" height="2" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="15" x="5" y="4"/>
   <object type="roof" width="3" height="3" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="15" x="5" y="0"/>
@@ -761,7 +759,7 @@
   <object type="wall" length="1" InteriorTile="18" ExteriorTrim="0" InteriorTrim="0" x="4" y="0" dir="W" Tile="17"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="2" y="3" dir="N" Tile="4"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="2" y="0" dir="N" Tile="4"/>
-  <object type="furniture" FurnitureTiles="0" orient="W" x="0" y="0"/>
+  <object type="furniture" FurnitureTiles="29" orient="W" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="31" orient="S" x="4" y="2"/>
   <object type="roof" width="5" height="3" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="6" SlopeTiles="7" TopTiles="10" x="0" y="0"/>
   <rooms>
