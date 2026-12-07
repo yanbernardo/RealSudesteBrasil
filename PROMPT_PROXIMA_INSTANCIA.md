@@ -7,6 +7,7 @@
 - `scripts/planta_png.py <tbx> <png> [andares]`: planta vista de cima com os móveis acusados em vermelho e os degraus da escada. Figuras em `saida/rio_piloto/plantas_k90/`.
 - K91 (usuário viu a TV virada para longe do sofá): TV pequena e abajur estavam com os lados trocados; lados agora pela lista oficial do BuildingEd (`vendor/PZMappingTools/config/BuildingFurniture.txt`), regra `_orientacoes` no `conferir_tbx.py`; o rack é simétrico (012 serve O e L, 013 serve N e S), sem cômoda no lugar (pedido do usuário). Mapa reinstalado.
 - K92 (usuário: tanque destoando da arte do jogo): tanque de granilite com coluna, costas na parede, cuba funda, esfregador, torneira cromada; luz `kit_casa_laje.LUZ_OBJETO` (faces visíveis claras, como as do jogo); 3D com as mesmas medidas (`kit_3d.tanque_s`). Mapa reinstalado (sem teste em jogo).
+- K93 (favela sem lógica): TV de frente para cama/sofá, porta da rua fora da escada (havia casas vazias), banheiro em cima quando não cabe embaixo, quitinete com cama, casa de 2 de largura com 1 andar. Regras novas no `conferir_tbx.py`. Instalado (06/12/2026, noite). Próximo: o usuário joga as partes 14 a 17 do `TESTE_COMPLETO_0412`.
 - Pendente: decoração na favela é mínima de propósito (casa pobre); conferir em jogo.
 
 ## ESTADO ANTERIOR (06/12/2026): prédios sem cama (U4/K81); ramo claude/autonomo-0412; Rio piloto instalado (sem teste em jogo)
