@@ -1,11 +1,11 @@
 # Prompt para a próxima instância (atualizado em 28/12/2026)
 
-## ESTADO (28/12/2026): rodada com subagentes; Rio piloto gerado e APROVADO, NÃO instalado; ramo claude/autonomo-0412
+## ESTADO (28/12/2026): rodada com subagentes; Rio piloto instalado (sem teste em jogo); ramo claude/autonomo-0412
 
 - O que entrou no mapa: ver "Estado atual" no `AGENTS.md`. Nada foi visto em jogo. O usuário ainda não jogou as partes 14 a 18 do `TESTE_COMPLETO_0412.md`.
-- **Próximo passo:** com o jogo fechado e o OK do usuário, `.\RSB.bat instalar rio_piloto`. Ele começa um jogo novo e joga as partes 14 a 18.
+- **Instalado em 28/12/2026** com o OK do usuário, junto com o robô de fotos (ligado). Próximo passo: ele começa um jogo novo, joga as partes 14 a 18 e roda a prova do robô.
 - Medido no compilado: pias sem balcão 748 → 0; objetos atrás do móvel 1.106 → 12 (peças de cozinha `appliances_cooking_01_56/57/59`, não olhadas uma a uma).
-- Perguntado e sem resposta: Arcos da Lapa (tirar 2 prédios da frente), Forte de Copacabana, comércio brasileiro misturado com as lojas copiadas, casa do chefe só no Rio completo, instalar o robô, plano do Tripo usado no Cristo (gratuito ou pago). Não tratar como aprovado.
+- Respondido (questionário de 28/12): D-54 a D-57 no plano, casa do chefe já no piloto, Cristo feito no plano pago do Tripo; praia mais cheia e favela subindo o morro ficam para depois do teste em jogo.
 - Rio completo: um subagente mexe no `cidade.py`; conferir que `scripts/testes/rio_piloto.json` não muda antes do commit.
 - Relatórios e figuras dos agentes em `saida/agentes/` (fora do Git). Publicação: `saida/agentes/workshop/falta_para_publicar.md`; o `ATTRIBUTION.txt` ainda precisa de correção.
 
