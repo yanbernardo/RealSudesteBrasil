@@ -241,8 +241,9 @@ def fotos_do_comodo(mapa: Mapa, r, lugar, viewpoint, mais):
 def escolher_comodos(comodos, maximo):
     """Até dois cômodos de cada tipo, no térreo e em cima; andares iguais entram uma vez só."""
     vistos, out, quantos = set(), [], defaultdict(int)
-    ordem = {"livingroom": 0, "kitchen": 1, "bedroom": 2, "bathroom": 3, "lobby": 0, "hall": 5, "laundry": 5}
-    for r in sorted(comodos, key=lambda r: (r["z"], ordem.get(r["nome"], 4), -len(tiles(r)))):
+    # os que mais dizem do prédio vêm primeiro; salão de loja, nave, cela etc. contam como sala
+    ordem = {"kitchen": 1, "bedroom": 2, "bathroom": 3, "hall": 5, "laundry": 5, "storage": 6, "janitor": 6, "closet": 6}
+    for r in sorted(comodos, key=lambda r: (ordem.get(r["nome"], 0), r["z"], -len(tiles(r)))):
         chave = (r["nome"], len(tiles(r)), r["z"] == 0)
         if chave in vistos or len(tiles(r)) < 4 or quantos[chave[0], chave[2]] >= 2:
             continue
