@@ -1,6 +1,15 @@
-# Prompt para a próxima instância (atualizado em 06/12/2026)
+# Prompt para a próxima instância (atualizado em 28/12/2026)
 
-## ESTADO (06/12/2026, noite): móveis com lugar para usar (K90) e decoração em todas as plantas (K89); ramo claude/autonomo-0412
+## ESTADO (28/12/2026): rodada com subagentes; Rio piloto gerado e APROVADO, NÃO instalado; ramo claude/autonomo-0412
+
+- O que entrou no mapa: ver "Estado atual" no `AGENTS.md`. Nada foi visto em jogo. O usuário ainda não jogou as partes 14 a 18 do `TESTE_COMPLETO_0412.md`.
+- **Próximo passo:** com o jogo fechado e o OK do usuário, `.\RSB.bat instalar rio_piloto`. Ele começa um jogo novo e joga as partes 14 a 18.
+- Medido no compilado: pias sem balcão 748 → 0; objetos atrás do móvel 1.106 → 12 (peças de cozinha `appliances_cooking_01_56/57/59`, não olhadas uma a uma).
+- Perguntado e sem resposta: Arcos da Lapa (tirar 2 prédios da frente), Forte de Copacabana, comércio brasileiro misturado com as lojas copiadas, casa do chefe só no Rio completo, instalar o robô, plano do Tripo usado no Cristo (gratuito ou pago). Não tratar como aprovado.
+- Rio completo: um subagente mexe no `cidade.py`; conferir que `scripts/testes/rio_piloto.json` não muda antes do commit.
+- Relatórios e figuras dos agentes em `saida/agentes/` (fora do Git). Publicação: `saida/agentes/workshop/falta_para_publicar.md`; o `ATTRIBUTION.txt` ainda precisa de correção.
+
+## ESTADO ANTERIOR (06/12/2026, noite): móveis com lugar para usar (K90) e decoração em todas as plantas (K89); ramo claude/autonomo-0412
 
 - Usuário: "o sofá tá colado na mesa que está colado na TV... o player não consegue interagir quando outros do tipo estão na frente". Regra nova no `scripts/conferir_tbx.py` (`_acesso`, K90): todo móvel que se usa precisa de um quadrado livre e alcançável pelas portas (na frente; cama, mesa, cadeira, lixeira, box e tanque por qualquer lado). Antes, 0 de 323 plantas passavam; agora todas as do mapa passam (o CIEP só tem os avisos de parede alta; `casa_laje_exemplo` saiu da regra do mapa, não vai ao mapa).
 - Plantas refeitas e decoradas como o jogo base (tapete, abajur, TV no rack, cafeteira, relógio, quadro, capacho, espelho): palito, prédio 10 × 11, casa térrea (banheiro 3 × 2), sobrado, casinha (banheiro 2 × 3 abrindo para a cozinha), casa de classe alta (lavabo, banheiro social, sala de TV), favela (sorteio `por` com conferência de acesso; casa de 2 de largura com até 2 andares; banheiro 2 × 2 com vaso e chuveiro), CIEP. Dicionários de enfeites no `predio_br_tbx.py` (`todos_moveis`).

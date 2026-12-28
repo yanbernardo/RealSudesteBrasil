@@ -1,7 +1,7 @@
 # Teste em jogo: tudo o que mudou desde o 9º teste do relevo (04/12/2026)
 
 Junta num só os dois checklists ainda não jogados (`TESTE_RELEVO_10` e `TESTE_RIO_PILOTO`, 2º teste) e o que foi feito depois deles: casas de classe média variadas, telhados de quatro águas com as quinas certas, paredes sem frestas e lajes da favela sem a mancha repetida.
-Mapa: `rsb_rio_piloto` (KnoxMap 1.8.7.2), gerado em 04/12/2026 e instalado de novo em 06/12/2026, noite (com tudo das partes 14 a 16). Jogo 42.22. **Comece um jogo novo.**
+Mapa: `rsb_rio_piloto` (KnoxMap 1.8.7.2), gerado em 04/12/2026 e gerado de novo em 28/12/2026 (com tudo das partes 14 a 18). Jogo 42.23.0. **Comece um jogo novo.**
 Marque o que der certo e anote o que der errado (o que viu, onde, print se puder). Não precisa fazer tudo num dia só: a página guarda as marcações.
 Ao terminar, clique em **Copiar resultado**, cole na conversa e **feche o jogo**: o Claude lê o `console.txt`.
 
@@ -169,6 +169,18 @@ Antes: no Viewpoint, abra a página **Addons**, ligue **"Real Sudeste Brasil - m
 - [ ] 14-2 (casa de bairro médio) e 16-2: o **tanque novo** (claro, com coluna, encostado na parede) combina com os móveis do jogo e **dá água**. ______
 - [ ] No Viewpoint, o tanque aparece em 3D com a mesma forma (coluna, cuba e esfregador). ______
 - [ ] 14-3 (favela): cada casa tem a cozinha e o banheiro embaixo e os quartos em cima ou no fundo, com cama; fogão, pia e geladeira de costas para a parede. ______
+
+## 18. Novidades de 28/12 (teleportes "18-..."; precisa de jogo novo)
+- [ ] **Escolha de onde nascer:** ao criar o jogo aparece a lista de regiões do Rio (Copacabana e Leme, Centro e Lapa...). Você nasce dentro de uma casa ou apartamento da região escolhida. Região: ______
+- [ ] **Mapa (tecla M):** aparecem os nomes de bairros, praias, marcos e ruas, com os acentos certos e em tamanho legível. ______
+- [ ] **18-1 Banca de jornal:** combina com o jogo e tem revistas ou jornais dentro. ______
+- [ ] **18-2 Ponto de ônibus, orelhão e lixeira laranja:** combinam com o jogo e não atrapalham andar na calçada. Dá para sentar no banco. ______
+- [ ] **18-3 e 18-4 Praia:** quiosque, guarda-sol e cadeiras. Está bom, ou você quer a praia mais cheia? ______
+- [ ] **18-5 Mesas de bar** na calçada, na frente do bar. ______
+- [ ] **Pias e TVs** (16-1, 14-2, 14-3): toda pia com balcão ou coluna; TV, abajur e cafeteira em cima do móvel, sem sumir atrás dele. ______
+- [ ] **Favela no Viewpoint** (14-3): cada casa com a sua cor também nas paredes de trás, sem tijolo onde era reboco. O morro atrás é uma encosta, não um paredão. ______
+- [ ] **Candelária no Viewpoint:** a faixa de pedra aparece no pé das paredes e as janelas têm moldura em relevo. ______
+- [ ] **De carro** pelas ruas com as peças novas: nada no meio da pista. FPS: ______
 
 ## Fora deste mapa (BuildingEd, outro dia)
 As peças do Kit Brasil abaixo não têm prédio no mapa; para testar, é preciso montar no BuildingEd:

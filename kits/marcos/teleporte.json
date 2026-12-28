@@ -283,6 +283,41 @@
       69590,
       66071
      ]
+    },
+    {
+     "nome": "18-1. Banca de jornal (Copacabana)",
+     "tile": [
+      69715,
+      66236
+     ]
+    },
+    {
+     "nome": "18-2. Ponto de onibus",
+     "tile": [
+      69641,
+      66277
+     ]
+    },
+    {
+     "nome": "18-3. Quiosque na areia de Copacabana",
+     "tile": [
+      69762,
+      66185
+     ]
+    },
+    {
+     "nome": "18-4. Guarda-sol e cadeiras (Flamengo)",
+     "tile": [
+      69812,
+      65977
+     ]
+    },
+    {
+     "nome": "18-5. Mesas de bar na calcada",
+     "tile": [
+      69640,
+      65707
+     ]
     }
    ]
   }
