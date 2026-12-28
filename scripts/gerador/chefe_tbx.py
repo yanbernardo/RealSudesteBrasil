@@ -271,6 +271,7 @@ def montar(variante: str, frente: str = "S") -> Predio:
         p.janela(0, x, y, d, janela)
 
     # sala: TV grande entre as caixas de som, tapete com mesa de vidro, sofá de frente; sinuca na frente
+    m("rack", 6, 5, "W")
     m("tv", 6, 5, "W")
     m("som", 6, 4, "W")
     m("som", 6, 6, "W")
@@ -396,6 +397,7 @@ def montar(variante: str, frente: str = "S") -> Predio:
         m("criado_mudo", x, 0, "N", 1)
         m("abajur", x, 0, "N", 1)
     m("tapete_largo", 8, 2, "N", 1)
+    m("rack", 8, 4, "S", 1)
     m("tv", 8, 4, "S", 1)
     m("som", 9, 4, "S", 1)
     m("frigobar", 6, 2, "W", 1)
