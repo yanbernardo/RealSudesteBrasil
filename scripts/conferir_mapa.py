@@ -20,6 +20,8 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   quintal_proprio     casa brasileira e favela sem caixa de correio e canteiro do KnoxMap (K74)
   emendas_parede      paredes do Kit Brasil sem listra na emenda entre peças (K78)
   pecas_sem_imagem    toda peça usada tem imagem nos pacotes do jogo ou do Kit Brasil (K82)
+  cenas_estrada       filas de engarrafamento no asfalto, na mão certa e com passagem (Etapa 2.5)
+  acabamento_sem_3d   acabamento de parede nosso que some no Viewpoint (K95; aviso)
   plantas_desenhadas  plantas do Kit Brasil e da Candelária: pé de escada livre, nada na frente de porta,
                       pia/fogão encostados, quarto com cama, peça proibida ou sem imagem (K79, K81, K83)
   moradias_sem_cama   prédio com quarto ou sala sem nenhuma cama (U4, K81; aviso)
@@ -321,6 +323,25 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     R.add("pecas_sem_imagem", "falha" if sem_img else "ok",
           (f"{len(sem_img)} peças sem imagem no jogo nem no Kit Brasil" if sem_img
            else "toda peça usada tem imagem"), exemplos=sem_img[:10])
+    # Etapa 2.5: engarrafamentos (scripts/gerador/cenas.py)
+    if cfg.get("cenas"):
+        import cenas as CN
+        if not (out / "rsb_cenas.json").exists():
+            R.add("cenas_estrada", "falha", "sem output/<mapa>/rsb_cenas.json: cenas.preparar não rodou")
+        else:
+            plano = CN.ler_plano(out)
+            c = CN.conferir(chao, plano, lots, cfg.get("tetoZumbis", 7))
+            vazias = [i["nome"] for i in plano["resumo"] if not i["zonas"]]
+            cont["vagas_engarrafamento"] = c["vagas"]
+            R.add("cenas_estrada", "falha" if c["erros"] or vazias else "ok",
+                  f"{c['zonas']} zonas, {c['vagas']} vagas, {c['erros']} erros; zumbis máx {c['zumbis_max']}"
+                  + (f"; sem fila: {vazias}" if vazias else ""), exemplos=c["exemplos"])
+
+    # K95: acabamento de parede que aparece no isométrico e some no Viewpoint (attached sem WallOverlay)
+    sem3d = CI.acabamento_sem_3d(lots)
+    R.add("acabamento_sem_3d", "aviso" if sem3d else "ok",
+          (f"{len(sem3d)} peças de acabamento somem no Viewpoint" if sem3d
+           else "acabamentos de parede com 3D"), exemplos=sem3d[:10])
 
     # K79/K81/K82/K83: plantas desenhadas à mão (escada, ambiente com sentido, peça sem imagem).
     # Parede "solta" é só aviso: a nave e as torres da Candelária e o CIEP têm parede alta de propósito.

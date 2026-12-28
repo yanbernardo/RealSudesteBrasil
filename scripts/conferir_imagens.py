@@ -72,12 +72,7 @@ def imagens_kit() -> set[str]:
             if cel.getbbox():
                 nomes.add(f"{man['folha']}_{n}")
     # folhas só de 3D: a peça não tem arte no isométrico de propósito, o modelo está no pacote
-    for pac in (RAIZ / "kits" / "viewpoint").glob("*/pack.properties"):
-        for linha in pac.read_text(encoding="utf-8", errors="replace").splitlines():
-            k = linha.split("=", 1)[0].strip().removeprefix("bind.")
-            if k.startswith("rsb_"):
-                nomes.add(k)
-    return nomes
+    return nomes | _binds_kit()
 
 
 def nomes_mapa(lots: Path) -> set[str]:
@@ -99,11 +94,48 @@ def sem_imagem(lots: Path) -> list[str]:
     return sorted(n for n in usadas if n not in (kit if n.startswith("rsb_") else jogo))
 
 
+def _binds_kit() -> set[str]:
+    nomes = set()
+    for pac in (RAIZ / "kits" / "viewpoint").glob("*/pack.properties"):
+        for linha in pac.read_text(encoding="utf-8", errors="replace").splitlines():
+            k = linha.split("=", 1)[0].strip().removeprefix("bind.")
+            if k.startswith("rsb_"):
+                nomes.add(k)
+    return nomes
+
+
+def acabamento_sem_3d(lots: Path) -> list[str]:
+    """Peças nossas usadas no mapa que aparecem no isométrico e somem no Viewpoint.
+
+    Acabamento de parede (attachedW/attachedN) sem WallOverlay vira um objeto solto no quadrado; como
+    as nossas folhas não estão no tileGeometry.txt do jogo, o Viewpoint não acha forma nenhuma e não
+    desenha. Com WallOverlay o jogo gruda a peça na parede e o Viewpoint a pinta junto.
+    Janelas (windowW/windowN) ficam de fora: o Viewpoint as monta sozinho.
+    """
+    usadas, binds = nomes_mapa(lots), _binds_kit()
+    ruins = []
+    for p in (RAIZ / "kits" / "tiles").glob("*.json"):
+        man = json.loads(p.read_text(encoding="utf-8"))
+        if "folha" not in man:
+            continue
+        for n, peca in enumerate(man.get("pecas", [])):
+            nome = f"{man['folha']}_{n}"
+            props = {x[0] for x in peca.get("props", [])}
+            if nome not in usadas or nome in binds or not props & {"attachedW", "attachedN"}:
+                continue
+            if not props & {"WallOverlay", "windowW", "windowN", "WallW", "WallN", "WallNW", "WallSE", "WindowW",
+                            "WindowN", "DoorWallW", "DoorWallN"}:
+                ruins.append(nome)
+    return sorted(ruins)
+
+
 def main() -> int:
     ruins = sem_imagem(Path(sys.argv[1]))
     for n in ruins[:50]:
         print("sem imagem:", n)
     print(f"{len(ruins)} peças sem imagem")
+    for n in acabamento_sem_3d(Path(sys.argv[1])):
+        print("aviso, some no Viewpoint (attached sem WallOverlay):", n)
     return 1 if ruins else 0
 
 

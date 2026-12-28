@@ -203,8 +203,22 @@ def main() -> int:
         viewpoint_kit()
         relevo()
         zonas_historias()
+        cenas_estrada()
         teleporte_debug()
         satelite()
+
+    def cenas_estrada() -> None:
+        """Etapa 2.5 (D-18): zonas de engarrafamento no objects.lua do mod (scripts/gerador/cenas.py)."""
+        if not cfg.get("cenas"):
+            return
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import cenas as _cenas
+        mod = Path.home() / "Zomboid" / "mods" / cfg.get("modId", name)
+        objs = sorted(mod.glob("common/media/maps/*/objects.lua"))
+        if not objs:
+            raise SystemExit(f"objects.lua do mod não encontrado em {mod}")
+        print("cenas:", _cenas.aplicar(Path(knox) / "output" / name, objs[0]), flush=True)
 
     def extras_knoxmap() -> None:
         """K94: o KnoxMap põe no mod duas coisas que o projeto não quer: um fuzil M16 garantido
@@ -594,6 +608,16 @@ def main() -> int:
         print("saídas de estacionamento:", json.dumps(
             _saidas.abrir(Path(knox) / "output" / name / "lots", cfg["saidasEstacionamento"]),
             ensure_ascii=False), flush=True)
+
+    # Etapa 2.5: engarrafamentos (scripts/gerador/cenas.py): plano das filas e zumbis no compilado
+    if cfg.get("cenas"):
+        from pathlib import Path
+        raiz = Path(__file__).resolve().parent
+        sys.path.insert(0, str(raiz / "gerador"))
+        import cenas as _cenas
+        print("cenas:", json.dumps(_cenas.preparar(
+            Path(knox) / "output" / name, cfg["cenas"], raiz.parent / "saida" / name / "cenas",
+            cfg.get("tetoZumbis", 7)), ensure_ascii=False), flush=True)
 
     # "--sem-instalar": gera e compila, mas não cria o mod (para comparar versões).
     if "--sem-instalar" not in sys.argv[3:]:
