@@ -30,6 +30,8 @@ Passos:
    d. água do mapa baixa (K59): na altura da margem mais baixa, ou zero no mar aberto.
 4. Marcos com plataforma (mirante do Cristo) ficam planos na altura do topo.
 5. Bordas da grade descem até o nível do mar (fora do mapa não há nada para ficar de pé).
+6. Favelas (K94): por último, só em volta das casas de favela (achadas pelas peças), quadras em
+   patamares que sobem o morro e encosta em rampa atrás das casas; ruas e cidade não mudam.
 
 Formato do arquivo (little-endian): b"RSBR", int32 versão (1), int32 x0, int32 y0 (quadrados,
 múltiplos de 256), int32 largura, int32 altura (em pontos), float32 espaçamento (4),
@@ -145,8 +147,25 @@ def orla_baixa(z: np.ndarray, agua: np.ndarray, livre: np.ndarray) -> tuple[np.n
     return np.where(grande | livre, z, novo_z).astype(z.dtype), orla
 
 
+def blocos_dem(dem: Path, sul: float, norte: float, oeste: float, leste: float) -> tuple[dict, list[str]]:
+    """Blocos do Copernicus GLO-30 (1° x 1°, nome pelo canto sudoeste) que cobrem a área: {(lat, lon):
+    arquivo} dos que estão na pasta do 'dem' e a lista dos que faltam (bloco só de mar não existe no
+    Copernicus: faltar não é erro, a altura fica 0)."""
+    tem, falta = {}, []
+    for la in range(int(np.floor(sul)), int(np.floor(norte)) + 1):
+        for lo in range(int(np.floor(oeste)), int(np.floor(leste)) + 1):
+            nome = (f"Copernicus_DSM_COG_10_{'N' if la >= 0 else 'S'}{abs(la):02d}_00_"
+                    f"{'E' if lo >= 0 else 'W'}{abs(lo):03d}_00_DEM.tif")
+            if (dem.parent / nome).exists():
+                tem[la, lo] = dem.parent / nome
+            else:
+                falta.append(nome)
+    return tem, falta
+
+
 def amostrar_dem(dem: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
-    """Altura real (m) em cada ponto da grade; 0 fora do bloco (mar ao sul de -23°)."""
+    """Altura real (m) em cada ponto da grade; 0 fora dos blocos do DEM. Os blocos vizinhos que
+    estiverem na mesma pasta do 'dem' entram sozinhos (o município do Rio passa de -23°)."""
     import rasterio
     xs = x0 + np.arange(w) * PASSO
     ys = y0 + np.arange(h) * PASSO
@@ -155,32 +174,43 @@ def amostrar_dem(dem: Path, x0: int, y0: int, w: int, h: int) -> np.ndarray:
     n = grade.N0 - gy.ravel() * grade.METROS_POR_TILE
     lon, lat = grade._volta.transform(e, n)
     lon, lat = np.asarray(lon), np.asarray(lat)
+    from rasterio.windows import Window
     with rasterio.open(dem) as ds:
-        inv = ~ds.transform
-        col, lin = inv * (lon, lat)
-        c0, c1 = int(np.floor(col.min())) - 2, int(np.ceil(col.max())) + 3
-        l0, l1 = int(np.floor(lin.min())) - 2, int(np.ceil(lin.max())) + 3
-        c0, l0 = max(c0, 0), max(l0, 0)
-        c1, l1 = min(c1, ds.width), min(l1, ds.height)
-        from rasterio.windows import Window
-        z = ds.read(1, window=Window(c0, l0, c1 - c0, l1 - l0)).astype(np.float32)
-        nod = ds.nodata
-    if nod is not None:
-        z[z == nod] = 0
-    z = np.maximum(z, 0)
-    # passo 2: prédios do DEM de superfície saem nas partes baixas
+        tr = ds.transform
+    col, lin = ~tr * (lon, lat)
+    # janela na grade de pixels do bloco principal, que continua nos vizinhos (mesmo passo)
+    c0, c1 = int(np.floor(col.min())) - 2, int(np.ceil(col.max())) + 3
+    l0, l1 = int(np.floor(lin.min())) - 2, int(np.ceil(lin.max())) + 3
+    z = np.full((l1 - l0, c1 - c0), np.nan, np.float32)     # nan = sem bloco
+    tem, falta = blocos_dem(dem, float(lat.min()), float(lat.max()), float(lon.min()), float(lon.max()))
+    if falta:
+        print("relevo: blocos do DEM que não estão na pasta (mar ou altura 0):", falta, flush=True)
+    for arq in {dem, *tem.values()}:
+        with rasterio.open(arq) as ds:
+            dc = round((ds.transform.c - tr.c) / tr.a)
+            dl = round((ds.transform.f - tr.f) / tr.e)
+            a0, a1 = max(c0, dc), min(c1, dc + ds.width)
+            b0, b1 = max(l0, dl), min(l1, dl + ds.height)
+            if a0 >= a1 or b0 >= b1:
+                continue
+            v = ds.read(1, window=Window(a0 - dc, b0 - dl, a1 - a0, b1 - b0)).astype(np.float32)
+            if ds.nodata is not None:
+                v[v == ds.nodata] = 0
+            z[b0 - l0:b1 - l0, a0 - c0:a1 - c0] = v
+    com = np.isfinite(z)
+    z = np.where(com, np.maximum(z, 0), np.inf)
+    # passo 2: prédios do DEM de superfície saem nas partes baixas (só pontos com dado contam)
     pad = np.pad(z, 1, mode="edge")
     viz = np.lib.stride_tricks.sliding_window_view(pad, (3, 3)).min(axis=(2, 3))
     z = np.where(viz < BAIXO, viz, z)
-    z = baixada(z)
-    # bilinear (centro do pixel em +0,5)
+    z = baixada(np.where(com, z, 0).astype(np.float32))
+    # bilinear (centro do pixel em +0,5); ponto sem os 4 vizinhos com dado fica em 0
     cx, cy = col - c0 - 0.5, lin - l0 - 0.5
-    dentro = (cx >= 0) & (cy >= 0) & (cx <= z.shape[1] - 1) & (cy <= z.shape[0] - 1)
-    cx, cy = np.clip(cx, 0, z.shape[1] - 1.001), np.clip(cy, 0, z.shape[0] - 1.001)
     i, j = np.floor(cx).astype(int), np.floor(cy).astype(int)
     fx, fy = cx - i, cy - j
     v = (z[j, i] * (1 - fx) * (1 - fy) + z[j, i + 1] * fx * (1 - fy)
          + z[j + 1, i] * (1 - fx) * fy + z[j + 1, i + 1] * fx * fy)
+    dentro = com[j, i] & com[j, i + 1] & com[j + 1, i] & com[j + 1, i + 1]
     return np.where(dentro, v, 0).reshape(h, w).astype(np.float32)
 
 
@@ -387,7 +417,8 @@ FAIXA = 4             # pontos: transição da cidade para a mata
 LIVRE_RAIO = 100      # quadrados em volta de um marco com estacionamento: fora do limite (subida)
 
 
-def zona_livre(shape: tuple[int, int], kit: dict, x0: int, y0: int) -> np.ndarray:
+def zona_livre(shape: tuple[int, int], kit: dict, x0: int, y0: int, raio_marco: float = LIVRE_RAIO,
+               parte_pico: float = 1.0) -> np.ndarray:
     """Pontos perto de um marco com estacionamento (Cristo: a Estrada das Paineiras e o
     estacionamento ficam no alto do morro de propósito) e dos picos do kit (raio_m: o mapa tem
     ruas no alto do Morro da Urca): a cidade ali não é aplainada e o morro fica inteiro."""
@@ -397,10 +428,10 @@ def zona_livre(shape: tuple[int, int], kit: dict, x0: int, y0: int) -> np.ndarra
     for m in kit.get("marcos") or []:
         if "centro_tiles" in m and m.get("estacionamento"):
             cx, cy = m["centro_tiles"]
-            livre |= np.hypot(x0 + gx * PASSO - cx, y0 + gy * PASSO - cy) <= LIVRE_RAIO
+            livre |= np.hypot(x0 + gx * PASSO - cx, y0 + gy * PASSO - cy) <= raio_marco
     for p in (kit.get("relevo") or {}).get("picos") or []:
         tx, ty = grade.latlon_para_tile_real(p["lat"], p["lon"])
-        livre |= np.hypot(x0 + gx * PASSO - tx, y0 + gy * PASSO - ty) * grade.METROS_POR_TILE <= p["raio_m"]
+        livre |= np.hypot(x0 + gx * PASSO - tx, y0 + gy * PASSO - ty) * grade.METROS_POR_TILE <= p["raio_m"] * parte_pico
     return livre
 
 
@@ -533,6 +564,180 @@ def fundacoes(z: np.ndarray, lista: list[np.ndarray], rua: np.ndarray | None = N
     if frente is not None:
         frente[:] = np.where(frente_conta > 0, frente_soma / np.maximum(frente_conta, 1), np.nan)
     return z, len(grupos), planos
+
+
+FAVELA_PECAS = ("rsb_pisos_favela_01", "rsb_paredes_favela_01")   # K94: prédio com estas peças = favela
+FAVELA_BECO = 0.5      # K94: subida máxima (quadrado por quadrado) dos becos entre duas quadras (escadaria)
+FAVELA_ENCOSTA = 1.5   # K94: subida máxima do morro cortado em volta da favela (56°, como a encosta natural)
+FAVELA_VOLTA = 10      # K94: pontos (40 quadrados) em volta das casas em que o morro pode ser cortado
+FAVELA_MARCO = 48      # K94: quadrados em volta de um marco (mirante, trilha) em que o morro não é cortado
+FAVELA_PICO = 0.5      # K94: idem nos picos do kit (parte do raio_m)
+FAVELA_PERTO = 6       # K94: pontos; até aqui duas quadras são vizinhas (vale FAVELA_BECO)
+
+
+def apoios(lots: Path, x0: int, y0: int, w: int, h: int) -> tuple[list[np.ndarray], list[bool]]:
+    """K94: apoio exato de cada prédio (os 4 cantos de toda célula da grade que os cômodos tocam: com
+    esses pontos na mesma altura o prédio fica reto) e se é de favela (piso ou parede da favela no andar
+    0). Na mesma ordem de predios()."""
+    pontos, favela = [], []
+    for cab in lots.glob("*.lotheader"):
+        cx, cy = (int(v) for v in cab.stem.split("_"))
+        lista = [r for r in _ler_predios(cab) if r]
+        if not lista:
+            continue
+        c = Celula(lots, cx, cy)
+        fav = {n for n, nome in enumerate(c.cab.nomes) if nome.startswith(FAVELA_PECAS)}
+        base = (0 - c.cab.lo) * CHUNK * CHUNK
+        for rets in lista:
+            pts: set[tuple[int, int]] = set()
+            eh = False
+            for rx, ry, rw, rh in rets:
+                a, b = cx * CELL + rx - x0, cy * CELL + ry - y0
+                for i in range(a // PASSO, (a + rw - 1) // PASSO + 2):
+                    for j in range(b // PASSO, (b + rh - 1) // PASSO + 2):
+                        if 0 <= i < w and 0 <= j < h:
+                            pts.add((j, i))
+                if eh or not fav:
+                    continue
+                for sx in range(max(rx, 0), min(rx + rw, CELL)):
+                    for sy in range(max(ry, 0), min(ry + rh, CELL)):
+                        q = c.pac.pedaco((sx // CHUNK) * CHUNKS + sy // CHUNK)
+                        s = q[base + (sx % CHUNK) * CHUNK + sy % CHUNK] if q is not None else None
+                        eh = eh or bool(s and fav.intersection(s[1]))
+            pontos.append(np.array(sorted(pts), dtype=int).reshape(-1, 2))
+            favela.append(eh)
+    return pontos, favela
+
+
+def _custo(d: np.ndarray) -> np.ndarray:
+    """Desnível máximo (quadrados) entre duas quadras a d pontos: beco até FAVELA_PERTO, encosta depois."""
+    return PASSO * (FAVELA_BECO * np.minimum(d, FAVELA_PERTO) + FAVELA_ENCOSTA * np.maximum(d - FAVELA_PERTO, 0))
+
+
+def favela_patamares(q: np.ndarray, terreno: np.ndarray, pontos: list[np.ndarray], favela: list[bool],
+                     fixo: np.ndarray, protegido: np.ndarray,
+                     so_cortar: np.ndarray) -> tuple[np.ndarray, dict]:
+    """K94: a favela sobe o morro em patamares. O passo das fundações junta num patamar só todo prédio a
+    menos de ~3 pontos de outro: a favela inteira virava uma chapa na altura da rua de baixo, com um
+    paredão de até 31 quadrados num ponto (4 quadrados) atrás das casas.
+    'q' = alturas finais (quadrados, já na versão escolhida); 'terreno' = o morro antes das fundações, na
+    mesma escala; 'fixo' = o que já foi aprovado e não muda (ruas, prédios da cidade, água, marcos,
+    fundo dos túneis); 'protegido' = outros pontos que também não mudam; 'so_cortar' = paredes dos
+    cortes de túnel (podem baixar, nunca subir). Só mudam pontos soltos a até
+    FAVELA_VOLTA das casas de favela:
+    1. quadras cujo apoio exato se toca ficam num patamar só (duas alturas numa mesma célula de 4 x 4
+       entortariam as casas); patamar que toca rua ou prédio da cidade fica na altura de hoje;
+    2. os outros patamares vão para a altura do morro embaixo deles, sem passar de FAVELA_BECO de subida
+       até a rua, o prédio ou o patamar vizinho;
+    3. o chão solto volta a ser o morro, cortado (ou aterrado) em rampa a partir das casas."""
+    h, w = q.shape
+    casas = [p for p, f in zip(pontos, favela) if f and len(p)]
+    if not casas:
+        return q, {"quadras": 0}
+    pai = list(range(len(casas)))
+
+    def raiz(a):
+        while pai[a] != a:
+            pai[a] = pai[pai[a]]
+            a = pai[a]
+        return a
+    dono: dict[tuple[int, int], int] = {}
+    for n, p in enumerate(casas):
+        for pt in map(tuple, p):
+            o = dono.setdefault(pt, n)
+            if o != n:
+                pai[raiz(o)] = raiz(n)
+    grupos: dict[int, set] = {}
+    for n, p in enumerate(casas):
+        grupos.setdefault(raiz(n), set()).update(map(tuple, p))
+    gs = [np.array(sorted(g)) for g in grupos.values()]
+    nao = fixo | protegido
+    alcance = FAVELA_VOLTA + 2
+
+    def janela(p):
+        j0, i0 = np.maximum(p.min(0) - alcance, 0)
+        j1, i1 = np.minimum(p.max(0) + alcance + 1, (h, w))
+        return slice(j0, j1), slice(i0, i1)
+    jan, dist = [], []
+    for p in gs:
+        jl = janela(p)
+        m = np.zeros((jl[0].stop - jl[0].start, jl[1].stop - jl[1].start), bool)
+        m[p[:, 0] - jl[0].start, p[:, 1] - jl[1].start] = True
+        jan.append(jl)
+        dist.append(_distancia(m, alcance))
+
+    def ate(n, p):                      # distância (pontos) do patamar n ao conjunto p
+        jl = jan[n]
+        ok = (p[:, 0] >= jl[0].start) & (p[:, 0] < jl[0].stop) & (p[:, 1] >= jl[1].start) & (p[:, 1] < jl[1].stop)
+        return dist[n][p[ok, 0] - jl[0].start, p[ok, 1] - jl[1].start].min() if ok.any() else np.inf
+    # 1 e 2: alturas dos patamares
+    preso = np.array([bool(fixo[p[:, 0], p[:, 1]].any()) for p in gs])
+    nivel = np.zeros(len(gs))
+    for n, p in enumerate(gs):
+        if preso[n]:
+            solto = ~fixo[p[:, 0], p[:, 1]]
+            v = q[p[:, 0], p[:, 1]]
+            nivel[n] = float(np.median(v[solto] if solto.any() else v))
+            continue
+        d = dist[n]
+        perto = fixo[jan[n]] & np.isfinite(d)
+        c = _custo(d[perto])
+        v = q[jan[n]][perto]
+        baixo, alto = (v - c).max(initial=-np.inf), (v + c).min(initial=np.inf)
+        alvo = float(np.median(terreno[p[:, 0], p[:, 1]]))
+        nivel[n] = (baixo + alto) / 2 if baixo > alto else min(max(alvo, baixo), alto)
+    viz = [(n, k, float(_custo(np.array(ate(n, gs[k]))))) for n in range(len(gs)) for k in range(len(gs))
+           if k != n and np.isfinite(ate(n, gs[k]))]
+    for n, k, c in viz:                 # patamar solto nunca abaixo do que um vizinho preso deixa
+        if preso[k] and not preso[n]:
+            nivel[n] = max(nivel[n], nivel[k] - c)
+    for _ in range(len(gs)):
+        antes = nivel.copy()
+        for n, k, c in viz:
+            if not preso[n]:
+                nivel[n] = min(nivel[n], nivel[k] + c)
+        if np.array_equal(antes, nivel):
+            break
+    # 3: chão solto
+    casa = np.zeros(q.shape, bool)
+    for p in gs:
+        casa[p[:, 0], p[:, 1]] = True
+    velho = np.zeros(q.shape, bool)     # chão solto que a fundação antiga tinha aplainado
+    velho[_dilatar(casa, 2)] = True
+    velho &= (np.abs(q - terreno) > 1e-3) & ~nao
+    base = np.where(velho, terreno, q).astype(np.float64)
+    teto, piso = np.full(q.shape, np.inf), np.full(q.shape, -np.inf)
+    for n, p in enumerate(gs):
+        c = FAVELA_ENCOSTA * PASSO * dist[n]
+        teto[jan[n]] = np.minimum(teto[jan[n]], nivel[n] + c)
+        piso[jan[n]] = np.maximum(piso[jan[n]], np.where(np.isfinite(c), nivel[n] - c, -np.inf))
+    # o chão que volta a ser morro também não faz paredão na beira da rua nem dos prédios da cidade
+    for j, i in zip(*np.nonzero(velho)):
+        a, b = slice(max(j - 6, 0), j + 7), slice(max(i - 6, 0), i + 7)
+        f = nao[a, b]
+        if f.any():
+            jj, ii = np.nonzero(f)
+            c = FAVELA_ENCOSTA * PASSO * np.hypot(jj + a.start - j, ii + b.start - i)
+            v = q[a, b][f]
+            teto[j, i] = min(teto[j, i], float((v + c).min()))
+            piso[j, i] = max(piso[j, i], float((v - c).max()))
+    teto = np.where(so_cortar, np.minimum(teto, q), teto)
+    area = _dilatar(casa, FAVELA_VOLTA) & ~nao & ~casa
+    piso = np.minimum(piso, teto)
+    novo = np.where(area, np.clip(base, piso, teto), q)
+    for n, p in enumerate(gs):
+        s = p[~fixo[p[:, 0], p[:, 1]]]
+        novo[s[:, 0], s[:, 1]] = nivel[n]
+    # becos e beiras: o chão solto encostado nas casas é alisado (média dos vizinhos), dentro dos limites
+    beco = _dilatar(casa, 1) & area
+    for _ in range(60):
+        p = np.pad(novo, 1, mode="edge")
+        media = (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 4
+        novo = np.where(beco, np.clip(media, piso, teto), novo)
+    saida = novo.astype(q.dtype)
+    return saida, {"quadras": len(casas), "patamares": len(gs), "presos_na_rua": int(preso.sum()),
+                   "niveis": sorted(round(float(v), 1) for v in nivel),
+                   "pontos_mudados": int((np.abs(saida - q) > 1e-3).sum())}
 
 
 def picos(z: np.ndarray, kit: dict, x0: int, y0: int) -> list[dict]:
@@ -903,11 +1108,14 @@ def calcular(lots: Path, dem: Path, kit: dict | None = None, variante: str = "")
         globals()["INCL_CIDADE"] = float(incl)
         real = cidade_plana(real, _dilatar(mascara | rua, 1), livre)
     n_tuneis = 0
+    corte = np.zeros(real.shape, bool)
     if (kit or {}).get("tuneis"):
         # protege só os marcos (Cristo: Paineiras e mirante); os picos não, porque o Zuzu Angel passa
         # pelo pé do Dois Irmãos e um pedaço sem corte virava um morro no meio da rua
         guarda = zona_livre(real.shape, {"marcos": (kit or {}).get("marcos")}, x0, y0)
+        sem_corte = real
         real, n_tuneis = tuneis_corte(real, rua, kit["tuneis"], guarda, x0, y0)
+        corte = np.abs(real - sem_corte) > 1e-3
     rr = rua & ~pico
     terreno = real.copy()
     real = ruas_niveladas(terreno, rr, peso_alvo=ancora)
@@ -928,10 +1136,22 @@ def calcular(lots: Path, dem: Path, kit: dict | None = None, variante: str = "")
     # variante "normal" = 1:6,7 em tudo, "cidade" = a principal mesmo sem a chave no kit
     if variante == "cidade" or (variante != "normal" and ((kit or {}).get("relevo") or {}).get("cidade_real")):
         real = cidade_real(real)
+        terreno = cidade_real(terreno)
+    pontos, eh_favela = apoios(lots, x0, y0, w, h)
+    favelas = {"quadras": 0}
+    if any(eh_favela):   # K94: só mexe em volta das casas de favela; o resto do mapa sai igual
+        cidade = np.zeros(real.shape, bool)
+        for p, f in zip(lista, eh_favela):
+            if not f:
+                cidade[p[:, 0], p[:, 1]] = True
+        perto_marco = zona_livre(real.shape, kit or {}, x0, y0, FAVELA_MARCO, FAVELA_PICO)
+        novo_q, favelas = favela_patamares(real / ESCALA, bordas(terreno) / ESCALA, pontos, eh_favela,
+                                           rua | cidade | agua, perto_marco | (corte & _dilatar(rua, 1)), corte)
+        real = np.where(np.abs(novo_q - real / ESCALA) > 1e-3, novo_q * ESCALA, real).astype(real.dtype)
     elevar = longe_elevar(real, kit or {}, x0, y0)
     info = {"pontos_com_predio": int(mascara.sum()), "pontos_de_rua": int(rua.sum()), "pontos_de_agua": int(agua.sum()),
             "predios": len(lista), "grupos_de_predios": n_grupos, "grupos_planos": n_planos,
-            "picos": cumes, "marcos": marcos, "longe_elevar": elevar, "tuneis_cortados": n_tuneis}
+            "picos": cumes, "marcos": marcos, "longe_elevar": elevar, "tuneis_cortados": n_tuneis, "favelas": favelas}
     return real, x0, y0, info, mascara
 
 

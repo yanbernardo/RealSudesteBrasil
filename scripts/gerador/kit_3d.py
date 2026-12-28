@@ -8,7 +8,8 @@ um andar tem sqrt(6) tiles de altura. Cor por uma paleta pequena (rsb_kit.png), 
 Peças (as mesmas do isométrico, com a função do jogo já na folha `kits/tiles/*.json`):
 - rsb_objetos_casa_01_0..3: tanque de lavar roupa de granilite (frente S, L, N, O), com a coluna, a
   cuba, a borda, o esfregador de estrias e a torneira; encostado na parede de trás;
-- rsb_objetos_laje_01_0 / _1: caixa d'água azul de 1000 L e 500 L (cilindro com tampa).
+- rsb_objetos_laje_01_0 / _1: caixa d'água azul de 1000 L e 500 L (cilindro com tampa);
+- rsb_rua_01 e rsb_rua_praia_01: mobiliário urbano e de praia (kit_rua.py), repartido por quadrado.
 
 Grava kits/viewpoint/rsb_kit/ (pack.properties, rsb_kit.mtl, rsb_kit.png, um .obj por peça); o
 pipeline instala o pacote no mod junto com o dos marcos.
@@ -43,6 +44,13 @@ PALETA = {"cimento": (168, 166, 160), "cimento_escuro": (120, 118, 112), "agua":
           "perfil": (70, 70, 74),
           # tanque de granilite (kit_casa_laje.tanque, 06/12/2026)
           "granilite": (226, 223, 214), "granilite_sombra": (190, 187, 180)}
+N_CORES_BASE = len(PALETA)               # cores novas só depois daqui: os .obj antigos ficam iguais byte a byte
+# mobiliário urbano e de praia (kit_rua.py, 28/12/2026)
+PALETA.update({"rua_azul": (48, 92, 158), "rua_laranja": (208, 104, 44), "rua_creme": (222, 216, 198),
+               "banca_verde": (62, 104, 84), "banca_letreiro": (150, 52, 42), "banca_teto": (174, 176, 170),
+               "ponto_azul": (40, 74, 122), "aco": (150, 153, 156), "sape": (186, 156, 104),
+               "sape_escuro": (166, 136, 88), "gs_azul": (46, 96, 156), "gs_vermelho": (186, 60, 50),
+               "gs_amarelo": (218, 180, 86), "gs_verde": (60, 126, 86), "quiosque_faixa": (58, 122, 138)})
 CORES = list(PALETA)
 G = 8                                    # textura: grade de G x G cores
 
@@ -94,7 +102,8 @@ class Modelo:
         lin = [f"# {nome} (scripts/gerador/kit_3d.py): X leste, Y sul, Z para cima; 1.0 = 1 tile; origem no centro do tile",
                f"mtllib {NOME}.mtl", f"o {nome}", f"usemtl {NOME}"]
         lin += [f"v {x:.4f} {y:.4f} {z:.4f}" for x, y, z in self.v]
-        lin += [f"vt {u:.4f} {v:.4f}" for u, v in (_uv(c) for c in CORES)]
+        usadas = max([N_CORES_BASE] + [CORES.index(cor) + 1 for _ids, cor in self.f])
+        lin += [f"vt {u:.4f} {v:.4f}" for u, v in (_uv(c) for c in CORES[:usadas])]
         normais, corpo = [], []
         for ids, cor in self.f:
             a, b, c = (self.v[i] for i in ids[:3])
@@ -489,6 +498,370 @@ def portoes() -> dict[str, Modelo]:
     return out
 
 
+# ---------------------------------------------------------------- mobiliário urbano e de praia (kit_rua.py)
+# Mesmas medidas do isométrico. Cada conjunto é montado inteiro (x, y em quadrados a partir do canto
+# noroeste, z em metros, frente para o sul), girado como lá e cortado na borda de cada quadrado: cada
+# peça leva só o pedaço que fica em cima dela, então remover uma peça tira só o pedaço dela.
+def _cortar(pol, n, d):
+    """Parte do polígono convexo com n . p <= d (Sutherland-Hodgman)."""
+    out = []
+    for a, b in zip(pol, pol[1:] + pol[:1]):
+        da, db = sum(n[k] * a[k] for k in range(3)) - d, sum(n[k] * b[k] for k in range(3)) - d
+        if da <= 1e-9:
+            out.append(a)
+        if (da < -1e-9 and db > 1e-9) or (da > 1e-9 and db < -1e-9):
+            t = da / (da - db)
+            out.append(tuple(a[k] + t * (b[k] - a[k]) for k in range(3)))
+    return out
+
+
+def _limpo(pol):
+    """Sem pontos repetidos; vazio se não tem área."""
+    out = []
+    for q in pol:
+        if not out or max(abs(q[k] - out[-1][k]) for k in range(3)) > 1e-6:
+            out.append(q)
+    if len(out) > 1 and max(abs(out[0][k] - out[-1][k]) for k in range(3)) <= 1e-6:
+        out.pop()
+    if len(out) < 3:
+        return []
+    for i in range(1, len(out) - 1):       # o 1º trio tem de ter área: dele sai a normal
+        u = [out[i][k] - out[0][k] for k in range(3)]
+        w = [out[i + 1][k] - out[0][k] for k in range(3)]
+        if abs(u[1] * w[2] - u[2] * w[1]) + abs(u[2] * w[0] - u[0] * w[2]) + abs(u[0] * w[1] - u[1] * w[0]) > 1e-7:
+            return [out[0]] + out[i:] + out[1:i]
+    return []
+
+
+class Solido:
+    """Conjunto de w x d quadrados; polígonos em (x, y em quadrados, z em metros)."""
+    def __init__(self, w=1, d=1):
+        self.w, self.d, self.f = w, d, []
+
+    def pol(self, pts, cor):
+        self.f.append(([tuple(map(float, q)) for q in pts], cor))
+
+    def caixa(self, x0, y0, z0, x1, y1, z1, cor):
+        for pts in ([(x0, y0, z1), (x0, y1, z1), (x1, y1, z1), (x1, y0, z1)],
+                    [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)],
+                    [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)],
+                    [(x1, y0, z0), (x0, y0, z0), (x0, y0, z1), (x1, y0, z1)],
+                    [(x1, y1, z0), (x1, y0, z0), (x1, y0, z1), (x1, y1, z1)],
+                    [(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)]):
+            self.pol(pts, cor)
+
+    def tubo(self, a, b, r, cor, n=8):
+        """Barra redonda entre dois pontos (r em quadrados; no z, em metros quase igual)."""
+        d = [b[k] - a[k] for k in range(3)]
+        t = math.sqrt(sum(k * k for k in d)) or 1
+        d = [k / t for k in d]
+        ref = (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0)
+        e1 = (d[1] * ref[2] - d[2] * ref[1], d[2] * ref[0] - d[0] * ref[2], d[0] * ref[1] - d[1] * ref[0])
+        t = math.sqrt(sum(k * k for k in e1))
+        e1 = [k / t for k in e1]
+        e2 = (d[1] * e1[2] - d[2] * e1[1], d[2] * e1[0] - d[0] * e1[2], d[0] * e1[1] - d[1] * e1[0])
+        aros = [[tuple(p[k] + r * (math.cos(2 * math.pi * i / n) * e1[k] + math.sin(2 * math.pi * i / n) * e2[k])
+                       for k in range(3)) for i in range(n)] for p in (a, b)]
+        for i in range(n):
+            j = (i + 1) % n
+            self.pol([aros[0][i], aros[0][j], aros[1][j], aros[1][i]], cor)
+        self.pol(aros[0][::-1], cor)
+        self.pol(aros[1], cor)
+
+    def cone(self, cx, cy, r0, z0, r1, z1, cor, n=24):
+        """Lateral de cone/cilindro; `cor` pode ser função do gomo."""
+        for i in range(n):
+            a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            pts = [(cx + r0 * math.cos(a), cy + r0 * math.sin(a), z0), (cx + r0 * math.cos(b), cy + r0 * math.sin(b), z0),
+                   (cx + r1 * math.cos(b), cy + r1 * math.sin(b), z1), (cx + r1 * math.cos(a), cy + r1 * math.sin(a), z1)]
+            self.pol(pts, cor(i) if callable(cor) else cor)
+
+    def bola(self, cx, cy, cz, rx, ry, rz, cor, n=14, m=8, plano=None):
+        """Elipsoide; `plano` = ((nx, ny, nz), d) no espaço da esfera unitária: fica n . u <= d."""
+        for i in range(n):
+            for j in range(m):
+                a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+                b0, b1 = math.pi * j / m, math.pi * (j + 1) / m
+                u = [(math.sin(b) * math.cos(a), math.sin(b) * math.sin(a), math.cos(b))
+                     for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]
+                if plano:
+                    u = _cortar(u, *plano)
+                if len(u) >= 3:
+                    self.pol([(cx + rx * q[0], cy + ry * q[1], cz + rz * q[2]) for q in u], cor)
+
+    def quadros(self, x0, z0, x1, z1, y, cor):
+        """Retângulo na frente (sul), no plano y."""
+        self.pol([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], cor)
+
+    def texto(self, txt, x0, x1, z0, z1, y, cor):
+        """Letras de 3 x 5 quadradinhos no plano y, virado para o sul, uma faixa por trecho cheio."""
+        pu = (x1 - x0) / (len(txt) * 4 - 1)
+        pz = (z1 - z0) / 5
+        for k, ch in enumerate(txt):
+            for lin, fila in enumerate(LETRAS_RUA[ch]):
+                col = 0
+                while col < 3:
+                    fim = col
+                    while fim < 3 and fila[fim] == "#":
+                        fim += 1
+                    if fim > col:
+                        a = x0 + (k * 4 + col) * pu
+                        self.quadros(a, z1 - (lin + 1) * pz, a + (fim - col) * pu, z1 - lin * pz, y, cor)
+                    col = max(fim, col + 1)
+
+    def partes(self, lado: str) -> dict[tuple[int, int], Modelo]:
+        """Gira (como kit_rua.Conjunto.virar) e corta por quadrado."""
+        W, D = self.w, self.d
+        gira = {"S": lambda x, y: (x, y), "L": lambda x, y: (y, W - x), "N": lambda x, y: (W - x, D - y),
+                "O": lambda x, y: (D - y, x)}[lado]
+        w, d = (D, W) if lado in ("L", "O") else (W, D)
+        out = {}
+        for pol, cor in self.f:
+            pol = [(*gira(x, y), _m(z)) for x, y, z in pol]
+            for i in range(max(0, math.floor(min(q[0] for q in pol))), min(w - 1, math.floor(max(q[0] for q in pol))) + 1):
+                for j in range(max(0, math.floor(min(q[1] for q in pol))), min(d - 1, math.floor(max(q[1] for q in pol))) + 1):
+                    q = pol
+                    # borda de fora do conjunto não corta (beiral que passa um tico do quadrado)
+                    for n, dd, corta in (((-1, 0, 0), -i, i > 0), ((1, 0, 0), i + 1, i < w - 1),
+                                         ((0, -1, 0), -j, j > 0), ((0, 1, 0), j + 1, j < d - 1)):
+                        if corta and q:
+                            q = _cortar(q, n, dd)
+                    q = _limpo(q)
+                    if q:
+                        out.setdefault((i, j), Modelo()).quad([(x - i - 0.5, y - j - 0.5, z) for x, y, z in q], cor)
+        return out
+
+
+FOLHAS_RUA = RAIZ / "kits" / "tiles"      # de onde vem a numeração das peças
+LETRAS_RUA = {"A": ("###", "#.#", "###", "#.#", "#.#"), "B": ("##.", "#.#", "##.", "#.#", "##."),
+              "C": ("###", "#..", "#..", "#..", "###"), "D": ("##.", "#.#", "#.#", "#.#", "##."),
+              "E": ("###", "#..", "##.", "#..", "###"), "I": ("###", ".#.", ".#.", ".#.", "###"),
+              "J": ("..#", "..#", "..#", "#.#", "###"), "L": ("#..", "#..", "#..", "#..", "###"),
+              "N": ("##.", "#.#", "#.#", "#.#", "#.#"), "O": ("###", "#.#", "#.#", "#.#", "###"),
+              "P": ("###", "#.#", "###", "#..", "#.."), "R": ("##.", "#.#", "##.", "#.#", "#.#"),
+              "S": ("###", "#..", "###", "..#", "###"), "T": ("###", ".#.", ".#.", ".#.", ".#."),
+              "U": ("#.#", "#.#", "#.#", "#.#", "###"), " ": ("...",) * 5}
+
+
+def orelhao_3d(cor: str) -> Solido:
+    m = Solido()
+    m.caixa(0.39, 0.0, 0.0, 0.61, 0.20, 0.05, "cimento")
+    m.tubo((0.5, 0.075, 0.0), (0.5, 0.075, 1.72), 0.038, "aco")
+    for z in (1.42, 1.64):
+        m.caixa(0.45, 0.06, z, 0.55, 0.14, z + 0.05, "metal")
+    boca = ((0.0, 0.955, -0.30), 0.10)
+    m.bola(0.5, 0.49, 1.62, 0.39, 0.38, 0.57, cor, 20, 14, boca)
+    m.bola(0.5, 0.49, 1.62, 0.372, 0.363, 0.544, "rua_creme", 20, 14, boca)
+    y = 0.42
+    m.caixa(0.34, 0.26, 1.24, 0.66, y, 1.76, "metal")
+    m.quadros(0.46, 1.63, 0.63, 1.71, y + 0.006, "preto")
+    m.quadros(0.46, 1.27, 0.63, 1.34, y + 0.006, "ferro")
+    for a in range(3):
+        for b in range(4):
+            m.quadros(0.47 + a * 0.055, 1.38 + b * 0.058, 0.508 + a * 0.055, 1.418 + b * 0.058, y + 0.008, "branco")
+    m.tubo((0.395, y + 0.04, 1.36), (0.395, y + 0.04, 1.68), 0.024, "preto", 6)
+    for z in (1.35, 1.69):
+        m.tubo((0.395, y, z), (0.395, y + 0.065, z), 0.036, "preto", 6)
+    cabo = [(0.395, y + 0.04, 1.33), (0.40, y + 0.05, 1.17), (0.46, y + 0.05, 1.11), (0.53, y + 0.02, 1.22)]
+    for a, b in zip(cabo, cabo[1:]):
+        m.tubo(a, b, 0.010, "ferro", 4)
+    return m
+
+
+def papeleira_3d() -> Solido:
+    m, lar = Solido(), "rua_laranja"
+    m.tubo((0.5, 0.30, 0.0), (0.5, 0.30, 1.28), 0.026, "ferro")
+    z0, z1 = 0.40, 1.05
+    b0 = [(0.3026, 0.335), (0.6974, 0.335), (0.6974, 0.5954), (0.3026, 0.5954)]
+    b1 = [(0.265, 0.335), (0.735, 0.335), (0.735, 0.645), (0.265, 0.645)]
+    for i in range(4):
+        j = (i + 1) % 4
+        m.pol([(*b0[i], z0), (*b0[j], z0), (*b1[j], z1), (*b1[i], z1)], lar)
+    m.pol([(*q, z0) for q in b0], lar)
+    m.caixa(0.255, 0.335, z1, 0.745, 0.655, z1 + 0.035, lar)
+    zc, n = z1 + 0.035, 6
+    arco = [(0.34 + 0.27 * math.sin(math.pi / 2 * i / n), zc + 0.23 * math.cos(math.pi / 2 * i / n)) for i in range(n + 1)]
+    for (ya, za), (yb, zb) in zip(arco, arco[1:]):
+        if zb >= zc + 0.10:
+            m.pol([(0.27, ya, za), (0.73, ya, za), (0.73, yb, zb), (0.27, yb, zb)], lar)
+    for x in (0.27, 0.73):
+        m.pol([(x, 0.34, zc)] + [(x, a, b) for a, b in arco], lar)
+    m.quadros(0.27, zc, 0.73, zc + 0.23, 0.34, lar)
+    m.caixa(0.285, 0.36, zc, 0.715, 0.57, zc + 0.115, "preto")
+    for z in (0.62, 0.90):
+        m.caixa(0.44, 0.27, z, 0.56, 0.336, z + 0.04, "ferro")
+    m.caixa(0.43, 0.61, 0.64, 0.57, 0.638, 0.85, "branco")
+    m.quadros(0.47, 0.67, 0.53, 0.73, 0.641, "ferro")
+    m.quadros(0.49, 0.75, 0.51, 0.81, 0.641, "ferro")
+    return m
+
+
+def ponto_onibus_3d(fundo: float) -> Solido:
+    """Sem a placa de vidro (o pacote só tem cor opaca, K80): ficam as travessas e duas faixas de segurança."""
+    d = 1 if fundo >= 0 else 2
+    dy = float(d - 1)
+    m = Solido(3, d)
+    b, f1, zt = dy + fundo, dy + 0.93, 2.36
+    for x in (0.10, 1.5, 2.90):
+        m.tubo((x, b + 0.02, 0.0), (x, b + 0.02, zt), 0.030, "aco")
+        m.caixa(x - 0.03, b, zt - 0.09, x + 0.03, f1 - 0.03, zt, "metal")
+        m.caixa(x - 0.07, b - 0.03, 0.0, x + 0.07, b + 0.08, 0.03, "metal")
+    m.caixa(0.02, b - 0.02, zt, 2.98, f1 - 0.02, zt + 0.06, "aluminio_claro")
+    m.caixa(0.0, f1 - 0.02, zt - 0.03, 3.0, f1 + 0.03, zt + 0.115, "ponto_azul")
+    m.texto("PONTO DE ONIBUS", 0.80, 2.20, zt - 0.005, zt + 0.09, f1 + 0.034, "branco")
+    for x in (0.35, 1.05, 1.75):
+        m.caixa(x, dy + 0.24, 0.0, x + 0.05, dy + 0.56, 0.42, "metal")
+    for k in range(4):
+        y = dy + 0.20 + k * 0.105
+        m.caixa(0.22, y, 0.42, 1.92, y + 0.085, 0.465, "madeira_quadro")
+    m.caixa(2.02, b + 0.015, 0.85, 2.64, b + 0.045, 1.85, "letreiro_fundo")
+    m.quadros(2.06, 1.67, 2.60, 1.80, b + 0.049, "ponto_azul")
+    for k, cor in enumerate(("fio_vermelho", "fio_verde", "gs_amarelo", "gs_azul", "terracota")):
+        z = 1.52 - k * 0.144
+        m.quadros(2.07, z, 2.17, z + 0.08, b + 0.049, cor)
+        m.quadros(2.22, z + 0.02, 2.56, z + 0.05, b + 0.049, "letreiro_texto")
+    for x0, x1 in ((0.14, 1.46), (1.54, 2.86)):
+        for z in (0.28, 2.10):
+            m.tubo((x0, b + 0.01, z), (x1, b + 0.01, z), 0.014, "aco", 6)
+        for z in (1.02, 1.12):
+            m.caixa(x0, b + 0.005, z, x1, b + 0.013, z + 0.03, "vidro")
+    return m
+
+
+CAPAS_3D = ("banca_letreiro", "gs_azul", "gs_amarelo", "banca_verde", "rua_creme", "terracota", "azul_escuro",
+            "quiosque_faixa", "cimento", "madeira_clara")
+
+
+def banca_3d() -> Solido:
+    m, vd = Solido(3, 2), "banca_verde"
+    x0, x1, y0, y1, zt = 0.06, 2.94, 0.06, 1.42, 2.34
+    m.caixa(x0, y0, 0.0, x1, y1 - 0.10, zt, vd)
+    for k in range(4):                                                     # rodapé e faixa clara em volta
+        a, b, c, d = ((x0 - .004, y0 - .004, x1 + .004, y0), (x0 - .004, y0 - .004, x0, y1 - .1),
+                      (x1, y0 - .004, x1 + .004, y1 - .1), (x0, y0 - .004, x1, y0))[k]
+        m.caixa(a, b, 0.0, c, d, 0.16, "cimento_escuro")
+        m.caixa(a, b, zt - 0.26, c, d, zt - 0.20, "rua_creme")
+    m.quadros(x0 + 0.02, 0.16, x1 - 0.02, zt - 0.02, y1 - 0.095, "madeira_sombra")
+    for z in range(7):                                                      # venezianas do fundo
+        m.caixa(0.88, y0 - 0.012, 1.45 + z * 0.0714, 2.12, y0, 1.48 + z * 0.0714, "preto")
+    ym = (y0 + y1 - 0.10) / 2                                               # cartaz nas laterais
+    for x, s in ((x0, -1), (x1, 1)):
+        for e, a, b, c, d, cor in ((0.006, 0.0, 1.0, 0.0, 1.0, "rua_creme"), (0.010, 0.12, 0.88, 0.78, 0.90, "banca_letreiro"),
+                                   (0.010, 0.25, 0.75, 0.25, 0.65, "quiosque_faixa"), (0.010, 0.2, 0.8, 0.08, 0.14, "letreiro_texto")):
+            ya, yb, za, zb = ym + (a - 0.5) * 0.72, ym + (b - 0.5) * 0.72, 0.75 + c * 1.05, 0.75 + d * 1.05
+            m.pol([(x + s * e, ya, za), (x + s * e, yb, za), (x + s * e, yb, zb), (x + s * e, ya, zb)], cor)
+    # estantes: capas de revista em 4 fileiras
+    for a, b, sd in ((x0, 1.04, 1), (1.96, x1, 4)):
+        m.caixa(a, y1 - 0.10, 0.34, b, y1, 1.86, vd)
+        m.caixa(a, y1 - 0.10, 0.0, b, y1 + 0.02, 0.34, vd)
+        n = 4
+        lw = (b - a) / n
+        for lin in range(4):
+            z = 0.36 + lin * 0.375
+            m.caixa(a, y1, z, b, y1 + 0.02, z + 0.03, "aco")
+            for k in range(n):
+                c1 = CAPAS_3D[(k * 3 + lin * 7 + sd) % 10]
+                c2 = CAPAS_3D[(k * 3 + lin * 7 + sd + 4) % 10]
+                xa = a + k * lw + 0.012
+                xb = a + (k + 1) * lw - 0.012
+                m.quadros(xa, z + 0.03, xb, z + 0.345, y1 + 0.006, c1)
+                m.quadros(xa + lw * 0.24, z + 0.07, xb - lw * 0.24, z + 0.22, y1 + 0.010, c2)
+                m.quadros(xa + 0.02, z + 0.27, xb - 0.02, z + 0.31, y1 + 0.010, "branco")
+    # balcão com jornais, revistas penduradas, letreiro, teto
+    m.caixa(1.04, y1 - 0.10, 0.0, 1.96, y1 + 0.10, 0.96, vd)
+    m.caixa(1.02, y1 - 0.12, 0.96, 1.98, y1 + 0.13, 1.0, "letreiro_fundo")
+    for x in (1.10, 1.40, 1.68):
+        m.caixa(x, y1 - 0.06, 1.0, x + 0.22, y1 + 0.09, 1.05, "rua_creme")
+        m.caixa(x + 0.03, y1 - 0.03, 1.05, x + 0.13, y1 + 0.04, 1.06, "letreiro_texto")
+    for k in range(4):
+        xa = 1.08 + k * 0.21
+        m.quadros(xa + 0.01, 1.60, xa + 0.20, 1.88, y1 - 0.05, CAPAS_3D[(k * 3 + 2) % 10])
+        m.quadros(xa + 0.03, 1.80, xa + 0.18, 1.84, y1 - 0.046, "branco")
+    m.caixa(x0, y1 - 0.10, 1.90, x1, y1 + 0.03, zt, vd)
+    m.caixa(x0 + 0.02, y1 + 0.03, 1.98, x1 - 0.02, y1 + 0.05, 2.28, "banca_letreiro")
+    m.texto("BANCA DE JORNAL", 0.45, 2.55, 2.04, 2.22, y1 + 0.054, "rua_creme")
+    m.caixa(0.0, 0.0, zt, 3.0, y1 + 0.16, zt + 0.09, "banca_teto")
+    for k in range(1, 12):
+        m.caixa(k * 0.25, 0.0, zt + 0.09, k * 0.25 + 0.015, y1 + 0.16, zt + 0.098, "cimento_escuro")
+    m.caixa(0.30, 0.30, zt + 0.09, 0.72, 0.62, zt + 0.21, "aco")
+    return m
+
+
+def guarda_sol_3d(c1: str, c2: str) -> Solido:
+    m = Solido(2, 2)
+    c, R, za, zb = 0.965, 0.93, 2.22, 1.84
+    m.tubo((c, c, 0.0), (c, c, za + 0.05), 0.020, "cano")
+    m.tubo((c, c, 0.86), (c, c, 0.95), 0.032, "metal")
+    perfil = [(r * R, za - (za - zb) * r ** 1.55) for r in (0.0, 0.35, 0.7, 1.0)]
+    for i in range(8):
+        a, b = (i - 0.5) * math.pi / 4, (i + 0.5) * math.pi / 4
+        cor = c1 if i % 2 == 0 else c2
+        def p(r, z, ang):
+            return (c + r * math.cos(ang), c + r * math.sin(ang), z)
+        for (r0, z0), (r1, z1) in zip(perfil, perfil[1:]):
+            m.pol([p(r0, z0, a), p(r1, z1, a), p(r1, z1, b), p(r0, z0, b)], cor)
+        m.pol([p(R, zb, a), p(R, zb, b), p(R, zb - 0.09, b), p(R, zb - 0.09, a)], cor)
+    return m
+
+
+def quiosque_3d() -> Solido:
+    m = Solido(3, 3)
+    a, b = 0.50, 2.50
+    m.caixa(a, a, 0.0, b, b, 1.0, "letreiro_fundo")
+    m.caixa(a - 0.004, a - 0.004, 0.0, b + 0.004, b + 0.004, 0.10, "cimento_escuro")
+    m.caixa(a - 0.004, a - 0.004, 0.72, b + 0.004, b + 0.004, 0.84, "quiosque_faixa")
+    m.caixa(a - 0.10, a - 0.10, 1.0, b + 0.10, b + 0.10, 1.055, "madeira_quadro")
+    m.caixa(1.0, 1.0, 1.0, 2.0, 2.0, 2.3, "rua_creme")
+    cores = ("folha", "terracota", "gs_amarelo", "gs_vermelho", "vidro")
+    for z in (1.25, 1.62):                                                  # garrafas nas quatro faces do miolo
+        m.caixa(0.95, 0.95, z - 0.035, 2.05, 2.05, z, "madeira")
+        for k in range(9):
+            t = 1.06 + k * 0.105
+            for x, y in ((t, 2.0), (2.0, t), (t, 0.965), (0.965, t)):
+                m.caixa(x, y, z, x + 0.035, y + 0.035, z + 0.22, cores[(k * 2 + int(z * 10)) % 5])
+    for x in (a + 0.02, b - 0.02):
+        for y in (a + 0.02, b - 0.02):
+            m.tubo((x, y, 1.0), (x, y, 2.10), 0.042, "madeira")
+    m.caixa(1.12, b - 0.34, 1.055, 1.84, b - 0.02, 1.09, "aco")                 # estufa de salgados
+    m.caixa(1.12, b - 0.34, 1.33, 1.84, b - 0.02, 1.36, "aco")
+    for x in (1.13, 1.83):
+        for y in (b - 0.33, b - 0.03):
+            m.tubo((x, y, 1.09), (x, y, 1.33), 0.010, "aco", 4)
+    for k in range(6):
+        for j in range(2):
+            m.bola(1.20 + k * 0.113, b - 0.25 + j * 0.13, 1.125, 0.042, 0.042, 0.042, "madeira_clara", 6, 4)
+    m.caixa(2.12, b - 0.24, 1.055, 2.24, b - 0.12, 1.17, "fio_vermelho")
+    for x, y in ((b - 0.12, 0.86), (b - 0.14, 1.12), (b - 0.10, 1.36), (b - 0.27, 0.99), (b - 0.26, 1.25), (b - 0.15, 2.04)):
+        m.bola(x, y, 1.165, 0.098, 0.098, 0.115, "folha", 8, 6)
+        m.caixa(x - 0.03, y - 0.03, 1.27, x + 0.03, y + 0.03, 1.284, "rua_creme")
+    for zb, zt, r0, r1 in ((2.02, 2.52, 1.50, 1.02), (2.40, 2.88, 1.12, 0.58), (2.76, 3.20, 0.70, 0.0)):
+        m.cone(1.5, 1.5, r0, zb, r1, zt, lambda i, z=zb: "sape" if (i * 7 + int(z * 50)) % 5 else "sape_escuro", 48)
+        m.cone(1.5, 1.5, r0, zb - 0.07, r0, zb, "sape_escuro", 36)
+    return m
+
+
+def rua() -> dict[str, Modelo]:
+    """Peças de rsb_rua_01 e rsb_rua_praia_01, na numeração gravada pelo kit_rua.py (`conjuntos` no .json)."""
+    import json
+    fazer = {"orelhao_azul": lambda l: orelhao_3d("rua_azul"), "orelhao_laranja": lambda l: orelhao_3d("rua_laranja"),
+             "papeleira": lambda l: papeleira_3d(), "ponto_onibus": lambda l: ponto_onibus_3d(0.05 if l in "SL" else -0.05),
+             "banca_jornal": lambda l: banca_3d(), "quiosque_sape": lambda l: quiosque_3d(),
+             "guarda_sol_azul": lambda l: guarda_sol_3d("gs_azul", "rua_creme"),
+             "guarda_sol_vermelho": lambda l: guarda_sol_3d("gs_vermelho", "gs_amarelo"),
+             "guarda_sol_verde": lambda l: guarda_sol_3d("gs_verde", "rua_creme"),
+             "guarda_sol_laranja": lambda l: guarda_sol_3d("rua_laranja", "rua_creme")}
+    out = {}
+    for folha in ("rsb_rua_01", "rsb_rua_praia_01"):
+        js = FOLHAS_RUA / f"{folha}.json"
+        if not js.exists():
+            continue
+        for c in json.loads(js.read_text(encoding="utf-8"))["conjuntos"]:
+            partes = fazer[c["nome"]](c["lado"]).partes(c["lado"])
+            for q, n in c["pecas"].items():
+                out[f"{folha}_{n}"] = partes[tuple(int(v) for v in q.split(","))]
+    return out
+
+
 def pecas() -> dict[str, Modelo]:
     t = tanque_s()
     cad = {c: cadeira_fio_s(c) for c in ("fio_vermelho", "fio_azul", "fio_verde")}
@@ -512,6 +885,7 @@ def pecas() -> dict[str, Modelo]:
     out.update(ciep())
     out.update(escadas_favela())
     out.update(portoes())
+    out.update(rua())
     return {   # nome da peça do jogo -> modelo
         **out,
         "rsb_objetos_casa_01_0": t,                # frente S

@@ -2,7 +2,8 @@
 
 Uso (Python do .venv do KnoxMap, na raiz do projeto):
     python -X utf8 scripts/medir_relevo.py ferramentas/knoxmap-1.8.7.2/output/rsb_rio_piloto/lots <pasta de saída> <nome>
-Grava <nome>.bin/.png/.npy na pasta e imprime as medidas.
+Grava <nome>.bin/.png/.npy na pasta e imprime as medidas. 5º argumento (opcional): .bin de antes, para
+comparar (K94: o que mudou e se foi só em volta das casas de favela).
 """
 import sys, json, struct, time
 from pathlib import Path
@@ -18,7 +19,7 @@ _tun = [e for e in (json.loads(_dbg.read_text(encoding="utf-8")).get("esqueleto"
         if (e.get("nome") or "").startswith(("Túnel", "Tunel"))] if _dbg.exists() else []
 res = R.gerar(lots, Path(kit["relevo"]["dem"]), S / f"{nome}.bin", "x",
               {"relevo": kit["relevo"], "marcos": kit["marcos"], "tuneis": _tun}, S / f"{nome}.png", variante=variante)
-print(f"gerado em {time.time()-t0:.0f}s; topo {res['quadrados_max_no_jogo']} q;", res["marcos"])
+print("favelas:", res.get("favelas"), "\n" f"gerado em {time.time()-t0:.0f}s; topo {res['quadrados_max_no_jogo']} q;", res["marcos"])
 d = (S/f"{nome}.bin").read_bytes(); _v,x0,y0,w,h = struct.unpack_from("<5i", d, 4); n = struct.unpack_from("<i", d, 28)[0]
 z = np.frombuffer(d, "<f4", w*h, 32+n).reshape(h, w) * 0.41
 np.save(S/f"{nome}.npy", z)
@@ -62,3 +63,33 @@ for ax in (0,1):
     ok.append(dz[m & (dt < 4)])
 ok = np.concatenate(ok)
 print("mesma rua: inclinação (p50 p90 p99 max):", np.round(np.percentile(ok,[50,90,99,100]),3), "; acima de 20%:", int((ok>.2).sum()), "de", len(ok))
+# K94: favelas (casas com peças de favela): casa reta, paredão em volta e o que mudou desde o arquivo de antes
+pts, eh = R.apoios(lots, x0, y0, w, h)
+fav = [p for p, f in zip(pts, eh) if f]
+if fav:
+    casa = np.zeros(z.shape, bool)
+    for p in fav:
+        casa[p[:, 0], p[:, 1]] = True
+    def degraus(a, raio):
+        m = R._dilatar(casa, raio)
+        return np.concatenate([np.abs(np.diff(a, axis=0))[m[1:] & m[:-1]], np.abs(np.diff(a, axis=1))[m[:, 1:] & m[:, :-1]]])
+    def linha(nome_, a):
+        torta = [float(np.ptp(a[p[:, 0], p[:, 1]])) for p in fav]
+        for raio in (1, 5):
+            e = degraus(a, raio)
+            print(f"  {nome_}: até {raio} ponto(s) das casas, desnível por ponto (4 quadrados): max {e.max():.1f} q; acima de 6: {int((e > 6.05).sum())}, de 12: {int((e > 12).sum())}, de {len(e)}")
+        print(f"  {nome_}: desnível no apoio das casas: max {max(torta):.2f} q; alturas:", sorted({round(float(np.median(a[p[:, 0], p[:, 1]])), 1) for p in fav}))
+    print(f"favela: {len(fav)} quadras")
+    linha("agora", z)
+    if len(sys.argv) > 5:
+        a = np.frombuffer(Path(sys.argv[5]).read_bytes()[-w * h * 4:], "<f4").reshape(h, w) * 0.41   # versão 1
+        linha("antes", a)
+        dif = np.abs(a - z) > 1e-3
+        cid = np.zeros(z.shape, bool)
+        for p, f in zip(pts, eh):
+            if not f:
+                cid[p[:, 0], p[:, 1]] = True
+        longe = ~R._dilatar(casa, R.FAVELA_VOLTA)
+        print(f"  mudaram {int(dif.sum())} pontos: rua {int((dif & rua).sum())}, água {int((dif & agua).sum())}, "
+              f"prédio da cidade {int((dif & cid).sum())}, a mais de {R.FAVELA_VOLTA} pontos das casas {int((dif & longe).sum())}; "
+              f"baixou no máximo {float((a - z).max()):.1f} q, subiu {float((z - a).max()):.1f} q")
