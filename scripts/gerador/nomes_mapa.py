@@ -60,6 +60,9 @@ FAVELAS = {"rocinha", "vidigal", "mangueira", "santa marta", "dona marta", "cant
 DENTRO_RE = re.compile(r"\b(rocinha|vidigal|dona marta|cantagalo|pavao-pavaozinho|chapeu mangueira|cidade de deus|jacarezinho)\b")
 MORROS_OK = {"morro da urca", "morro dois irmaos"}       # morros de pedra famosos, não são comunidade
 
+# D-54 (28/12/2026): estes dois são bairros oficiais e saem no mapa; só o nome exato, as outras seguem barradas (D-53)
+LIBERADOS = {"rocinha", "vidigal", "praia do vidigal"}
+
 
 def _norm(s: str) -> str:
     s = unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
@@ -76,13 +79,17 @@ def nomes_de_favela(kit: dict) -> set[str]:
 
 def eh_favela(nome: str, proibidos: set[str]) -> bool:
     n = _norm(nome.replace("<br>", " "))
-    return n not in MORROS_OK and (n in proibidos or bool(FAVELA_RE.match(n) or DENTRO_RE.search(n)))
+    return n not in MORROS_OK and n not in LIBERADOS and (n in proibidos or bool(FAVELA_RE.match(n) or DENTRO_RE.search(n)))
 
 
 def achar_kit(nome: str) -> dict:
     for p in sorted((RAIZ / "kits" / "cidades").glob("*.json")):
         k = json.loads(p.read_text(encoding="utf-8"))
         if k.get("mapName") == nome:
+            if "herda" in k:                        # kit que acrescenta a outro (Rio completo)
+                sys.path.insert(0, str(RAIZ / "scripts" / "gerador"))
+                from cidade import carregar_kit
+                k = carregar_kit(p)
             return k
     raise SystemExit(f"nenhum kit de cidade com mapName {nome}")
 
@@ -442,6 +449,13 @@ def montar(knox: Path, nome: str, kit: dict | None = None):
             continue
         x, y = tile(e["lat"], e["lon"])
         pt = Point(x, y)
+        if _norm(nm) in LIBERADOS:
+            if not area.buffer(-12).contains(pt):               # o ponto do OSM caiu fora: o pedaço que há no mapa
+                pt = next((c.centroid for f, c in zip(kit.get("favelas", []), circulos)
+                           if _norm(f["nome"]) == _norm(nm) and area.contains(c.centroid)), None)
+            if pt:
+                classe[nm] = (0, pt.x, pt.y)
+            continue
         if not (area.contains(pt) and recorte.contains(pt)) or eh_favela(nm, proibidos):
             continue
         if any(c.contains(pt) for c in circulos) or (pl != "suburb" and _norm(nm) in baixa and pl == "neighbourhood"):

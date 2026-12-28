@@ -215,6 +215,7 @@ def main() -> int:
         map.info e spawnpoints.lua: a pasta do mapa é sempre a que tem .lotheader."""
         from pathlib import Path
         sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import mapas_papel
         import nascimento
         import nomes_mapa
         try:
@@ -225,6 +226,8 @@ def main() -> int:
         pasta = next(maps.glob("*/*.lotheader")).parent
         print("nomes:", nomes_mapa.gravar(knox, name, pasta), flush=True)
         print("nascimento:", nascimento.gravar(knox, name, maps, pasta.name), flush=True)
+        # D-57: os mapas de papel do saque passam a ser do nosso mapa (scripts/gerador/mapas_papel.py)
+        print("mapas de papel:", mapas_papel.gravar(knox, name, maps.parent, pasta.name), flush=True)
 
     def loot_kit() -> None:
         """Loot da banca de jornal: o recipiente "shelvesmag" fora de loja não tem lista no jogo
