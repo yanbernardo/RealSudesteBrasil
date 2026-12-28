@@ -199,6 +199,7 @@ def main() -> int:
                               "modId": cfg.get("modId", name)})
         extras_knoxmap()
         kit_tiles()
+        loot_kit()
         viewpoint_marcos()
         viewpoint_kit()
         relevo()
@@ -224,6 +225,27 @@ def main() -> int:
         pasta = next(maps.glob("*/*.lotheader")).parent
         print("nomes:", nomes_mapa.gravar(knox, name, pasta), flush=True)
         print("nascimento:", nascimento.gravar(knox, name, maps, pasta.name), flush=True)
+
+    def loot_kit() -> None:
+        """Loot da banca de jornal: o recipiente "shelvesmag" fora de loja não tem lista no jogo
+        (só dentro de livraria, posto etc.). Usa as listas de revista do próprio jogo (D-19)."""
+        if not cfg.get("calcadao"):
+            return
+        from pathlib import Path
+        lua = Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common/media/lua/server/Items/RSB_Distribuicao.lua"
+        lua.parent.mkdir(parents=True, exist_ok=True)
+        lua.write_text(
+            "-- Real Sudeste Brasil: revistas e jornais na banca de jornal (so listas do proprio jogo).\n"
+            "local function banca()\n"
+            "    local t = Distributions and Distributions[1]\n"
+            "    if not t or not t.all or t.all.shelvesmag then return end\n"
+            "    t.all.shelvesmag = { procedural = true, procList = {\n"
+            "        { name = \"MagazineRackMixed\", min = 1, max = 99, weightChance = 100 },\n"
+            "        { name = \"MagazineRackNewspaper\", min = 1, max = 4, weightChance = 80 },\n"
+            "    } }\n"
+            "end\n"
+            "Events.OnPreDistributionMerge.Add(banca)\n", encoding="utf-8")
+        print("loot da banca de jornal:", lua, flush=True)
 
     def cenas_estrada() -> None:
         """Etapa 2.5 (D-18): zonas de engarrafamento no objects.lua do mod (scripts/gerador/cenas.py)."""
@@ -636,6 +658,17 @@ def main() -> int:
         print("saídas de estacionamento:", json.dumps(
             _saidas.abrir(Path(knox) / "output" / name / "lots", cfg["saidasEstacionamento"]),
             ensure_ascii=False), flush=True)
+
+    # Mobiliário de rua e de praia (seção 6.1): orelhão, banca, ponto de ônibus, papeleira, mesa de
+    # bar, guarda-sol e quiosque. Só em mapa com o Kit Brasil no mod ("calcadao" liga o kit_tiles);
+    # "mobiliarioRua": false desliga (scripts/gerador/mobiliario_rua.py)
+    if cfg.get("calcadao") and cfg.get("mobiliarioRua") is not False:
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import mobiliario_rua as _mr
+        cfg.setdefault("mobiliarioRua", {})
+        print("mobiliário de rua:", json.dumps(_mr.aplicar(Path(knox) / "output" / name / "lots", cfg),
+                                               ensure_ascii=False), flush=True)
 
     # Etapa 2.5: engarrafamentos (scripts/gerador/cenas.py): plano das filas e zumbis no compilado
     if cfg.get("cenas"):

@@ -1,0 +1,680 @@
+{
+ "folha": "rsb_rua_praia_01",
+ "tipo": "objeto",
+ "pecas": [
+  {
+   "peca": "rsb_rua_praia_01_0",
+   "nome": "guarda_sol_azul_s_00",
+   "descricao": "guarda-sol de praia azul, frente para S, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_1",
+   "nome": "guarda_sol_azul_s_10",
+   "descricao": "guarda-sol de praia azul, frente para S, parte 1,0",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_2",
+   "nome": "guarda_sol_azul_s_01",
+   "descricao": "guarda-sol de praia azul, frente para S, parte 0,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_3",
+   "nome": "guarda_sol_azul_s_11",
+   "descricao": "guarda-sol de praia azul, frente para S, parte 1,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_4",
+   "nome": "guarda_sol_vermelho_s_00",
+   "descricao": "guarda-sol de praia vermelho, frente para S, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_5",
+   "nome": "guarda_sol_vermelho_s_10",
+   "descricao": "guarda-sol de praia vermelho, frente para S, parte 1,0",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_6",
+   "nome": "guarda_sol_vermelho_s_01",
+   "descricao": "guarda-sol de praia vermelho, frente para S, parte 0,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_7",
+   "nome": "guarda_sol_vermelho_s_11",
+   "descricao": "guarda-sol de praia vermelho, frente para S, parte 1,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_8",
+   "nome": "guarda_sol_verde_s_00",
+   "descricao": "guarda-sol de praia verde, frente para S, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_9",
+   "nome": "guarda_sol_verde_s_10",
+   "descricao": "guarda-sol de praia verde, frente para S, parte 1,0",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_10",
+   "nome": "guarda_sol_verde_s_01",
+   "descricao": "guarda-sol de praia verde, frente para S, parte 0,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_11",
+   "nome": "guarda_sol_verde_s_11",
+   "descricao": "guarda-sol de praia verde, frente para S, parte 1,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_12",
+   "nome": "guarda_sol_laranja_s_00",
+   "descricao": "guarda-sol de praia laranja, frente para S, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_13",
+   "nome": "guarda_sol_laranja_s_10",
+   "descricao": "guarda-sol de praia laranja, frente para S, parte 1,0",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_14",
+   "nome": "guarda_sol_laranja_s_01",
+   "descricao": "guarda-sol de praia laranja, frente para S, parte 0,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_15",
+   "nome": "guarda_sol_laranja_s_11",
+   "descricao": "guarda-sol de praia laranja, frente para S, parte 1,1",
+   "props": [
+    [
+     "IsHigh",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Fabric"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_16",
+   "nome": "quiosque_sape_s_00",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_17",
+   "nome": "quiosque_sape_s_10",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 1,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "30"
+    ],
+    [
+     "ContainerCloseSound",
+     "CloseFridge"
+    ],
+    [
+     "ContainerOpenSound",
+     "OpenFridge"
+    ],
+    [
+     "ContainerPutSound",
+     "PutItemInFridge"
+    ],
+    [
+     "ContainerTakeSound",
+     "PutItemInFridge"
+    ],
+    [
+     "IsFridge",
+     ""
+    ],
+    [
+     "container",
+     "fridge"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_18",
+   "nome": "quiosque_sape_s_20",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 2,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_19",
+   "nome": "quiosque_sape_s_01",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 0,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "20"
+    ],
+    [
+     "container",
+     "displaycasebakery"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_20",
+   "nome": "quiosque_sape_s_11",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 1,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_21",
+   "nome": "quiosque_sape_s_21",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 2,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "30"
+    ],
+    [
+     "ContainerCloseSound",
+     "CloseFridge"
+    ],
+    [
+     "ContainerOpenSound",
+     "OpenFridge"
+    ],
+    [
+     "ContainerPutSound",
+     "PutItemInFridge"
+    ],
+    [
+     "ContainerTakeSound",
+     "PutItemInFridge"
+    ],
+    [
+     "IsFridge",
+     ""
+    ],
+    [
+     "container",
+     "fridge"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_22",
+   "nome": "quiosque_sape_s_02",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 0,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_23",
+   "nome": "quiosque_sape_s_12",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 1,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "20"
+    ],
+    [
+     "container",
+     "displaycasebakery"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_24",
+   "nome": "quiosque_sape_s_22",
+   "descricao": "quiosque de orla com cobertura de sapê, frente para S, parte 2,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Quiosque"
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_praia_01_25",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_praia_01_26",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_praia_01_27",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_praia_01_28",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_praia_01_29",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_praia_01_30",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_praia_01_31",
+   "props": []
+  }
+ ],
+ "buildingtiles": {},
+ "bt_nomes_prontos": false,
+ "moveis": [
+  {
+   "grupo": "Kit Brasil - Praia",
+   "itens": [
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 0,
+       "1,0": 1,
+       "0,1": 2,
+       "1,1": 3
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 4,
+       "1,0": 5,
+       "0,1": 6,
+       "1,1": 7
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 8,
+       "1,0": 9,
+       "0,1": 10,
+       "1,1": 11
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 12,
+       "1,0": 13,
+       "0,1": 14,
+       "1,1": 15
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 16,
+       "1,0": 17,
+       "2,0": 18,
+       "0,1": 19,
+       "1,1": 20,
+       "2,1": 21,
+       "0,2": 22,
+       "1,2": 23,
+       "2,2": 24
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "estilo": "pz_v1",
+ "conjuntos": [
+  {
+   "nome": "guarda_sol_azul",
+   "lado": "S",
+   "pecas": {
+    "0,0": 0,
+    "1,0": 1,
+    "0,1": 2,
+    "1,1": 3
+   }
+  },
+  {
+   "nome": "guarda_sol_vermelho",
+   "lado": "S",
+   "pecas": {
+    "0,0": 4,
+    "1,0": 5,
+    "0,1": 6,
+    "1,1": 7
+   }
+  },
+  {
+   "nome": "guarda_sol_verde",
+   "lado": "S",
+   "pecas": {
+    "0,0": 8,
+    "1,0": 9,
+    "0,1": 10,
+    "1,1": 11
+   }
+  },
+  {
+   "nome": "guarda_sol_laranja",
+   "lado": "S",
+   "pecas": {
+    "0,0": 12,
+    "1,0": 13,
+    "0,1": 14,
+    "1,1": 15
+   }
+  },
+  {
+   "nome": "quiosque_sape",
+   "lado": "S",
+   "pecas": {
+    "0,0": 16,
+    "1,0": 17,
+    "2,0": 18,
+    "0,1": 19,
+    "1,1": 20,
+    "2,1": 21,
+    "0,2": 22,
+    "1,2": 23,
+    "2,2": 24
+   }
+  }
+ ]
+}

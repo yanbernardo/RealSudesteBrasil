@@ -284,7 +284,7 @@ def modelo(parte: str) -> Malha:
     """Eixos: X leste, Y sul, Z cima; o tile (x, y) do .tbx tem o centro em (x, y); z = 0 no piso do andar."""
     m = Malha()
     if parte == "topo":
-        torre(m, *CUPULA305, 2.55, 1.15, 0.0, 6.0, 0.2)
+        torre(m, *CUPULA305, 2.55, 1.15, 0.0, 5.0, 0.2)
         torre(m, *CUPULA190, 1.75, 0.85, math.radians(62), 4.2, 0.145)
         torre(m, 12.0, 4.0, 0.8, 0.45, math.radians(-150), 1.5, 0.085, dois=False)
         torre(m, 23.0, 18.0, 0.8, 0.45, math.radians(75), 1.5, 0.085, dois=False)
@@ -375,12 +375,13 @@ def oficial(peca: str) -> dict:
 
 
 MOVEIS = {"beliche": "furniture_bedding_01_084", "bau": "furniture_storage_02_028", "armario_mil": "location_military_generic_01_022",
-          "caixote": "location_military_generic_01_000", "tambor": "location_military_generic_01_014", "mesa_ref": "furniture_tables_high_01_016",
+          "caixote": "location_military_generic_01_000", "tambor": "location_military_generic_01_014", "mesa_ref": "furniture_tables_high_01_000",
           "cadeira": "furniture_seating_indoor_02_004", "fogao": "appliances_cooking_01_020", "bancada": "fixtures_counters_01_033",
           "pia": "fixtures_sinks_01_032", "geladeira": "appliances_refrigeration_01_022", "vaso": "fixtures_bathroom_01_000",
           "mictorio": "fixtures_bathroom_01_008", "lavatorio": "fixtures_sinks_01_012", "maca": "furniture_bedding_01_076",
           "gaveteiro": "location_community_medical_01_036", "estante": "furniture_shelving_01_040", "metal": "furniture_shelving_01_024",
-          "papelao": "furniture_storage_02_016", "lixeira": "trashcontainers_01_020", "lixao": "trashcontainers_01_016"}
+          "papelao": "furniture_storage_02_016", "tanque": "industry_02_064", "soro": "location_community_medical_01_048",
+          "exame": "location_community_medical_01_000", "lixeira": "trashcontainers_01_020", "lixao": "trashcontainers_01_016"}
 
 
 def pecas8(folha, b):
@@ -391,6 +392,7 @@ def pecas8(folha, b):
 
 def planta(raiz: Path) -> Predio:
     import candelaria_tbx as CD
+    import predio_br_tbx as PB
     topo3d = json.loads((raiz / "kits/tiles/rsb_forte_topo_01.json").read_text(encoding="utf-8"))["pecas"]
     base3d = json.loads((raiz / "kits/tiles/rsb_forte_base_01.json").read_text(encoding="utf-8"))["pecas"]
     p = Predio(W, H, 2 + max(d["deslocamento"][2] for d in topo3d))
@@ -412,6 +414,11 @@ def planta(raiz: Path) -> Predio:
     M = {k: p.movel(k, oficial(v)) for k, v in MOVEIS.items()}
     for k in ("mesa", "cadeira_escritorio"):
         M[k] = p.movel(k, CD.JOGO[k])
+    M["banco"] = p.movel("banco", CD.JOGO["banco"])
+    M["planta"] = p.movel("planta", PB.JOGO["planta"])
+    M["sofa"] = p.movel("sofa", PB.JOGO["sofa"])
+    M["quadro"] = p.movel("quadro", {"W": {"0,0": "walls_decoration_01_034"}, "N": {"0,0": "walls_decoration_01_035"}}, "WallFurniture")
+    M["relogio"] = p.movel("relogio", {"W": {"0,0": "walls_decoration_01_104"}, "N": {"0,0": "walls_decoration_01_105"}}, "WallFurniture")
     M["interruptor"] = p.movel("interruptor", CD.DE_PAREDE["interruptor"], "WallFurniture")
     M["arandela"] = p.movel("arandela", CD.DE_PAREDE["arandela"], "WallFurniture")
 
@@ -490,8 +497,9 @@ def planta(raiz: Path) -> Predio:
     def mob(nome, x, y, o):
         p.mob(0, M[nome], x, y, o)
     # ---- guarda: balcão de identificação, bancos, armários
-    mob("mesa", 2, 13, "W"); mob("cadeira_escritorio", 3, 13, "E") if False else None
-    mob("armario_mil", 9, 13, "E"); mob("armario_mil", 9, 14, "E"); mob("lixeira", 9, 12, "E")
+    mob("mesa", 2, 13, "W");
+    mob("banco", 9, 13, "E"); mob("relogio", 7, 12, "N"); mob("quadro", 3, 12, "N"); mob("planta", 2, 12, "N")
+    mob("lixeira", 9, 12, "E")
     # ---- alojamento: beliches na parede norte e na oeste, baú ao lado, armários no leste
     for x in (2, 4, 6):
         mob("beliche", x, 3, "N")
@@ -512,11 +520,11 @@ def planta(raiz: Path) -> Predio:
     mob("papelao", 13, 2, "W"); mob("papelao", 16, 4, "E")
     # ---- refeitório: duas mesas compridas com cadeiras dos dois lados
     for y in (3, 6):
-        for x in (19, 21):
-            mob("mesa_ref", x, y, "N")
-        for x in (19, 20, 21, 22):
+        for x in (18, 21):
+            mob("mesa_ref", x, y, "W")
+        for x in (18, 19, 21, 22):
             mob("cadeira", x, y - 1, "N"); mob("cadeira", x, y + 1, "S")
-    mob("lixeira", 23, 9, "E")
+    mob("lixeira", 23, 9, "E"); mob("relogio", 20, 2, "N"); mob("quadro", 17, 4, "W")
     # ---- câmara de tiro: base giratória, granadas encaixotadas
     for d in base3d:
         i, j, k = d["deslocamento"]
@@ -529,16 +537,18 @@ def planta(raiz: Path) -> Predio:
     for y in (13, 14, 15):
         mob("armario_mil", 24, y, "W")
     mob("caixote", 28, 16, "S"); mob("metal", 28, 14, "E")
-    # ---- comando
+    # ---- comando: mesa com a cadeira atrás, estantes, armário
     mob("mesa", 11, 15, "N"); mob("cadeira_escritorio", 11, 14, "N")
-    mob("estante", 10, 13, "W"); mob("estante", 10, 14, "W"); mob("armario_mil", 13, 16, "E"); mob("lixeira", 13, 17, "S")
-    # ---- curativos
-    mob("maca", 14, 14, "W"); mob("maca", 14, 16, "W")
-    mob("gaveteiro", 17, 14, "E"); mob("gaveteiro", 17, 15, "E"); mob("lavatorio", 17, 16, "E")
-    # ---- usina
-    for x in (18, 19):
-        mob("tambor", x, 17, "S")
-    mob("metal", 23, 13, "E"); mob("bancada", 23, 16, "E")
+    mob("estante", 10, 13, "W"); mob("estante", 10, 16, "W"); mob("lixeira", 13, 17, "S"); mob("armario_mil", 13, 13, "E")
+    mob("planta", 10, 12, "N"); mob("quadro", 10, 15, "W")
+    # ---- curativos: duas macas com soro, mesa de exame, armário de remédios
+    mob("maca", 14, 14, "W"); mob("maca", 14, 16, "W"); mob("soro", 14, 15, "W"); mob("soro", 14, 17, "W")
+    mob("gaveteiro", 17, 14, "E"); mob("gaveteiro", 17, 15, "E"); mob("lavatorio", 17, 16, "E"); mob("lixeira", 17, 17, "E")
+    mob("relogio", 14, 13, "W")
+    # ---- usina: tanque de óleo dos geradores, tambores, bancada de oficina
+    mob("tanque", 19, 16, "S")
+    mob("tambor", 18, 13, "W"); mob("tambor", 18, 14, "W")
+    mob("bancada", 23, 13, "E"); mob("bancada", 23, 14, "E")
     # ---- interruptor em cada cômodo (tbx_mao acerta a ponta) e arandelas na galeria
     for x, y, d in ((3, 12, "N"), (2, 10, "W"), (9, 9, "E"), (10, 9, "W"), (13, 5, "W"), (13, 3, "W"), (17, 5, "W"), (24, 9, "W"), (26, 12, "N"),
                     (10, 12, "N"), (14, 12, "N"), (18, 12, "N")):

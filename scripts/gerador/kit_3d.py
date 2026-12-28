@@ -840,6 +840,16 @@ def quiosque_3d() -> Solido:
     return m
 
 
+def mesa_plastico_3d() -> Solido:
+    """Mesa de plástico branca do botequim (medidas de kit_botequim.mesa), usada na calçada dos bares."""
+    m = Solido(1, 1)
+    for x in (0.2, 0.8):
+        for y in (0.2, 0.8):
+            m.tubo((x + (x - 0.5) * 0.12, y + (y - 0.5) * 0.12, 0.0), (x, y, 0.7), 0.026, "branco")
+    m.caixa(0.12, 0.12, 0.66, 0.88, 0.88, 0.74, "branco")
+    return m
+
+
 def rua() -> dict[str, Modelo]:
     """Peças de rsb_rua_01 e rsb_rua_praia_01, na numeração gravada pelo kit_rua.py (`conjuntos` no .json)."""
     import json
@@ -859,6 +869,8 @@ def rua() -> dict[str, Modelo]:
             partes = fazer[c["nome"]](c["lado"]).partes(c["lado"])
             for q, n in c["pecas"].items():
                 out[f"{folha}_{n}"] = partes[tuple(int(v) for v in q.split(","))]
+    if out:
+        out["rsb_botequim_01_23"] = mesa_plastico_3d().partes("S")[(0, 0)]
     return out
 
 

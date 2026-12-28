@@ -20,6 +20,7 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
   quintal_proprio     casa brasileira e favela sem caixa de correio e canteiro do KnoxMap (K74)
   emendas_parede      paredes do Kit Brasil sem listra na emenda entre peças (K78)
   pecas_sem_imagem    toda peça usada tem imagem nos pacotes do jogo ou do Kit Brasil (K82)
+  mobiliario_rua      orelhão, banca, ponto de ônibus, guarda-sol etc. fora de vaga, porta e pista
   cenas_estrada       filas de engarrafamento no asfalto, na mão certa e com passagem (Etapa 2.5)
   acabamento_sem_3d   acabamento de parede nosso que some no Viewpoint (K95; aviso)
   plantas_desenhadas  plantas do Kit Brasil e da Candelária: pé de escada livre, nada na frente de porta,
@@ -338,6 +339,14 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
             R.add("cenas_estrada", "falha" if c["erros"] or vazias else "ok",
                   f"{c['zonas']} zonas, {c['vagas']} vagas, {c['erros']} erros; zumbis máx {c['zumbis_max']}"
                   + (f"; sem fila: {vazias}" if vazias else ""), exemplos=c["exemplos"])
+
+    # Mobiliário de rua e de praia (scripts/gerador/mobiliario_rua.py)
+    if (out / "rsb_mobiliario_rua.json").exists():
+        import mobiliario_rua as MR
+        e = MR.conferir(lots, cfg)
+        R.add("mobiliario_rua", "falha" if e else "ok",
+              f"{len(e)} peças mal postas" if e else "peças de rua e praia fora de vaga, porta, pista e prédio",
+              exemplos=e[:10])
 
     # K95: acabamento de parede que aparece no isométrico e some no Viewpoint (attached sem WallOverlay)
     sem3d = CI.acabamento_sem_3d(lots)

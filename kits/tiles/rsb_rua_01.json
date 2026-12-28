@@ -1,0 +1,2534 @@
+{
+ "folha": "rsb_rua_01",
+ "tipo": "objeto",
+ "pecas": [
+  {
+   "peca": "rsb_rua_01_0",
+   "nome": "orelhao_azul_s",
+   "descricao": "orelhão azul, frente para S",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "GroupName",
+     "Orelhao Azul"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_1",
+   "nome": "orelhao_azul_l",
+   "descricao": "orelhão azul, frente para L",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "GroupName",
+     "Orelhao Azul"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_2",
+   "nome": "orelhao_azul_n",
+   "descricao": "orelhão azul, frente para N",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "GroupName",
+     "Orelhao Azul"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_3",
+   "nome": "orelhao_azul_o",
+   "descricao": "orelhão azul, frente para O",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "GroupName",
+     "Orelhao Azul"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_4",
+   "nome": "orelhao_laranja_s",
+   "descricao": "orelhão laranja, frente para S",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "GroupName",
+     "Orelhao Laranja"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_5",
+   "nome": "orelhao_laranja_l",
+   "descricao": "orelhão laranja, frente para L",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "GroupName",
+     "Orelhao Laranja"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_6",
+   "nome": "orelhao_laranja_n",
+   "descricao": "orelhão laranja, frente para N",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "GroupName",
+     "Orelhao Laranja"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_7",
+   "nome": "orelhao_laranja_o",
+   "descricao": "orelhão laranja, frente para O",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanBreak",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "CustomName",
+     "Phones"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "GroupName",
+     "Orelhao Laranja"
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "Material",
+     "Electric"
+    ],
+    [
+     "Material2",
+     "Mechanical"
+    ],
+    [
+     "Material3",
+     "MetalScrap"
+    ],
+    [
+     "PickUpLevel",
+     "2"
+    ],
+    [
+     "PickUpTool",
+     "Crowbar"
+    ],
+    [
+     "PickUpWeight",
+     "200"
+    ],
+    [
+     "PlaceTool",
+     "Electrician"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_8",
+   "nome": "papeleira_s",
+   "descricao": "papeleira laranja de poste, frente para S",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "10"
+    ],
+    [
+     "CustomName",
+     "Bin"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "IsTrashCan",
+     ""
+    ],
+    [
+     "Material",
+     "MetalScrap"
+    ],
+    [
+     "Material2",
+     "PlasticBag"
+    ],
+    [
+     "PickUpWeight",
+     "50"
+    ],
+    [
+     "container",
+     "bin"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "GroupName",
+     "Papeleira"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_9",
+   "nome": "papeleira_l",
+   "descricao": "papeleira laranja de poste, frente para L",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "10"
+    ],
+    [
+     "CustomName",
+     "Bin"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "IsTrashCan",
+     ""
+    ],
+    [
+     "Material",
+     "MetalScrap"
+    ],
+    [
+     "Material2",
+     "PlasticBag"
+    ],
+    [
+     "PickUpWeight",
+     "50"
+    ],
+    [
+     "container",
+     "bin"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "GroupName",
+     "Papeleira"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_10",
+   "nome": "papeleira_n",
+   "descricao": "papeleira laranja de poste, frente para N",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "10"
+    ],
+    [
+     "CustomName",
+     "Bin"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "IsTrashCan",
+     ""
+    ],
+    [
+     "Material",
+     "MetalScrap"
+    ],
+    [
+     "Material2",
+     "PlasticBag"
+    ],
+    [
+     "PickUpWeight",
+     "50"
+    ],
+    [
+     "container",
+     "bin"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "GroupName",
+     "Papeleira"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_11",
+   "nome": "papeleira_o",
+   "descricao": "papeleira laranja de poste, frente para O",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CanScrap",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "10"
+    ],
+    [
+     "CustomName",
+     "Bin"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "IsMoveAble",
+     ""
+    ],
+    [
+     "IsTrashCan",
+     ""
+    ],
+    [
+     "Material",
+     "MetalScrap"
+    ],
+    [
+     "Material2",
+     "PlasticBag"
+    ],
+    [
+     "PickUpWeight",
+     "50"
+    ],
+    [
+     "container",
+     "bin"
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "GroupName",
+     "Papeleira"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Plastic"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_12",
+   "nome": "ponto_onibus_s_00",
+   "descricao": "ponto de ônibus com cobertura, frente para S, parte 0,0",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairS",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "collideN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_13",
+   "nome": "ponto_onibus_s_10",
+   "descricao": "ponto de ônibus com cobertura, frente para S, parte 1,0",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairS",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "collideN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_14",
+   "nome": "ponto_onibus_s_20",
+   "descricao": "ponto de ônibus com cobertura, frente para S, parte 2,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "collideN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_15",
+   "nome": "ponto_onibus_l_00",
+   "descricao": "ponto de ônibus com cobertura, frente para L, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "collideW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_16",
+   "nome": "ponto_onibus_l_01",
+   "descricao": "ponto de ônibus com cobertura, frente para L, parte 0,1",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairE",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "collideW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_17",
+   "nome": "ponto_onibus_l_02",
+   "descricao": "ponto de ônibus com cobertura, frente para L, parte 0,2",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairE",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ],
+    [
+     "collideW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_18",
+   "nome": "ponto_onibus_n_00",
+   "descricao": "ponto de ônibus com cobertura, frente para N, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_19",
+   "nome": "ponto_onibus_n_10",
+   "descricao": "ponto de ônibus com cobertura, frente para N, parte 1,0",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairN",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_20",
+   "nome": "ponto_onibus_n_20",
+   "descricao": "ponto de ônibus com cobertura, frente para N, parte 2,0",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairN",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_21",
+   "nome": "ponto_onibus_n_01",
+   "descricao": "ponto de ônibus com cobertura, frente para N, parte 0,1",
+   "props": [
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Glass_Light"
+    ],
+    [
+     "collideN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_22",
+   "nome": "ponto_onibus_n_11",
+   "descricao": "ponto de ônibus com cobertura, frente para N, parte 1,1",
+   "props": [
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Glass_Light"
+    ],
+    [
+     "collideN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_23",
+   "nome": "ponto_onibus_n_21",
+   "descricao": "ponto de ônibus com cobertura, frente para N, parte 2,1",
+   "props": [
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Glass_Light"
+    ],
+    [
+     "collideN",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_24",
+   "nome": "ponto_onibus_o_00",
+   "descricao": "ponto de ônibus com cobertura, frente para O, parte 0,0",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairW",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_25",
+   "nome": "ponto_onibus_o_10",
+   "descricao": "ponto de ônibus com cobertura, frente para O, parte 1,0",
+   "props": [
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Glass_Light"
+    ],
+    [
+     "collideW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_26",
+   "nome": "ponto_onibus_o_01",
+   "descricao": "ponto de ônibus com cobertura, frente para O, parte 0,1",
+   "props": [
+    [
+     "BedType",
+     "badBed"
+    ],
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "GroupName",
+     "Park"
+    ],
+    [
+     "IsLow",
+     ""
+    ],
+    [
+     "MaterialType",
+     "Wood"
+    ],
+    [
+     "Surface",
+     "20"
+    ],
+    [
+     "bed",
+     ""
+    ],
+    [
+     "chairW",
+     ""
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_27",
+   "nome": "ponto_onibus_o_11",
+   "descricao": "ponto de ônibus com cobertura, frente para O, parte 1,1",
+   "props": [
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Glass_Light"
+    ],
+    [
+     "collideW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_28",
+   "nome": "ponto_onibus_o_02",
+   "descricao": "ponto de ônibus com cobertura, frente para O, parte 0,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_29",
+   "nome": "ponto_onibus_o_12",
+   "descricao": "ponto de ônibus com cobertura, frente para O, parte 1,2",
+   "props": [
+    [
+     "CustomName",
+     "Ponto"
+    ],
+    [
+     "MaterialType",
+     "Glass_Light"
+    ],
+    [
+     "collideW",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_30",
+   "nome": "banca_jornal_s_00",
+   "descricao": "banca de jornal, frente para S, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_31",
+   "nome": "banca_jornal_s_10",
+   "descricao": "banca de jornal, frente para S, parte 1,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_32",
+   "nome": "banca_jornal_s_20",
+   "descricao": "banca de jornal, frente para S, parte 2,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_33",
+   "nome": "banca_jornal_s_01",
+   "descricao": "banca de jornal, frente para S, parte 0,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_34",
+   "nome": "banca_jornal_s_11",
+   "descricao": "banca de jornal, frente para S, parte 1,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_35",
+   "nome": "banca_jornal_s_21",
+   "descricao": "banca de jornal, frente para S, parte 2,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "S"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_36",
+   "nome": "banca_jornal_l_00",
+   "descricao": "banca de jornal, frente para L, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_37",
+   "nome": "banca_jornal_l_10",
+   "descricao": "banca de jornal, frente para L, parte 1,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_38",
+   "nome": "banca_jornal_l_01",
+   "descricao": "banca de jornal, frente para L, parte 0,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_39",
+   "nome": "banca_jornal_l_11",
+   "descricao": "banca de jornal, frente para L, parte 1,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_40",
+   "nome": "banca_jornal_l_02",
+   "descricao": "banca de jornal, frente para L, parte 0,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_41",
+   "nome": "banca_jornal_l_12",
+   "descricao": "banca de jornal, frente para L, parte 1,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "E"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_42",
+   "nome": "banca_jornal_n_00",
+   "descricao": "banca de jornal, frente para N, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_43",
+   "nome": "banca_jornal_n_10",
+   "descricao": "banca de jornal, frente para N, parte 1,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_44",
+   "nome": "banca_jornal_n_20",
+   "descricao": "banca de jornal, frente para N, parte 2,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_45",
+   "nome": "banca_jornal_n_01",
+   "descricao": "banca de jornal, frente para N, parte 0,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_46",
+   "nome": "banca_jornal_n_11",
+   "descricao": "banca de jornal, frente para N, parte 1,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_47",
+   "nome": "banca_jornal_n_21",
+   "descricao": "banca de jornal, frente para N, parte 2,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "N"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_48",
+   "nome": "banca_jornal_o_00",
+   "descricao": "banca de jornal, frente para O, parte 0,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_49",
+   "nome": "banca_jornal_o_10",
+   "descricao": "banca de jornal, frente para O, parte 1,0",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_50",
+   "nome": "banca_jornal_o_01",
+   "descricao": "banca de jornal, frente para O, parte 0,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_51",
+   "nome": "banca_jornal_o_11",
+   "descricao": "banca de jornal, frente para O, parte 1,1",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_52",
+   "nome": "banca_jornal_o_02",
+   "descricao": "banca de jornal, frente para O, parte 0,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "ContainerCapacity",
+     "15"
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "container",
+     "shelvesmag"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_53",
+   "nome": "banca_jornal_o_12",
+   "descricao": "banca de jornal, frente para O, parte 1,2",
+   "props": [
+    [
+     "BlocksPlacement",
+     ""
+    ],
+    [
+     "CustomName",
+     "Banca"
+    ],
+    [
+     "Facing",
+     "W"
+    ],
+    [
+     "MaterialType",
+     "Metal_Light"
+    ],
+    [
+     "solidtrans",
+     ""
+    ]
+   ]
+  },
+  {
+   "peca": "rsb_rua_01_54",
+   "props": []
+  },
+  {
+   "peca": "rsb_rua_01_55",
+   "props": []
+  }
+ ],
+ "buildingtiles": {},
+ "bt_nomes_prontos": false,
+ "moveis": [
+  {
+   "grupo": "Kit Brasil - Rua",
+   "itens": [
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 0
+      }
+     },
+     {
+      "orient": "W",
+      "tiles": {
+       "0,0": 1
+      }
+     },
+     {
+      "orient": "S",
+      "tiles": {
+       "0,0": 2
+      }
+     },
+     {
+      "orient": "E",
+      "tiles": {
+       "0,0": 3
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 4
+      }
+     },
+     {
+      "orient": "W",
+      "tiles": {
+       "0,0": 5
+      }
+     },
+     {
+      "orient": "S",
+      "tiles": {
+       "0,0": 6
+      }
+     },
+     {
+      "orient": "E",
+      "tiles": {
+       "0,0": 7
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 8
+      }
+     },
+     {
+      "orient": "W",
+      "tiles": {
+       "0,0": 9
+      }
+     },
+     {
+      "orient": "S",
+      "tiles": {
+       "0,0": 10
+      }
+     },
+     {
+      "orient": "E",
+      "tiles": {
+       "0,0": 11
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 12,
+       "1,0": 13,
+       "2,0": 14
+      }
+     },
+     {
+      "orient": "W",
+      "tiles": {
+       "0,0": 15,
+       "0,1": 16,
+       "0,2": 17
+      }
+     },
+     {
+      "orient": "S",
+      "tiles": {
+       "0,0": 18,
+       "1,0": 19,
+       "2,0": 20,
+       "0,1": 21,
+       "1,1": 22,
+       "2,1": 23
+      }
+     },
+     {
+      "orient": "E",
+      "tiles": {
+       "0,0": 24,
+       "1,0": 25,
+       "0,1": 26,
+       "1,1": 27,
+       "0,2": 28,
+       "1,2": 29
+      }
+     }
+    ],
+    [
+     {
+      "orient": "N",
+      "tiles": {
+       "0,0": 30,
+       "1,0": 31,
+       "2,0": 32,
+       "0,1": 33,
+       "1,1": 34,
+       "2,1": 35
+      }
+     },
+     {
+      "orient": "W",
+      "tiles": {
+       "0,0": 36,
+       "1,0": 37,
+       "0,1": 38,
+       "1,1": 39,
+       "0,2": 40,
+       "1,2": 41
+      }
+     },
+     {
+      "orient": "S",
+      "tiles": {
+       "0,0": 42,
+       "1,0": 43,
+       "2,0": 44,
+       "0,1": 45,
+       "1,1": 46,
+       "2,1": 47
+      }
+     },
+     {
+      "orient": "E",
+      "tiles": {
+       "0,0": 48,
+       "1,0": 49,
+       "0,1": 50,
+       "1,1": 51,
+       "0,2": 52,
+       "1,2": 53
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "estilo": "pz_v1",
+ "conjuntos": [
+  {
+   "nome": "orelhao_azul",
+   "lado": "S",
+   "pecas": {
+    "0,0": 0
+   }
+  },
+  {
+   "nome": "orelhao_azul",
+   "lado": "L",
+   "pecas": {
+    "0,0": 1
+   }
+  },
+  {
+   "nome": "orelhao_azul",
+   "lado": "N",
+   "pecas": {
+    "0,0": 2
+   }
+  },
+  {
+   "nome": "orelhao_azul",
+   "lado": "O",
+   "pecas": {
+    "0,0": 3
+   }
+  },
+  {
+   "nome": "orelhao_laranja",
+   "lado": "S",
+   "pecas": {
+    "0,0": 4
+   }
+  },
+  {
+   "nome": "orelhao_laranja",
+   "lado": "L",
+   "pecas": {
+    "0,0": 5
+   }
+  },
+  {
+   "nome": "orelhao_laranja",
+   "lado": "N",
+   "pecas": {
+    "0,0": 6
+   }
+  },
+  {
+   "nome": "orelhao_laranja",
+   "lado": "O",
+   "pecas": {
+    "0,0": 7
+   }
+  },
+  {
+   "nome": "papeleira",
+   "lado": "S",
+   "pecas": {
+    "0,0": 8
+   }
+  },
+  {
+   "nome": "papeleira",
+   "lado": "L",
+   "pecas": {
+    "0,0": 9
+   }
+  },
+  {
+   "nome": "papeleira",
+   "lado": "N",
+   "pecas": {
+    "0,0": 10
+   }
+  },
+  {
+   "nome": "papeleira",
+   "lado": "O",
+   "pecas": {
+    "0,0": 11
+   }
+  },
+  {
+   "nome": "ponto_onibus",
+   "lado": "S",
+   "pecas": {
+    "0,0": 12,
+    "1,0": 13,
+    "2,0": 14
+   }
+  },
+  {
+   "nome": "ponto_onibus",
+   "lado": "L",
+   "pecas": {
+    "0,0": 15,
+    "0,1": 16,
+    "0,2": 17
+   }
+  },
+  {
+   "nome": "ponto_onibus",
+   "lado": "N",
+   "pecas": {
+    "0,0": 18,
+    "1,0": 19,
+    "2,0": 20,
+    "0,1": 21,
+    "1,1": 22,
+    "2,1": 23
+   }
+  },
+  {
+   "nome": "ponto_onibus",
+   "lado": "O",
+   "pecas": {
+    "0,0": 24,
+    "1,0": 25,
+    "0,1": 26,
+    "1,1": 27,
+    "0,2": 28,
+    "1,2": 29
+   }
+  },
+  {
+   "nome": "banca_jornal",
+   "lado": "S",
+   "pecas": {
+    "0,0": 30,
+    "1,0": 31,
+    "2,0": 32,
+    "0,1": 33,
+    "1,1": 34,
+    "2,1": 35
+   }
+  },
+  {
+   "nome": "banca_jornal",
+   "lado": "L",
+   "pecas": {
+    "0,0": 36,
+    "1,0": 37,
+    "0,1": 38,
+    "1,1": 39,
+    "0,2": 40,
+    "1,2": 41
+   }
+  },
+  {
+   "nome": "banca_jornal",
+   "lado": "N",
+   "pecas": {
+    "0,0": 42,
+    "1,0": 43,
+    "2,0": 44,
+    "0,1": 45,
+    "1,1": 46,
+    "2,1": 47
+   }
+  },
+  {
+   "nome": "banca_jornal",
+   "lado": "O",
+   "pecas": {
+    "0,0": 48,
+    "1,0": 49,
+    "0,1": 50,
+    "1,1": 51,
+    "0,2": 52,
+    "1,2": 53
+   }
+  }
+ ]
+}
