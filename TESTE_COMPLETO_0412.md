@@ -8,6 +8,8 @@ Ao terminar, clique em **Copiar resultado**, cole na conversa e **feche o jogo**
 ## Antes de começar
 - [ ] No menu **Mods**, só o `RSB Etapa 2 - Rio (Centro e Zona Sul)` ativo entre os mapas RSB (J3).
 - [ ] **Jogo novo** (save antigo não pega o mapa novo, D-34).
+- [ ] **Ligue o complemento do Cristo:** no Viewpoint, página **Addons**, ligue **"Real Sudeste Brasil - marcos de longe"** e aceite. Em 07/12 ele estava desligado; sem ele, o Cristo de longe e os fios do bondinho não aparecem direito.
+- [ ] Se o ZombieBuddy perguntar sobre o **Thicker Walls**, recuse neste teste (ele não engrossa as nossas paredes e a mistura atrapalha a conferência).
 - [ ] O **ZombieBuddy pergunta de novo** sobre o `RSB_Relevo.jar` (o arquivo mudou): aceite.
 - [ ] **Cuidado no modo debug:** não segure **Ctrl** enquanto aperta **A, S, D, V ou Z**. É um atalho de rede do próprio jogo que, sozinho (single player), derruba a partida para o menu (U49).
 - [ ] Jogo em **modo debug**, para o teleporte: botão direito no chão → menu **RSB Teleporte** → grupo **TESTE Completo 0412** (os nomes começam pelo número da parte).

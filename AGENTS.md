@@ -84,7 +84,7 @@ O agente principal da conversa é o arquiteto: só ele fala com o usuário, deci
 - Diga ao usuário, em português simples, o que mudou, o que ainda não foi conferido e o próximo passo. Se a próxima tarefa servir para o Qwen local, dê o comando exato.
 
 ## Decisões fixas
-- Versão do jogo (D-12): o mod sempre acompanha a versão mais recente do Project Zomboid. Hoje: Build 42.22. Quando sair versão nova, avise o usuário e verifique a compatibilidade (inclusive a do Viewpoint) antes de seguir.
+- Versão do jogo (D-12): o mod sempre acompanha a versão mais recente do Project Zomboid. Hoje: Build 42.23.0 (28/12/2026; compatibilidade conferida fora do jogo, com o Viewpoint 0.1.7.2). Quando sair versão nova, avise o usuário e verifique a compatibilidade (inclusive a do Viewpoint) antes de seguir.
 - Marcos com destaque (D-51, DECIDIDO em 03/12/2026): o marco e o que serve a ele (acesso, estacionamento, mirante) ganham o tamanho que precisam, acima da escala 1:15; se faltar espaço, sai o que é menos importante em volta. O que for feito para um marco é feito direito, como no jogo base.
 - Conferência automática e comando único (D-50, DECIDIDO em 29/11/2026): `RSB.bat gerar|conferir|instalar <mapa>`; problema corrigido vira regra do `scripts/conferir_mapa.py`.
 - Escopo: só o Sudeste (SP, RJ, MG, ES). Outras regiões estão fora do projeto.
