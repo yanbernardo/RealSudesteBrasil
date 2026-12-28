@@ -1741,5 +1741,89 @@
       }
     ],
     "origem": "Desenhado à mão (scripts/gerador/palito_br_tbx.py): palito de Copacabana 8 x 9, 1 apartamento de quarto e sala por andar, no lugar do prédio estreito do KnoxMap sem cama (U4/U37)"
+  },
+  "botequim_d": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/botequim_d_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/botequim_d_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/botequim_d_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/botequim_d_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/comercio_tbx.py): botequim de esquina 11 x 11, esquina à direita de quem olha da rua"
+  },
+  "botequim_e": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/botequim_e_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/botequim_e_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/botequim_e_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/botequim_e_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/comercio_tbx.py): botequim de esquina 11 x 11, esquina à esquerda de quem olha da rua"
+  },
+  "padaria": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/padaria_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/padaria_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/padaria_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/padaria_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/comercio_tbx.py): padaria de bairro 12 x 12"
+  },
+  "mercadinho": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/mercadinho_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/mercadinho_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/mercadinho_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/mercadinho_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhado à mão (scripts/gerador/comercio_tbx.py): mercadinho 11 x 12 com moradia em cima"
   }
 }
