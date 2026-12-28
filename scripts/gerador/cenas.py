@@ -78,7 +78,7 @@ TRECHO, TRECHO_BATIDA = 12, 18    # 2 ou 3 carros por zona (K31: curto = arrumad
 VAO, VAO_CADA = 3, 3              # vão para atravessar a pé: 3 tiles a cada 3 trechos
 LONGE_CRUZ = 3                    # tiles entre a fila e o cruzamento
 ALCANCE = 34                      # procura asfalto até 34 tiles de cada lado (pista + canteiro + outra pista)
-CANTEIRO_MAX = 8                  # canteiro entre as duas pistas
+CANTEIRO_MAX = 12                 # canteiro entre as duas pistas
 PISTA_MIN, PISTA_MAX = 5, 18      # largura de uma pista
 CARRO = (4.85, 1.7)               # maior carro comum do jogo (perua): extents x scale dos scripts
 PASSA_MIN = 1.9                   # folga no pior caso (carros tortos dos dois lados); um carro tem 1,7

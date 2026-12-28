@@ -29,6 +29,7 @@ import pathlib
 import random
 import re
 import sys
+import time
 
 import numpy as np
 import shapely
@@ -133,6 +134,23 @@ def tiles(g):
 
 def poligonos(g):
     return [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and not p.is_empty]
+
+
+def sem_buracos(g, minimo=0.0):
+    """Polígonos sem buraco: o desenho do KnoxMap leva só o contorno de fora, então a ilha do Fundão
+    virava mar e a cidade no meio do morro virava mata. Buraco de até `minimo` tiles² some (clareira);
+    por um maior passa um corte reto, até não sobrar nenhum."""
+    fila, out = [Polygon(p.exterior, [b for b in p.interiors if Polygon(b).area > minimo]) for p in poligonos(g)], []
+    while fila:
+        p = fila.pop()
+        if not p.interiors:
+            out.append(p)
+            continue
+        x = max(p.interiors, key=lambda b: Polygon(b).area).centroid.x
+        x0, y0, x1, y1 = p.bounds
+        for lado in (box(x0 - 1, y0 - 1, x, y1 + 1), box(x, y0 - 1, x1 + 1, y1 + 1)):
+            fila += [q for q in poligonos(p.intersection(lado)) if q.area > 1]
+    return out
 
 
 def linhas(g):
@@ -710,11 +728,14 @@ def moldar(l):
 
 def esqueleto(dados, kit, recorte, terra_urbana_ou_mata):
     vias = {}
+    prontas = set(kit.get("vias_prontas", []))      # avenidas que o kit já desenha em "vias_extras" (pista dupla)
     for t, g in ler_overpass(dados / kit["dados"] / "vias.json"):
         h = t.get("highway", "")
         if h not in CLASSES or g.geom_type != "LineString":
             continue
         nome = t.get("name") or t.get("ref") or ""
+        if nome in prontas:
+            continue
         vias.setdefault((CLASSES[h][0], h, nome), []).append(tiles(g))
     # Vias que não entram pela classe, mas levam a um marco (kit "vias_extras"; ex.: a
     # subida do Corcovado, D-28). O arquivo sai do extrato local (dados/extrair_pbf.py).
@@ -1280,6 +1301,32 @@ def linha_desvio(pr):
     return LineString([tuple(dv["de"])] + [tuple(p) for p in dv["pontos"]] + [tuple(dv["ate"])])
 
 
+def _vertices_do_desvio(ruas, tipos, n_av, dv, longe=14):
+    """O desvio foi escrito com os vértices que a avenida tem no Rio piloto. Noutro recorte (o município
+    inteiro) a mesma avenida sai cortada noutros pontos, ou com o nome da pista vizinha: aí a avenida que
+    passa a até `longe` tiles dos dois pontos ganha os vértices "de" e "ate" no lugar mais perto deles."""
+    de, ate = Point(dv["de"]), Point(dv["ate"])
+    if any(t[2] == dv["rua"] and min(math.dist(c, dv["de"]) for c in l.coords) < 1.5
+           and min(math.dist(c, dv["ate"]) for c in l.coords) < 1.5 for l, t in zip(ruas, tipos)):
+        return ruas
+    cand = [(max(l.distance(de), l.distance(ate)), i) for i, l in enumerate(ruas[:n_av])]
+    d, i = min(cand)
+    if d > longe:
+        print("desvio: nenhuma avenida perto dos dois pontos; mais perto a", round(d, 1), tipos[i], flush=True)
+        return ruas
+    l = ruas[i]
+    a, b = l.project(de), l.project(ate)
+    p, q = (dv["de"], dv["ate"]) if a < b else (dv["ate"], dv["de"])
+    a, b = min(a, b), max(a, b)
+    cs = [(l.project(Point(c)), c) for c in l.coords]
+    novo = [c for d_, c in cs if d_ < a - 1] + [tuple(p), tuple(q)] + [c for d_, c in cs if d_ > b + 1]
+    print("desvio:", tipos[i][2], "a", round(d, 1), "tiles ganha os vértices do desvio", flush=True)
+    ruas = list(ruas)
+    ruas[i] = LineString(novo)
+    tipos[i] = (tipos[i][0], tipos[i][1], dv["rua"])
+    return ruas
+
+
 def _desvio_marco(ruas, tipos, n_av, m, relatorio):
     """Usuário (04/12/2026): a praça quadrada com rua em volta ficou "muito quadrada"; a Candelária vai para
     o gramado entre a Av. Rio Branco, a Av. Nilo Peçanha e a avenida da beira da baía, e o espaço é ampliado
@@ -1290,6 +1337,7 @@ def _desvio_marco(ruas, tipos, n_av, m, relatorio):
     x0, y0, x1, y1 = pr["caixa"]
     caixa = box(x0, y0, x1, y1)
     desvio = linha_desvio(pr)
+    ruas = _vertices_do_desvio(ruas, tipos, n_av, dv)
     P = caixa.buffer(pr.get("folga_ruas", 6))     # 6: rua da grade a 4 tiles, paralela ao desvio, saía; quinas redondas: a ponta da Presidente Vargas (7,7 tiles da quina) fica
     novas_av, novas, cortadas = [], [], []
     feito = False
@@ -1418,6 +1466,7 @@ class Quarteirao:
                 perto |= shapely.contains_xy(corredor, xs + dx * passo, ys + dy * passo)
             self.F[k] = self.M & perto
         self.occ = np.zeros_like(self.M)
+        self._frentes = {}
 
     def retangulo(self, lado, r, c, frente, fundo, para_tras=False):
         """Lote com a frente no tile (r, c), virado para a rua do `lado`. A frente
@@ -1474,6 +1523,8 @@ class Quarteirao:
 
     def frentes(self, lado):
         """Tiles de frente para a rua do `lado`, na ordem em que os lotes se encaixam."""
+        if lado in self._frentes:           # a conta não muda (só `occ` muda) e era refeita milhares de vezes
+            return self._frentes[lado]
         rs, cs = np.nonzero(self.F[lado])
         if lado == "N":
             ordem = np.lexsort((cs, rs))
@@ -1483,7 +1534,8 @@ class Quarteirao:
             ordem = np.lexsort((rs, cs))
         else:
             ordem = np.lexsort((rs, -cs))
-        return [(int(rs[i]), int(cs[i])) for i in ordem]
+        self._frentes[lado] = [(int(rs[i]), int(cs[i])) for i in ordem]
+        return self._frentes[lado]
 
 
 def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=None, classe_de=None):
@@ -1608,7 +1660,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                         else:
                             ret = B.encaixe(lado, r, c, w, d)
                         if ret:
-                            B.ocupar(*ret, vao=VAO_COPIA if copia else 1)
+                            B.ocupar(*ret, vao=VAO_COPIA if copia else (kit.get("folga_igreja", 1) if tipo == "church" else 1))
                             lote = B.caixa(*ret)
                             if tipo == "fuel":
                                 registrar("shop", lote, {"name": "Posto"}, 1, "posto")
@@ -1805,7 +1857,8 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     lote = B.caixa(*ret)
                     # cópia: não colar no vizinho (K35); a favela é colada (vão de 1)
                     t_ = tags or {}
-                    B.ocupar(*ret, vao=2 if t_.get("rsb_copia") and not t_.get("rsb_favela") else 1)
+                    B.ocupar(*ret, vao=2 if t_.get("rsb_copia") and not t_.get("rsb_favela")
+                             else (kit.get("vao_favela", 1) if t_.get("rsb_favela") else 1))
                     if tipo in cota:
                         cota[tipo] -= 1
                     if tipo == "loja":
@@ -1859,6 +1912,128 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
     resumo["quarteiroes_sem_lote"] = sum(1 for n in por_q if n == 0)
     resumo["ocupacao"] = round(sum(g.area for _k, g, _t in out if g.geom_type == "Polygon") / livre.area, 3)
     return out, resumo
+
+
+# ---------------------------------------------------------------- traço do KnoxMap
+def tracado_knoxmap(mold, ruas, tipos, n_av, lotes_):
+    """Passa as ruas pelo roteador do KnoxMap (modo de ruas 2) ANTES de fechar os lotes. Sem isso ele
+    redesenhava as ruas depois, andando até ~20 tiles, e os prédios iam atrás: uns sobre os outros, na
+    água ou em cima de reserva, e perdiam a planta (28/12/2026, Zona Norte: 46 de 445). Com as ruas já
+    no traço dele, a 2ª passada (a da geração) quase não mexe em nada."""
+    from generator import sketch
+    from generator.octilinear import apply_road_graph
+    from generator.roadgraph.route import route
+    sketch.EXTRA_TAGS.update(("width", "name"))
+    feats = []
+    for i, ((kind, largura, nome), l) in enumerate(zip(tipos, ruas)):
+        feats.append(mold.feature(kind, l, {"width": str(largura), "name": f"rsb{i}"}))
+    feats += [mold.feature(k, g, None) for k, g, _t in lotes_ if g.geom_type == "Polygon" and k not in ("plaza", "park")]
+    fs = sketch.features({"type": "FeatureCollection", "features": feats})
+    graph = route(fs, mold.pj, "graph", None, log=lambda *a: None)
+    apply_road_graph(fs, graph, mold.pj)
+    novas = {}
+    for f in fs:
+        n = (f.tags or {}).get("name", "")
+        if n.startswith("rsb") and len(f.geometry) >= 2:
+            pts = [mold.pj.to_px(la, lo) for la, lo in f.geometry]
+            l = LineString([(round(x + mold.X0, 3), round(y + mold.Y0, 3)) for x, y in pts])
+            if l.length > 1:
+                novas[int(n[3:])] = l
+    # Rodovia de pista dupla: o kit já a desenha no traço do jogo (eixos e 45 graus). Fica parada, senão as
+    # duas pistas, roteadas uma sem saber da outra, se juntavam a cada rodada; as ruas é que encostam nela.
+    fixas = {i: l for i, l in enumerate(ruas) if tipos[i][0] == "motorway"}
+    novas.update(fixas)
+    for i, l in list(novas.items()):
+        if i in fixas or not fixas:
+            continue
+        for ponta in (0, -1):
+            m = next((f for f in fixas.values() if f.distance(Point(ruas[i].coords[ponta])) < 0.01), None)
+            if m is None:
+                continue
+            l = novas[i]
+            perto = m.intersection(l)
+            d_ponta = 0.0 if ponta == 0 else l.length
+            corte = [d for g in getattr(perto, "geoms", [perto]) if not g.is_empty
+                     for d in [l.project(g.representative_point())] if abs(d - d_ponta) < 20]
+            if corte and l.length > 40:         # passou da rodovia: volta até ela
+                d = corte[0]
+                l = shapely.ops.substring(l, d, l.length) if ponta == 0 else shapely.ops.substring(l, 0, d)
+            cs = list(l.coords)
+            q = m.interpolate(m.project(Point(cs[ponta])))
+            q = (round(q.x, 3), round(q.y, 3))
+            if math.dist(q, cs[ponta]) > 0.01:  # não chega: estica até ela
+                cs = [q] + cs if ponta == 0 else cs + [q]
+            novas[i] = LineString(cs)
+    moveu = [novas[i].hausdorff_distance(l) for i, l in enumerate(ruas) if i in novas]
+    ficam = [i for i in range(len(ruas)) if i in novas]
+    out = com_cruzamentos([novas[i] for i in ficam])
+    return out, [tipos[i] for i in ficam], sum(1 for i in ficam if i < n_av), {
+        "ruas": len(ruas), "sairam": len(ruas) - len(ficam), "mediana": round(float(np.median(moveu)), 1),
+        "pior_decimo": round(float(np.quantile(moveu, 0.9)), 1), "maximo": round(max(moveu), 1)}
+
+
+# ---------------------------------------------------------------- kit
+def carregar_kit(caminho):
+    """Lê o kit da cidade. Um kit pode herdar de outro (Rio completo, 28/12/2026):
+    `"herda": "rio_piloto.json"` (na mesma pasta) traz tudo do outro; chave comum troca a
+    do outro; chave com "+" na frente (ex.: "+praias") acrescenta à do outro (lista: põe no
+    fim; dicionário: junta item a item, listas de dentro também no fim). Assim a Zona Sul
+    fica escrita num lugar só."""
+    kit = json.loads(pathlib.Path(caminho).read_text(encoding="utf-8"))
+    if "herda" not in kit:
+        return kit
+    out = carregar_kit(pathlib.Path(caminho).parent / kit["herda"])
+    for k, v in kit.items():
+        if not k.startswith("+"):
+            out[k] = v
+            continue
+        k = k[1:]
+        if isinstance(v, list):
+            out[k] = list(out.get(k, [])) + v
+        else:
+            d = dict(out.get(k, {}))
+            for k2, v2 in v.items():
+                d[k2] = list(d[k2]) + v2 if isinstance(v2, list) and isinstance(d.get(k2), list) else v2
+            out[k] = d
+    if out.get("recortes"):         # o pedaço em uso também em "recorte", para quem só lê essa chave
+        out["recorte"] = out["recortes"][out["recorte_em_uso"]]
+    return out
+
+
+def so_no_recorte(kit, recorte, mold):
+    """Kit com vários recortes (`"recortes"`: nome -> polígono; `"recorte_em_uso"`): tira o que é
+    dos outros pedaços da cidade (marcos, praias, picos, vias desenhadas), que o resto do
+    gerador e o pipeline tentariam pôr num lugar fora do mapa."""
+    caixa = mold.caixa()
+    perto = recorte.buffer(40)
+
+    def pt(lo, la):
+        return Point(tiles(Point(lo, la)).coords[0])
+
+    def dentro(g):
+        return caixa.contains(g) and perto.contains(g)
+    antes = {k: len(kit.get(k) or []) for k in ("marcos", "predios_marco", "praias", "morros_visuais", "vias_extras")}
+    kit["marcos"] = [m for m in kit.get("marcos", []) if dentro(Point(m["centro_tiles"]))]
+    kit["predios_marco"] = [m for m in kit.get("predios_marco", []) if dentro(pt(m["lon"], m["lat"]))]
+    kit["praias"] = [p for p in kit.get("praias", []) if dentro(pt(*p["de"])) and dentro(pt(*p["ate"]))]
+    kit["morros_visuais"] = [m for m in kit.get("morros_visuais", []) if dentro(box(*m["caixa"]))]
+    if kit.get("relevo"):
+        kit["relevo"] = {**kit["relevo"], "picos": [p for p in kit["relevo"].get("picos", []) if dentro(pt(p["lon"], p["lat"]))]}
+    kit["reservas"] = [r for r in kit.get("reservas", []) if recorte.distance(Point(r["centro_tiles"])) < r["raio"]]
+    nomes = {m["nome"] for m in kit["marcos"]}
+    vias = []
+    for ve in kit.get("vias_extras", []):
+        if ve.get("ate_marco"):
+            if ve["ate_marco"] in nomes:
+                vias.append(ve)
+        elif ve.get("pontos"):          # avenida desenhada: só o pedaço que passa neste recorte
+            for l in linhas(LineString(ve["pontos"]).intersection(recorte.buffer(4))):
+                if l.length >= TRECHO_MIN:
+                    vias.append({**ve, "pontos": [list(c) for c in l.coords]})
+        else:
+            vias.append(ve)
+    kit["vias_extras"] = vias
+    print("recorte em uso:", kit.get("recorte_em_uso"), {k: f"{len(kit[k])} de {n}" for k, n in antes.items()}, flush=True)
 
 
 # ---------------------------------------------------------------- figura
@@ -1928,7 +2103,15 @@ def main() -> int:
     png.parent.mkdir(parents=True, exist_ok=True)   # K43: `saida/` fica fora do Git
     semente = int(sys.argv[6]) if len(sys.argv) > 6 else 1
     rnd = random.Random(semente)
-    kit = json.loads(kit_path.read_text(encoding="utf-8"))
+    t_ini = time.time()
+
+    def passo(nome):
+        """Tempo de cada parte, para a cidade grande (vai para o stderr: o resumo é a última linha do stdout)."""
+        print(f"  [{time.time() - t_ini:6.1f}s] {nome}", file=sys.stderr, flush=True)
+    kit = carregar_kit(kit_path)
+    if kit.get("recortes"):
+        recorte = tiles(Polygon(kit["recorte"]))
+        so_no_recorte(kit, recorte, Moldura(knox, *recorte.bounds))
     # Marcos com plataforma (Etapa 2.4; ex.: mirante do Cristo): a área vira reserva
     # D-49 (sem lote nem rua da grade) e a plataforma é carimbada depois de compilar
     # (scripts/gerador/marcos.py).
@@ -1950,6 +2133,9 @@ def main() -> int:
     faixas_mar = unary_union([p["faixa_mar"] for p in praias_]) if praias_ else Polygon()
     mar, terra = mar.difference(faixas_mar), terra.union(faixas_mar)       # o mar recua na praia
     areas = areas_osm(dados, kit, terra)
+    if kit.get("recortes"):     # praça, praia e campo da cidade vizinha não entram; nada encostado na moldura
+        perto_rec = recorte.buffer(20).intersection(mold.caixa().buffer(-4))
+        areas = {k: g.intersection(perto_rec) for k, g in areas.items()}
 
     urb = []
     for a, g in ler_shapefile_zip(dados / "ibge/areas_urbanizadas/AreasUrbanizadas2019_Brasil.zip",
@@ -1981,6 +2167,7 @@ def main() -> int:
             cidade = box(x0 - 7, y0 - 7, x1 + 7, y1 + 7) if m["praca"].get("desvio") else aterro
             mar, terra, urbano = mar.difference(aterro), terra.union(aterro), urbano.union(cidade)
 
+    passo("chão e áreas prontos")
     aceitas, info, moldadas = esqueleto(dados, kit, recorte, terra)
     # Areia também do lado da terra, da costa até a avenida da orla (o resto
     # depois da avenida é cidade). A avenida e a calçada dela são desenhadas por cima.
@@ -1995,7 +2182,8 @@ def main() -> int:
     quadras = [qd for p in praias_ for qd in quadras_de_praia(p, zonas_praia)]
     # D-49: marcos reservados (a areia da praia continua areia)
     reservas = [(n, t, g.difference(praia).difference(areas.get("sand", Polygon())))
-                for n, t, g in reservas_marcos(dados, kit, terra)]
+                for n, t, g in reservas_marcos(dados, kit, terra.intersection(recorte.buffer(20))
+                                               if kit.get("recortes") else terra)]
     nao_construir = unary_union([areas.get(k, Polygon()) for k in ("sand", "park", "cemetery", "pitch")]
                                 + [praia] + [g.buffer(2) for _n, _t, g in reservas])
     # ^ folga de 2 tiles: o lote encostava na borda da reserva e a parede caía no último
@@ -2025,9 +2213,12 @@ def main() -> int:
                     a2.append(q)
                     i2.append(inf)
         aceitas, info = a2, i2
+    passo("esqueleto pronto")
     infill, gx, gy = preenchimento(area_urb, aceitas, sem_familia)
+    passo("grade pronta")
     miolo = ruas_no_miolo(area_urb.difference(lagoas), aceitas + infill, len(aceitas), orlas=orla_regs)
     infill += miolo
+    passo("miolo pronto")
     aceitas = ligar_tocos(aceitas, infill, terra)
     relatorio_ilhas = []
     morros = morros_proibidos(kit)
@@ -2044,6 +2235,7 @@ def main() -> int:
         return n if d < 20 else ""
     ruas, tipos = sem_sobrepor(aceitas + infill,
                                info + [("residential", 6, nome_na_orla(l)) for l in infill])
+    passo("ilhas ligadas")
     ruas = com_cruzamentos(ruas)
     ruas, tipos, n_av, tocos = aparar_tocos(ruas, tipos, len(aceitas), recorte)
     for _ in range(3):      # cortar um toco pode deixar outro solto (o cruzamento sumiu junto)
@@ -2078,23 +2270,29 @@ def main() -> int:
     if rel_praca:
         print("praças de marcos:", rel_praca, flush=True)
     # conferência (fora do Git): cada rua com tipo, nome e coordenadas em tiles
-    (png.parent / "ruas_debug.json").write_text(json.dumps(
-        {"esqueleto": [{"nome": nm, "tipo": k, "coords": [[round(x, 1), round(y, 1)] for x, y in l.coords]}
-                       for l, (k, _w, nm) in zip(aceitas, info)],
-         "final": [{"i": i, "tipo": t[0], "nome": t[2], "avenida": i < n_av,
-                    "coords": [[round(x, 1), round(y, 1)] for x, y in l.coords]}
-                   for i, (l, t) in enumerate(zip(ruas, tipos))]}, ensure_ascii=False), encoding="utf-8")
+    def gravar_debug(ruas, tipos, n_av):
+        (png.parent / "ruas_debug.json").write_text(json.dumps(
+            {"esqueleto": [{"nome": nm, "tipo": k, "coords": [[round(x, 1), round(y, 1)] for x, y in l.coords]}
+                           for l, (k, _w, nm) in zip(aceitas, info)],
+             "final": [{"i": i, "tipo": t[0], "nome": t[2], "avenida": i < n_av,
+                        "coords": [[round(x, 1), round(y, 1)] for x, y in l.coords]}
+                       for i, (l, t) in enumerate(zip(ruas, tipos))]}, ensure_ascii=False), encoding="utf-8")
+    gravar_debug(ruas, tipos, n_av)
 
-    corredor = unary_union([l.buffer(FAIXA_AVENIDA if i < n_av else RECUO - 0.5)
-                            for i, l in enumerate(ruas)])
-    # praça de marco: a ponta de uma avenida cortada na rua em volta não come o terreno do prédio
-    for m in kit.get("predios_marco", []):
-        if m.get("praca"):
-            corredor = corredor.difference(box(*m["praca"]["caixa"]))
-    livre = urbano.difference(nao_construir).difference(corredor).difference(lagoas)
-    # U48: nenhum lote encostado na água sem nada no meio (no Arpoador, posto e prédio
-    # saíam na beira do mar); fica uma faixa de chão livre de BORDA_AGUA tiles
-    livre = livre.difference(unary_union([mar, lagoas]).buffer(BORDA_AGUA))
+    passo("ruas prontas")
+    def terreno_livre(ruas, n_av):
+        corredor = unary_union([l.buffer(FAIXA_AVENIDA if i < n_av else RECUO - 0.5)
+                                for i, l in enumerate(ruas)])
+        # praça de marco: a ponta de uma avenida cortada na rua em volta não come o terreno do prédio
+        for m in kit.get("predios_marco", []):
+            if m.get("praca"):
+                corredor = corredor.difference(box(*m["praca"]["caixa"]))
+        livre = urbano.difference(nao_construir).difference(corredor).difference(lagoas)
+        # U48: nenhum lote encostado na água sem nada no meio (no Arpoador, posto e prédio
+        # saíam na beira do mar); fica uma faixa de chão livre de BORDA_AGUA tiles
+        livre = livre.difference(unary_union([mar, lagoas]).buffer(BORDA_AGUA))
+        return corredor, livre
+    corredor, livre = terreno_livre(ruas, n_av)
 
     nomes = {}
     for t, g in ler_overpass(dados / "osm_rj/lugares.json"):
@@ -2104,13 +2302,29 @@ def main() -> int:
     arv_b = STRtree(list(nomes.values()))
     nomes_l = list(nomes)
 
+    # Bairro pelo contorno oficial (kit "bairros_contorno": arquivo da pasta de dados, feito pelo
+    # extrair_cidade_pbf.py); fora de todos os contornos, o mais perto. Sem isso, o ponto do OSM mais perto.
+    contornos, nomes_c = [], []
+    if kit.get("bairros_contorno"):
+        for t, g in ler_overpass(dados / kit["dados"] / kit["bairros_contorno"]):
+            if t.get("name") and g.geom_type in ("Polygon", "MultiPolygon") and g.intersects(recorte_ll):
+                contornos.append(tiles(g))
+                nomes_c.append(t["name"])
+    arv_c = STRtree(contornos) if contornos else None
+
+    def nome_bairro(p):
+        if arv_c is None:
+            return nomes_l[int(arv_b.nearest(p))]
+        dentro = arv_c.query(p, predicate="within")
+        return nomes_c[int(dentro[0]) if len(dentro) else int(arv_c.nearest(p))]
+
     # favelas (pedido do usuário, 04/12/2026): área em volta do ponto real vira bairro "favela"
     favelas = [Point(f["centro_tiles"]).buffer(f["raio"]) for f in kit.get("favelas", [])]
 
     def bairro_de(p):
         if any(f.contains(p) for f in favelas):
             return "favela"
-        return tipo_de_nome.get(nomes_l[int(arv_b.nearest(p))], "misto")
+        return tipo_de_nome.get(nome_bairro(p), "misto")
 
     classe_de_nome = {n: cl for cl, ns in (kit.get("classes") or {}).items() for n in ns}
 
@@ -2118,12 +2332,24 @@ def main() -> int:
         """Classe do bairro (alta, media, baixa) pelo nome do OSM mais perto; favela = baixa."""
         if any(f.contains(p) for f in favelas):
             return "baixa"
-        return classe_de_nome.get(nomes_l[int(arv_b.nearest(p))], "media")
+        return classe_de_nome.get(nome_bairro(p), "media")
 
     lojas, especiais = pontos_reais(dados, kit, recorte_ll)
+    passo("terreno livre pronto")
+    # Ruas no traço que o KnoxMap vai desenhar (kit "ruas_knoxmap" = quantas rodadas): um ensaio dos
+    # lotes, o roteador dele, e os lotes de novo em volta das ruas já no lugar final.
+    for _volta in range(int(kit.get("ruas_knoxmap", 0))):
+        ensaio, _r = lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, random.Random(semente),
+                           orla=faixa_orla, classe_de=classe_de)
+        ruas, tipos, n_av, moveu = tracado_knoxmap(mold, ruas, tipos, n_av, ensaio)
+        print("ruas no traço do KnoxMap (tiles que andaram):", moveu, flush=True)
+        corredor, livre = terreno_livre(ruas, n_av)
+        passo("ruas no traço do KnoxMap")
+        gravar_debug(ruas, tipos, n_av)
     lotes_, resumo = lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=faixa_orla,
                           classe_de=classe_de)
 
+    passo("lotes prontos")
     # Favelas no morro (04/12/2026): quase não há rua no OSM dentro delas, então quase não há
     # quarteirão. Dentro do círculo de cada favela, na terra livre (fora de rua, reserva, água e
     # lote já posto; a mata do morro entra), quadras de favela (favela_tbx.py) lado a lado, com 1
@@ -2133,50 +2359,76 @@ def main() -> int:
         area_f = (unary_union(favelas).intersection(terra).intersection(recorte)
                   .difference(corredor.buffer(1)).difference(nao_construir)
                   .difference(unary_union([mar, lagoas]).buffer(BORDA_AGUA)).difference(ocupado))
-        shapely.prepare(area_f)
         postos = []
-        sorte = random.Random(f"favela_morro:{kit.get('nome', '')}")
         n_fav = 0
-        x0f, y0f, x1f, y1f = (int(v) for v in area_f.bounds) if not area_f.is_empty else (0, 0, -1, -1)
-        for y in range(y0f, y1f + 1):
-            for x in range(x0f, x1f + 1):
-                for fw, fh in ((12, 12), (10, 10), (8, 10), (6, 8)):
-                    lado = sorte.choice("SENW")
-                    w_, h_ = (fw, fh) if lado in "SN" else (fh, fw)
-                    b_ = box(x, y, x + w_, y + h_)
-                    if not area_f.contains(b_) or any(b_.intersects(q) for q in postos):
+        # No município inteiro a caixa que junta todas as favelas tem milhões de quadrados: com
+        # "favelas_separadas" cada morro (pedaço da área) é varrido sozinho, com sorteio próprio.
+        if kit.get("favelas_separadas"):
+            partes_f = [(p, f"favela_morro:{round(p.centroid.x / 4)}:{round(p.centroid.y / 4)}")
+                        for p in poligonos(area_f) if p.area >= 48]
+        else:
+            partes_f = [(area_f, f"favela_morro:{kit.get('nome', '')}")]
+        for parte, semente_f in partes_f:
+            shapely.prepare(parte)
+            sorte = random.Random(semente_f)
+            aqui = []
+            x0f, y0f, x1f, y1f = (int(v) for v in parte.bounds) if not parte.is_empty else (0, 0, -1, -1)
+            chao_f = None
+            if kit.get("favelas_separadas"):     # quadrado fora do morro nem tenta (o piloto tenta, para o sorteio não mudar)
+                xs_f, ys_f = np.meshgrid(np.arange(x0f, x1f + 1) + 0.5, np.arange(y0f, y1f + 1) + 0.5)
+                chao_f = shapely.contains_xy(parte, xs_f, ys_f)
+            for y in range(y0f, y1f + 1):
+                for x in range(x0f, x1f + 1):
+                    if chao_f is not None and not chao_f[y - y0f, x - x0f]:
                         continue
-                    postos.append(b_.buffer(1, join_style=2))
-                    lotes_.append(("house", b_, {"rsb_copia": f"favela_{fw}x{fh}_{sorte.randrange(6)}",
-                                                 "rsb_frente": lado, "rsb_favela": "1", "building:levels": "1"}))
-                    n_fav += 1
-                    break
+                    for fw, fh in ((12, 12), (10, 10), (8, 10), (6, 8)):
+                        lado = sorte.choice("SENW")
+                        w_, h_ = (fw, fh) if lado in "SN" else (fh, fw)
+                        b_ = box(x, y, x + w_, y + h_)
+                        if not parte.contains(b_) or any(b_.intersects(q) for q in aqui):
+                            continue
+                        aqui.append(b_.buffer(kit.get("vao_favela", 1), join_style=2))
+                        lotes_.append(("house", b_, {"rsb_copia": f"favela_{fw}x{fh}_{sorte.randrange(6)}",
+                                                     "rsb_frente": lado, "rsb_favela": "1", "building:levels": "1"}))
+                        n_fav += 1
+                        break
+            postos += aqui
         if postos:
             mata = mata.difference(unary_union(postos).buffer(1))
         resumo["favelas_morro"] = n_fav
         print("quadras de favela no morro:", n_fav, flush=True)
 
+    passo("favelas prontas")
     feats = []
-    for p in poligonos(mar.simplify(0.5)):
+
+    def pecas(g, minimo=0.0):       # cidade grande: com ilhas e morros no meio (o piloto não tem, fica igual)
+        if not kit.get("recortes"):
+            return poligonos(g)
+        # abre os gargalos de menos de 1 tile: na volta da projeção eles se cruzavam e o contorno ficava inválido
+        return [q for p in sem_buracos(g, minimo)
+                for q in poligonos(p.buffer(-0.4, join_style="mitre").buffer(0.4, join_style="mitre").simplify(0.2))]
+    for p in pecas(mar.simplify(0.5)):
         feats.append(mold.feature("water", p))
-    for p in poligonos(lagoas.simplify(0.5)):
+    for p in pecas(lagoas.simplify(0.5)):
         feats.append(mold.feature("water", p))
-    for p in poligonos(mata.simplify(1.0)):
+    for p in pecas(mata.simplify(1.0), 1500):
         if p.area > 50:
             feats.append(mold.feature("forest", p))
     for k in ("sand", "park", "cemetery", "pitch", "scrub"):
-        for p in poligonos(areas.get(k, Polygon()).simplify(0.5)):
+        for p in pecas(areas.get(k, Polygon()).simplify(0.5)):
             feats.append(mold.feature(k, p))
     for nome, tipo, g in reservas:          # D-49: o marco ainda não existe; fica o parque/rocha
-        for p in poligonos(g.simplify(0.5)):
+        if tipo == "nada":                  # só não construir (ex.: floresta, que já é mata com clareiras)
+            continue
+        for p in pecas(g.simplify(0.5)):
             if p.area > 20:
                 feats.append(mold.feature(tipo, p, {"name": nome}))
     # (Etapa 2.4: o estacionamento do marco é desenhado pelo marcos.py depois de compilar; o do
     # KnoxMap saía pequeno e com os batentes na boca da vaga)
-    for p in poligonos(praia.simplify(0.5)):
+    for p in pecas(praia.simplify(0.5)):
         if p.area > 20:
             feats.append(mold.feature("sand", p))
-    for p in poligonos(urbano.difference(praia).simplify(1.0)):
+    for p in pecas(urbano.difference(praia).simplify(1.0)):
         if p.area > 400:
             feats.append(mold.feature("houses_land", p))
     for (kind, largura, nome), l in zip(tipos, ruas):
@@ -2263,6 +2515,11 @@ def main() -> int:
         "quadrasPraia": [{k: (v if k == "tipo" else v - (mold.X0 if k in ("x", "x0", "x1", "rx0", "rx1") else mold.Y0))
                           for k, v in rede.items()} for _r, rede in quadras],
     }
+    # Etapa 2.5 (28/12/2026): engarrafamentos (scripts/gerador/cenas.py); só as avenidas que este mapa tem
+    if kit.get("cenas"):
+        no_mapa = {t[2] for t in tipos if t[2]}
+        cfg["cenas"] = [c for c in kit["cenas"] if not c.get("avenida") or c["avenida"] in no_mapa]
+        cfg["tetoZumbis"] = int(kit.get("teto_zumbis", 7))
     saida.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
     figura(png, mold, [("mar", mar), ("forest", mata), ("urbano", urbano)]
            + [(k, v) for k, v in areas.items() if k in ("sand", "park", "cemetery", "pitch", "scrub")]
