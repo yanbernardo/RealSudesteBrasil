@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -46,6 +47,7 @@ TORRES = [(0, 38, 7, 6), (19, 38, 7, 6)]      # x, y, largura, fundo
 PAREDES = "rsb_paredes_candelaria_01"
 PISOS = "rsb_pisos_candelaria_01"
 CUPULA = "rsb_cupula_candelaria_01"
+MOLDURAS = "rsb_molduras_candelaria_01"      # moldura em relevo das janelas, só no Viewpoint (candelaria_molduras.py)
 IG = "location_community_church_small_01"
 
 
@@ -403,7 +405,22 @@ def montar(pecas_cupula: list[dict] | None = None, frente: str = "S") -> Predio:
             x, y, nivel = cx + d["i"], cy + d["j"], NIVEL_CUPULA + d["k"]
             if 0 <= x <= base.w and 0 <= y <= base.h:
                 base.pintar(nivel, x, y, f"{CUPULA}_{d['n']:03d}", "Furniture")
+    molduras(base)
     return base
+
+
+def molduras(base: Predio) -> int:
+    """Peça de moldura no quadrado de cada janela (borda oeste = peça 0, norte = peça 1), em camadas
+    próprias, para uma quina com duas janelas ter as duas. A janela continua sendo a do jogo."""
+    n = 0
+    for nivel, nv in enumerate(base.niveis):
+        for tipo, attrs in nv["obj"]:
+            if tipo != "window":
+                continue
+            x, y, d = re.search(r' x="(\d+)" y="(\d+)" dir="(\w)"', attrs).groups()
+            base.pintar(nivel, int(x), int(y), f"{MOLDURAS}_{'WN'.index(d):03d}", "Furniture2" if d == "W" else "Furniture3")
+            n += 1
+    return n
 
 
 def planta(frente: str = "S") -> dict:

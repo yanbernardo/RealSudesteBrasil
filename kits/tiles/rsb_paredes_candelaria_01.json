@@ -380,6 +380,10 @@
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
     [
+     "WallOverlay",
+     ""
+    ],
+    [
      "attachedW",
      ""
     ]
@@ -390,6 +394,10 @@
    "nome": "candelaria_embasamento WallN",
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
+    [
+     "WallOverlay",
+     ""
+    ],
     [
      "attachedN",
      ""
@@ -402,6 +410,10 @@
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
     [
+     "WallOverlay",
+     ""
+    ],
+    [
      "attachedN",
      ""
     ]
@@ -413,15 +425,11 @@
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
     [
-     "WallSE",
+     "WallOverlay",
      ""
     ],
     [
      "attachedSE",
-     ""
-    ],
-    [
-     "wall",
      ""
     ]
    ]
@@ -492,6 +500,10 @@
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
     [
+     "WallOverlay",
+     ""
+    ],
+    [
      "attachedW",
      ""
     ]
@@ -502,6 +514,10 @@
    "nome": "candelaria_embasamento WindowN",
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
+    [
+     "WallOverlay",
+     ""
+    ],
     [
      "attachedN",
      ""
@@ -514,6 +530,10 @@
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
     [
+     "WallOverlay",
+     ""
+    ],
+    [
      "attachedW",
      ""
     ]
@@ -524,6 +544,10 @@
    "nome": "candelaria_embasamento DoorWallN",
    "descricao": "Candelária: embasamento de pedra (acabamento do térreo)",
    "props": [
+    [
+     "WallOverlay",
+     ""
+    ],
     [
      "attachedN",
      ""

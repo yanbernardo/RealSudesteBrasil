@@ -122,9 +122,12 @@ ESTILOS = [("candelaria_cantaria", "Candelária: cantaria de pedra clara (fachad
            ("candelaria_embasamento", "Candelária: embasamento de pedra (acabamento do térreo)", "Stone",
             lambda: cantaria(embasamento=True, cornija=False), "trim")]
 ALTURA_TRIM = 0.72 * PX_M + 1          # px: até o chanfro do embasamento
-PROPS_TRIM = {"WallW": [["attachedW", ""]], "WallN": [["attachedN", ""]], "WallNW": [["attachedN", ""]],
-              "WallSE": [["WallSE", ""], ["attachedSE", ""], ["wall", ""]], "WindowW": [["attachedW", ""]],
-              "WindowN": [["attachedN", ""]], "DoorWallW": [["attachedW", ""]], "DoorWallN": [["attachedN", ""]]}
+# WallOverlay: o jogo gruda o acabamento na parede; sem ele o Viewpoint não o desenha (acabamento_sem_3d)
+PROPS_TRIM = {"WallW": [["WallOverlay", ""], ["attachedW", ""]], "WallN": [["WallOverlay", ""], ["attachedN", ""]],
+              "WallNW": [["WallOverlay", ""], ["attachedN", ""]],
+              "WallSE": [["WallOverlay", ""], ["attachedSE", ""]], "WindowW": [["WallOverlay", ""], ["attachedW", ""]],
+              "WindowN": [["WallOverlay", ""], ["attachedN", ""]], "DoorWallW": [["WallOverlay", ""], ["attachedW", ""]],
+              "DoorWallN": [["WallOverlay", ""], ["attachedN", ""]]}
 
 
 def _so_embaixo(peca: Image.Image, face: str) -> Image.Image:

@@ -1,0 +1,22 @@
+{
+ "folha": "rsb_molduras_candelaria_01",
+ "tipo": "objeto",
+ "estilo": "pz_v1",
+ "marco": "rsb_moldura_candelaria",
+ "longe": false,
+ "pecas": [
+  {
+   "peca": "rsb_molduras_candelaria_01_0",
+   "nome": "rsb_moldura_candelaria_0",
+   "props": [],
+   "descricao": "Candelária: moldura em relevo da janela oeste (só no Viewpoint)"
+  },
+  {
+   "peca": "rsb_molduras_candelaria_01_1",
+   "nome": "rsb_moldura_candelaria_1",
+   "props": [],
+   "descricao": "Candelária: moldura em relevo da janela norte (só no Viewpoint)"
+  }
+ ],
+ "moveis": []
+}
