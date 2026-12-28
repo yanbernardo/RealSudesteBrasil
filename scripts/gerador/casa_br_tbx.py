@@ -41,7 +41,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from tbx_mao import Predio, pecas_telhado30  # noqa: E402
-from predio_br_tbx import DE_PAREDE, DECOR, EM_CIMA, FRENTES, JOGO, TAPETES, Girado, pecas8  # noqa: E402
+from predio_br_tbx import DE_PAREDE, DECOR, EM_CIMA, FRENTES, JOGO, PENDURADOS, TAPETES, Girado, pecas8  # noqa: E402
 
 W, H = 8, 10
 PAREDES = "rsb_paredes_casa_01"
@@ -143,7 +143,8 @@ _SIMETRICO = {"E": "W", "W": "E", "S": "N", "N": "S"}
 def _moveis(p) -> dict:
     """Móveis do jogo, do Kit Brasil e os enfeites (tapete, abajur, TV no rack...; predio_br_tbx)."""
     M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO, **DECOR}.items()}
-    M.update({n: p.movel(n, o, "WallFurniture") for n, o in {**DE_PAREDE, **EM_CIMA}.items()})
+    M.update({n: p.movel(n, o, "WallFurniture") for n, o in {**DE_PAREDE, **PENDURADOS}.items()})
+    M.update({n: p.movel(n, o) for n, o in EM_CIMA.items()})          # depois do móvel de baixo (K96)
     M.update({n: p.movel(n, o, "FloorFurniture") for n, o in TAPETES.items()})
     return M
 
@@ -367,7 +368,7 @@ def _terrea(p, sala, m, porta, moldura, janela, janela_quarto, piso_quarto, cera
     m("poltrona", 0, 5, "W")
     m("quadro", 0, 3, "W")
     m("relogio", 1, 3, "N")
-    m("interruptor", 2, 5, "S")
+    m("interruptor", 2, 3, "N")
     # cozinha: fogão com botijão do lado, pia, bancada com cafeteira, geladeira; meio livre
     m("botijao", 4, 3, "N")                       # no canto, do lado do fogão (nunca na frente)
     m("fogao", 5, 3, "N")
@@ -376,7 +377,7 @@ def _terrea(p, sala, m, porta, moldura, janela, janela_quarto, piso_quarto, cera
     m("bancada", 4, 4, "W")
     m("cafeteira", 4, 4, "W")
     m("geladeira", 6, 5, "E")
-    m("interruptor", 4, 5, "S")
+    m("interruptor", 4, 3, "W")
     # área de serviço: tanque de cimento (com água) e máquina de lavar
     m("tanque", 7, 3, "N")
     m("maquina_lavar", 7, 5, "S")
@@ -580,7 +581,7 @@ def montar_casinha(variante: str, frente: str = "S") -> Predio:
     m("rack", 3, 4, "E")
     m("tv_rack", 3, 4, "E")
     m("quadro", 0, 5, "W")
-    m("interruptor", 1, 5, "S")
+    m("interruptor", 0, 3, "N")
     # cozinha: geladeira e bancada na parede da sala; botijão no canto, do lado do fogão (K81);
     # pia embaixo da janela; o meio (5, 4) livre liga as três portas
     m("geladeira", 4, 3, "W")
@@ -590,7 +591,7 @@ def montar_casinha(variante: str, frente: str = "S") -> Predio:
     m("fogao", 6, 4, "E")
     m("pia_cozinha", 6, 5, "E")
     m("armario_alto", 6, 5, "E")
-    m("interruptor", 4, 5, "S")
+    m("interruptor", 6, 3, "E")
     if v["grade"]:
         gN, gW = v["grade"]
         for x, y, d in frente_janelas:

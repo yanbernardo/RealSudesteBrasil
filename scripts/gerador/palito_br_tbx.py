@@ -104,7 +104,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
                 p.janela(0, x, H, "N", janela)
             m(0, "mesa_porteiro", 4, 7, "S")                      # balcão de frente para a entrada
             m(0, "cadeira_escritorio", 4, 6, "N")
-            m(0, "telefone", 5, 7, "S")                           # interfone/telefone em cima do balcão
+            m(0, "telefone", p.primeiro((4, 7), (5, 7)), 7, "S")                           # interfone/telefone em cima do balcão
             m(0, "sofa", 7, 6, "E")                               # sofá de espera, encostado na parede leste
             m(0, "planta", 3, 8, "S")
             m(0, "planta", 7, 8, "S")

@@ -40,7 +40,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from tbx_mao import Predio  # noqa: E402
-from predio_br_tbx import DE_PAREDE, DECOR, EM_CIMA, FRENTES, JOGO, SEM_GIRO_SOME, TAPETES, pecas8  # noqa: E402
+from predio_br_tbx import DE_PAREDE, DECOR, EM_CIMA, FRENTES, JOGO, PENDURADOS, SEM_GIRO_SOME, TAPETES, pecas8  # noqa: E402
 from casa_br_tbx import CATALOGO, KIT, Casa  # noqa: E402
 
 BOT = "rsb_botequim_01"
@@ -154,7 +154,7 @@ class Loja(Casa):
         super().__init__(base, k, w, h, espelho)
         self.base = base
         self.M = {n: base.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO, **DECOR, **LOJA}.items()}
-        self.M.update({n: base.movel(n, o, "WallFurniture") for n, o in {**DE_PAREDE, **LOJA_PAREDE}.items()})
+        self.M.update({n: base.movel(n, o, "WallFurniture") for n, o in {**DE_PAREDE, **PENDURADOS, **LOJA_PAREDE}.items()})
         self.M.update({n: base.movel(n, o) for n, o in {**EM_CIMA, **LOJA_EM_CIMA}.items()})
         self.M.update({n: base.movel(n, o, "FloorFurniture") for n, o in TAPETES.items()})
         E = base.entrada

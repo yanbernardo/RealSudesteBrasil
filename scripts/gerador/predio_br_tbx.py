@@ -71,7 +71,8 @@ JOGO = {   # orient = lado das COSTAS (peças do catálogo do KnoxMap, knoxbuild
     "tanque": {"N": {"0,0": "rsb_objetos_casa_01_0"}, "W": {"0,0": "rsb_objetos_casa_01_1"},
                "S": {"0,0": "rsb_objetos_casa_01_2"}, "E": {"0,0": "rsb_objetos_casa_01_3"}},
     "vaso": {"W": {"0,0": "fixtures_bathroom_01_001"}, "N": {"0,0": "fixtures_bathroom_01_000"}, "E": {"0,0": "fixtures_bathroom_01_002"}, "S": {"0,0": "fixtures_bathroom_01_003"}},
-    "pia_banheiro": {"W": {"0,0": "fixtures_sinks_01_001"}, "N": {"0,0": "fixtures_sinks_01_002"}, "E": {"0,0": "fixtures_sinks_01_003"}, "S": {"0,0": "fixtures_sinks_01_000"}},
+    # lavatório de coluna (as peças 000 a 003 são cuba de embutir: sem balcão, flutuam; K96)
+    "pia_banheiro": {"W": {"0,0": "fixtures_sinks_01_013"}, "N": {"0,0": "fixtures_sinks_01_012"}, "E": {"0,0": "fixtures_sinks_01_029"}, "S": {"0,0": "fixtures_sinks_01_028"}},
     "box_chuveiro": {"W": {"0,0": "fixtures_bathroom_01_035"}, "N": {"0,0": "fixtures_bathroom_01_034"}, "E": {"0,0": "fixtures_bathroom_01_035"}, "S": {"0,0": "fixtures_bathroom_01_034"}},
     "mesa_porteiro": {"W": {"0,0": "location_business_office_generic_01_001", "0,1": "location_business_office_generic_01_000"},
                       "N": {"0,0": "location_business_office_generic_01_005", "1,0": "location_business_office_generic_01_006"},
@@ -117,7 +118,14 @@ DECOR = {
     "caixa_velha": {"N": {"0,0": "trashcontainers_01_026"}, "W": {"0,0": "trashcontainers_01_027"}},
 }
 SEM_GIRO_SOME.update({"relogio", "espelho_peq"})   # só existem para parede oeste/norte
-EM_CIMA = {   # em cima de outro móvel no mesmo quadrado (como o micro-ondas do catálogo)
+# cuba de embutir -> móvel que o Girado.mob põe embaixo dela, se o quadrado ainda não tiver balcão (K96)
+DE_EMBUTIR = {"pia_cozinha": "bancada"}
+PENDURADOS = {   # na parede (camada WallFurniture)
+    "relogio": {"W": {"0,0": "walls_decoration_01_104"}, "N": {"0,0": "walls_decoration_01_105"}},
+    "espelho_peq": {"N": {"0,0": "walls_decoration_01_010"}, "W": {"0,0": "walls_decoration_01_011"}},
+}
+EM_CIMA = {   # em cima de outro móvel no mesmo quadrado. Camada Furniture, posto DEPOIS do móvel de baixo: na
+    # WallFurniture, a peça de costas N ou W é compilada antes do móvel e sai atrás dele (K96)
     # orientações da lista oficial do BuildingEd (vendor/PZMappingTools/config/BuildingFurniture.txt);
     # a 1ª versão tinha a TV pequena trocada aos pares e virava a tela para longe do sofá (K91)
     "tv_rack": {"N": {"0,0": "appliances_television_01_004"}, "W": {"0,0": "appliances_television_01_005"},
@@ -128,8 +136,6 @@ EM_CIMA = {   # em cima de outro móvel no mesmo quadrado (como o micro-ondas do
                   "E": {"0,0": "appliances_cooking_01_058"}, "S": {"0,0": "appliances_cooking_01_059"}},
     "telefone": {"W": {"0,0": "location_business_office_generic_02_000"}, "N": {"0,0": "location_business_office_generic_02_001"},
                  "E": {"0,0": "location_business_office_generic_02_002"}, "S": {"0,0": "location_business_office_generic_02_003"}},
-    "relogio": {"W": {"0,0": "walls_decoration_01_104"}, "N": {"0,0": "walls_decoration_01_105"}},
-    "espelho_peq": {"N": {"0,0": "walls_decoration_01_010"}, "W": {"0,0": "walls_decoration_01_011"}},
 }
 
 
@@ -139,7 +145,8 @@ def todos_moveis(p) -> dict:
     M.update({n: p.movel(n, v, "WallFurniture") for n, v in DE_PAREDE.items()})
     M.update({n: p.movel(n, v, "FloorFurniture") for n, v in TAPETES.items()})
     M.update({n: p.movel(n, v) for n, v in DECOR.items()})
-    M.update({n: p.movel(n, v, "WallFurniture") for n, v in EM_CIMA.items()})
+    M.update({n: p.movel(n, v, "WallFurniture") for n, v in PENDURADOS.items()})
+    M.update({n: p.movel(n, v) for n, v in EM_CIMA.items()})
     return M
 
 
@@ -150,6 +157,7 @@ class Girado:
 
     def __init__(self, base: Predio, k: int, w: int = W, h: int = H):
         self.p, self.k, self.w0, self.h0 = base, k % 4, w, h
+        self._balcoes = set()          # (andar, x, y) com balcão, para a cuba de embutir (K96)
 
     def __getattr__(self, nome):
         return getattr(self.p, nome)
@@ -164,6 +172,11 @@ class Girado:
         for L in self._passos():
             x, y = y, L - 1 - x
         return x, y
+
+    def primeiro(self, *quadrados):
+        """x do quadrado que vira o PRIMEIRO de um móvel de 2 quadrados depois do giro (o canto noroeste).
+        O que vai em cima do móvel tem de ficar nele: o 2º quadrado é compilado depois e cobriria (K96)."""
+        return min(quadrados, key=lambda q: self.t(*q))[0]
 
     def borda(self, x, y, d):
         for L in self._passos():
@@ -222,7 +235,14 @@ class Girado:
                 return
             novo = SIMETRICO[novo]
         girados = [self.t(x + dx, y + dy) for dx, dy in pes]
-        self.p.mob(nivel, movel, min(a for a, _b in girados), min(b for _a, b in girados), novo)
+        a, b = min(a for a, _b in girados), min(b for _a, b in girados)
+        if nome in DE_EMBUTIR and (nivel, a, b) not in self._balcoes:
+            baixo = DE_EMBUTIR[nome]
+            self.p.mob(nivel, self.p.movel(baixo, JOGO[baixo]), a, b, novo)
+            self._balcoes.add((nivel, a, b))
+        if _camada == "Furniture" and any(n.startswith("fixtures_counters") for n in orients[novo].values()):
+            self._balcoes.update((nivel, *g) for g in girados)
+        self.p.mob(nivel, movel, a, b, novo)
 
 
 FRENTES = {"S": 0, "E": 1, "N": 2, "W": 3}
@@ -299,7 +319,7 @@ def montar(andares: int, frente: str = "S") -> Predio:
                 p.janela(0, x, H, "N", janela)
             m(0, "capacho", 1, 10, "N")                         # na porta da rua
             m(0, "mesa_porteiro", 5, 9, "S")
-            m(0, "telefone", 6, 9, "S")
+            m(0, "telefone", p.primeiro((5, 9), (6, 9)), 9, "S")
             m(0, "cadeira_escritorio", 5, 8, "N")
             m(0, "sofa", 9, 7, "E")                              # sofá de espera, de frente para a portaria
             m(0, "tapete", 7, 7, "W")

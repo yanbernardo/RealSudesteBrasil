@@ -441,16 +441,16 @@
  </furniture>
  <furniture>
   <entry orient="W">
-   <tile x="0" y="0" name="fixtures_sinks_01_001"/>
+   <tile x="0" y="0" name="fixtures_sinks_01_013"/>
   </entry>
   <entry orient="N">
-   <tile x="0" y="0" name="fixtures_sinks_01_002"/>
+   <tile x="0" y="0" name="fixtures_sinks_01_012"/>
   </entry>
   <entry orient="E">
-   <tile x="0" y="0" name="fixtures_sinks_01_003"/>
+   <tile x="0" y="0" name="fixtures_sinks_01_029"/>
   </entry>
   <entry orient="S">
-   <tile x="0" y="0" name="fixtures_sinks_01_000"/>
+   <tile x="0" y="0" name="fixtures_sinks_01_028"/>
   </entry>
  </furniture>
  <furniture>
@@ -721,6 +721,22 @@
  </furniture>
  <furniture layer="WallFurniture">
   <entry orient="W">
+   <tile x="0" y="0" name="walls_decoration_01_104"/>
+  </entry>
+  <entry orient="N">
+   <tile x="0" y="0" name="walls_decoration_01_105"/>
+  </entry>
+ </furniture>
+ <furniture layer="WallFurniture">
+  <entry orient="W">
+   <tile x="0" y="0" name="walls_decoration_01_011"/>
+  </entry>
+  <entry orient="N">
+   <tile x="0" y="0" name="walls_decoration_01_010"/>
+  </entry>
+ </furniture>
+ <furniture>
+  <entry orient="W">
    <tile x="0" y="0" name="appliances_television_01_005"/>
   </entry>
   <entry orient="N">
@@ -733,7 +749,7 @@
    <tile x="0" y="0" name="appliances_television_01_006"/>
   </entry>
  </furniture>
- <furniture layer="WallFurniture">
+ <furniture>
   <entry orient="W">
    <tile x="0" y="0" name="lighting_indoor_02_018"/>
   </entry>
@@ -747,7 +763,7 @@
    <tile x="0" y="0" name="lighting_indoor_02_016"/>
   </entry>
  </furniture>
- <furniture layer="WallFurniture">
+ <furniture>
   <entry orient="W">
    <tile x="0" y="0" name="appliances_cooking_01_057"/>
   </entry>
@@ -761,7 +777,7 @@
    <tile x="0" y="0" name="appliances_cooking_01_059"/>
   </entry>
  </furniture>
- <furniture layer="WallFurniture">
+ <furniture>
   <entry orient="W">
    <tile x="0" y="0" name="location_business_office_generic_02_000"/>
   </entry>
@@ -773,22 +789,6 @@
   </entry>
   <entry orient="S">
    <tile x="0" y="0" name="location_business_office_generic_02_003"/>
-  </entry>
- </furniture>
- <furniture layer="WallFurniture">
-  <entry orient="W">
-   <tile x="0" y="0" name="walls_decoration_01_104"/>
-  </entry>
-  <entry orient="N">
-   <tile x="0" y="0" name="walls_decoration_01_105"/>
-  </entry>
- </furniture>
- <furniture layer="WallFurniture">
-  <entry orient="W">
-   <tile x="0" y="0" name="walls_decoration_01_011"/>
-  </entry>
-  <entry orient="N">
-   <tile x="0" y="0" name="walls_decoration_01_010"/>
   </entry>
  </furniture>
  <furniture layer="FloorFurniture">
@@ -903,7 +903,7 @@
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="0" y="1" dir="W" Tile="6"/>
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="2" y="0" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="31" orient="W" x="0" y="4"/>
-  <object type="furniture" FurnitureTiles="38" orient="W" x="0" y="4"/>
+  <object type="furniture" FurnitureTiles="40" orient="W" x="0" y="4"/>
   <object type="furniture" FurnitureTiles="3" orient="E" x="5" y="3"/>
   <object type="furniture" FurnitureTiles="44" orient="W" x="3" y="3"/>
   <object type="furniture" FurnitureTiles="7" orient="W" x="1" y="6"/>
@@ -911,14 +911,15 @@
   <object type="furniture" FurnitureTiles="9" orient="N" x="2" y="5"/>
   <object type="furniture" FurnitureTiles="22" orient="W" x="0" y="3"/>
   <object type="furniture" FurnitureTiles="36" orient="W" x="0" y="6"/>
-  <object type="furniture" FurnitureTiles="42" orient="W" x="0" y="5"/>
+  <object type="furniture" FurnitureTiles="38" orient="W" x="0" y="5"/>
   <object type="furniture" FurnitureTiles="34" orient="N" x="5" y="3"/>
   <object type="furniture" FurnitureTiles="27" orient="W" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="11" orient="W" x="0" y="1"/>
+  <object type="furniture" FurnitureTiles="13" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="12" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="35" orient="W" x="0" y="0"/>
   <object type="furniture" FurnitureTiles="13" orient="N" x="2" y="0"/>
-  <object type="furniture" FurnitureTiles="40" orient="N" x="2" y="0"/>
+  <object type="furniture" FurnitureTiles="42" orient="N" x="2" y="0"/>
   <object type="furniture" FurnitureTiles="10" orient="N" x="3" y="0"/>
   <object type="furniture" FurnitureTiles="23" orient="S" x="3" y="2"/>
   <object type="furniture" FurnitureTiles="49" orient="S" x="3" y="2"/>
@@ -986,7 +987,7 @@
   <object type="window" CurtainsTile="0" ShuttersTile="0" x="1" y="0" dir="N" Tile="6"/>
   <object type="furniture" FurnitureTiles="0" orient="W" x="0" y="3"/>
   <object type="furniture" FurnitureTiles="30" orient="W" x="0" y="5"/>
-  <object type="furniture" FurnitureTiles="39" orient="W" x="0" y="5"/>
+  <object type="furniture" FurnitureTiles="41" orient="W" x="0" y="5"/>
   <object type="furniture" FurnitureTiles="2" orient="W" x="0" y="2"/>
   <object type="furniture" FurnitureTiles="48" orient="W" x="2" y="3"/>
   <object type="furniture" FurnitureTiles="16" orient="W" x="0" y="1"/>
@@ -999,7 +1000,7 @@
   <object type="furniture" FurnitureTiles="29" orient="N" x="4" y="0"/>
   <object type="furniture" FurnitureTiles="1" orient="S" x="4" y="3"/>
   <object type="furniture" FurnitureTiles="30" orient="N" x="5" y="0"/>
-  <object type="furniture" FurnitureTiles="39" orient="N" x="5" y="0"/>
+  <object type="furniture" FurnitureTiles="41" orient="N" x="5" y="0"/>
   <object type="roof" width="1" height="8" RoofType="FlatTop" Depth="Three" cappedW="false" cappedN="false" cappedE="false" cappedS="false" CapTiles="11" SlopeTiles="14" TopTiles="13" x="0" y="0"/>
   <rooms>
 6,6,6,4,8,8,0,0,0,0,

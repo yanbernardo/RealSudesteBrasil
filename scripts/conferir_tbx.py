@@ -15,7 +15,10 @@ Acha, andar por andar:
   (pelas portas, sem atravessar parede nem móvel) na frente dele, ou em volta (cama, mesa, cadeira,
   lixeira, box, tanque);
 - peça do jogo sem imagem (vira "?" vermelho; K82) e peça do jogo proibida (K83: lustre cascata
-  lighting_indoor_03_2, que o pacote 3D do Viewpoint põe no chão).
+  lighting_indoor_03_2, que o pacote 3D do Viewpoint põe no chão);
+- objeto de cima de móvel (TV pequena, abajur, telefone, cafeteira, caixa registradora...) que sai
+  desenhado ATRÁS do móvel, ou sem móvel nenhum embaixo (K96);
+- cuba de embutir (pia sem pé nem gabinete) sem balcão embaixo: flutua (K96).
 
 Uso: python -X utf8 scripts/conferir_tbx.py <pasta ou arquivo .tbx> [...]
 Sai com 1 se alguma planta tiver problema.
@@ -109,6 +112,7 @@ def conferir(arq: Path) -> list[str]:
     probs += _sentido(arq, raiz, W)
     probs += _pecas(raiz)
     probs += _orientacoes(raiz)
+    probs += _em_cima(raiz)
     for nv, fl in enumerate(raiz.findall("floor")):
         txt = (fl.findtext("rooms") or "").replace("\n", "")
         vals = [int(v) for v in re.split(r"\s*,\s*", txt.strip()) if v != ""]
@@ -215,6 +219,63 @@ def _pecas(raiz) -> list[str]:
     return probs
 
 
+# K96/K96: o jogo marca com IsTableTop tudo o que se apoia em outro móvel (TV pequena, abajur, telefone,
+# cafeteira, micro-ondas, cuba de embutir...) e com Surface o tampo que serve de apoio. No mapa original,
+# em 4 células, só estes ficam no chão: manequim, bauzinho e cesta de feira.
+_PROPS: dict[str, dict] | None = None
+NO_CHAO = ("Mannequin", "Chest", "Basket", "Hay")
+TILES_JOGO = Path("C:/Program Files (x86)/Steam/steamapps/common/ProjectZomboid/media/tile_definitions/newtiledefinitions.tiles")
+
+
+def _props(nome: str) -> dict:
+    global _PROPS
+    if _PROPS is None:
+        import json
+
+        import kit_tiles
+        _PROPS = {f"{f['nome']}_{i}": dict(p) for f in kit_tiles.ler_definicoes(TILES_JOGO) for i, p in enumerate(f["pecas"])}
+        for arq in (Path(__file__).resolve().parent.parent / "kits" / "tiles").glob("*.json"):
+            for pc in json.loads(arq.read_text(encoding="utf-8")).get("pecas", []):
+                _PROPS[pc["peca"]] = dict(pc.get("props") or [])
+    return _PROPS.get(_nome(nome), {})
+
+
+def _em_cima(raiz) -> list[str]:
+    """K96/K96. A ordem das peças num quadrado é a do compilador (knoxbuild/buildtiles.py): tapete; móvel de
+    parede com costas N ou W; móvel comum, na ordem do arquivo; continuação dos móveis de mais de um
+    quadrado; móvel de parede com costas E ou S. Quem vem antes fica atrás."""
+    furn = raiz.findall("furniture")
+    tiles = {(i, en.get("orient")): [(int(t.get("x")), int(t.get("y")), t.get("name") or "") for t in en.findall("tile")]
+             for i, fu in enumerate(furn) for en in fu.findall("entry")}
+    probs = []
+    for nv, fl in enumerate(raiz.findall("floor")):
+        pilha = {}
+        for n, o in enumerate(fl.findall("object")):
+            if o.get("type") != "furniture":
+                continue
+            i, ori = int(o.get("FurnitureTiles")), o.get("orient")
+            camada = furn[i].get("layer") or "Furniture"
+            for k, (ax, ay, nm) in enumerate(tiles.get((i, ori), [])):
+                if camada == "WallFurniture":
+                    ordem = 0 if ori in ("N", "W") else 2
+                else:
+                    ordem = {"FloorFurniture": -1, "Roof": 3}.get(camada, 1.5 if k else 1)
+                pilha.setdefault((int(o.get("x")) + ax, int(o.get("y")) + ay), []).append((ordem, n, nm))
+        for (x, y), pecas in sorted(pilha.items()):
+            pecas = [(nm, _props(nm)) for _o, _n, nm in sorted(pecas)]
+            for k, (nm, pr) in enumerate(pecas):
+                if "IsTableTop" not in pr or pr.get("CustomName") in NO_CHAO:
+                    continue
+                apoio = [j for j, (_nm, q) in enumerate(pecas) if "Surface" in q and "IsTableTop" not in q]
+                cuba = pr.get("CustomName") == "Sink"
+                if not apoio:
+                    probs.append(f"andar {nv}: {nm} em ({x},{y}) " + ("é cuba de embutir sem balcão embaixo (K96)" if cuba
+                                                                      else "sem móvel embaixo (K96)"))
+                elif min(apoio) > k:
+                    probs.append(f"andar {nv}: {nm} em ({x},{y}) sai atrás de {pecas[min(apoio)][0]} (K96)")
+    return probs
+
+
 def _sentido(arq: Path, raiz, W) -> list[str]:
     """K81: porta bloqueada, móvel de encostar solto, quarto e casa sem cama."""
     furn, rooms = raiz.findall("furniture"), raiz.findall("room")
@@ -277,7 +338,7 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                     probs.append(f"andar {nv}: {nm} solto no meio do cômodo em ({x},{y}) (K81)")
         for ri in set(g.values()) - {0}:
             rm = rooms[ri - 1] if ri - 1 < len(rooms) else None
-            if rm is not None and rm.get("Name") == "bathroom" and ri not in vasos                     and arq.name.startswith(("casa", "favela", "predio", "palito")):
+            if rm is not None and rm.get("Name") == "bathroom" and ri not in vasos                     and arq.name.startswith(("casa", "favela", "predio", "palito", "chefe")):
                 probs.append(f"andar {nv}: banheiro (cômodo {ri}) sem vaso (K93)")
             if rm is not None and rm.get("Name") == "bedroom":
                 tem_quarto = True
@@ -308,7 +369,7 @@ def _sentido(arq: Path, raiz, W) -> list[str]:
                     probs.append(f"andar {nv}: interruptor em ({x},{y},{lado}) na ponta do batente da porta/janela vizinha (K86)")
         probs += _acesso(nv, fl, g, bordas, portas, ocup, objs, W, H)
         probs += _tv_de_frente(nv, fl, g, nomes)
-    if (arq.name.startswith(("casa", "favela", "predio")) or tem_quarto) and not tem_cama and len(rooms) > 1:
+    if (arq.name.startswith(("casa", "favela", "predio", "chefe")) or tem_quarto) and not tem_cama and len(rooms) > 1:
         probs.append("moradia sem nenhuma cama (K81)")
     return probs
 
@@ -324,14 +385,18 @@ QUALQUER_LADO = ("furniture_tables_high", "furniture_seating_indoor_02", "furnit
                  *(f"rsb_objetos_casa_01_{i}" for i in range(6, 10)),   # cadeiras de fio (10..17 já entram acima)
                  "rooftop_furniture",
                  "location_community_school", "fixtures_bathroom_01_03", "rsb_botijao", "rsb_ciep",
-                 "furniture_seating_outdoor", "location_business_office_generic_02")
+                 "furniture_seating_outdoor", "location_business_office_generic_02",
+                 *(f"rsb_botequim_01_{i}" for i in range(14, 24)),      # cadeiras e mesas de plástico
+                 "recreational_01_0")                                   # sinuca
 FRENTE = {"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}
 # enfeite que ninguém usa ou que se atravessa (planta, botijão, espada-de-são-jorge do Kit Brasil)
 SEM_USO = ("vegetation_indoor", "rsb_objetos_casa_01_4", "rsb_objetos_casa_01_5", "rsb_objetos_laje",
-           "fixtures_railings")   # guarda-corpo é barreira, não se usa
+           "fixtures_railings",   # guarda-corpo é barreira, não se usa
+           "rsb_botequim_01_24", "rsb_botequim_01_25")   # engradados e pilha de cadeiras
 
 
-ASSENTO = ("furniture_seating_indoor", "furniture_seating_outdoor")
+ASSENTO = ("furniture_seating_indoor", "furniture_seating_outdoor",
+           *(f"rsb_botequim_01_{i}" for i in range(14, 22)))
 CADEIRAS_FIO = {f"rsb_objetos_casa_01_{i}" for i in range(6, 18)}
 CAMA = "furniture_bedding"
 
@@ -436,7 +501,7 @@ def main() -> int:
         if pr:
             ruins += 1
             print(f"{f.name}: {len(pr)} problema(s)")
-            for linha in pr[:6]:
+            for linha in pr:
                 print("   ", linha)
     print(f"{len(arqs) - ruins} de {len(arqs)} plantas sem problema")
     return 1 if ruins else 0
