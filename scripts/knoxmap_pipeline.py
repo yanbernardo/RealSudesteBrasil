@@ -197,6 +197,7 @@ def main() -> int:
     def install() -> None:
         post("/api/install", {"mapName": name, "title": cfg.get("title", name),
                               "modId": cfg.get("modId", name)})
+        extras_knoxmap()
         kit_tiles()
         viewpoint_marcos()
         viewpoint_kit()
@@ -204,6 +205,23 @@ def main() -> int:
         zonas_historias()
         teleporte_debug()
         satelite()
+
+    def extras_knoxmap() -> None:
+        """K94: o KnoxMap põe no mod duas coisas que o projeto não quer: um fuzil M16 garantido
+        numa delegacia (fere o D-19, armas no equilíbrio do jogo base) e o menu "Reset loot"
+        para qualquer jogador. O fuzil sai; o menu fica só no modo debug (útil nos testes)."""
+        from pathlib import Path
+        lua = Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common/media/lua"
+        fora = sorted((lua / "server" / "KnoxMap").glob("KnoxMapGunCache*.lua"))
+        for f in fora:
+            f.unlink()
+        menu = lua / "client" / "KnoxMap" / "KnoxMapResetLoot.lua"
+        trava = "if not getDebug() then return end -- RSB: so no modo debug (K94)\n"
+        if menu.exists():
+            texto = menu.read_text(encoding="utf-8")
+            if not texto.startswith(trava):
+                menu.write_text(trava + texto, encoding="utf-8")
+        print(f"extras do KnoxMap: {len(fora)} arquivos do fuzil garantido fora; Reset loot só no debug", flush=True)
 
     def viewpoint_marcos() -> None:
         """D-07, Etapa 2.4: modelos 3D dos marcos para o Viewpoint (opcional). Copia
@@ -471,6 +489,8 @@ def main() -> int:
     for key in ("settings", "sketch", "drawnOnly", "shape"):
         if key in cfg:
             gen[key] = cfg[key]
+    # K94 / D-19: sem o fuzil garantido do KnoxMap
+    gen["settings"] = {"guaranteed_rifle": 0, **(gen.get("settings") or {})}
     post("/api/generate", gen)
     drawn_as_download()   # antes dos prédios: é nessa etapa que o mapa de papel é escrito
 
