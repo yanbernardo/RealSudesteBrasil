@@ -1538,6 +1538,66 @@ class Quarteirao:
         return self._frentes[lado]
 
 
+# D-55 (28/12/2026): lojas brasileiras desenhadas à mão (comercio_tbx.py). De que lado fica a rua
+# de lado do prédio de esquina: "_d" = à direita de quem olha da rua para a loja, "_e" = à esquerda.
+ESQUINA_BR = {"S": {"d": "E", "e": "W"}, "N": {"d": "W", "e": "E"},
+              "E": {"d": "N", "e": "S"}, "W": {"d": "S", "e": "N"}}
+IGUAIS_BR = 45             # tiles entre duas lojas com a mesma planta, se o kit não disser
+
+
+class ComercioBR:
+    """Escolhe a loja brasileira para uma vaga (kit "comercio_br"; D-55).
+
+    "plantas": {chave do lojas.json: {"frente", "fundo", "tipos": [shop= ou tipo do KnoxMap],
+                "esquina": usa as versões _d/_e, "entre": distância mínima entre duas iguais,
+                "enche": true = serve também para a loja sem ponto real (cantos da orla)}}
+    "perto_real": {tipo: distância mínima entre duas} = tipos com passada própria, antes das casas."""
+
+    def __init__(self, kit):
+        cfg = kit.get("comercio_br") or {}
+        self.plantas = cfg.get("plantas") or {}
+        self.perto_real = cfg.get("perto_real") or {}
+        self.postas = {}            # chave -> centros
+
+    @staticmethod
+    def tipo(kind, tags):
+        return (tags or {}).get("shop") or kind
+
+    def serve(self, tipo):
+        """Plantas do tipo (None = loja sem ponto real), da maior para a menor."""
+        ps = [(ch, p) for ch, p in self.plantas.items() if (tipo in p["tipos"] if tipo else p.get("enche"))]
+        return sorted(ps, key=lambda cp: -cp[1]["frente"] * cp[1]["fundo"])
+
+    def achar(self, B, lado, r, c, tipo, sorte=None, exceto=()):
+        """(chave com a versão de esquina, retângulo, chave do kit) que cabe com a frente em (r, c), ou None."""
+        ps = [cp for cp in self.serve(tipo) if cp[0] not in exceto]
+        if sorte:                   # plantas do mesmo tamanho: ordem sorteada
+            ps.sort(key=lambda cp: (-cp[1]["frente"] * cp[1]["fundo"], sorte.random()))
+        for ch, p in ps:
+            for tras in (False, True):
+                ret = B.retangulo(lado, r, c, p["frente"], p["fundo"], tras)
+                # a cópia não gira e tem porta e vitrine na frente: a frente inteira na rua
+                if not B.cabe(lado, *ret) or not B.frente_na_rua(lado, *ret):
+                    continue
+                centro = B.caixa(*ret).centroid
+                if any(centro.distance(q) < p.get("entre", IGUAIS_BR) for q in self.postas.get(ch, [])):
+                    continue
+                if not p.get("esquina"):
+                    return ch, ret, ch
+                for v, outro in ESQUINA_BR[lado].items():
+                    if B.frente_na_rua(outro, *ret):
+                        return f"{ch}_{v}", ret, ch
+        return None
+
+    def por(self, B, achado, lado, kind, tags, registrar):
+        chave, ret, ch = achado
+        lote = B.caixa(*ret)
+        self.postas.setdefault(ch, []).append(lote.centroid)
+        B.ocupar(*ret, vao=2)       # cópia: não colar no vizinho (K35)
+        registrar(kind, lote, {**(tags or {}), "rsb_copia": chave, "rsb_frente": lado},
+                  self.plantas[ch].get("andares", 1), "lojas")
+
+
 def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=None, classe_de=None):
     """Lotes encostados nas ruas, contornando cada quarteirão (frente para a rua
     de cima, de baixo e dos lados), com 1 tile de vão entre eles; o miolo fica
@@ -1546,6 +1606,7 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
     resumo ={"casas": 0, "predios": 0, "lojas": 0, "especiais": {}, "copias": {}}
     out = []
     usados = set()
+    br_com = ComercioBR(kit) if kit.get("comercio_br") else None
     arv_lojas = STRtree([p for p, _ in lojas]) if lojas else None
     quarteiroes = [p for p in poligonos(livre) if p.area >= 60]
     Q = [Quarteirao(q, corredor) for q in quarteiroes]
@@ -1676,6 +1737,38 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                 if feito:
                     break
 
+    # 1a) D-55: lojas brasileiras perto do ponto real, com a rua de qualquer lado. Roda dentro da 1b,
+    #     depois das cópias que não têm brasileira (farmácia) e antes das que têm: a cópia do jogo do
+    #     mesmo tipo só entra onde a brasileira não coube.
+    lojas_q = {}                    # quarteirão -> lojas brasileiras já postas (descontam da cota)
+    feitos_br = {}                  # tipo -> pontos reais atendidos
+
+    def passada_br():
+        for tipo, minimo in br_com.perto_real.items():
+            feitos = feitos_br.setdefault(tipo, [])
+            for i, (p, (kind, tags)) in enumerate(lojas):
+                if br_com.tipo(kind, tags) != tipo or any(p.distance(q) < minimo for q in feitos):
+                    continue
+                cand = []
+                for k in centros.query(p.buffer(60)):
+                    if orla is not None and not orla.is_empty and orla.contains(quarteiroes[k].representative_point()):
+                        continue            # a faixa da orla é do paredão de prédios (U19)
+                    if bairro_de(quarteiroes[k].centroid) == "favela":
+                        continue
+                    for lado in LADOS:
+                        for r, c in Q[k].frentes(lado):
+                            d = math.dist((Q[k].x0 + c, Q[k].y0 + r), (p.x, p.y))
+                            if d <= 60 and not Q[k].occ[r, c]:
+                                cand.append((d, int(k), lado, r, c))
+                for _d, k, lado, r, c in sorted(cand):
+                    achado = br_com.achar(Q[k], lado, r, c, tipo)
+                    if achado:
+                        br_com.por(Q[k], achado, lado, kind, tags, registrar)
+                        feitos.append(p)
+                        usados.add(i)
+                        lojas_q[k] = lojas_q.get(k, 0) + 1
+                        break
+
     # 1b) U47: lojas com cópia (farmácia, mercado, armas), perto do ponto real, num lote
     #     do tamanho exato da planta, com a frente inteira dando para a rua do lado da
     #     porta dela. Fora da faixa da orla (é do paredão de prédios, U19).
@@ -1685,8 +1778,15 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
         shop = (tags or {}).get("shop")
         if shop in COPIAS_LOJA:
             por_loja.setdefault(shop, []).append((p, i, kind, tags))
-    for shop, pts in por_loja.items():
-        feitos = []
+    ordem_1b = list(por_loja.items())
+    if br_com:
+        ordem_1b = ([sp for sp in ordem_1b if sp[0] not in br_com.perto_real] + [(None, None)]
+                    + [sp for sp in ordem_1b if sp[0] in br_com.perto_real])
+    for shop, pts in ordem_1b:
+        if shop is None:
+            passada_br()
+            continue
+        feitos = list(feitos_br.get(shop, []))
         for p, i, kind, tags in pts:
             if any(p.distance(q) < COPIA_LOJA_ENTRE[shop] for q in feitos):
                 continue
@@ -1730,6 +1830,8 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
         # que vêm em 2 fileiras e contam a quina duas vezes) x mistura.
         n_est = sum(int(B.F[l].sum()) for l in LADOS) / 2 / 18   # calibrado no Rio piloto
         cota = {"loja": round(pl * n_est), "predio": round(pp * n_est)}
+        if br_com:
+            cota["loja"] = max(0, cota["loja"] - lojas_q.get(k, 0))
         for passada, lado in [(1, l) for l in ("N", "S", "W", "E")] + [(2, l) for l in ("N", "S", "W", "E")]:
             for r, c in B.frentes(lado):
                 if B.occ[r, c]:
@@ -1741,6 +1843,24 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                 if x < pl and arv_lojas is not None:
                     # a loja real mais perto que caiba deste lado da rua
                     p = Point(B.x0 + c, B.y0 + r)
+                    if br_com:
+                        # D-55: a loja real mais perto que tenha planta brasileira que caiba aqui
+                        sorte = random.Random(f"{base}:lj:{k}:{lado}:{r}:{c}")
+                        vistos, achado = set(), None
+                        for idx in sorted(arv_lojas.query(p.buffer(40)), key=lambda i: lojas[i][0].distance(p)):
+                            kind, tags = lojas[idx][1]
+                            tipo = br_com.tipo(kind, tags)
+                            if idx in usados or tipo in vistos:
+                                continue
+                            vistos.add(tipo)
+                            achado = br_com.achar(B, lado, r, c, tipo, sorte)
+                            if achado:
+                                break
+                        if achado:
+                            br_com.por(B, achado, lado, kind, tags, registrar)
+                            usados.add(int(idx))
+                            cota["loja"] -= 1
+                            continue
                     for idx in sorted(arv_lojas.query(p.buffer(40)), key=lambda i: lojas[i][0].distance(p)):
                         if idx in usados:
                             continue
@@ -1851,6 +1971,12 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                                             "rsb_frente": lado}, 7, 8, 1))
                     tentativas.append(("casa", None, "house", None, rnd.randint(8, 9), rnd.randint(9, 10), andares_casa))
                 for tipo, idx, kind, tags, fr, fu, andares in tentativas:
+                    if br_com and tipo == "loja" and idx is None:
+                        # D-55: loja sem ponto real (orla): a brasileira que couber aqui, antes da do KnoxMap
+                        achado = br_com.achar(B, lado, r, c, None, random.Random(f"{base}:lj:{k}:{lado}:{r}:{c}"))
+                        if achado:
+                            br_com.por(B, achado, lado, br_com.plantas[achado[2]].get("kind", "shop"), None, registrar)
+                            break
                     ret = B.encaixe(lado, r, c, fr, fu)
                     if not ret:
                         continue
@@ -1885,6 +2011,12 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                         a_p = max([a for a in pal["andares"] if a <= opcoes[0][4]] or [min(pal["andares"])])
                         opcoes.insert(0, (8, 9, "palito", "apartments", a_p))
                     for fr, fu, tipo, kind, andares in opcoes:
+                        if br_com and tipo == "loja":
+                            achado = br_com.achar(B, lado, r, c, None, random.Random(f"{base}:lj:{k}:{lado}:{r}:{c}"))
+                            if achado:
+                                br_com.por(B, achado, lado, br_com.plantas[achado[2]].get("kind", "shop"), None, registrar)
+                                resumo["orla_3a_passada"] = resumo.get("orla_3a_passada", 0) + 1
+                                break
                         ret = B.encaixe(lado, r, c, fr, fu)
                         if ret:
                             tags = None
@@ -1904,6 +2036,8 @@ def lotes(livre, corredor, ruas, bairro_de, kit, lojas, especiais, rnd, orla=Non
                     if g.area >= PRACA_MIN:
                         out.append(("plaza" if g.area < PARQUE_MIN else "park", g, None))
                         resumo["pracas_orla"] = resumo.get("pracas_orla", 0) + 1
+    if br_com:
+        resumo["lojas_br"] = {ch: len(v) for ch, v in br_com.postas.items()}
     resumo["quarteiroes"] = len(quarteiroes)
     por_q = [0] * len(quarteiroes)
     for kind, g, _t in out:
@@ -2360,6 +2494,48 @@ def main() -> int:
                   .difference(corredor.buffer(1)).difference(nao_construir)
                   .difference(unary_union([mar, lagoas]).buffer(BORDA_AGUA)).difference(ocupado))
         postos = []
+        # Casa de chefe do morro (D-31): sorteada por regra nas favelas de porte médio/grande (raio), uma
+        # a cada tantas, antes das quadras. Sorteio próprio: sem `casa_chefe` no kit, as favelas não mudam.
+        # O nome da favela nunca vai para o mapa, a etiqueta nem o registro.
+        cc = kit.get("casa_chefe")
+        if cc:
+            sorte_c = random.Random(f"casa_chefe:{kit.get('mapName', '')}")
+            # Rocinha e Vidigal têm nome no mapa (D-54): a casa nunca vai para uma favela com nome (D-31)
+            com_nome = ("rocinha", "vidigal")
+            medias = [f for f in kit["favelas"] if f["raio"] >= cc["raio_min"]
+                      and not any(n in f.get("nome", "").lower() for n in com_nome)]
+            faltam = max(1, round(len(medias) / cc["uma_a_cada"])) if medias else 0
+            sorte_c.shuffle(medias)
+            fw, fh = cc["tamanho"]
+            for f in medias:
+                if not faltam:
+                    break
+                (cx, cy), raio = f["centro_tiles"], f["raio"]
+                perto = Point(cx, cy).buffer(raio + 12)
+                livre_f, ruas_f = area_f.intersection(perto), corredor.intersection(perto)
+                shapely.prepare(livre_f)
+                cands = []
+                for lado in "SENW":
+                    w_, h_ = (fw, fh) if lado in "SN" else (fh, fw)
+                    for y in range(int(cy - raio), int(cy + raio - h_) + 1):
+                        for x in range(int(cx - raio), int(cx + raio - w_) + 1):
+                            b_ = box(x, y, x + w_, y + h_)
+                            if not livre_f.contains(b_):
+                                continue
+                            frente = {"S": box(x, y + h_, x + w_, y + h_ + 6), "N": box(x, y - 6, x + w_, y),
+                                      "E": box(x + w_, y, x + w_ + 6, y + h_), "W": box(x - 6, y, x, y + h_)}[lado]
+                            # a garagem dá para a rua mais perto que couber; sem rua, para o beco mais perto dela
+                            cands.append((-round(frente.intersection(ruas_f).area), round(frente.distance(ruas_f) if not ruas_f.is_empty else 99),
+                                          sorte_c.random(), lado, b_))
+                if not cands:
+                    continue
+                _a, _d, _s, lado, b_ = min(cands, key=lambda c: c[:3])
+                postos.append(b_.buffer(1, join_style=2))
+                lotes_.append(("house", b_, {"rsb_copia": sorte_c.choice(cc["copias"]), "rsb_frente": lado,
+                                             "rsb_favela": "1", "building:levels": "1"}))
+                area_f = area_f.difference(postos[-1])       # as quadras de favela ficam em volta dela
+                faltam -= 1
+            resumo["casas_chefe"] = len(postos)
         n_fav = 0
         # No município inteiro a caixa que junta todas as favelas tem milhões de quadrados: com
         # "favelas_separadas" cada morro (pedaço da área) é varrido sozinho, com sorteio próprio.

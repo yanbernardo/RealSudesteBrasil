@@ -441,7 +441,9 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
 
     # pontos do grupo TESTE do teleporte
     tel = json.loads((RAIZ / "kits" / "marcos" / "teleporte.json").read_text(encoding="utf-8"))
-    teste = [p for g in tel.get("grupos", []) if g["grupo"].startswith("TESTE") for p in g["pontos"] if "tile" in p]
+    # "mapa" no grupo = mapName do mapa que ele testa (sem ele, o Rio piloto)
+    teste = [p for g in tel.get("grupos", []) if g["grupo"].startswith("TESTE")
+             and g.get("mapa", "rsb_rio_piloto") == cfg["mapName"] for p in g["pontos"] if "tile" in p]
     ruins = []
     for p in teste:
         x, y = p["tile"]

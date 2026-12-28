@@ -1825,5 +1825,47 @@
       }
     ],
     "origem": "Desenhado à mão (scripts/gerador/comercio_tbx.py): mercadinho 11 x 12 com moradia em cima"
+  },
+  "chefe_a": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/chefe_a_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/chefe_a_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/chefe_a_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/chefe_a_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/chefe_tbx.py): casa grande e rara de favela (D-31), 12 x 14"
+  },
+  "chefe_b": {
+    "vanilla": [
+      {
+        "arquivo": "brasil/chefe_b_S.tbx",
+        "frente": "S"
+      },
+      {
+        "arquivo": "brasil/chefe_b_E.tbx",
+        "frente": "E"
+      },
+      {
+        "arquivo": "brasil/chefe_b_N.tbx",
+        "frente": "N"
+      },
+      {
+        "arquivo": "brasil/chefe_b_W.tbx",
+        "frente": "W"
+      }
+    ],
+    "origem": "Desenhada à mão (scripts/gerador/chefe_tbx.py): casa grande e rara de favela (D-31), 12 x 14"
   }
 }

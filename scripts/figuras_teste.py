@@ -35,11 +35,11 @@ def _slug(txt: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", t.lower()).strip("_")[:50]
 
 
-def pontos_teste(x0: int, y0: int, w: int, h: int) -> list[dict]:
+def pontos_teste(x0: int, y0: int, w: int, h: int, mapa: str = "rsb_rio_piloto") -> list[dict]:
     tel = json.loads((RAIZ / "kits" / "marcos" / "teleporte.json").read_text(encoding="utf-8"))
     out = []
     for g in tel.get("grupos", []):
-        if not g["grupo"].startswith("TESTE"):
+        if not g["grupo"].startswith("TESTE") or g.get("mapa", "rsb_rio_piloto") != mapa:
             continue
         for p in g["pontos"]:
             if "tile" in p:
@@ -117,7 +117,7 @@ def main() -> int:
     for velho in pasta.glob("*.png"):
         velho.unlink()
     lista = []
-    pts = pontos_teste(x0, y0, w, h)
+    pts = pontos_teste(x0, y0, w, h, nome_mapa)
     print(f"{len(pts)} pontos do grupo TESTE dentro de {nome_mapa}")
     for i, p in enumerate(pts, 1):
         t0 = time.time()
