@@ -3,7 +3,7 @@
 Uso (Python do .venv do KnoxMap, na raiz do projeto):
     python -X utf8 scripts/medir_relevo.py ferramentas/knoxmap-1.8.7.2/output/rsb_rio_piloto/lots <pasta de saída> <nome>
 Grava <nome>.bin/.png/.npy na pasta e imprime as medidas. 5º argumento (opcional): .bin de antes, para
-comparar (K94: o que mudou e se foi só em volta das casas de favela).
+comparar (K97: o que mudou e se foi só em volta das casas de favela).
 """
 import sys, json, struct, time
 from pathlib import Path
@@ -63,7 +63,7 @@ for ax in (0,1):
     ok.append(dz[m & (dt < 4)])
 ok = np.concatenate(ok)
 print("mesma rua: inclinação (p50 p90 p99 max):", np.round(np.percentile(ok,[50,90,99,100]),3), "; acima de 20%:", int((ok>.2).sum()), "de", len(ok))
-# K94: favelas (casas com peças de favela): casa reta, paredão em volta e o que mudou desde o arquivo de antes
+# K97: favelas (casas com peças de favela): casa reta, paredão em volta e o que mudou desde o arquivo de antes
 pts, eh = R.apoios(lots, x0, y0, w, h)
 fav = [p for p, f in zip(pts, eh) if f]
 if fav:

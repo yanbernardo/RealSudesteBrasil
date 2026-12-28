@@ -30,7 +30,7 @@ Passos:
    d. água do mapa baixa (K59): na altura da margem mais baixa, ou zero no mar aberto.
 4. Marcos com plataforma (mirante do Cristo) ficam planos na altura do topo.
 5. Bordas da grade descem até o nível do mar (fora do mapa não há nada para ficar de pé).
-6. Favelas (K94): por último, só em volta das casas de favela (achadas pelas peças), quadras em
+6. Favelas (K97): por último, só em volta das casas de favela (achadas pelas peças), quadras em
    patamares que sobem o morro e encosta em rampa atrás das casas; ruas e cidade não mudam.
 
 Formato do arquivo (little-endian): b"RSBR", int32 versão (1), int32 x0, int32 y0 (quadrados,
@@ -566,17 +566,17 @@ def fundacoes(z: np.ndarray, lista: list[np.ndarray], rua: np.ndarray | None = N
     return z, len(grupos), planos
 
 
-FAVELA_PECAS = ("rsb_pisos_favela_01", "rsb_paredes_favela_01")   # K94: prédio com estas peças = favela
-FAVELA_BECO = 0.5      # K94: subida máxima (quadrado por quadrado) dos becos entre duas quadras (escadaria)
-FAVELA_ENCOSTA = 1.5   # K94: subida máxima do morro cortado em volta da favela (56°, como a encosta natural)
-FAVELA_VOLTA = 10      # K94: pontos (40 quadrados) em volta das casas em que o morro pode ser cortado
-FAVELA_MARCO = 48      # K94: quadrados em volta de um marco (mirante, trilha) em que o morro não é cortado
-FAVELA_PICO = 0.5      # K94: idem nos picos do kit (parte do raio_m)
-FAVELA_PERTO = 6       # K94: pontos; até aqui duas quadras são vizinhas (vale FAVELA_BECO)
+FAVELA_PECAS = ("rsb_pisos_favela_01", "rsb_paredes_favela_01")   # K97: prédio com estas peças = favela
+FAVELA_BECO = 0.5      # K97: subida máxima (quadrado por quadrado) dos becos entre duas quadras (escadaria)
+FAVELA_ENCOSTA = 1.5   # K97: subida máxima do morro cortado em volta da favela (56°, como a encosta natural)
+FAVELA_VOLTA = 10      # K97: pontos (40 quadrados) em volta das casas em que o morro pode ser cortado
+FAVELA_MARCO = 48      # K97: quadrados em volta de um marco (mirante, trilha) em que o morro não é cortado
+FAVELA_PICO = 0.5      # K97: idem nos picos do kit (parte do raio_m)
+FAVELA_PERTO = 6       # K97: pontos; até aqui duas quadras são vizinhas (vale FAVELA_BECO)
 
 
 def apoios(lots: Path, x0: int, y0: int, w: int, h: int) -> tuple[list[np.ndarray], list[bool]]:
-    """K94: apoio exato de cada prédio (os 4 cantos de toda célula da grade que os cômodos tocam: com
+    """K97: apoio exato de cada prédio (os 4 cantos de toda célula da grade que os cômodos tocam: com
     esses pontos na mesma altura o prédio fica reto) e se é de favela (piso ou parede da favela no andar
     0). Na mesma ordem de predios()."""
     pontos, favela = [], []
@@ -617,7 +617,7 @@ def _custo(d: np.ndarray) -> np.ndarray:
 def favela_patamares(q: np.ndarray, terreno: np.ndarray, pontos: list[np.ndarray], favela: list[bool],
                      fixo: np.ndarray, protegido: np.ndarray,
                      so_cortar: np.ndarray) -> tuple[np.ndarray, dict]:
-    """K94: a favela sobe o morro em patamares. O passo das fundações junta num patamar só todo prédio a
+    """K97: a favela sobe o morro em patamares. O passo das fundações junta num patamar só todo prédio a
     menos de ~3 pontos de outro: a favela inteira virava uma chapa na altura da rua de baixo, com um
     paredão de até 31 quadrados num ponto (4 quadrados) atrás das casas.
     'q' = alturas finais (quadrados, já na versão escolhida); 'terreno' = o morro antes das fundações, na
@@ -1139,7 +1139,7 @@ def calcular(lots: Path, dem: Path, kit: dict | None = None, variante: str = "")
         terreno = cidade_real(terreno)
     pontos, eh_favela = apoios(lots, x0, y0, w, h)
     favelas = {"quadras": 0}
-    if any(eh_favela):   # K94: só mexe em volta das casas de favela; o resto do mapa sai igual
+    if any(eh_favela):   # K97: só mexe em volta das casas de favela; o resto do mapa sai igual
         cidade = np.zeros(real.shape, bool)
         for p, f in zip(lista, eh_favela):
             if not f:
