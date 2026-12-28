@@ -28,7 +28,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from tbx_mao import Predio  # noqa: E402
-from predio_br_tbx import DE_PAREDE, FRENTES, JOGO, pecas8  # noqa: E402
+from predio_br_tbx import DE_PAREDE, DECOR, FRENTES, JOGO, pecas8  # noqa: E402
 from casa_br_tbx import CATALOGO, KIT, Casa  # noqa: E402
 
 PAREDES = "rsb_paredes_favela_01"
@@ -128,7 +128,7 @@ def montar(W, H, semente, frente="S") -> Predio:
                   "RoofSlope": slope, "RoofTop": E("roof_tops", {k2: f"{LAJES}_000" for k2 in
                                                                 ("West1", "West2", "West3", "North1", "North2", "North3")}),
                   "GrimeWall": 0}
-    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO}.items()}
+    M = {n: p.movel(n, o) for n, o in {**JOGO, **KIT, **CATALOGO, "rack": DECOR["rack"]}.items()}
     M.update({n: p.movel(n, o, "WallFurniture") for n, o in DE_PAREDE.items()})
     CORES = {"livingroom": "233 112 19", "bedroom": "26 26 52", "bathroom": "15 66 251", "kitchen": "200 40 40"}
 
@@ -214,6 +214,8 @@ def montar(W, H, semente, frente="S") -> Predio:
         p.porta(0, dx, dy, dd, porta, moldura)
         reserva = {(0, *dentro)}
 
+        vaos = {(0, dx, dy, dd)}           # bordas com porta da rua ou janela
+
         # ---- janelas: nas bordas de fora que não são a porta (até 2 por andar)
         for nv in range(a):
             cands = []
@@ -230,6 +232,7 @@ def montar(W, H, semente, frente="S") -> Predio:
             cands = [c for c in cands if not (nv == 0 and c == (dx, dy, dd))]
             for c in rnd.sample(cands, min(len(cands), 1 if barraco else 2)):
                 p.janela(nv, *c, janela)
+                vaos.add((nv, *c))
 
         livre = {(nv, x, y) for nv in range(a) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)} - reserva
         # K90: todo móvel que se usa precisa de um quadrado livre e alcançável (na frente dele; cama,
@@ -240,6 +243,7 @@ def montar(W, H, semente, frente="S") -> Predio:
         entradas = {0: {(0, *dentro)}}     # de onde o jogador chega em cada andar
         sala_de = {}                       # (nv, x, y) -> cômodo; passagens: bordas com porta
         passagens = set()
+        altos = set()                      # (nv, x, y) com móvel que esconde o interruptor da parede
 
         def alcanca(nv):
             casa = {(nv, x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
@@ -300,11 +304,34 @@ def montar(W, H, semente, frente="S") -> Predio:
                     precisa.append((nv, qs))
                     if qs and tudo_alcanca(nv):
                         livre.difference_update(t)
+                        if nome == "tv":
+                            p.mob(nv, M["rack"], x, y, o)          # TV em cima do rack (K96)
+                        if nome in ("tv", "geladeira", "guarda_roupa"):
+                            altos.update(t)
                         p.mob(nv, M[nome], x, y, o)
                         return (x, y, o)
                     ocup.difference_update(t)
                     precisa.pop()
             return False
+
+        def interruptor(nv, x, y, o):
+            """Interruptor no lugar pedido ou, se ali tem geladeira, guarda-roupa ou TV na frente, porta ou
+            janela, na parede cheia mais perto do mesmo cômodo."""
+            def borda(x, y, o):
+                return {"N": (nv, x, y, "N"), "W": (nv, x, y, "W"), "E": (nv, x + 1, y, "W"), "S": (nv, x, y + 1, "N")}[o]
+
+            def serve(x, y, o):
+                fora = {"N": (x, y - 1), "W": (x - 1, y), "E": (x + 1, y), "S": (x, y + 1)}[o]
+                return ((nv, x, y) not in altos and sala_de.get((nv, *fora)) != sala_de[(nv, x, y)]
+                        and borda(x, y, o) not in vaos | passagens)
+            if not serve(x, y, o):
+                sala = sala_de[(nv, x, y)]
+                cands = [(abs(a_ - x) + abs(b - y) + (0 if o2 == o else 0.5), a_, b, o2)
+                         for (n_, a_, b), s_ in sala_de.items() if n_ == nv and s_ == sala
+                         for o2 in ("N", "W", "E", "S") if serve(a_, b, o2)]
+                if cands:
+                    _d, x, y, o = min(cands)
+            p.mob(nv, M["interruptor"], x, y, o)
 
         FR = {"N": (0, 1), "S": (0, -1), "W": (1, 0), "E": (-1, 0)}     # frente = oposto das costas
 
@@ -351,7 +378,7 @@ def montar(W, H, semente, frente="S") -> Predio:
             fogao_e_botijao(0, (x0, y0, x1, y1))
             for nome in ("mesinha", "cadeira_fio"):
                 por(0, nome, (x0, y0, x1, y1))
-            p.mob(0, M["interruptor"], x0, y0, "N")
+            interruptor(0, x0, y0, "N")
         else:
             # escada na coluna de oeste, subindo para o norte (casas de 2+ andares e 3+ de fundo)
             # escada encostada na parede de oeste (ou de norte), com as duas pontas livres
@@ -423,7 +450,7 @@ def montar(W, H, semente, frente="S") -> Predio:
             if quarto:
                 por(0, "cama_casal", quarto) or por(0, "cama_solteiro", quarto)
                 por(0, "guarda_roupa", quarto) or por(0, "comoda", quarto)
-                p.mob(0, M["interruptor"], quarto[0], quarto[1], "N")
+                interruptor(0, quarto[0], quarto[1], "N")
             cz = cozinha
             assentos = []
             if a == 1 and not quarto:
@@ -438,7 +465,7 @@ def montar(W, H, semente, frente="S") -> Predio:
                 if r and nome in ("cadeira_fio", "sofa"):
                     assentos.append((ladrilhos(nome, *r), r[2]))
             tv_para(0, cz, assentos)                    # TV de frente para o sofá ou a cadeira (K93)
-            p.mob(0, M["interruptor"], cz[0], cz[3], "W")
+            interruptor(0, cz[0], cz[3], "W")
             def banheiro_cima(nv):
                 """Casa estreita de escada (3 de fundo) não tem banheiro embaixo: põe no 1º andar, num
                 canto longe da escada, com porta para o quarto (ambientes com sentido, K81)."""
@@ -502,7 +529,7 @@ def montar(W, H, semente, frente="S") -> Predio:
                         camas.append((ladrilhos("cama_solteiro", *r), None))
                 por(nv, "guarda_roupa", rect) or por(nv, "comoda", rect)
                 tv_para(nv, rect, camas)                 # TV de frente para uma cama (K93)
-                p.mob(nv, M["interruptor"], x0, y1, "W")
+                interruptor(nv, x0, y1, "W")
 
         # ---- laje: telhado plano e o que fica em cima dela
         p.laje(a - 1, x0, y0, w, h, topo, cap, slope)

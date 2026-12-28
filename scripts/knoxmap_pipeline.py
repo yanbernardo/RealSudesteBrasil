@@ -206,6 +206,24 @@ def main() -> int:
         cenas_estrada()
         teleporte_debug()
         satelite()
+        nomes_e_nascimento()
+
+    def nomes_e_nascimento() -> None:
+        """Etapa 2.6 (U12): nomes no mapa do jogo e pontos de nascimento por bairro
+        (scripts/gerador/nomes_mapa.py e nascimento.py). As pastas "RSB Nascer - <região>" só têm
+        map.info e spawnpoints.lua: a pasta do mapa é sempre a que tem .lotheader."""
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import nascimento
+        import nomes_mapa
+        try:
+            nomes_mapa.achar_kit(name)
+        except SystemExit:
+            return   # mapa de teste sem kit de cidade
+        maps = Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common/media/maps"
+        pasta = next(maps.glob("*/*.lotheader")).parent
+        print("nomes:", nomes_mapa.gravar(knox, name, pasta), flush=True)
+        print("nascimento:", nascimento.gravar(knox, name, maps, pasta.name), flush=True)
 
     def cenas_estrada() -> None:
         """Etapa 2.5 (D-18): zonas de engarrafamento no objects.lua do mod (scripts/gerador/cenas.py)."""
@@ -343,7 +361,7 @@ def main() -> int:
         sys.path.insert(0, str(raiz / "scripts"))
         import relevo as _rel
         media = Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common" / "media"
-        mapas = list((media / "maps").glob("*/map.info"))
+        mapas = [p for p in (media / "maps").glob("*/map.info") if any(p.parent.glob("*.lotheader"))]
         if not mapas:
             print("relevo: pasta do mapa instalado não achada", flush=True)
             return
@@ -428,7 +446,8 @@ def main() -> int:
         pl = json.loads((out / "placement.json").read_text(encoding="utf-8")) if (out / "placement.json").exists() else {}
         x0, y0 = int(pl.get("cell_x") or 0) * 300, int(pl.get("cell_y") or 0) * 300
         w, h = int(info["width_tiles"]), int(info["height_tiles"])
-        mapas = list((Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common/media/maps").glob("*/map.info"))
+        mapas = [p for p in (Path.home() / "Zomboid" / "mods" / cfg.get("modId", name) / "common/media/maps").glob("*/map.info")
+                 if any(p.parent.glob("*.lotheader"))]
         if not mapas:
             print("satélite: pasta do mapa instalado não achada", flush=True)
             return
@@ -582,6 +601,15 @@ def main() -> int:
     if st.get("state") != "done" or st.get("error"):
         raise SystemExit("compilação falhou")
     calcadao()
+
+    # K85: casas coladas viram prédios próprios (a face de fora de cada uma fica com a cor certa no
+    # Viewpoint). Antes dos marcos e do relevo, que leem os prédios (scripts/gerador/separar_predios.py)
+    if cfg.get("kitLojas"):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "gerador"))
+        import separar_predios as _sp
+        print("prédios separados:", json.dumps(_sp.aplicar(Path(knox) / "output" / name / "lots"),
+                                               ensure_ascii=False), flush=True)
 
     # Etapa 2.4: plataformas dos marcos (scripts/gerador/marcos.py)
     if cfg.get("marcos"):

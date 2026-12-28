@@ -970,7 +970,8 @@ def gravar_mod(listas, sem_clique):
 def nome_da_pasta_do_mapa(cfg) -> str:
     """Nome da pasta em media/maps (é ele que o jogo usa), do mapa instalado ou tirado do título."""
     for f in (ZOMBOID / "mods" / cfg["modId"] / "common/media/maps").glob("*/map.info"):
-        return f.parent.name
+        if any(f.parent.glob("*.lotheader")):   # as pastas "RSB Nascer - ..." não são o mapa
+            return f.parent.name
     return re.sub(r"\s+", " ", re.sub(r"[^\w \-]", "", cfg["title"])).strip()
 
 

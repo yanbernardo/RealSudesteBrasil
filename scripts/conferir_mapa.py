@@ -26,6 +26,8 @@ Regras (todas automáticas, tiradas do config; um arquivo opcional
                       pia/fogão encostados, quarto com cama, peça proibida ou sem imagem (K79, K81, K83)
   moradias_sem_cama   prédio com quarto ou sala sem nenhuma cama (U4, K81; aviso)
   teleporte_teste     pontos do grupo TESTE dentro do mapa e fora da água
+  nomes_mapa          nomes no mapa do jogo, sem nome de favela (U12, D-53)
+  nascimento          pontos de nascimento em quadrado livre, dentro de moradia, com saída para a rua
   minimos             contagens mínimas do arquivo do mapa
   variacao            contagens que caíram muito desde a última conferência (aviso)
 
@@ -456,6 +458,18 @@ def conferir(knox: Path, cfg_path: Path) -> tuple[Relatorio, dict]:
     if minimos:
         R.add("minimos", "ok" if not baixos else "falha",
               f"{len(minimos)} mínimos do mapa" + (f"; abaixo: {baixos}" if baixos else "; todos atingidos"))
+    # U12 / Etapa 2.6: nomes no mapa do jogo e pontos de nascimento (montados numa pasta de trabalho)
+    import nascimento
+    import nomes_mapa
+    pasta_t = RAIZ / "saida" / cfg_path.stem / "maps"
+    try:
+        nomes_mapa.gravar(knox, nome, pasta_t / "principal")
+        nascimento.gravar(knox, nome, pasta_t, "principal")
+        for regra, e in (("nomes_mapa", nomes_mapa.conferir(knox, nome, pasta_t / "principal")),
+                         ("nascimento", nascimento.conferir(knox, nome, pasta_t, "principal"))):
+            R.add(regra, "falha" if e else "ok", "; ".join(e[:5]) or "sem erros")
+    except (Exception, SystemExit) as e:
+        R.add("nomes_mapa", "falha", f"não deu para montar os nomes e os pontos de nascimento: {e!r}")
     return R, cont
 
 

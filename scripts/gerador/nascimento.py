@@ -36,7 +36,7 @@ PREFIXO = "RSB Nascer - "
 REGIOES = {
     "Centro": ("Rio - Centro e Lapa", ["Centro", "Castelo", "Saara", "Lapa", "Bairro de Fátima", "Saúde", "Gamboa",
                                       "Santo Cristo", "Cidade Nova"],
-               "Prédios altos, comércio e a Igreja da Candelária. Muita loja perto e muita gente na rua."),
+               "Prédios altos, comércio e a Igreja da Candelária. Muita loja por perto."),
     "Santa Teresa": ("Rio - Santa Teresa e Catumbi", ["Santa Teresa", "Catumbi", "Estácio", "Rio Comprido", "Silvestre"],
                      "Casas simples nas ladeiras, entre o Centro e a mata."),
     "Flamengo": ("Rio - Flamengo, Catete e Glória", ["Flamengo", "Catete", "Glória"],
@@ -45,9 +45,9 @@ REGIOES = {
                     "Ruas de casas ao pé do Corcovado, com o Cristo Redentor lá em cima."),
     "Botafogo": ("Rio - Botafogo e Humaitá", ["Botafogo", "Humaitá"],
                  "Bairro de prédios e casas no meio do caminho entre o Centro e as praias."),
-    "Urca": ("Rio - Urca", ["Urca"], "Bairro pequeno e isolado, ao lado do Pão de Açúcar, com uma entrada só."),
+    "Urca": ("Rio - Urca", ["Urca"], "Bairro pequeno e isolado, ao lado do Pão de Açúcar."),
     "Copacabana": ("Rio - Copacabana e Leme", ["Copacabana", "Leme", "Bairro Peixoto"],
-                   "Prédios altos colados uns nos outros, o calçadão e a praia. Muitos zumbis."),
+                   "Prédios altos colados uns nos outros, o calçadão e a praia."),
     "Ipanema": ("Rio - Ipanema e Arpoador", ["Ipanema", "Arpoador"], "Prédios e sobrados entre a praia e a Lagoa."),
     "Leblon": ("Rio - Leblon", ["Leblon"], "O fim da praia, ao lado do Morro Dois Irmãos. Casas e prédios ricos."),
     "Lagoa": ("Rio - Lagoa, Jardim Botânico e Gávea", ["Lagoa", "Jardim Botânico", "Gávea", "Horto"],
@@ -159,7 +159,7 @@ class Mapa:
             cama = cama or ("bed" in p and n.startswith(("furniture_bedding", "location_community_medical")))
         esc = next(iter(ps & ESCADA), None)
         pisa = bool(ps & {"solidfloor", "FloorMaterial"}) and not ps & SOLIDO and esc is None
-        movel = bool(ps & {"BlocksPlacement", "bed", "IsMoveAble"})
+        movel = bool(ps & {"BlocksPlacement", "bed", "IsTable"})
         n = bool(ps & LADO["N"][0]) and "doorN" not in ps and "DoorWallN" not in ps
         w = bool(ps & LADO["W"][0]) and "doorW" not in ps and "DoorWallW" not in ps
         return pisa, n, w, esc, cama, movel
@@ -247,14 +247,13 @@ class Mapa:
 
 # ------------------------------------------------------------------ escolha
 def bairros(kit: dict) -> list:
-    """[(nome, x, y)] dos bairros do OSM usados nas regiões."""
+    """[(nome, x, y)] de todos os bairros do OSM."""
     import grade
-    usa = {b for _t, bs, _d in REGIOES.values() for b in bs}
     out = []
     for e in json.loads((RAIZ / "dados/osm_rj/lugares.json").read_text(encoding="utf-8"))["elements"]:
         t = e.get("tags") or {}
         c = e if "lat" in e else e.get("center") or {}
-        if t.get("place") in ("suburb", "quarter", "neighbourhood") and t.get("name") in usa and "lat" in c:
+        if t.get("place") in ("suburb", "quarter", "neighbourhood") and t.get("name") and "lat" in c:
             x, y = grade.latlon_para_tile_real(c["lat"], c["lon"])
             out.append((t["name"], x, y))
     return out
@@ -268,6 +267,7 @@ def escolher(m: Mapa, kit: dict) -> tuple[dict, dict]:
     classe = {n: c for c, ns in (kit.get("classes") or {}).items() for n in ns}
     regiao = {b: r for r, (_t, ns, _d) in REGIOES.items() for b in ns}
     fav = [(*f["centro_tiles"], f["raio"]) for f in kit.get("favelas", [])]
+    proib = nomes_mapa.nomes_de_favela(kit)
     cand = {}
     for p, s in m.sala.items():
         q = m.q.get(p)
@@ -280,6 +280,12 @@ def escolher(m: Mapa, kit: dict) -> tuple[dict, dict]:
         if any(math.hypot(x - a, y - b) <= r + 6 for a, b, r in fav):
             fora.add(nb)
             continue
+        b = min(bs, key=lambda b: math.hypot(b[1] - x, b[2] - y))
+        if b[0] not in regiao:                                  # o nome mais perto é comunidade: fica de fora
+            if classe.get(b[0]) == POBRE or nomes_mapa.eh_favela(b[0], proib):
+                fora.add(nb)
+                continue
+            b = min((c for c in bs if c[0] in regiao), key=lambda b: math.hypot(b[1] - x, b[2] - y))
         if casas.get(nb, {}).get("z", 99) < z:
             continue                                            # um ponto por prédio, no andar mais baixo
         # sala antes de quarto; no meio do cômodo (mais vizinhos livres)
@@ -289,7 +295,6 @@ def escolher(m: Mapa, kit: dict) -> tuple[dict, dict]:
             return -viz, m.sala[p] != "livingroom", p
         for p in sorted(ps, key=nota)[:12]:
             if m.moradia(p)[0]:
-                b = min(bs, key=lambda b: math.hypot(b[1] - x, b[2] - y))
                 casas[nb] = {"x": p[0], "y": p[1], "z": z, "bairro": b[0], "regiao": regiao[b[0]],
                              "classe": classe.get(b[0], MEDIO)}
                 break
@@ -340,7 +345,7 @@ def texto_lua(prof: dict[str, list]) -> str:
 def _zoom(x0, y0, x1, y1) -> float:
     """Zoom em que o retângulo (com folga) cabe na altura da janela do mapa."""
     e = max(x1 - x0, y1 - y0, 220) * 1.25
-    return round(min(17.0, math.log2(40075016.7 / e)) * 2) / 2
+    return round(min(16.5, math.log2(40075016.7 / e)) * 2) / 2
 
 
 def _desc(titulo, texto) -> str:

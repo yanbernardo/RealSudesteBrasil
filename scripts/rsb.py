@@ -153,7 +153,7 @@ def instalar(knox: Path, nome: str, cfg: Path, forcar: bool) -> int:
         return 1
     # o instalado tem de ser o conferido
     mod = Path.home() / "Zomboid" / "mods" / c.get("modId", mapa) / "common"
-    pastas = [p.parent for p in (mod / "media" / "maps").glob("*/map.info")]
+    pastas = [p.parent for p in (mod / "media" / "maps").glob("*/map.info") if any(p.parent.glob("*.lotheader"))]
     erros = []
     if not pastas:
         erros.append("pasta do mapa instalado não achada")

@@ -519,9 +519,10 @@ def gravar(knox, nome: str, destino, locais=None) -> dict:
 
 def conferir(knox, nome: str, pasta, kit: dict | None = None) -> list[str]:
     """Regra `nomes_mapa` do conferidor: lista de erros (vazia = aprovado)."""
+    knox, pasta = Path(knox), Path(pasta)
+    sys.path.insert(0, str(knox))
     import knoxpaths
     from shapely.geometry import LineString, box
-    knox, pasta = Path(knox), Path(pasta)
     kit = kit or achar_kit(nome)
     erros = []
     bruto = (pasta / "worldmap-annotations.lua").read_bytes()
